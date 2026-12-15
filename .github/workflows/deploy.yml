@@ -1,10 +1,14 @@
-# Pubblica La Parola su GitHub Pages a ogni push su main.
-# Attivazione: Settings → Pages → Build and deployment → Source: GitHub Actions.
+# Pubblica La Parola su GitHub Pages a ogni push sul ramo principale del repository
+# (qualunque sia il suo nome) e a richiesta dalla scheda Actions ("Run workflow").
+#
+# IMPORTANTE – da fare una volta sola:
+#   Settings → Pages → Build and deployment → Source: «GitHub Actions».
+# Con «Deploy from a branch» GitHub pubblica i file sorgente così come sono
+# (index.html che carica /src/main.tsx) e il sito resta una pagina bianca.
 name: Pubblica su GitHub Pages
 
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,6 +22,8 @@ concurrency:
 
 jobs:
   build:
+    # solo il ramo principale viene pubblicato; gli altri rami non toccano il sito
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

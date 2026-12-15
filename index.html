@@ -27,8 +27,24 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Schermata di avvio: React la sostituisce appena l'app parte. Se l'app non parte, mostra un messaggio invece di una pagina bianca. -->
+    <div id="root">
+      <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; font-family: Georgia, 'Times New Roman', serif; color: #9a7428">
+        <div style="font-size: 30px; letter-spacing: 0.12em">LA PAROLA</div>
+        <div style="font-size: 15px; font-style: italic; color: #8a8173">Ogni giorno con Dio</div>
+        <div id="boot-msg" style="margin-top: 8px; font: 14px/1.5 system-ui, -apple-system, sans-serif; color: #8a8173">Caricamento…</div>
+      </div>
+    </div>
     <noscript>Per usare LA PAROLA è necessario attivare JavaScript.</noscript>
+    <script>
+      setTimeout(function () {
+        var m = document.getElementById('boot-msg');
+        if (!m) return; // l'app è partita
+        m.innerHTML =
+          'L’app non si è avviata.<br />Controlla la connessione e riprova.' +
+          '<br /><button type="button" onclick="location.reload()" style="margin-top:12px;padding:8px 18px;border-radius:999px;border:1px solid #c9a65a;background:#f6ecd6;color:#5a4318;font:inherit;cursor:pointer">Ricarica</button>';
+      }, 12000);
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -111,11 +111,13 @@ L'app usa `HashRouter`, quindi funziona su qualsiasi hosting statico senza regol
 
 ### GitHub Pages (gratuito)
 
-Nel repository è incluso il workflow `.github/workflows/deploy.yml`, che pubblica il branch `main`:
+Nel repository è incluso il workflow `.github/workflows/deploy.yml`, che compila l'app e la pubblica a ogni push sul ramo principale del repository (qualunque sia il suo nome):
 
 1. GitHub → repository → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. Unisci il codice in `main` (o avvia il workflow a mano da **Actions**).
+2. Fai un push sul ramo principale, oppure avvia il workflow a mano da **Actions → Pubblica su GitHub Pages → Run workflow**.
 3. L'app sarà su `https://<utente>.github.io/bibbia/`.
+
+> **Pagina bianca?** Succede se in *Source* è scelto **Deploy from a branch**: GitHub pubblica i file sorgente così come sono (l'`index.html` di sviluppo, che carica `/src/main.tsx`) invece dell'app compilata. Scegli **GitHub Actions** e rilancia il workflow.
 
 Build manuale per una sottocartella: `BASE_PATH=/bibbia/ npm run build`.
 
