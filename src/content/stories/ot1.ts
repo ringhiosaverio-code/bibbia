@@ -1,0 +1,272 @@
+import type { Story } from '@/types/content';
+
+/**
+ * Storie dell'Antico Testamento – parte 1.
+ * I racconti sono parafrasi fedeli al testo biblico; le citazioni dirette sono blocchi { v: riferimento }
+ * il cui testo viene preso dalla Riveduta.
+ */
+export const STORIES_OT1: Story[] = [
+  {
+    id: 'adamo-ed-eva',
+    title: 'Adamo ed Eva',
+    testament: 'AT',
+    period: 'Le origini',
+    characters: ['Adamo', 'Eva'],
+    teachings: ['Creazione', 'Libertà', 'Peccato', 'Misericordia'],
+    scene: 'garden',
+    passage: 'GEN 1-3',
+    summary: 'Dio crea il mondo e l\'essere umano per amore; la fiducia si spezza, ma Dio continua a cercare l\'uomo.',
+    context: [
+      'I primi capitoli della Genesi non vogliono essere un trattato scientifico: raccontano, con un linguaggio ricco di immagini, chi è Dio, chi è l\'essere umano e perché nel mondo convivono bellezza e dolore.',
+      'Il racconto nasce in un mondo antico in cui molti popoli immaginavano gli dèi come capricciosi e gli uomini come schiavi. La Genesi annuncia qualcosa di diverso: un unico Dio che crea con la sua parola, per amore, e che affida all\'uomo e alla donna la cura del mondo.',
+    ],
+    narrative: [
+      'In principio Dio crea i cieli e la terra. La Bibbia racconta la creazione come una settimana ordinata: la luce e le tenebre, il cielo e le acque, la terra con le sue piante, il sole e la luna, i pesci e gli uccelli, gli animali. Dopo ogni opera, Dio vede che ciò che ha fatto è buono.',
+      'Il sesto giorno Dio crea l\'essere umano, e lo fa in modo unico.',
+      { v: 'GEN 1:27' },
+      'Uomo e donna portano in sé qualcosa di Dio: possono amare, scegliere, custodire, creare relazioni. Dio li benedice e affida loro la terra. Alla fine del sesto giorno Dio guarda tutto ciò che ha fatto e lo trova "molto buono". Il settimo giorno si riposa.',
+      'Il secondo capitolo racconta la stessa storia da vicino. Dio plasma l\'uomo dalla polvere del suolo e soffia nelle sue narici un alito di vita. Lo pone in un giardino in Eden perché lo lavori e lo custodisca. Nel giardino ci sono molti alberi da cui mangiare liberamente; solo dell\'albero della conoscenza del bene e del male Dio chiede di non mangiare.',
+      'Dio dice che non è bene che l\'uomo sia solo. Gli animali sfilano davanti a lui e lui dà loro un nome, ma nessuno è un aiuto adatto a lui. Allora Dio fa scendere su di lui un sonno profondo, prende una delle sue costole e ne forma la donna. Quando l\'uomo la vede, esulta: finalmente qualcuno simile a lui. I due vivono insieme senza vergogna.',
+      'Nel capitolo tre entra in scena il serpente, descritto come il più astuto degli animali. Si rivolge alla donna e insinua il dubbio sulle parole di Dio, presentando il comando come una gelosia: se mangerete, dice, i vostri occhi si apriranno e sarete come Dio. La donna vede che il frutto è bello e desiderabile; ne mangia e ne dà anche all\'uomo, che è con lei, e anche lui ne mangia.',
+      'Si aprono davvero i loro occhi, ma su qualcosa che non si aspettavano: si accorgono di essere nudi e provano vergogna. Intrecciano foglie di fico per coprirsi e, quando sentono la voce di Dio che passeggia nel giardino alla brezza del giorno, si nascondono tra gli alberi.',
+      'Ed ecco la prima domanda che Dio rivolge all\'uomo nella Bibbia:',
+      { v: 'GEN 3:9' },
+      'L\'uomo risponde di aver avuto paura perché era nudo. Quando Dio chiede che cosa è accaduto, l\'uomo accusa la donna, e la donna accusa il serpente. La fiducia spezzata con Dio spezza anche le relazioni tra di loro e con il creato.',
+      'Dio annuncia le conseguenze della loro scelta: fatica, dolore, una relazione segnata dal dominio, la morte. Ma, insieme al giudizio, ci sono segni di misericordia. Al serpente Dio annuncia un\'inimicizia con la progenie della donna, che gli schiaccerà il capo: molti cristiani hanno letto in queste parole il primo annuncio di una vittoria futura sul male.',
+      { v: 'GEN 3:21' },
+      'Prima di farli uscire dal giardino, Dio stesso veste Adamo ed Eva. La loro storia continua fuori dall\'Eden, segnata dalla fatica, ma non abbandonata da Dio.',
+    ],
+    keyPassages: [
+      {
+        ref: 'GEN 1:31',
+        title: '"Era molto buono"',
+        text: 'Il mondo e l\'essere umano nascono buoni. Il male non fa parte del progetto originario di Dio: è un\'intrusione. Questo ci dice che la bellezza della creazione e la dignità di ogni persona vengono prima di ogni ferita.',
+      },
+      {
+        ref: 'GEN 3:9',
+        title: '"Dove sei?"',
+        text: 'Dio conosce già la risposta: la sua domanda è un invito a uscire allo scoperto. È la prima volta che Dio cerca l\'uomo dopo la sua caduta, e da qui in poi tutta la Bibbia racconterà un Dio che continua a cercare.',
+      },
+      {
+        ref: 'GEN 3:15',
+        title: 'Una promessa nel giudizio',
+        text: 'Anche nel momento del giudizio, Dio annuncia che il male non avrà l\'ultima parola. Nella tradizione cristiana questo versetto è chiamato "protovangelo", il primo annuncio della buona notizia.',
+      },
+    ],
+    meaning: [
+      'La storia di Adamo ed Eva parla di ogni essere umano. Racconta la nostra dignità (siamo immagine di Dio), la nostra libertà (possiamo scegliere) e la nostra fragilità (possiamo dubitare dell\'amore di Dio e voler decidere da soli che cosa è bene e che cosa è male).',
+      'Il cuore del racconto non è solo la caduta, ma la fedeltà di Dio: cerca l\'uomo, gli parla, lo veste. Il resto della Bibbia sarà la storia di come Dio riapre la strada verso di Lui.',
+    ],
+    lessons: [
+      'Ogni persona ha una dignità infinita perché è creata a immagine di Dio.',
+      'La tentazione spesso comincia insinuando che Dio non vuole il nostro bene.',
+      'Scaricare la colpa sugli altri non guarisce le relazioni: le spezza ancora di più.',
+      'Anche quando sbagliamo e ci nascondiamo, Dio continua a cercarci.',
+    ],
+    application: [
+      'Quando ti senti lontano da Dio per un errore, ricorda la domanda "Dove sei?". Non è una minaccia, ma un invito: puoi uscire dal tuo nascondiglio e parlare con Lui sinceramente.',
+      'Prova a trattare le persone che incontri oggi ricordando che ciascuna porta in sé l\'immagine di Dio, anche quando è difficile vederla. E prenditi cura del creato che ti è stato affidato.',
+    ],
+    keyVerse: 'GEN 1:27',
+    prayer: [
+      'Dio Creatore, grazie per la bellezza del mondo e per il dono della vita. Grazie perché mi hai fatto a tua immagine.',
+      'Quando ho paura e mi nascondo, chiamami ancora per nome. Insegnami a fidarmi di te, a non accusare gli altri e a custodire con amore ciò che mi hai affidato. Amen.',
+    ],
+  },
+  {
+    id: 'noe',
+    title: 'Noè e l\'arca',
+    testament: 'AT',
+    period: 'Le origini',
+    characters: ['Noè', 'la famiglia di Noè'],
+    teachings: ['Obbedienza', 'Fedeltà di Dio', 'Alleanza', 'Speranza'],
+    scene: 'rainbow',
+    passage: 'GEN 6-9',
+    summary: 'In un mondo pieno di violenza, Noè si fida di Dio e costruisce l\'arca. Dopo il diluvio Dio promette fedeltà a tutta la terra.',
+    context: [
+      'Dopo l\'uscita dal giardino di Eden, la Genesi racconta come il male si diffonda: Caino uccide il fratello Abele, e la violenza cresce di generazione in generazione.',
+      'Il racconto del diluvio si trova anche, in forme diverse, nelle tradizioni di altri popoli antichi. La Bibbia lo racconta per dire chi è il suo Dio: un Dio che soffre per il male del mondo, che salva chi si fida di Lui e che, alla fine, si impegna con un\'alleanza eterna.',
+    ],
+    narrative: [
+      'La Bibbia descrive la terra corrotta e piena di violenza. Dio vede che i pensieri del cuore umano sono rivolti continuamente al male e se ne addolora profondamente. Decide allora di porre fine a quel mondo.',
+      { v: 'GEN 6:8' },
+      'Noè era un uomo giusto e integro, che camminava con Dio. Dio gli rivela ciò che sta per accadere e gli comanda di costruire un\'arca, una grande imbarcazione di legno, impermeabilizzata con bitume, con stanze, un tetto e una porta. Dio stabilisce con lui un patto: Noè entrerà nell\'arca con la moglie, i figli Sem, Cam e Jafet e le loro mogli, e con una coppia di ogni specie di animali, per conservarli in vita.',
+      { v: 'GEN 6:22' },
+      'Possiamo immaginare quanto tempo e fatica abbia richiesto quel lavoro, e quanto dovesse sembrare strano agli occhi degli altri. Ma Noè si fida. Quando l\'arca è pronta, Noè entra con la sua famiglia e con gli animali, e la Bibbia annota un dettaglio delicato: è il Signore stesso a chiudere la porta dietro di lui.',
+      'Le fonti del grande abisso scoppiano e le cateratte del cielo si aprono. Piove sulla terra per quaranta giorni e quaranta notti. Le acque crescono e sollevano l\'arca, che galleggia mentre i monti più alti vengono ricoperti. Ogni essere vivente sulla terra perisce; resta solo Noè, con quelli che erano con lui nell\'arca.',
+      'Poi la svolta del racconto:',
+      { v: 'GEN 8:1' },
+      'Dio fa soffiare un vento e le acque cominciano a ritirarsi. L\'arca si posa sui monti di Ararat. Noè aspetta con pazienza: apre una finestra e manda fuori un corvo, poi una colomba. La prima volta la colomba torna, perché non trova dove posarsi. Sette giorni dopo torna con una foglia d\'ulivo fresca nel becco: la terra sta rinascendo. La terza volta non torna più.',
+      'Quando la terra è asciutta, Dio dice a Noè di uscire dall\'arca. Il primo gesto di Noè è costruire un altare e offrire un sacrificio al Signore: un ringraziamento per la salvezza ricevuta.',
+      'Dio benedice Noè e i suoi figli e stabilisce un\'alleanza con loro, con i loro discendenti e con ogni essere vivente: mai più un diluvio distruggerà la terra. E dà un segno visibile della sua promessa.',
+      { v: 'GEN 9:13' },
+    ],
+    keyPassages: [
+      {
+        ref: 'GEN 6:22',
+        title: 'Un\'obbedienza paziente',
+        text: 'Noè non vede ancora la pioggia quando comincia a costruire. La sua fede si esprime nella fedeltà quotidiana a un lavoro lungo e faticoso. La fede, spesso, ha la forma della costanza.',
+      },
+      {
+        ref: 'GEN 8:1',
+        title: '"Iddio si ricordò di Noè"',
+        text: 'Nella Bibbia "ricordarsi" non è solo un atto della memoria: significa agire in favore di qualcuno. Dentro l\'arca, nel lungo tempo dell\'attesa, Noè non è dimenticato.',
+      },
+      {
+        ref: 'GEN 9:13',
+        title: 'L\'arcobaleno',
+        text: 'L\'arco "posto nella nuvola" è un segno di pace: Dio si impegna con tutta la creazione. È una promessa che non dipende dalla perfezione umana, ma dalla fedeltà di Dio.',
+      },
+    ],
+    meaning: [
+      'La storia di Noè mostra che Dio prende sul serio il male e la violenza: non gli sono indifferenti. Ma mostra anche che il suo ultimo desiderio è salvare e ricominciare con l\'umanità.',
+      'L\'arca è diventata nella tradizione cristiana un\'immagine della salvezza (vedi 1 Pietro 3:20-21): un luogo dove si è custoditi mentre attorno c\'è la tempesta. L\'arcobaleno ricorda che Dio è fedele alle sue promesse.',
+    ],
+    lessons: [
+      'Si può restare giusti anche quando tutti attorno vanno in un\'altra direzione.',
+      'La fede si mostra nella fedeltà paziente alle cose che Dio chiede.',
+      'Dio non dimentica chi aspetta nel tempo della prova.',
+      'Dopo la salvezza, il primo gesto è la gratitudine.',
+    ],
+    application: [
+      'Forse anche tu stai vivendo un tempo "dentro l\'arca": un\'attesa lunga, in cui non vedi ancora la terra asciutta. Ricorda che Dio si ricorda di te e che la colomba con il ramo d\'ulivo arriverà.',
+      'Quando vedi un arcobaleno, prendi l\'abitudine di dire una breve preghiera di ringraziamento per la fedeltà di Dio nella tua vita.',
+    ],
+    keyVerse: 'GEN 8:1',
+    prayer: [
+      'Signore fedele, come hai fatto con Noè, insegnami a fidarmi di te anche quando gli altri non capiscono le mie scelte.',
+      'Nei tempi di attesa ricordati di me e mandami un segno di speranza. Quando la tempesta sarà passata, fa\' che il mio primo gesto sia ringraziarti. Amen.',
+    ],
+  },
+  {
+    id: 'abramo',
+    title: 'Abramo e la sua fede',
+    testament: 'AT',
+    period: 'I patriarchi',
+    characters: ['Abramo', 'Sara', 'Isacco'],
+    teachings: ['Fede', 'Fiducia', 'Promessa', 'Attesa'],
+    scene: 'star',
+    passage: 'GEN 12-22',
+    summary: 'Dio chiama Abramo a lasciare la sua terra con una promessa. Abramo si fida, attende a lungo e impara a credere che Dio provvede.',
+    context: [
+      'Abramo visse probabilmente all\'inizio del secondo millennio prima di Cristo. Era originario di Ur dei Caldei, nella Mesopotamia, e si era stabilito con la famiglia a Charan.',
+      'Con lui comincia la storia del popolo di Israele. Ebrei, cristiani e musulmani lo considerano un padre nella fede. Il Nuovo Testamento lo presenta come modello di chi crede alle promesse di Dio (Romani 4; Ebrei 11).',
+    ],
+    narrative: [
+      'Un giorno il Signore parla ad Abramo, che ha già settantacinque anni, e gli chiede qualcosa di radicale.',
+      { v: 'GEN 12:1-2' },
+      'Abramo parte, senza sapere esattamente dove andrà, con la moglie Sarai, il nipote Lot e tutto ciò che possiede. Arriva nella terra di Canaan, dove Dio promette che quella terra sarà data alla sua discendenza. Abramo costruisce un altare e invoca il nome del Signore.',
+      'C\'è però un problema: Abramo e Sarai non hanno figli, e sono già anziani. Gli anni passano. Il viaggio di Abramo non è privo di errori: in Egitto, per paura, fa passare Sarai per sua sorella. La Bibbia non nasconde le debolezze dei suoi personaggi.',
+      'Una notte Abramo apre il suo cuore a Dio: che cosa può darmi, se non ho figli? Dio lo porta fuori dalla tenda.',
+      { v: 'GEN 15:5-6' },
+      'Credere, qui, significa appoggiarsi a Dio: Abramo si fida di una promessa che sembra impossibile. Ma l\'attesa continua, e la fede vacilla. Sarai propone ad Abramo di avere un figlio dalla sua schiava egiziana, Agar; nasce Ismaele, ma la tensione in famiglia diventa dolorosa.',
+      'Molti anni dopo, quando Abramo ha novantanove anni, Dio rinnova l\'alleanza e cambia i loro nomi: Abramo diventa Abrahamo, "padre di una moltitudine", e Sarai diventa Sara. Presso le querce di Mamre, tre misteriosi visitatori annunciano che entro un anno Sara avrà un figlio. Sara, ascoltando dietro la tenda, ride: le sembra impossibile. Ma il Signore domanda se vi sia qualcosa di troppo difficile per Lui.',
+      'Un anno dopo nasce Isacco, il cui nome richiama proprio il "ridere". Il riso incredulo di Sara diventa un riso di gioia.',
+      'Poi arriva la prova più difficile. Dio chiede ad Abrahamo di offrire Isacco in olocausto su un monte nel paese di Moriah. Il testo è sobrio e drammatico: Abrahamo si alza di buon mattino, prepara la legna e parte con il figlio. Durante la salita Isacco chiede dove sia l\'agnello.',
+      { v: 'GEN 22:8' },
+      'Giunti sul monte, Abrahamo costruisce l\'altare e lega il figlio. Ma quando sta per colpire, l\'angelo del Signore lo chiama e lo ferma: non deve fare alcun male al ragazzo. Abrahamo alza gli occhi e vede un montone impigliato per le corna in un cespuglio, e lo offre al posto di Isacco. Chiama quel luogo "il Signore provvederà".',
+    ],
+    keyPassages: [
+      {
+        ref: 'GEN 12:1-2',
+        title: 'Partire sulla parola di Dio',
+        text: 'La fede di Abramo inizia con un viaggio verso l\'ignoto. Dio non gli mostra la mappa, ma gli fa una promessa: "ti benedirò... tu sarai fonte di benedizione". La benedizione ricevuta è destinata a diventare benedizione per altri.',
+      },
+      {
+        ref: 'GEN 15:5-6',
+        title: 'Contare le stelle',
+        text: 'Abramo non ha prove, solo la parola di Dio e un cielo stellato. Il suo credere gli viene "contato come giustizia": è la fiducia, non la perfezione, che lo rende giusto davanti a Dio. Paolo riprenderà questo versetto in Romani 4.',
+      },
+      {
+        ref: 'GEN 22:14',
+        title: '"Al monte dell\'Eterno, sarà provveduto"',
+        text: 'La storia del sacrificio di Isacco è difficile e misteriosa. Il suo culmine però è chiaro: Dio non vuole la morte del figlio e provvede Lui stesso. I cristiani vi hanno visto un\'anticipazione del dono di Gesù.',
+      },
+    ],
+    meaning: [
+      'Abramo è il padre dei credenti non perché non abbia mai dubitato, ma perché ha continuato a camminare con Dio nonostante l\'attesa, gli errori e le prove. La sua storia mostra che la fede è un cammino, fatto di partenze, attese, cadute e nuove fiducie.',
+      'Al centro della storia sta la fedeltà di Dio, che mantiene le sue promesse nei suoi tempi e che "provvede".',
+    ],
+    lessons: [
+      'La fede spesso comincia con un passo verso l\'ignoto, sostenuti da una promessa.',
+      'Anche i grandi credenti hanno dubbi, paure ed errori.',
+      'I tempi di Dio non sono i nostri, ma Lui è fedele.',
+      'Dio provvede anche quando non vediamo ancora come.',
+    ],
+    application: [
+      'Pensa a un "paese che io ti mostrerò" della tua vita: un cambiamento, una scelta, una strada nuova. Non devi vedere tutto il percorso per fare il primo passo con Dio.',
+      'Se stai aspettando da tempo qualcosa, prova come Abramo a "uscire dalla tenda" e guardare il cielo: ricorda le promesse di Dio e la sua fedeltà nel passato.',
+    ],
+    keyVerse: 'GEN 15:6',
+    prayer: [
+      'Dio di Abramo, a volte mi chiedi di partire senza mostrarmi tutta la strada. Dammi la fede di chi cammina fidandosi della tua parola.',
+      'Nelle attese lunghe, nei dubbi e nelle prove, ricordami che tu provvedi. Rendimi una benedizione per le persone che incontro. Amen.',
+    ],
+  },
+  {
+    id: 'giuseppe',
+    title: 'Giuseppe e i suoi fratelli',
+    testament: 'AT',
+    period: 'I patriarchi',
+    characters: ['Giuseppe', 'Giacobbe', 'i fratelli di Giuseppe'],
+    teachings: ['Perdono', 'Provvidenza', 'Integrità', 'Riconciliazione'],
+    scene: 'desert',
+    passage: 'GEN 37-50',
+    summary: 'Venduto dai fratelli, Giuseppe attraversa schiavitù e prigione, diventa governatore d\'Egitto e alla fine perdona chi lo aveva tradito.',
+    context: [
+      'Giuseppe è uno dei dodici figli di Giacobbe (chiamato anche Israele), nipote di Isacco e pronipote di Abramo. La sua storia occupa gli ultimi capitoli della Genesi ed è uno dei racconti più lunghi e curati dell\'Antico Testamento.',
+      'Spiega come la famiglia di Giacobbe sia arrivata in Egitto, dove più tardi il popolo diventerà schiavo, preparando la storia dell\'Esodo.',
+    ],
+    narrative: [
+      'Giacobbe ama Giuseppe più degli altri figli, perché è il figlio della sua vecchiaia, e gli regala una veste lunga con le maniche, un abito speciale. I fratelli lo vedono e cominciano a odiarlo.',
+      'Giuseppe, a diciassette anni, racconta ai fratelli due sogni: nel primo i loro covoni si inchinano davanti al suo; nel secondo il sole, la luna e undici stelle si prostrano davanti a lui. L\'odio dei fratelli cresce.',
+      'Un giorno Giacobbe manda Giuseppe a controllare i fratelli che pascolano le greggi lontano da casa. Vedendolo arrivare, decidono di ucciderlo. Ruben, il primogenito, li convince a gettarlo in una cisterna vuota, con l\'intenzione di liberarlo più tardi. Ma passa una carovana di mercanti diretta in Egitto, e Giuda propone di venderlo: Giuseppe viene venduto per venti sicli d\'argento. I fratelli intingono la sua veste nel sangue di un capro e la portano al padre, che crede Giuseppe sbranato da una bestia feroce e piange inconsolabile.',
+      'In Egitto Giuseppe viene comprato da Potifar, un ufficiale del faraone. Il testo ripete una frase importante:',
+      { v: 'GEN 39:2' },
+      'Giuseppe diventa l\'amministratore di tutta la casa. Ma la moglie di Potifar cerca più volte di sedurlo. Giuseppe rifiuta per rispetto del suo padrone e di Dio. Respinta, lei lo accusa falsamente, e Giuseppe finisce in prigione. Anche lì, il Signore è con lui: il capo della prigione gli affida la cura degli altri prigionieri.',
+      'In carcere Giuseppe interpreta i sogni di due funzionari del faraone, il coppiere e il panettiere. Tutto accade come aveva detto, ma il coppiere, tornato al suo posto, si dimentica di lui. Passano altri due anni.',
+      'Poi è il faraone stesso a fare due sogni inquietanti: sette vacche magre divorano sette vacche grasse, e sette spighe vuote divorano sette spighe piene. Nessuno sa interpretarli. Il coppiere finalmente si ricorda di Giuseppe, che viene fatto uscire dalla prigione. Davanti al faraone, Giuseppe non si prende il merito: dice che sarà Dio a dare la risposta. I sogni annunciano sette anni di abbondanza seguiti da sette anni di carestia. Giuseppe consiglia di raccogliere le riserve durante gli anni buoni. Il faraone lo mette a capo di tutto l\'Egitto.',
+      'Quando arriva la carestia, anche Canaan è colpita. Giacobbe manda dieci figli in Egitto a comprare grano. Si trovano davanti a Giuseppe, ma non lo riconoscono; lui sì. Giuseppe li mette alla prova per vedere se sono cambiati: trattiene Simeone e chiede che portino il fratello più giovane, Beniamino. Quando, al secondo viaggio, Beniamino rischia di diventare schiavo, Giuda si offre al suo posto per non dare al padre un altro dolore.',
+      'Allora Giuseppe non riesce più a contenersi. Fa uscire tutti, scoppia a piangere e si fa riconoscere. I fratelli sono terrorizzati, ma lui li rassicura.',
+      { v: 'GEN 45:5' },
+      'Giacobbe e tutta la famiglia scendono in Egitto e si stabiliscono nella regione di Goscen. Dopo la morte di Giacobbe, i fratelli temono che Giuseppe si vendichi. Giuseppe piange e risponde con parole che riassumono tutta la sua storia.',
+      { v: 'GEN 50:20' },
+    ],
+    keyPassages: [
+      {
+        ref: 'GEN 39:2',
+        title: '"L\'Eterno fu con Giuseppe"',
+        text: 'La frase ritorna nella casa di Potifar e in prigione. La presenza di Dio non evita a Giuseppe l\'ingiustizia, ma lo accompagna dentro di essa, permettendogli di restare integro e di fare il bene anche nei luoghi più bui.',
+      },
+      {
+        ref: 'GEN 41:16',
+        title: '"Non son io; ma sarà Dio"',
+        text: 'Davanti al potente faraone, Giuseppe avrebbe potuto vantarsi. Invece riconosce che la sapienza viene da Dio. L\'umiltà è uno dei segreti della sua grandezza.',
+      },
+      {
+        ref: 'GEN 50:20',
+        title: 'Il male trasformato in bene',
+        text: 'Giuseppe non dice che il male dei fratelli era buono: lo chiama male. Ma riconosce che Dio ha saputo trasformarlo in occasione di salvezza per molti. Il perdono nasce da questo sguardo più grande.',
+      },
+    ],
+    meaning: [
+      'La storia di Giuseppe mostra la provvidenza di Dio che opera in modo nascosto, attraverso eventi dolorosi e scelte sbagliate degli uomini, senza annullare la loro responsabilità.',
+      'È anche una grande storia di riconciliazione: i fratelli cambiano (Giuda, che aveva proposto di vendere Giuseppe, si offre al posto di Beniamino) e Giuseppe sceglie il perdono invece della vendetta.',
+    ],
+    lessons: [
+      'Dio è presente anche nei luoghi dell\'ingiustizia e dell\'attesa.',
+      'L\'integrità ha un prezzo, ma conserva la nostra libertà interiore.',
+      'Il perdono non nega il male subito, ma impedisce che abbia l\'ultima parola.',
+      'Le persone possono cambiare, e la riconciliazione è possibile.',
+    ],
+    application: [
+      'Se stai vivendo un\'ingiustizia o un\'attesa che sembra non finire, ricorda le "prigioni" di Giuseppe: Dio era con lui anche lì. Continua a fare il bene dove sei.',
+      'Pensa a una relazione ferita nella tua famiglia o tra amici. Che passo, anche piccolo, potresti fare verso la riconciliazione, magari cominciando dalla preghiera?',
+    ],
+    keyVerse: 'GEN 50:20',
+    prayer: [
+      'Signore, come sei stato con Giuseppe, sii con me nei momenti in cui subisco ingiustizie o mi sento dimenticato. Aiutami a restare integro e a fare il bene ovunque mi trovi.',
+      'Guarisci le ferite della mia famiglia e delle mie relazioni. Dammi la forza di perdonare e la fede di credere che tu puoi trarre il bene anche dal male. Amen.',
+    ],
+  },
+];

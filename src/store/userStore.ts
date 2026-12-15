@@ -1,0 +1,254 @@
+import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
+import { dayKey } from '@/lib/date';
+
+/**
+ * Dati personali dell'utente, salvati solo sul dispositivo (localStorage).
+ * La struttura è serializzabile in JSON: esportazione/importazione (backup) e,
+ * in futuro, sincronizzazione cloud tramite un adattatore (vedi docs/ARCHITETTURA.md).
+ */
+
+export type FavType = 'verse' | 'story' | 'psalm' | 'prayer' | 'moment' | 'theme' | 'path' | 'thought';
+
+export interface Favorite {
+  key: string;
+  type: FavType;
+  title: string;
+  subtitle?: string;
+  href: string;
+  savedAt: number;
+}
+
+export interface HistoryItem {
+  key: string;
+  type: FavType | 'chapter' | 'assistant';
+  title: string;
+  subtitle?: string;
+  href: string;
+  at: number;
+}
+
+export interface JournalEntry {
+  id: string;
+  createdAt: number;
+  updatedAt: number;
+  title: string;
+  text: string;
+  mood?: string;
+  ref?: string;
+}
+
+export type HighlightColor = 'gold' | 'sage' | 'sky' | 'rose' | 'lilac';
+
+export interface PathProgress {
+  startedAt: number;
+  completed: number[];
+  updatedAt: number;
+}
+
+export interface Bookmark {
+  book: string;
+  chapter: number;
+  verse?: number;
+  at: number;
+}
+
+export interface DayActivity {
+  read?: number;
+  prayed?: number;
+  journal?: number;
+  path?: number;
+}
+
+export interface Settings {
+  theme: 'system' | 'light' | 'dark';
+  fontScale: number;
+  ttsRate: number;
+  ttsVoice?: string;
+  showVerseNumbers: boolean;
+  showHeadings: boolean;
+  dailyVerse: { enabled: boolean; time: string };
+  prayerReminder: { enabled: boolean; times: string[] };
+  /** ultimo giorno in cui è stata mostrata ciascuna notifica */
+  lastNotified: Record<string, string>;
+  name: string;
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  theme: 'system',
+  fontScale: 1,
+  ttsRate: 0.95,
+  showVerseNumbers: true,
+  showHeadings: true,
+  dailyVerse: { enabled: false, time: '08:00' },
+  prayerReminder: { enabled: false, times: ['21:30'] },
+  lastNotified: {},
+  name: '',
+};
+
+export interface UserData {
+  favorites: Favorite[];
+  history: HistoryItem[];
+  journal: JournalEntry[];
+  notes: Record<string, { text: string; updatedAt: number }>;
+  highlights: Record<string, HighlightColor>;
+  bookmark?: Bookmark;
+  paths: Record<string, PathProgress>;
+  activity: Record<string, DayActivity>;
+  settings: Settings;
+}
+
+interface Actions {
+  toggleFavorite: (f: Omit<Favorite, 'savedAt'>) => boolean;
+  removeFavorite: (key: string) => void;
+  addHistory: (h: Omit<HistoryItem, 'at'>) => void;
+  clearHistory: () => void;
+  saveJournal: (e: Omit<JournalEntry, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }) => string;
+  deleteJournal: (id: string) => void;
+  setNote: (ref: string, text: string) => void;
+  setHighlight: (ref: string, color: HighlightColor | null) => void;
+  setBookmark: (b: Omit<Bookmark, 'at'>) => void;
+  togglePathDay: (pathId: string, day: number) => void;
+  resetPath: (pathId: string) => void;
+  logActivity: (kind: keyof DayActivity) => void;
+  updateSettings: (s: Partial<Settings>) => void;
+  importData: (data: Partial<UserData>) => void;
+  resetAll: () => void;
+}
+
+const initial: UserData = {
+  favorites: [],
+  history: [],
+  journal: [],
+  notes: {},
+  highlights: {},
+  bookmark: undefined,
+  paths: {},
+  activity: {},
+  settings: DEFAULT_SETTINGS,
+};
+
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+
+export const useUser = create<UserData & Actions>()(
+  persist(
+    (set, get) => ({
+      ...initial,
+      toggleFavorite: (f) => {
+        const exists = get().favorites.some((x) => x.key === f.key);
+        set((s) => ({
+          favorites: exists ? s.favorites.filter((x) => x.key !== f.key) : [{ ...f, savedAt: Date.now() }, ...s.favorites],
+        }));
+        return !exists;
+      },
+      removeFavorite: (key) => set((s) => ({ favorites: s.favorites.filter((x) => x.key !== key) })),
+      addHistory: (h) =>
+        set((s) => {
+          const rest = s.history.filter((x) => x.key !== h.key);
+          return { history: [{ ...h, at: Date.now() }, ...rest].slice(0, 150) };
+        }),
+      clearHistory: () => set({ history: [] }),
+      saveJournal: (e) => {
+        const now = Date.now();
+        const id = e.id ?? uid();
+        set((s) => {
+          const existing = s.journal.find((j) => j.id === id);
+          const entry: JournalEntry = {
+            id,
+            title: e.title,
+            text: e.text,
+            mood: e.mood,
+            ref: e.ref,
+            createdAt: existing?.createdAt ?? now,
+            updatedAt: now,
+          };
+          const journal = existing ? s.journal.map((j) => (j.id === id ? entry : j)) : [entry, ...s.journal];
+          return { journal };
+        });
+        if (!e.id) get().logActivity('journal');
+        return id;
+      },
+      deleteJournal: (id) => set((s) => ({ journal: s.journal.filter((j) => j.id !== id) })),
+      setNote: (ref, text) =>
+        set((s) => {
+          const notes = { ...s.notes };
+          if (text.trim()) notes[ref] = { text: text.trim(), updatedAt: Date.now() };
+          else delete notes[ref];
+          return { notes };
+        }),
+      setHighlight: (ref, color) =>
+        set((s) => {
+          const highlights = { ...s.highlights };
+          if (color) highlights[ref] = color;
+          else delete highlights[ref];
+          return { highlights };
+        }),
+      setBookmark: (b) => set({ bookmark: { ...b, at: Date.now() } }),
+      togglePathDay: (pathId, day) =>
+        set((s) => {
+          const p = s.paths[pathId] ?? { startedAt: Date.now(), completed: [], updatedAt: Date.now() };
+          const done = p.completed.includes(day);
+          const completed = done ? p.completed.filter((d) => d !== day) : [...p.completed, day].sort((a, b) => a - b);
+          if (!done) setTimeout(() => get().logActivity('path'));
+          return { paths: { ...s.paths, [pathId]: { ...p, completed, updatedAt: Date.now() } } };
+        }),
+      resetPath: (pathId) =>
+        set((s) => {
+          const paths = { ...s.paths };
+          delete paths[pathId];
+          return { paths };
+        }),
+      logActivity: (kind) =>
+        set((s) => {
+          const k = dayKey();
+          const day = { ...(s.activity[k] ?? {}) };
+          day[kind] = (day[kind] ?? 0) + 1;
+          return { activity: { ...s.activity, [k]: day } };
+        }),
+      updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
+      importData: (data) =>
+        set((s) => ({
+          favorites: data.favorites ?? s.favorites,
+          history: data.history ?? s.history,
+          journal: data.journal ?? s.journal,
+          notes: data.notes ?? s.notes,
+          highlights: data.highlights ?? s.highlights,
+          bookmark: data.bookmark ?? s.bookmark,
+          paths: data.paths ?? s.paths,
+          activity: data.activity ?? s.activity,
+          settings: { ...DEFAULT_SETTINGS, ...(data.settings ?? s.settings) },
+        })),
+      resetAll: () => set({ ...initial, settings: { ...DEFAULT_SETTINGS } }),
+    }),
+    {
+      name: 'la-parola:user',
+      version: 1,
+      storage: createJSONStorage(() => localStorage),
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<UserData>;
+        return { ...current, ...p, settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) } };
+      },
+    },
+  ),
+);
+
+/** Esporta i dati personali (backup JSON). */
+export function exportUserData(): string {
+  const s = useUser.getState();
+  const data: UserData & { app: string; exportedAt: string } = {
+    app: 'la-parola',
+    exportedAt: new Date().toISOString(),
+    favorites: s.favorites,
+    history: s.history,
+    journal: s.journal,
+    notes: s.notes,
+    highlights: s.highlights,
+    bookmark: s.bookmark,
+    paths: s.paths,
+    activity: s.activity,
+    settings: s.settings,
+  };
+  return JSON.stringify(data, null, 2);
+}
+
+export const useIsFavorite = (key: string) => useUser((s) => s.favorites.some((f) => f.key === key));

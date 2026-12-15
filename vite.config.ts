@@ -1,0 +1,74 @@
+/// <reference types="vitest/config" />
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
+import { fileURLToPath, URL } from 'node:url';
+
+// BASE_PATH permette la pubblicazione in una sottocartella (es. GitHub Pages: /nome-repo/)
+const base = process.env.BASE_PATH ?? '/';
+
+export default defineConfig({
+  base,
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: false,
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'bible/FONTE.txt'],
+      manifest: {
+        id: base,
+        name: 'LA PAROLA – Ogni giorno con Dio',
+        short_name: 'La Parola',
+        description:
+          'La Bibbia ogni giorno: versetto del giorno, storie bibliche, Salmi, preghiere e la Parola per ogni momento della vita.',
+        lang: 'it',
+        dir: 'ltr',
+        start_url: base,
+        scope: base,
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#FAF6EE',
+        theme_color: '#141B33',
+        categories: ['books', 'lifestyle', 'education'],
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt}'],
+        // I libri della Bibbia (4 MB) non sono pre-scaricati: vengono salvati alla prima lettura
+        // oppure tutti insieme dal pulsante "Scarica la Bibbia per l'offline" nelle Impostazioni.
+        globIgnores: ['bible/*.json'],
+        navigateFallback: `${base}index.html`,
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => /\/bible\/[0-9A-Z]{3}\.json$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'bibbia-riveduta-v1',
+              expiration: { maxEntries: 80 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
+      },
+      devOptions: { enabled: false },
+    }),
+  ],
+  build: {
+    target: 'es2022',
+    chunkSizeWarningLimit: 900,
+  },
+  test: {
+    environment: 'node',
+    include: ['tests/**/*.test.ts'],
+  },
+});

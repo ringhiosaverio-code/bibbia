@@ -1,0 +1,7 @@
+La Sacra Bibbia – Versione Riveduta (Giovanni Luzzi, Società Biblica Britannica e Forestiera, 1924/1925).
+Testo di dominio pubblico (Giovanni Luzzi è morto nel 1948).
+Fonte digitale: BibleGet I/O – https://github.com/BibleGet-I-O/Luzzi-Riveduta (src/utf8/luzzi.txt),
+a sua volta derivato da LaParola.net (Luzzi/Riveduta).
+MD5 del file sorgente utilizzato: 1f692b2ef5bdd64b107e32b34ee4e9b4
+Versetti convertiti: 31094
+Conversione: scripts/build-bible.mjs (decodifica entità HTML, rimozione del corsivo, a capo poetici, titoletti e soprascritte dei Salmi separati).

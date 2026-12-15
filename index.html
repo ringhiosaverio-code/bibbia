@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>LA PAROLA – Ogni giorno con Dio</title>
+    <meta name="description" content="La Bibbia ogni giorno: versetto del giorno, storie bibliche, Salmi, preghiere e la Parola per ogni momento della vita." />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#10162B" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="La Parola" />
+    <meta name="format-detection" content="telephone=no" />
+    <script>
+      // Applica il tema prima del primo disegno per evitare lampi di colore
+      try {
+        var s = JSON.parse(localStorage.getItem('la-parola:user') || '{}');
+        var t = (s.state && s.state.settings && s.state.settings.theme) || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+        var fs = s.state && s.state.settings && s.state.settings.fontScale;
+        if (fs) document.documentElement.style.setProperty('--reading-scale', String(fs));
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Per usare LA PAROLA è necessario attivare JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

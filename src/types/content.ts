@@ -1,0 +1,237 @@
+/**
+ * Modello dei contenuti di LA PAROLA.
+ *
+ * Regola fondamentale: i testi biblici NON sono mai scritti a mano nei contenuti.
+ * I contenuti contengono solo riferimenti (es. "ISA 41:10"); il testo viene preso
+ * dalla Bibbia Riveduta (Luzzi 1924, dominio pubblico) convertita in public/bible.
+ * Così ogni citazione è verificabile e non può essere inventata.
+ */
+
+/** Riferimento biblico canonico: "<ID libro> <capitolo>:<versetto>[-<versetto finale>]", es. "ISA 41:10" o "PSA 23:1-4". */
+export type Ref = string;
+
+/** Passaggio da mostrare/aprire (anche su più capitoli): es. "GEN 37-50", "LUK 15:11-32". */
+export type Passage = string;
+
+export type SceneName =
+  | 'dawn'
+  | 'night'
+  | 'sea'
+  | 'storm'
+  | 'mountain'
+  | 'path'
+  | 'olive'
+  | 'dove'
+  | 'lamp'
+  | 'rainbow'
+  | 'desert'
+  | 'city'
+  | 'garden'
+  | 'well'
+  | 'cross'
+  | 'tomb'
+  | 'fire'
+  | 'field'
+  | 'star'
+  | 'river';
+
+/** Nomi delle icone (lucide) usate nei contenuti; la mappa è in components/ContentIcon.tsx */
+export type IconName =
+  | 'cloud-rain'
+  | 'user'
+  | 'shield'
+  | 'wind'
+  | 'sprout'
+  | 'heart'
+  | 'flag'
+  | 'mountain'
+  | 'sunrise'
+  | 'flame'
+  | 'zap'
+  | 'undo'
+  | 'scale'
+  | 'refresh'
+  | 'handshake'
+  | 'cloud-lightning'
+  | 'star'
+  | 'sun'
+  | 'sparkles'
+  | 'signpost'
+  | 'feather'
+  | 'moon'
+  | 'bed'
+  | 'trophy'
+  | 'book-open'
+  | 'target'
+  | 'home'
+  | 'users'
+  | 'gift'
+  | 'activity'
+  | 'compass'
+  | 'anchor'
+  | 'hourglass'
+  | 'leaf'
+  | 'cross'
+  | 'dove'
+  | 'candle';
+
+/** Versetto annotato della libreria: base per Momenti, versetto del giorno, assistente, temi. */
+export interface VerseEntry {
+  ref: Ref;
+  /** Spiegazione semplice: che cosa dice il versetto, nel suo contesto. */
+  explanation: string;
+  /** Significato spirituale. */
+  meaning: string;
+  /** Applicazione concreta nella vita di ogni giorno. */
+  application: string;
+  topics: string[];
+}
+
+export interface Moment {
+  id: string;
+  title: string;
+  short: string;
+  icon: IconName;
+  scene: SceneName;
+  intro: string;
+  /** 5-10 riferimenti presenti nella libreria dei versetti */
+  verses: Ref[];
+  stories: string[];
+  psalms: number[];
+  prayers: string[];
+  reflection: string[];
+  encouragement: string;
+  prayer: string[];
+  /** Parole chiave (radici, senza accenti) per l'assistente "Parla con la Parola" */
+  keywords: string[];
+}
+
+/** Blocco del racconto: paragrafo in parafrasi oppure citazione testuale della Scrittura. */
+export type StoryBlock = string | { v: Ref };
+
+export interface KeyPassage {
+  ref: Ref;
+  title: string;
+  text: string;
+}
+
+export interface VideoLink {
+  /** ID di un video YouTube verificato (incorporato con youtube-nocookie). */
+  youtubeId: string;
+  title: string;
+  channel: string;
+  /** Data della verifica manuale dell'esistenza e della pertinenza del video. */
+  verifiedAt: string;
+}
+
+export interface Story {
+  id: string;
+  title: string;
+  testament: 'AT' | 'NT';
+  period: string;
+  characters: string[];
+  teachings: string[];
+  scene: SceneName;
+  passage: Passage;
+  summary: string;
+  context: string[];
+  narrative: StoryBlock[];
+  keyPassages: KeyPassage[];
+  meaning: string[];
+  lessons: string[];
+  application: string[];
+  keyVerse: Ref;
+  prayer: string[];
+  videos?: VideoLink[];
+}
+
+export type PsalmGroup = 'protezione' | 'forza' | 'fiducia' | 'sofferenza' | 'lode';
+
+export interface Psalm {
+  number: number;
+  title: string;
+  group: PsalmGroup;
+  summary: string;
+  keyVerse: Ref;
+  explanation: string[];
+  context: string;
+  why: string;
+  when: string[];
+  reflection: string[];
+  prayer: string[];
+  featured?: boolean;
+}
+
+export interface Prayer {
+  id: string;
+  title: string;
+  icon: IconName;
+  group: 'giorno' | 'sfide' | 'cuore' | 'relazioni' | 'fede';
+  intro: string;
+  verses: Ref[];
+  text: string[];
+}
+
+export interface Theme {
+  id: string;
+  title: string;
+  icon: IconName;
+  scene: SceneName;
+  intro: string;
+  verses: Ref[];
+  stories: string[];
+  explanation: string[];
+  reflection: string[];
+  /** Messaggio realistico: cosa la fede non promette e cosa offre. */
+  realism: string;
+  practice: string;
+  prayer: string[];
+}
+
+export interface PathDay {
+  title: string;
+  ref: Ref;
+  explanation: string;
+  reflection: string;
+  prayer: string;
+  exercise: string;
+}
+
+export interface SpiritualPath {
+  id: string;
+  title: string;
+  subtitle: string;
+  icon: IconName;
+  scene: SceneName;
+  description: string;
+  days: PathDay[];
+}
+
+export interface Thought {
+  text: string;
+  ref?: Ref;
+}
+
+export interface PsalmGroupInfo {
+  id: PsalmGroup;
+  title: string;
+  description: string;
+  icon: IconName;
+}
+
+/** Approfondimento di un salmo (es. Salmo 91). */
+export interface PsalmStudy {
+  number: number;
+  title: string;
+  intro: string[];
+  sections: { title: string; refs: Ref[]; text: string[] }[];
+  cautions: { title: string; text: string }[];
+  practice: string[];
+  prayer: string[];
+}
+
+export interface PrayerGroupInfo {
+  id: Prayer['group'];
+  title: string;
+  description: string;
+}

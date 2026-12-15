@@ -1,0 +1,132 @@
+import { useEffect, useState } from 'react';
+import { Copy, Image as ImageIcon, Share2 } from 'lucide-react';
+import { Sheet } from '@/components/ui/Sheet';
+import { toast } from '@/components/ui/toast';
+import { IMAGE_THEMES, renderVerseImage, shareImage, shareText, type ImageTheme } from '@/lib/share';
+
+const RESULT_MSG = {
+  shared: 'Condiviso',
+  copied: 'Testo copiato negli appunti',
+  downloaded: 'Immagine salvata',
+  cancelled: '',
+  failed: 'Condivisione non riuscita',
+} as const;
+
+/** Pulsante + foglio di condivisione. Se `verseImage` è presente si può creare un'immagine elegante. */
+export function ShareButton({ title, text, verseImage, compact = true }: { title: string; text: string; verseImage?: { text: string; reference: string }; compact?: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      {compact ? (
+        <button onClick={() => setOpen(true)} className="rounded-full p-2 text-muted transition hover:bg-card-2" aria-label="Condividi">
+          <Share2 className="size-5" />
+        </button>
+      ) : (
+        <button onClick={() => setOpen(true)} className="btn-ghost">
+          <Share2 className="size-4" />
+          Condividi
+        </button>
+      )}
+      <ShareSheet open={open} onClose={() => setOpen(false)} title={title} text={text} verseImage={verseImage} />
+    </>
+  );
+}
+
+export function ShareSheet({ open, onClose, title, text, verseImage }: { open: boolean; onClose: () => void; title: string; text: string; verseImage?: { text: string; reference: string } }) {
+  const [mode, setMode] = useState<'menu' | 'image'>('menu');
+  const [theme, setTheme] = useState<ImageTheme>('notte');
+  const [preview, setPreview] = useState<string | null>(null);
+  const [blob, setBlob] = useState<Blob | null>(null);
+
+  useEffect(() => {
+    if (!open) setMode('menu');
+  }, [open]);
+
+  useEffect(() => {
+    if (mode !== 'image' || !verseImage) return;
+    let url: string | null = null;
+    let alive = true;
+    renderVerseImage(verseImage.text, verseImage.reference, theme).then((b) => {
+      if (!alive) return;
+      url = URL.createObjectURL(b);
+      setBlob(b);
+      setPreview(url);
+    });
+    return () => {
+      alive = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [mode, theme, verseImage]);
+
+  const doShareText = async () => {
+    const r = await shareText(title, text);
+    if (RESULT_MSG[r]) toast(RESULT_MSG[r], r === 'failed' ? 'info' : 'ok');
+    if (r !== 'cancelled') onClose();
+  };
+  const doCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Testo copiato negli appunti');
+    } catch {
+      toast('Copia non riuscita', 'info');
+    }
+    onClose();
+  };
+  const doShareImage = async () => {
+    if (!blob || !verseImage) return;
+    const name = `${verseImage.reference.replace(/[^\w]+/g, '-')}.png`;
+    const r = await shareImage(blob, name, verseImage.reference);
+    if (RESULT_MSG[r]) toast(RESULT_MSG[r]);
+    if (r !== 'cancelled') onClose();
+  };
+
+  return (
+    <Sheet open={open} onClose={onClose} title={mode === 'menu' ? 'Condividi' : 'Immagine del versetto'}>
+      {mode === 'menu' ? (
+        <div className="grid gap-2">
+          {verseImage && (
+            <button onClick={() => setMode('image')} className="card flex items-center gap-3 p-4 text-left">
+              <ImageIcon className="size-5 text-gold" />
+              <div>
+                <p className="font-medium">Crea un'immagine</p>
+                <p className="text-sm text-muted">Versetto su sfondo elegante, pronto per i social</p>
+              </div>
+            </button>
+          )}
+          <button onClick={doShareText} className="card flex items-center gap-3 p-4 text-left">
+            <Share2 className="size-5 text-gold" />
+            <div>
+              <p className="font-medium">Condividi il testo</p>
+              <p className="text-sm text-muted">Messaggi, email, social</p>
+            </div>
+          </button>
+          <button onClick={doCopy} className="card flex items-center gap-3 p-4 text-left">
+            <Copy className="size-5 text-gold" />
+            <div>
+              <p className="font-medium">Copia</p>
+              <p className="text-sm text-muted">Copia il testo negli appunti</p>
+            </div>
+          </button>
+        </div>
+      ) : (
+        <div>
+          <div className="mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-2xl border border-line bg-card-2">
+            {preview ? <img src={preview} alt={`Anteprima: ${verseImage?.reference}`} className="size-full object-cover" /> : <div className="grid size-full place-items-center text-sm text-muted">Creazione dell'immagine…</div>}
+          </div>
+          <div className="mt-4 flex justify-center gap-2">
+            {(Object.keys(IMAGE_THEMES) as ImageTheme[]).map((t) => (
+              <button key={t} onClick={() => setTheme(t)} className={`chip ${theme === t ? 'chip-active' : ''}`}>
+                <span className="size-3 rounded-full border border-line" style={{ background: `linear-gradient(135deg, ${IMAGE_THEMES[t].bg[0]}, ${IMAGE_THEMES[t].bg[1]})` }} />
+                {IMAGE_THEMES[t].label}
+              </button>
+            ))}
+          </div>
+          <button onClick={doShareImage} disabled={!blob} className="btn-primary mt-5 w-full">
+            <Share2 className="size-4" />
+            Condividi o salva l'immagine
+          </button>
+        </div>
+      )}
+    </Sheet>
+  );
+}
