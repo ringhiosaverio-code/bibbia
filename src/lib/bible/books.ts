@@ -26,6 +26,11 @@ export function chapterCount(id: string): number {
 export function verseCount(id: string, chapter: number): number {
   return STRUCTURE[id]?.[chapter - 1] ?? 0;
 }
+/** Nome da usare davanti a un capitolo: «Salmo 23», ma «Genesi 1». */
+export function chapterName(id: string): string {
+  if (id === 'PSA') return 'Salmo';
+  return byId.get(id)?.name ?? id;
+}
 export function bookIndex(id: string): number {
   return BOOKS.findIndex((b) => b.id === id);
 }

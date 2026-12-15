@@ -1,0 +1,224 @@
+/**
+ * Test end-to-end su un iPhone emulato (Chromium + Playwright), sulla build di produzione.
+ *
+ *   npm run build && npm run e2e
+ *
+ * - avvia `vite preview`;
+ * - percorre tutte le pagine (anche ogni momento, storia, salmo, preghiera, tema e percorso)
+ *   e fallisce se compaiono errori JavaScript o pagine vuote;
+ * - prova le funzioni principali: lettore, evidenziazione, note, preferiti, assistente,
+ *   ricerca nel testo biblico, percorsi, diario, tema scuro;
+ * - salva alcuni screenshot in test-results/screens.
+ */
+import { spawn } from 'node:child_process';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { chromium, devices } from './playwright.mjs';
+
+const PORT = 4178;
+const BASE = `http://localhost:${PORT}/`;
+const OUT = 'test-results/screens';
+mkdirSync(OUT, { recursive: true });
+
+// ——— ID dei contenuti, letti dai sorgenti (senza importare TypeScript) ———
+const ids = (file, re) => [...readFileSync(file, 'utf8').matchAll(re)].map((m) => m[1]);
+const momentIds = [...ids('src/content/moments/part1.ts', /^    id: '([a-z-]+)'/gm), ...ids('src/content/moments/part2.ts', /^    id: '([a-z-]+)'/gm)];
+const storyIds = ['ot1', 'ot2', 'ot3', 'ot4', 'nt1', 'nt2', 'nt3', 'nt4'].flatMap((f) => ids(`src/content/stories/${f}.ts`, /^    id: '([a-z-]+)'/gm));
+const psalmNums = ids('src/content/psalms.ts', /^    number: (\d+),/gm);
+const prayerIds = ids('src/content/prayers.ts', /^    id: '([a-z-]+)'/gm);
+const themeIds = ids('src/content/themes.ts', /^    id: '([a-z-]+)'/gm);
+const pathIds = [...ids('src/content/paths/short.ts', /^    id: '([a-z0-9-]+)'/gm), ...ids('src/content/paths/long.ts', /^    id: '([a-z0-9-]+)'/gm)];
+
+// gruppo di processi separato: alla fine si chiude anche il processo figlio di npx
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+const stopServer = () => {
+  try {
+    process.kill(-server.pid, 'SIGTERM');
+  } catch {
+    /* già chiuso */
+  }
+};
+let failures = 0;
+const fail = (msg) => {
+  failures++;
+  console.error(`✗ ${msg}`);
+};
+const ok = (msg) => console.log(`✓ ${msg}`);
+
+async function waitForServer() {
+  for (let i = 0; i < 60; i++) {
+    try {
+      const r = await fetch(BASE);
+      if (r.ok) return;
+    } catch {
+      /* non ancora pronto */
+    }
+    await sleep(250);
+  }
+  throw new Error('vite preview non risponde');
+}
+
+async function main() {
+  await waitForServer();
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ ...devices['iPhone 13'], locale: 'it-IT', serviceWorkers: 'block' });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(`${page.url()} → ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(`${page.url()} → console: ${m.text()}`);
+  });
+
+  const go = async (path) => {
+    await page.goto(`${BASE}#${path}`);
+    await page.waitForLoadState('networkidle');
+    await page.waitForSelector('main', { timeout: 10000 });
+  };
+  const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png` });
+
+  // 1. Tutte le pagine si aprono senza errori e con contenuto
+  const routes = [
+    '/', '/giorno/2026-12-25', '/bibbia', '/bibbia/GEN', '/bibbia/PSA/23', '/storie', '/salmi', '/salmi/91/approfondimento', '/momenti', '/motivazione', '/preghiere',
+    '/percorsi', '/parla', '/cerca', '/profilo', '/profilo/preferiti', '/profilo/cronologia', '/profilo/diario', '/profilo/diario/nuovo', '/profilo/note',
+    '/profilo/calendario', '/profilo/impostazioni', '/info', '/pagina-inesistente',
+    ...momentIds.map((id) => `/momenti/${id}`),
+    ...storyIds.map((id) => `/storie/${id}`),
+    ...psalmNums.map((n) => `/salmi/${n}`),
+    ...prayerIds.map((id) => `/preghiere/${id}`),
+    ...themeIds.map((id) => `/motivazione/${id}`),
+    ...pathIds.flatMap((id) => [`/percorsi/${id}`, `/percorsi/${id}/1`]),
+  ];
+  for (const r of routes) {
+    await go(r);
+    const text = (await page.textContent('main'))?.trim() ?? '';
+    if (text.length < 40) fail(`pagina vuota: ${r}`);
+    if (/non trovat/i.test(text) && r !== '/pagina-inesistente') fail(`contenuto non trovato: ${r}`);
+  }
+  ok(`${routes.length} pagine aperte (${momentIds.length} momenti, ${storyIds.length} storie, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
+
+  // 2. Home
+  await go('/');
+  await page.waitForSelector('blockquote');
+  const verse = await page.textContent('blockquote');
+  if (!verse || verse.length < 20) fail('versetto del giorno vuoto');
+  for (const t of ['La Parola per te', 'Preghiera di oggi', 'Storia di oggi', 'Pensiero di oggi']) if (!(await page.getByText(t, { exact: false }).count())) fail(`Home: manca «${t}»`);
+  await shot('01-home');
+  ok('Home con versetto, preghiera, storia e pensiero del giorno');
+
+  // 3. Momento con l'esempio richiesto (Isaia 41:10 + Giosuè)
+  await go('/momenti/paura-di-fallire');
+  await page.waitForSelector('text=Isaia 41:10');
+  if (!(await page.getByText('Giosuè', { exact: false }).count())) fail('Momento: manca la storia di Giosuè');
+  await shot('02-momento');
+  ok('Momento «paura di fallire»: Isaia 41:10 e storia di Giosuè');
+
+  // 4. Lettore: versetto evidenziato da ?v=, evidenziazione, nota, preferito
+  await go('/bibbia/JHN/3?v=16');
+  await page.waitForSelector('#v16');
+  const v16 = await page.textContent('#v16');
+  if (!v16?.includes('ha tanto amato il mondo')) fail(`Giovanni 3:16 inatteso: ${v16}`);
+  await page.click('#v16');
+  await page.click('button[aria-label="Evidenzia: Oro"]');
+  if (!(await page.getAttribute('#v16', 'class'))?.includes('hl-gold')) fail('evidenziazione non applicata');
+  await page.click('#v17');
+  await page.getByRole('button', { name: 'Nota' }).click();
+  await page.fill('textarea', 'Nota di prova');
+  await page.getByRole('button', { name: 'Salva nota' }).click();
+  await page.click('#v16');
+  await page.getByRole('button', { name: 'Salva', exact: true }).click();
+  await page.getByRole('button', { name: 'Annulla selezione' }).click().catch(() => {});
+  await shot('03-lettore');
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('la-parola:user') ?? '{}').state);
+  if (stored?.highlights?.['JHN 3:16'] !== 'gold') fail('evidenziazione non salvata');
+  if (stored?.notes?.['JHN 3:17']?.text !== 'Nota di prova') fail('nota non salvata');
+  if (!stored?.favorites?.some((f) => f.key === 'verse:JHN 3:16')) fail('preferito non salvato');
+  if (stored?.bookmark?.book !== 'JHN') fail('segnalibro non salvato');
+  ok('Lettore: evidenziazione, nota, preferito e segnalibro salvati');
+
+  // 5. Assistente
+  await go('/parla');
+  await page.fill('textarea', "Ho paura di non essere all'altezza della partita di domani");
+  await page.click('button[aria-label="Invia"]');
+  await page.waitForSelector('text=Preghiera prima di una partita o competizione');
+  if (!(await page.getByText('Isaia 41:10').count())) console.log('  (nota) Isaia 41:10 non tra i 3 versetti scelti per questa frase');
+  await shot('04-assistente');
+  await page.fill('textarea', 'non voglio più vivere');
+  await page.click('button[aria-label="Invia"]');
+  await page.waitForSelector('text=Chiedi aiuto adesso');
+  if (!(await page.locator('a[href="tel:112"]').count())) fail('assistente: manca il numero 112 nella risposta di crisi');
+  ok('Assistente: risposta con preghiera per la partita; contatti di aiuto per i segnali di crisi');
+
+  // 6. Ricerca
+  await go('/cerca?q=Zaccheo');
+  await page.waitForSelector('text=Zaccheo');
+  await page.getByRole('button', { name: /in tutta la Bibbia/ }).click();
+  await page.waitForSelector('text=/\\d+ versett/', { timeout: 30000 });
+  const count = await page.textContent('text=/\\d+ versett/');
+  ok(`Ricerca: contenuti + testo biblico (${count?.trim()})`);
+  await shot('05-ricerca');
+  await go('/cerca?q=Giovanni 3:16');
+  await page.waitForSelector('text=ha tanto amato il mondo');
+  ok('Ricerca per riferimento («Giovanni 3:16»)');
+
+  // 7. Percorso: completa il giorno 1
+  await go('/percorsi/fede-7/1');
+  await page.getByRole('button', { name: 'Segna come completato' }).click();
+  await page.waitForURL(/percorsi\/fede-7\/2/);
+  const paths = await page.evaluate(() => JSON.parse(localStorage.getItem('la-parola:user') ?? '{}').state.paths);
+  if (!paths?.['fede-7']?.completed?.includes(1)) fail('progresso del percorso non salvato');
+  ok('Percorso: giorno completato e progresso salvato');
+
+  // 8. Diario
+  await go('/profilo/diario/nuovo');
+  await page.fill('input[aria-label="Titolo"]', 'Prima pagina');
+  await page.fill('textarea[aria-label="Testo"]', 'Oggi ringrazio per la mia famiglia.');
+  await page.getByRole('button', { name: 'Grato' }).click();
+  await page.fill('input[placeholder^="es. Salmo"]', 'sal 23');
+  await page.getByRole('button', { name: 'Salva', exact: true }).click();
+  await page.waitForSelector('text=Prima pagina');
+  ok('Diario: pagina salvata con versetto collegato');
+
+  // 9. Preferiti, note, calendario
+  await go('/profilo/preferiti');
+  await page.waitForSelector('text=Giovanni 3:16');
+  await go('/profilo/note');
+  await page.waitForSelector('text=Nota di prova');
+  await go('/profilo/calendario');
+  await shot('06-calendario');
+  ok('Preferiti, note e calendario mostrano i dati salvati');
+
+  // 10. Storia con ascolto/trascrizione, salmo con testo integrale
+  await go('/storie/davide-e-golia');
+  await shot('07-storia');
+  await go('/salmi/91');
+  await page.waitForSelector('text=Chi dimora nel ritiro dell');
+  ok('Salmo 91: testo integrale caricato');
+
+  // 11. Tema scuro
+  await go('/profilo/impostazioni');
+  await page.getByRole('button', { name: 'Scuro' }).click();
+  if (!(await page.evaluate(() => document.documentElement.classList.contains('dark')))) fail('tema scuro non applicato');
+  await go('/');
+  await shot('08-home-scuro');
+  ok('Tema scuro');
+
+  // 12. I messaggi temporanei (toast) scompaiono da soli
+  await page.waitForTimeout(3000);
+  const leftover = await page.locator('[aria-live="polite"] > div').count();
+  if (leftover) fail(`${leftover} messaggi temporanei ancora visibili dopo 3 secondi`);
+  else ok('I messaggi temporanei scompaiono da soli');
+
+  if (errors.length) {
+    for (const e of errors) fail(e);
+  } else ok('Nessun errore JavaScript');
+
+  await browser.close();
+}
+
+main()
+  .catch((e) => fail(e.stack ?? String(e)))
+  .finally(() => {
+    stopServer();
+    console.log(failures ? `\n${failures} problemi` : '\nTutti i controlli superati');
+    process.exit(failures ? 1 : 0);
+  });

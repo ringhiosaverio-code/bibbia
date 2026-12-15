@@ -4,12 +4,16 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
+import { readFileSync } from 'node:fs';
+
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
 // BASE_PATH permette la pubblicazione in una sottocartella (es. GitHub Pages: /nome-repo/)
 const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   base,
+  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
@@ -46,6 +50,9 @@ export default defineConfig({
         // I libri della Bibbia (4 MB) non sono pre-scaricati: vengono salvati alla prima lettura
         // oppure tutti insieme dal pulsante "Scarica la Bibbia per l'offline" nelle Impostazioni.
         globIgnores: ['bible/*.json'],
+        // il libro dei Salmi è usato in molte pagine: sempre disponibile offline
+        additionalManifestEntries: [{ url: 'bible/PSA.json', revision: 'riveduta-1' }],
+        importScripts: ['sw-notifications.js'],
         navigateFallback: `${base}index.html`,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [

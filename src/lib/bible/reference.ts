@@ -1,4 +1,4 @@
-import { findBookByName, getBook, chapterCount, verseCount } from './books';
+import { findBookByName, getBook, chapterCount, chapterName, verseCount } from './books';
 import type { Ref } from '@/types/content';
 
 export interface ParsedRef {
@@ -30,7 +30,7 @@ export function formatRef(ref: Ref, short = false): string {
   const p = parseRef(ref);
   if (!p) return formatPassage(ref, short);
   const b = getBook(p.book);
-  const name = b ? (short ? b.abbr : b.name) : p.book;
+  const name = b ? (short ? b.abbr : chapterName(b.id)) : p.book;
   return `${name} ${p.chapter}:${p.from}${p.to !== p.from ? `-${p.to}` : ''}`;
 }
 
@@ -67,7 +67,8 @@ export function formatPassage(p: string, short = false): string {
   const pp = parsePassage(p);
   if (!pp) return p;
   const b = getBook(pp.book);
-  const name = b ? (short ? b.abbr : b.name) : pp.book;
+  const multi = pp.endChapter !== undefined && pp.endChapter !== pp.chapter;
+  const name = b ? (short ? b.abbr : multi ? b.name : chapterName(b.id)) : pp.book;
   let s = `${name} ${pp.chapter}`;
   if (pp.verse) s += `:${pp.verse}`;
   if (pp.endChapter !== undefined) {
@@ -127,7 +128,7 @@ export function parseUserReference(input: string): QueryRef | null {
 
 export function queryRefLabel(q: QueryRef): string {
   const b = getBook(q.book);
-  let s = b?.name ?? q.book;
+  let s = q.chapter ? chapterName(q.book) : (b?.name ?? q.book);
   if (q.chapter) s += ` ${q.chapter}`;
   if (q.chapter && q.verse) s += `:${q.verse}`;
   if (q.verseEnd && q.verseEnd !== q.verse) s += `-${q.verseEnd}`;

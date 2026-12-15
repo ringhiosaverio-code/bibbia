@@ -1,0 +1,134 @@
+import { lazy, Suspense, useEffect, type ComponentType } from 'react';
+import { HashRouter, Outlet, Route, Routes, useLocation } from 'react-router';
+import { BottomNav } from '@/components/layout/BottomNav';
+import { MiniPlayer } from '@/components/layout/MiniPlayer';
+import { Toaster } from '@/components/ui/toast';
+import { useApplyTheme } from '@/lib/theme';
+import { startReminderScheduler } from '@/services/reminders';
+import { useUser } from '@/store/userStore';
+
+function page(loader: () => Promise<Record<string, ComponentType>>, name: string) {
+  return lazy(async () => ({ default: (await loader())[name] }));
+}
+
+const Home = page(() => import('@/pages/Home'), 'HomePage');
+const DayPage = page(() => import('@/pages/Home'), 'DayPage');
+const BibleHome = page(() => import('@/pages/bible/BibleHome'), 'BibleHome');
+const BookPage = page(() => import('@/pages/bible/BookPage'), 'BookPage');
+const Reader = page(() => import('@/pages/bible/Reader'), 'Reader');
+const StoriesList = page(() => import('@/pages/stories/StoriesList'), 'StoriesList');
+const StoryDetail = page(() => import('@/pages/stories/StoryDetail'), 'StoryDetail');
+const PsalmsList = page(() => import('@/pages/psalms/PsalmsList'), 'PsalmsList');
+const PsalmDetail = page(() => import('@/pages/psalms/PsalmDetail'), 'PsalmDetail');
+const Psalm91Study = page(() => import('@/pages/psalms/Psalm91Study'), 'Psalm91Study');
+const MomentsList = page(() => import('@/pages/moments/MomentsList'), 'MomentsList');
+const MomentDetail = page(() => import('@/pages/moments/MomentDetail'), 'MomentDetail');
+const ThemesList = page(() => import('@/pages/themes/ThemesList'), 'ThemesList');
+const ThemeDetail = page(() => import('@/pages/themes/ThemeDetail'), 'ThemeDetail');
+const PrayersList = page(() => import('@/pages/prayers/PrayersList'), 'PrayersList');
+const PrayerDetail = page(() => import('@/pages/prayers/PrayerDetail'), 'PrayerDetail');
+const PathsList = page(() => import('@/pages/paths/PathsList'), 'PathsList');
+const PathDetail = page(() => import('@/pages/paths/PathDetail'), 'PathDetail');
+const PathDayPage = page(() => import('@/pages/paths/PathDay'), 'PathDayPage');
+const Assistant = page(() => import('@/pages/Assistant'), 'AssistantPage');
+const SearchPage = page(() => import('@/pages/Search'), 'SearchPage');
+const Profile = page(() => import('@/pages/profile/Profile'), 'ProfilePage');
+const Favorites = page(() => import('@/pages/profile/Favorites'), 'FavoritesPage');
+const History = page(() => import('@/pages/profile/History'), 'HistoryPage');
+const Journal = page(() => import('@/pages/profile/Journal'), 'JournalPage');
+const JournalEdit = page(() => import('@/pages/profile/Journal'), 'JournalEditPage');
+const Notes = page(() => import('@/pages/profile/Notes'), 'NotesPage');
+const CalendarPage = page(() => import('@/pages/profile/Calendar'), 'CalendarPage');
+const SettingsPage = page(() => import('@/pages/profile/Settings'), 'SettingsPage');
+const About = page(() => import('@/pages/About'), 'AboutPage');
+const NotFound = page(() => import('@/pages/About'), 'NotFoundPage');
+
+/** Riporta in cima a ogni cambio pagina; se c'è un'ancora (#preghiera) scorre fino a quella. */
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1));
+      let tries = 0;
+      const t = window.setInterval(() => {
+        const el = document.getElementById(id);
+        if (el || ++tries > 20) {
+          window.clearInterval(t);
+          el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 80);
+      return () => window.clearInterval(t);
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
+}
+
+function Loading() {
+  return (
+    <div className="grid min-h-[60vh] place-items-center" role="status" aria-label="Caricamento">
+      <div className="size-8 animate-spin rounded-full border-2 border-gold-soft border-t-transparent" />
+    </div>
+  );
+}
+
+function Shell() {
+  useApplyTheme();
+  const remindersOn = useUser((s) => s.settings.dailyVerse.enabled || s.settings.prayerReminder.enabled);
+  useEffect(() => {
+    if (remindersOn) startReminderScheduler();
+  }, [remindersOn]);
+  return (
+    <div className="min-h-dvh bg-bg text-ink">
+      <ScrollManager />
+      <Suspense fallback={<Loading />}>
+        <Outlet />
+      </Suspense>
+      <MiniPlayer />
+      <BottomNav />
+      <Toaster />
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <HashRouter>
+      <Routes>
+        <Route element={<Shell />}>
+          <Route index element={<Home />} />
+          <Route path="giorno/:date" element={<DayPage />} />
+          <Route path="bibbia" element={<BibleHome />} />
+          <Route path="bibbia/:book" element={<BookPage />} />
+          <Route path="bibbia/:book/:chapter" element={<Reader />} />
+          <Route path="storie" element={<StoriesList />} />
+          <Route path="storie/:id" element={<StoryDetail />} />
+          <Route path="salmi" element={<PsalmsList />} />
+          <Route path="salmi/91/approfondimento" element={<Psalm91Study />} />
+          <Route path="salmi/:number" element={<PsalmDetail />} />
+          <Route path="momenti" element={<MomentsList />} />
+          <Route path="momenti/:id" element={<MomentDetail />} />
+          <Route path="motivazione" element={<ThemesList />} />
+          <Route path="motivazione/:id" element={<ThemeDetail />} />
+          <Route path="preghiere" element={<PrayersList />} />
+          <Route path="preghiere/:id" element={<PrayerDetail />} />
+          <Route path="percorsi" element={<PathsList />} />
+          <Route path="percorsi/:id" element={<PathDetail />} />
+          <Route path="percorsi/:id/:day" element={<PathDayPage />} />
+          <Route path="parla" element={<Assistant />} />
+          <Route path="cerca" element={<SearchPage />} />
+          <Route path="profilo" element={<Profile />} />
+          <Route path="profilo/preferiti" element={<Favorites />} />
+          <Route path="profilo/cronologia" element={<History />} />
+          <Route path="profilo/diario" element={<Journal />} />
+          <Route path="profilo/diario/:id" element={<JournalEdit />} />
+          <Route path="profilo/note" element={<Notes />} />
+          <Route path="profilo/calendario" element={<CalendarPage />} />
+          <Route path="profilo/impostazioni" element={<SettingsPage />} />
+          <Route path="info" element={<About />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </HashRouter>
+  );
+}
