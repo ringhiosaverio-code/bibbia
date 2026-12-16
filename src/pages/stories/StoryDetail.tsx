@@ -7,7 +7,8 @@ import { ListenButton, useActiveSegment } from '@/components/ListenButton';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { ShareButton } from '@/components/ShareSheet';
 import { Bullets, Prose, Section, SourceBadge } from '@/components/ui/primitives';
-import { MOMENTS, STORIES, STORY_BY_ID } from '@/content';
+import { MOMENTS, STORIES, STORY_BY_ID, VIDEO_BY_STORY } from '@/content';
+import { VideoCard } from '@/components/VideoCard';
 import { formatPassage, formatRef, readerHref } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
 import { useTitle, useTrackView } from '@/lib/hooks';
@@ -41,6 +42,7 @@ export function StoryDetail() {
   const prev = STORIES[idx - 1];
   const next = STORIES[idx + 1];
   const moments = MOMENTS.filter((m) => m.stories.includes(story.id));
+  const videoStory = VIDEO_BY_STORY.get(story.id);
   const segments = [{ id: 'title', text: `${story.title}. ${formatPassage(story.passage)}.` }, ...story.narrative.map((b, i) => ({ id: String(i), text: blockText(b) }))];
   const fav = { key: `story:${story.id}`, type: 'story' as const, title: story.title, subtitle: formatPassage(story.passage), href: `/storie/${story.id}` };
 
@@ -140,6 +142,12 @@ export function StoryDetail() {
         </Section>
 
         <Section title="Video e audio">
+          {videoStory && (
+            <div className="mb-4">
+              <VideoCard video={videoStory} />
+              <p className="mt-2 px-1 text-xs text-muted">Video-racconto animato di La Parola: la storia e il suo messaggio spiegati in modo semplice, con voce e sottotitoli.</p>
+            </div>
+          )}
           {story.videos?.length ? (
             <div className="grid gap-4">
               {story.videos.map((v) => (
@@ -167,7 +175,7 @@ export function StoryDetail() {
                   <Video className="size-5" />
                 </div>
                 <div>
-                  <p className="font-medium">Nessun video verificato collegato</p>
+                  <p className="font-medium">{videoStory ? 'Video esterni: nessuno verificato' : 'Nessun video verificato collegato'}</p>
                   <p className="mt-1 text-sm text-muted">
                     Per non inserire collegamenti inventati, La Parola mostra solo video controllati uno per uno. Intanto puoi ascoltare il racconto completo con la voce del dispositivo: il testo
                     qui sopra fa da trascrizione.

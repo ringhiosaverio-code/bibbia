@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import {
   MOMENTS,
   PATHS,
@@ -12,7 +14,10 @@ import {
   PSALM_BY_NUMBER,
   PRAYER_BY_ID,
   STORY_BY_ID,
+  VIDEOS,
+  MOMENT_BY_ID,
 } from '@/content';
+import { sceneNarration, sceneText, tidyQuote, videoMinutes } from '@/lib/video';
 import { isValidPassage, isValidRef } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
 import type { Ref } from '@/types/content';
@@ -159,5 +164,85 @@ describe('Temi, percorsi, pensieri', () => {
   it('pensieri: almeno 60, con riferimenti validi', () => {
     expect(THOUGHTS.length).toBeGreaterThanOrEqual(60);
     for (const t of THOUGHTS) if (t.ref) expectRef(t.ref, t.text.slice(0, 30));
+  });
+});
+
+describe('Video-racconti', () => {
+  it('8 storie per chi si sente solo o insicuro, collegate a storie e momenti esistenti', () => {
+    expect(VIDEOS).toHaveLength(8);
+    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana']);
+    expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia']);
+    unique(VIDEOS.map((v) => v.id), 'video');
+    for (const v of VIDEOS) {
+      expect(STORY_BY_ID.has(v.storyId), `${v.id}: storia inesistente`).toBe(true);
+      expect(isValidPassage(v.passage), `${v.id}: passo non valido ${v.passage}`).toBe(true);
+      for (const m of v.moments) expect(MOMENT_BY_ID.has(m), `${v.id}: momento inesistente ${m}`).toBe(true);
+      const minutes = videoMinutes(v);
+      expect(minutes, `${v.id}: durata`).toBeGreaterThanOrEqual(2);
+      expect(minutes, `${v.id}: durata`).toBeLessThanOrEqual(6);
+    }
+  });
+
+  it('ogni video ha introduzione, racconto, Parola, messaggio e preghiera; le citazioni vengono dalla Riveduta', () => {
+    for (const v of VIDEOS) {
+      expect(v.scenes.length, v.id).toBeGreaterThanOrEqual(9);
+      expect(v.scenes[0].kind, `${v.id}: prima scena`).toBe('intro');
+      expect(v.scenes[v.scenes.length - 1].kind, `${v.id}: ultima scena`).toBe('prayer');
+      for (const k of ['story', 'word', 'message'] as const) expect(v.scenes.some((s) => s.kind === k), `${v.id}: manca ${k}`).toBe(true);
+      v.scenes.forEach((s, i) => {
+        const where = `${v.id} scena ${i + 1}`;
+        if (s.kind === 'word') {
+          expect(s.ref, where).toBeDefined();
+          expect(s.text, `${where}: una citazione non deve avere testo scritto a mano`).toBeUndefined();
+          expectRef(s.ref!, where);
+        } else {
+          expect(s.ref, where).toBeUndefined();
+          expect((s.text ?? '').length, where).toBeGreaterThan(40);
+        }
+        expect(sceneText(s).length, where).toBeGreaterThan(20);
+        expect(sceneNarration(s, v, i), where).not.toMatch(/[«»]/);
+      });
+    }
+  });
+
+  it('le parole tra « » nei racconti sono identiche alla Riveduta', () => {
+    const exact: Record<string, string> = {
+      'Dammi da bere': 'JHN 4:7',
+      'Io che ti parlo, son desso': 'JHN 4:26',
+      'Mosè! Mosè!': 'EXO 3:4',
+      Eccomi: 'EXO 3:4',
+      'io non sono un parlatore': 'EXO 4:10',
+      'Chi son io': 'EXO 3:11',
+      'io sarò teco': 'EXO 3:12',
+      'uomo forte e valoroso': 'JDG 6:12',
+      'io non ti lascerò e non ti abbandonerò': 'JOS 1:5',
+    };
+    const verse = (ref: string) => {
+      const [book, cv] = ref.split(' ');
+      const [c, n] = cv.split(':').map(Number);
+      const data = JSON.parse(readFileSync(resolve(__dirname, `../public/bible/${book}.json`), 'utf8')) as { chapters: { v: string[] }[] };
+      return data.chapters[c - 1].v[n - 1];
+    };
+    let checked = 0;
+    for (const v of VIDEOS)
+      for (const s of v.scenes)
+        for (const m of (s.text ?? '').matchAll(/«([^»]+)»/g)) {
+          const ref = exact[m[1]];
+          expect(ref, `${v.id}: citazione «${m[1]}» non verificata`).toBeDefined();
+          expect(verse(ref), `${v.id}: «${m[1]}» non si trova in ${ref}`).toContain(m[1]);
+          checked++;
+        }
+    expect(checked).toBe(9);
+  });
+
+  it('i ritocchi tipografici delle citazioni non cambiano le parole', () => {
+    expect(tidyQuote("L'Eterno ti rimuneri di quel che hai fatto, a rifugiarti!'")).toBe("L'Eterno ti rimuneri di quel che hai fatto, a rifugiarti!");
+    expect(tidyQuote("Ma Ruth rispose: 'Non insistere, il tuo Dio sarà il mio Dio;")).toBe("Ma Ruth rispose: 'Non insistere, il tuo Dio sarà il mio Dio…'");
+    expect(tidyQuote("ma egli s'inoltrò nel deserto, dicendo: 'Basta!'")).toBe("…ma egli s'inoltrò nel deserto, dicendo: 'Basta!'");
+    expect(tidyQuote("perché l'Eterno, il tuo Dio, sarà teco dovunque andrai'.")).toBe("…perché l'Eterno, il tuo Dio, sarà teco dovunque andrai.");
+    const strip = (t: string) => t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    for (const v of VIDEOS)
+      for (const s of v.scenes)
+        if (s.kind === 'word') expect(strip(sceneText(s))).toBe(strip(getQuoted(s.ref!)!.map((l) => l[1]).join(' ')));
   });
 });

@@ -77,3 +77,9 @@ Per collegare un modello AI in futuro: implementare `AssistantProvider` in un nu
 - `tests/content.test.ts`: ogni riferimento valido; 21 momenti con 5–10 versetti; storie richieste presenti e complete; 25 salmi per gruppo; 22 preghiere; 13 temi; percorsi con il numero di giorni previsto.
 - `tests/logic.test.ts`: riferimenti, calendario liturgico, contenuti del giorno, statistiche, .ics, assistente (incluse le risposte di crisi), ricerca nei contenuti e nel testo biblico.
 - `scripts/e2e.mjs`: apre tutte le pagine su un iPhone emulato e prova le funzioni principali (lettore, note, preferiti, assistente, ricerca, percorsi, diario, tema scuro), fallendo su qualsiasi errore JavaScript.
+
+## Video-racconti
+
+- **Dati** (`src/content/videos.ts`, tipi `VideoStory` e `VideoScene`): ogni video è una sequenza di scene con tipo (`intro`, `story`, `word`, `message`, `prayer`), illustrazione (`SceneArt`) e testo. Le scene `word` hanno solo il riferimento: il testo arriva dalla Riveduta (estratto in build e verificato dai test).
+- **Lettore** (`src/pages/videos/VideoPlayer.tsx`): le illustrazioni SVG si muovono lentamente (effetto Ken Burns in CSS) e si dissolvono tra una scena e l'altra; i sottotitoli seguono la scena. Con la voce, il lettore usa lo store `useTts`: ogni scena è un paragrafo, e la scena cambia quando la voce passa al paragrafo successivo. Senza voce (o se la voce non risponde) ogni scena dura il tempo di lettura del sottotitolo (`sceneDuration` in `src/lib/video.ts`).
+- **Evoluzione**: un `TtsProvider` esterno (voce professionale) o file audio registrati per scena si collegano senza cambiare i copioni; la stessa sequenza di scene può essere esportata in MP4 lato server (es. rendering delle SVG + audio).

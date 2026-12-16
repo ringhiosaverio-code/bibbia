@@ -9,7 +9,7 @@ import { parseUserReference, queryRefHref, queryRefLabel } from '@/lib/bible/ref
 import { chapterName } from '@/lib/bible/books';
 import { useTitle } from '@/lib/hooks';
 
-const TYPE_ORDER: ResultType[] = ['moment', 'story', 'psalm', 'prayer', 'theme', 'path', 'verse'];
+const TYPE_ORDER: ResultType[] = ['moment', 'story', 'video', 'psalm', 'prayer', 'theme', 'path', 'verse'];
 const EXAMPLES = ['paura', 'Salmo 23', 'perdono', 'Giovanni 3:16', 'Zaccheo', 'pace', '"non temere"'];
 
 function useDebounced<T>(value: T, ms = 220): T {

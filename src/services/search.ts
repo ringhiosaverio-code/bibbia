@@ -1,5 +1,6 @@
 import MiniSearch from 'minisearch';
-import { MOMENTS, PATHS, PRAYERS, PSALMS, STORIES, THEMES, VERSES } from '@/content';
+import { MOMENTS, PATHS, PRAYERS, PSALMS, STORIES, THEMES, VERSES, VIDEOS } from '@/content';
+import { sceneText } from '@/lib/video';
 import { quotedText } from '@/lib/bible/quoted';
 import { formatRef, readerHref } from '@/lib/bible/reference';
 import { loadAllBooks } from '@/lib/bible/loader';
@@ -8,11 +9,12 @@ import { normalize } from '@/lib/text';
 
 /** Ricerca globale: contenuti dell'app (indice locale) e testo completo della Bibbia. */
 
-export type ResultType = 'moment' | 'story' | 'psalm' | 'prayer' | 'theme' | 'path' | 'verse';
+export type ResultType = 'moment' | 'story' | 'video' | 'psalm' | 'prayer' | 'theme' | 'path' | 'verse';
 
 export const RESULT_LABEL: Record<ResultType, string> = {
   moment: 'Momento',
   story: 'Storia',
+  video: 'Video-racconto',
   psalm: 'Salmo',
   prayer: 'Preghiera',
   theme: 'Motivazione e fede',
@@ -52,6 +54,16 @@ function docs(): Doc[] {
       href: `/storie/${s.id}`,
       tags: [...s.characters, ...s.teachings, s.period].join(' '),
       body: [s.summary, ...s.context, ...s.narrative.filter((b): b is string => typeof b === 'string'), ...s.meaning].join(' '),
+    });
+  for (const v of VIDEOS)
+    out.push({
+      id: `video:${v.id}`,
+      type: 'video',
+      title: v.title,
+      subtitle: v.tagline,
+      href: `/video/${v.id}`,
+      tags: `video racconto ${v.theme} ${v.tagline}`,
+      body: v.scenes.map(sceneText).join(' '),
     });
   for (const p of PSALMS)
     out.push({ id: `psalm:${p.number}`, type: 'psalm', title: `Salmo ${p.number}: ${p.title}`, subtitle: p.summary, href: `/salmi/${p.number}`, tags: `salmo ${p.number} ${p.when.join(' ')}`, body: [p.summary, ...p.explanation, p.context].join(' ') });

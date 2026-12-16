@@ -30,6 +30,8 @@ const PrayerDetail = page(() => import('@/pages/prayers/PrayerDetail'), 'PrayerD
 const PathsList = page(() => import('@/pages/paths/PathsList'), 'PathsList');
 const PathDetail = page(() => import('@/pages/paths/PathDetail'), 'PathDetail');
 const PathDayPage = page(() => import('@/pages/paths/PathDay'), 'PathDayPage');
+const VideosPage = page(() => import('@/pages/videos/VideosList'), 'VideosPage');
+const VideoPage = page(() => import('@/pages/videos/VideoPlayer'), 'VideoPage');
 const Assistant = page(() => import('@/pages/Assistant'), 'AssistantPage');
 const SearchPage = page(() => import('@/pages/Search'), 'SearchPage');
 const Profile = page(() => import('@/pages/profile/Profile'), 'ProfilePage');
@@ -115,6 +117,8 @@ export function App() {
           <Route path="percorsi" element={<PathsList />} />
           <Route path="percorsi/:id" element={<PathDetail />} />
           <Route path="percorsi/:id/:day" element={<PathDayPage />} />
+          <Route path="video" element={<VideosPage />} />
+          <Route path="video/:id" element={<VideoPage />} />
           <Route path="parla" element={<Assistant />} />
           <Route path="cerca" element={<SearchPage />} />
           <Route path="profilo" element={<Profile />} />

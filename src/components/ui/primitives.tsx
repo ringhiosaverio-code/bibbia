@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ChevronRight, BookOpen, PenLine, HandHeart } from 'lucide-react';
 
-export function Section({ title, eyebrow, action, children, className = '' }: { title?: string; eyebrow?: string; action?: ReactNode; children: ReactNode; className?: string }) {
+export function Section({ title, eyebrow, action, children, className = '', id }: { title?: string; eyebrow?: string; action?: ReactNode; children: ReactNode; className?: string; id?: string }) {
   return (
-    <section className={`mt-8 ${className}`}>
+    <section id={id} className={`mt-8 scroll-mt-20 ${className}`}>
       {(title || eyebrow) && (
         <div className="mb-3 flex items-end justify-between gap-3 px-1">
           <div>

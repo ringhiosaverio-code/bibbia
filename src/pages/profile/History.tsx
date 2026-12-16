@@ -17,6 +17,7 @@ const KIND: Record<HistoryItem['type'], string> = {
   theme: 'Tema',
   path: 'Percorso',
   thought: 'Pensiero',
+  video: 'Video-racconto',
   assistant: 'Parla con la Parola',
 };
 

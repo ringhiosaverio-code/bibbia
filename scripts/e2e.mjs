@@ -27,6 +27,7 @@ const storyIds = ['ot1', 'ot2', 'ot3', 'ot4', 'nt1', 'nt2', 'nt3', 'nt4'].flatMa
 const psalmNums = ids('src/content/psalms.ts', /^    number: (\d+),/gm);
 const prayerIds = ids('src/content/prayers.ts', /^    id: '([a-z-]+)'/gm);
 const themeIds = ids('src/content/themes.ts', /^    id: '([a-z-]+)'/gm);
+const videoIds = ids('src/content/videos.ts', /^    id: '([a-z-]+)'/gm);
 const pathIds = [...ids('src/content/paths/short.ts', /^    id: '([a-z0-9-]+)'/gm), ...ids('src/content/paths/long.ts', /^    id: '([a-z0-9-]+)'/gm)];
 
 // gruppo di processi separato: alla fine si chiude anche il processo figlio di npx
@@ -80,7 +81,8 @@ async function main() {
   const routes = [
     '/', '/giorno/2026-12-25', '/bibbia', '/bibbia/GEN', '/bibbia/PSA/23', '/storie', '/salmi', '/salmi/91/approfondimento', '/momenti', '/motivazione', '/preghiere',
     '/percorsi', '/parla', '/cerca', '/profilo', '/profilo/preferiti', '/profilo/cronologia', '/profilo/diario', '/profilo/diario/nuovo', '/profilo/note',
-    '/profilo/calendario', '/profilo/impostazioni', '/info', '/pagina-inesistente',
+    '/profilo/calendario', '/profilo/impostazioni', '/info', '/pagina-inesistente', '/video',
+    ...videoIds.map((id) => `/video/${id}`),
     ...momentIds.map((id) => `/momenti/${id}`),
     ...storyIds.map((id) => `/storie/${id}`),
     ...psalmNums.map((n) => `/salmi/${n}`),
@@ -94,7 +96,8 @@ async function main() {
     if (text.length < 40) fail(`pagina vuota: ${r}`);
     if (/non trovat/i.test(text) && r !== '/pagina-inesistente') fail(`contenuto non trovato: ${r}`);
   }
-  ok(`${routes.length} pagine aperte (${momentIds.length} momenti, ${storyIds.length} storie, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
+  if (videoIds.length !== 8) fail(`video-racconti attesi: 8, trovati ${videoIds.length}`);
+  ok(`${routes.length} pagine aperte (${videoIds.length} video, ${momentIds.length} momenti, ${storyIds.length} storie, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
 
   // 2. Home
   await go('/');
@@ -193,6 +196,43 @@ async function main() {
   await go('/salmi/91');
   await page.waitForSelector('text=Chi dimora nel ritiro dell');
   ok('Salmo 91: testo integrale caricato');
+
+  // 10b. Video-racconti: elenco, collegamenti e lettore (senza voce: in automatico non c'è audio)
+  await go('/video');
+  for (const t of ['Quando ti senti solo', 'Quando ti senti insicuro', 'Elia sotto la ginestra', 'Davide e il gigante']) if (!(await page.getByText(t).count())) fail(`Video: manca «${t}»`);
+  await shot('09-video-elenco');
+  await go('/storie/elia');
+  if (!(await page.locator('a[href="#/video/elia"]').count())) fail('Storia di Elia: manca il collegamento al video-racconto');
+  await go('/momenti/solo');
+  if (!(await page.locator('a[href="#/video/elia"]').count())) fail('Momento «solo»: manca il video di Elia');
+  await go('/');
+  if (!(await page.locator('a[href="#/video"]').count())) fail('Home: manca il collegamento ai video-racconti');
+
+  await go('/video/elia');
+  const caption = () => page.getByTestId('video-caption').textContent();
+  await page.getByRole('button', { name: 'Disattiva la voce' }).click();
+  await page.getByRole('button', { name: 'Riproduci' }).last().click();
+  if (!(await caption())?.includes('stanco di tutto')) fail('Video: sottotitolo iniziale inatteso');
+  await page.waitForTimeout(1500);
+  const firstBar = await page.locator('[aria-hidden="true"] > button span span').first().evaluate((el) => parseFloat(el.style.width));
+  if (!(firstBar > 0)) fail('Video: la barra di avanzamento non si muove');
+  await page.screenshot({ path: `${OUT}/10-video-player.png` });
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Scena successiva' }).click();
+  await page.waitForTimeout(400);
+  if (!(await caption())?.includes('Prendi ora, o Eterno, l\'anima mia')) fail(`Video: citazione 1 Re 19:4 non mostrata (${await caption()})`);
+  if (!(await page.getByText('1 Re 19:4 · Riveduta').count())) fail('Video: manca il riferimento della citazione');
+  await page.screenshot({ path: `${OUT}/11-video-citazione.png` });
+  await page.locator('ol button').last().click();
+  await page.waitForTimeout(400);
+  if (!(await caption())?.includes('Signore, a volte mi sento solo')) fail('Video: la trascrizione non porta alla scena scelta');
+  await page.getByRole('button', { name: 'Scena successiva' }).click();
+  await page.getByText('Fine del video-racconto').waitFor({ timeout: 3000 });
+  await page.screenshot({ path: `${OUT}/12-video-fine.png` });
+  await page.getByRole('button', { name: 'Rivedi' }).click();
+  await page.waitForTimeout(300);
+  if (!(await caption())?.includes('stanco di tutto')) fail('Video: «Rivedi» non riparte dall\'inizio');
+  if (!(await page.getByRole('button', { name: 'Pausa' }).count())) fail('Video: dopo «Rivedi» il video non è in riproduzione');
+  ok('Video-racconti: elenco, collegamenti, lettore con scene, citazioni, trascrizione e fine');
 
   // 11. Tema scuro
   await go('/profilo/impostazioni');

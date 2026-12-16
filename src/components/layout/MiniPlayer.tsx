@@ -3,8 +3,9 @@ import { useTts } from '@/lib/tts';
 
 /** Lettore audio sempre visibile durante l'ascolto: si può navigare nell'app mentre si ascolta. */
 export function MiniPlayer() {
-  const { status, title, index, segments, pause, resume, stop, next, prev } = useTts();
-  if (status === 'idle') return null;
+  const { status, title, index, segments, sourceId, pause, resume, stop, next, prev } = useTts();
+  // i video-racconti hanno i loro comandi sullo schermo
+  if (status === 'idle' || sourceId?.startsWith('video:')) return null;
   return (
     <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.1rem)] z-50 px-3">
       <div className="mx-auto flex max-w-2xl animate-fade-up items-center gap-2 rounded-2xl border border-line bg-night px-3 py-2 text-[#f3ebdd] shadow-soft">

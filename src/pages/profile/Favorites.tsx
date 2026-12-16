@@ -17,6 +17,7 @@ const LABELS: Record<FavType, string> = {
   theme: 'Temi',
   path: 'Percorsi',
   thought: 'Pensieri',
+  video: 'Video',
 };
 
 export function FavoritesPage() {

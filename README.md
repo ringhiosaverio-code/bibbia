@@ -14,6 +14,7 @@ Funziona **offline**, **senza account**, **senza servizi a pagamento** e senza s
 | **Bibbia** | Riveduta (Luzzi, 1924, pubblico dominio), 66 libri e 31.094 versetti; AT/NT per categorie, capitoli, vai a riferimento («gv 3,16», «Salmo 23»), evidenziazioni in 5 colori, note personali, preferiti, condivisione come immagine, copia, segnalibro automatico, lettura vocale con versetto evidenziato, dimensione del testo |
 | **Momenti** | 21 situazioni di vita, ognuna con 5–10 versetti spiegati, storie collegate, riflessione, incoraggiamento, preghiera specifica, salmi e preghiere correlate |
 | **Storie bibliche** | 33 racconti completi (16 dell'Antico e 17 del Nuovo Testamento) filtrabili per periodo, personaggio e insegnamento: contesto, racconto con citazioni testuali, passaggi chiave spiegati, significato, insegnamenti, applicazione, versetto chiave, preghiera finale, ascolto con trascrizione evidenziata |
+| **Video-racconti** | 8 storie per quando ci si sente **soli** (Elia, Rut, Giuseppe, la Samaritana) o **insicuri** (Mosè, Gedeone, Giosuè, Davide e Golia), spiegate in modo semplice in circa 3 minuti: illustrazioni originali animate, sottotitoli, narrazione con la voce del dispositivo, scene, trascrizione, schermo intero. Funzionano offline e anche senza audio |
 | **Salmi** | 25 salmi in 5 temi con testo integrale, spiegazione, contesto, perché leggerlo, quando, riflessione e preghiera; approfondimento sul Salmo 91 («non è una formula magica») |
 | **Preghiere** | 22 preghiere originali in 5 gruppi, collegate a versetti; «Ho pregato» per il calendario spirituale |
 | **Motivazione e fede** | 13 temi con versetti, storie, spiegazione, riflessione, messaggio realistico, passo concreto e preghiera |
@@ -27,7 +28,8 @@ Funziona **offline**, **senza account**, **senza servizi a pagamento** e senza s
 
 - I contenuti contengono **solo riferimenti** («ISA 41:10»): il testo biblico viene sempre preso dalla Riveduta. La build **fallisce** se un riferimento non esiste (`scripts/build-quoted-verses.mjs`), e i test controllano tutti i contenuti.
 - Ogni blocco è etichettato: *Testo biblico · Riveduta*, *Racconto in parafrasi*, *Riflessione*, *Preghiera originale*.
-- Nessun video incorporato senza verifica: il tipo `VideoLink` richiede la data di verifica manuale; oggi nessun video è collegato e la pagina lo dice chiaramente.
+- Nessun video esterno incorporato senza verifica: il tipo `VideoLink` richiede la data di verifica manuale; oggi nessun video esterno è collegato e la pagina lo dice chiaramente.
+- Video-racconti (`src/content/videos.ts`): le scene *Testo biblico · Riveduta* contengono solo il riferimento; le poche parole tra « » nei racconti sono confrontate dai test con la Riveduta; ciò che è interpretazione è detto esplicitamente («forse», «la Bibbia non lo dice») o sta nelle scene *Il messaggio per oggi*.
 
 ---
 
@@ -45,13 +47,13 @@ bibbia/
 │   ├── build-icons.mjs          # genera le icone PNG
 │   └── e2e.mjs                  # test end-to-end su iPhone emulato (Playwright)
 ├── src/
-│   ├── content/          # contenuti: verses, moments, stories, psalms, prayers, themes, paths, thoughts
+│   ├── content/          # contenuti: verses, moments, stories, videos, psalms, prayers, themes, paths, thoughts
 │   ├── types/content.ts  # modello dei contenuti
 │   ├── lib/              # bibbia (libri, riferimenti, caricamento), date, liturgia, TTS, condivisione, .ics…
 │   ├── services/         # assistente (motore locale + interfaccia per AI), ricerca, promemoria
 │   ├── store/            # dati utente (zustand + localStorage), esportazione/importazione
 │   ├── components/       # VerseCard, PrayerBlock, SceneArt (illustrazioni SVG originali), layout, UI
-│   ├── pages/            # Home, bible/, stories/, psalms/, moments/, themes/, prayers/, paths/, profile/, Assistant, Search, About
+│   ├── pages/            # Home, bible/, stories/, videos/, psalms/, moments/, themes/, prayers/, paths/, profile/, Assistant, Search, About
 │   └── App.tsx           # router (HashRouter) con pagine caricate su richiesta
 ├── tests/                # vitest: contenuti, riferimenti, liturgia, assistente, ricerca
 └── docs/ARCHITETTURA.md  # scelte tecniche ed evoluzioni previste
@@ -94,7 +96,8 @@ Il service worker (offline e installazione) è attivo solo nella build di produz
 
 ## Da completare (limiti attuali, dichiarati anche nell'app)
 
-- **Video**: nessun video incorporato. Vanno scelti e verificati a mano (canale ufficiale, pertinenza, licenza di incorporamento) e aggiunti in `videos` delle storie con `verifiedAt`.
+- **Video esterni**: nessuno incorporato. Vanno scelti e verificati a mano (canale ufficiale, pertinenza, licenza di incorporamento) e aggiunti in `videos` delle storie con `verifiedAt`.
+- **Video-racconti come file video (MP4)**: oggi sono animazioni generate dall'app con la voce sintetica del dispositivo (gratuita, la qualità dipende dal telefono). Per file video veri con una voce professionale servono una registrazione (lettore umano) o un servizio di sintesi vocale a pagamento, e un'esportazione delle scene in video: la struttura delle scene (`VideoScene`) è già pronta per questo.
 - **Audio narrato registrato**: oggi c'è la voce del dispositivo. Su iPhone la lettura si ferma a schermo bloccato (limite di iOS per le app web).
 - **Notifiche ad app chiusa**: richiedono un server Web Push; l'alternativa gratuita già pronta è il file .ics per il Calendario.
 - **Assistente con AI**: l'interfaccia `AssistantProvider` è pronta (`src/services/assistant/types.ts`); serve un backend che custodisca la chiave API.

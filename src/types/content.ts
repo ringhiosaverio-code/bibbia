@@ -33,7 +33,18 @@ export type SceneName =
   | 'fire'
   | 'field'
   | 'star'
-  | 'river';
+  | 'river'
+  // scene dei video-racconti
+  | 'cave'
+  | 'broom'
+  | 'bush'
+  | 'flock'
+  | 'valley'
+  | 'prison'
+  | 'egypt'
+  | 'winepress'
+  | 'torches'
+  | 'walls';
 
 /** Nomi delle icone (lucide) usate nei contenuti; la mappa è in components/ContentIcon.tsx */
 export type IconName =
@@ -234,4 +245,47 @@ export interface PrayerGroupInfo {
   id: Prayer['group'];
   title: string;
   description: string;
+}
+
+/* ---------- Video-racconti ---------- */
+
+export type VideoTheme = 'solitudine' | 'insicurezza';
+
+/**
+ * Tipo di scena di un video-racconto, mostrato sullo schermo:
+ * - intro: apertura rivolta a chi guarda
+ * - story: racconto semplice e fedele (parafrasi, NON testo biblico)
+ * - word: citazione testuale della Riveduta (solo `ref`, il testo viene dalla Bibbia)
+ * - message: il messaggio per oggi (interpretazione)
+ * - prayer: preghiera originale di La Parola
+ */
+export type VideoSceneKind = 'intro' | 'story' | 'word' | 'message' | 'prayer';
+
+export type VideoMotion = 'in' | 'out' | 'left' | 'right';
+
+export interface VideoScene {
+  kind: VideoSceneKind;
+  scene: SceneName;
+  /** testo narrato e mostrato come sottotitolo (tutte le scene tranne `word`) */
+  text?: string;
+  /** solo per `word`: riferimento del versetto citato */
+  ref?: Ref;
+  /** movimento dell'inquadratura; se assente si alterna automaticamente */
+  motion?: VideoMotion;
+}
+
+export interface VideoStory {
+  /** coincide con l'id della storia biblica collegata */
+  id: string;
+  storyId: string;
+  title: string;
+  /** "Quando ti senti…" */
+  tagline: string;
+  theme: VideoTheme;
+  /** momenti dell'app in cui proporre il video */
+  moments: string[];
+  passage: Passage;
+  /** nota di attenzione mostrata sotto il video (es. pensieri di morte) */
+  care?: string;
+  scenes: VideoScene[];
 }

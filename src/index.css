@@ -210,3 +210,43 @@
 .hl-sky { background: color-mix(in srgb, #8fb4e3 35%, transparent); }
 .hl-rose { background: color-mix(in srgb, #e3a3a0 35%, transparent); }
 .hl-lilac { background: color-mix(in srgb, #b9a3e3 35%, transparent); }
+
+/* Video-racconti: lento movimento dell'inquadratura (effetto Ken Burns) e dissolvenza tra le scene */
+@keyframes kb-in {
+  from { transform: scale(1); }
+  to { transform: scale(1.14); }
+}
+@keyframes kb-out {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+@keyframes kb-left {
+  from { transform: scale(1.12) translateX(3%); }
+  to { transform: scale(1.12) translateX(-3%); }
+}
+@keyframes kb-right {
+  from { transform: scale(1.12) translateX(-3%); }
+  to { transform: scale(1.12) translateX(3%); }
+}
+@keyframes scene-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.kb {
+  animation-duration: var(--kb-dur, 12s);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  transform-origin: center;
+  will-change: transform;
+}
+.kb-in { animation-name: kb-in; }
+.kb-out { animation-name: kb-out; }
+.kb-left { animation-name: kb-left; }
+.kb-right { animation-name: kb-right; }
+.kb-paused .kb { animation-play-state: paused; }
+.scene-in { animation: scene-in 0.9s ease both; }
+.caption-in { animation: scene-in 0.5s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .kb { animation: none; }
+  .scene-in { animation-duration: 0.2s; }
+}

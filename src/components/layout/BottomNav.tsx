@@ -4,7 +4,7 @@ import { BookOpen, HandHeart, House, HeartHandshake, UserRound } from 'lucide-re
 const ITEMS = [
   { to: '/', label: 'Home', Icon: House, match: (p: string) => p === '/' || p.startsWith('/giorno') },
   { to: '/bibbia', label: 'Bibbia', Icon: BookOpen, match: (p: string) => /^\/(bibbia|storie|salmi)/.test(p) },
-  { to: '/momenti', label: 'Momenti', Icon: HeartHandshake, match: (p: string) => /^\/(momenti|motivazione|parla)/.test(p) },
+  { to: '/momenti', label: 'Momenti', Icon: HeartHandshake, match: (p: string) => /^\/(momenti|motivazione|parla|video)/.test(p) },
   { to: '/preghiere', label: 'Preghiere', Icon: HandHeart, match: (p: string) => /^\/(preghiere|percorsi)/.test(p) },
   { to: '/profilo', label: 'Profilo', Icon: UserRound, match: (p: string) => p.startsWith('/profilo') },
 ];

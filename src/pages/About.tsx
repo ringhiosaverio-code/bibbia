@@ -76,6 +76,10 @@ export function AboutPage() {
             <li>
               <strong>Preghiere originali:</strong> sono scritte per l'app e non vengono mai presentate come testi biblici.
             </li>
+            <li>
+              <strong>Video-racconti:</strong> non sono filmati, ma animazioni create dall'app con illustrazioni originali, sottotitoli e la voce sintetica del dispositivo. Ogni scena mostra che cosa
+              è: testo biblico della Riveduta, racconto semplice, messaggio per oggi o preghiera.
+            </li>
           </ul>
           <p>Ogni contenuto è verificabile: tocca un riferimento per aprire il passo nella Bibbia e leggerlo nel suo contesto.</p>
         </Block>
@@ -88,7 +92,7 @@ export function AboutPage() {
           <p>Non sostituisce il medico, lo psicologo o un accompagnatore spirituale. Se stai vivendo un momento molto difficile, parla con una persona di fiducia.</p>
         </Block>
 
-        <Section title="Se hai bisogno di aiuto">
+        <Section id="aiuto" title="Se hai bisogno di aiuto">
           <div className="card border-rose/40 p-5">
             <div className="mb-3 flex items-center gap-2 text-rose">
               <LifeBuoy className="size-5" />

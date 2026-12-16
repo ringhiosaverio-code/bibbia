@@ -8,7 +8,7 @@ import { dayKey } from '@/lib/date';
  * in futuro, sincronizzazione cloud tramite un adattatore (vedi docs/ARCHITETTURA.md).
  */
 
-export type FavType = 'verse' | 'story' | 'psalm' | 'prayer' | 'moment' | 'theme' | 'path' | 'thought';
+export type FavType = 'verse' | 'story' | 'psalm' | 'prayer' | 'moment' | 'theme' | 'path' | 'thought' | 'video';
 
 export interface Favorite {
   key: string;

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { MessageCircleHeart, Sparkles } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { Tile } from '@/components/blocks';
+import { VideosPromo } from '@/components/VideoCard';
 import { Section } from '@/components/ui/primitives';
 import { MOMENTS } from '@/content';
 import { useTitle } from '@/lib/hooks';
@@ -24,6 +25,8 @@ export function MomentsList() {
             <p className="text-sm text-[#d8cfbf]">Scrivi con parole tue come ti senti: ti proporremo versetti, una storia e una preghiera.</p>
           </div>
         </Link>
+
+        <VideosPromo className="mt-3" />
 
         <div className="mt-6 grid grid-cols-2 gap-3">
           {MOMENTS.map((m) => (

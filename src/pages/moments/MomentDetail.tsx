@@ -5,8 +5,9 @@ import { Hero, Labeled, NotFoundBlock, PrayerBlock, StoryCard } from '@/componen
 import { ExplainedVerse } from '@/components/VerseCard';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { ContentIcon } from '@/components/ContentIcon';
+import { VideoCard } from '@/components/VideoCard';
 import { Prose, Section } from '@/components/ui/primitives';
-import { MOMENTS, MOMENT_BY_ID, PRAYER_BY_ID, PSALM_BY_NUMBER, STORY_BY_ID } from '@/content';
+import { MOMENTS, MOMENT_BY_ID, PRAYER_BY_ID, PSALM_BY_NUMBER, STORY_BY_ID, VIDEOS } from '@/content';
 import { useTitle, useTrackView } from '@/lib/hooks';
 
 export function MomentDetail() {
@@ -28,6 +29,7 @@ export function MomentDetail() {
   const psalms = m.psalms.map((n) => PSALM_BY_NUMBER.get(n)).filter((p) => !!p);
   const prayers = m.prayers.map((p) => PRAYER_BY_ID.get(p)).filter((p) => !!p);
   const others = MOMENTS.filter((x) => x.id !== m.id).slice(0, 40);
+  const videos = VIDEOS.filter((v) => v.moments.includes(m.id));
 
   return (
     <>
@@ -59,6 +61,16 @@ export function MomentDetail() {
             <div className="grid gap-3">
               {stories.map((s) => (
                 <StoryCard key={s.id} story={s} />
+              ))}
+            </div>
+          </Section>
+        )}
+
+        {videos.length > 0 && (
+          <Section title="Guarda un video-racconto" eyebrow="Spiegato in modo semplice">
+            <div className="grid gap-3">
+              {videos.map((v) => (
+                <VideoCard key={v.id} video={v} compact />
               ))}
             </div>
           </Section>
