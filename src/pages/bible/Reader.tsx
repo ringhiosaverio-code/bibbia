@@ -12,6 +12,7 @@ import { BOOKS, bookIndex, chapterCount, chapterName, getBook } from '@/lib/bibl
 import { loadChapter, type ChapterData } from '@/lib/bible/loader';
 import { formatRef, parsePassage, parseRef } from '@/lib/bible/reference';
 import { useTitle, useTrackView } from '@/lib/hooks';
+import { chapterSegments } from '@/lib/listen';
 import { useUser, type HighlightColor } from '@/store/userStore';
 import { PSALM_BY_NUMBER, STORIES } from '@/content';
 
@@ -236,7 +237,7 @@ export function Reader() {
             <ListenButton
               sourceId={sourceId}
               title={title}
-              segments={data.v.map((t, i) => ({ id: String(i + 1), text: t }))}
+              segments={chapterSegments(data.v)}
             />
           )}
         </div>

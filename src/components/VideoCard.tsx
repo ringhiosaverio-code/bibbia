@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ChevronRight, MonitorPlay, Play } from 'lucide-react';
 import { SceneArt } from './SceneArt';
-import { videoMinutes } from '@/lib/video';
+import { videoLength } from '@/lib/videoAudio';
 import { VIDEOS, VIDEO_THEMES } from '@/content';
 import { Section, SeeAll } from '@/components/ui/primitives';
 import type { SceneName, VideoStory, VideoTheme } from '@/types/content';
@@ -11,7 +11,7 @@ import type { SceneName, VideoStory, VideoTheme } from '@/types/content';
  * `compact`: riga orizzontale; `tile`: scheda piccola per le griglie a due colonne su telefono.
  */
 export function VideoCard({ video, compact = false, tile = false }: { video: VideoStory; compact?: boolean; tile?: boolean }) {
-  const minutes = videoMinutes(video);
+  const minutes = videoLength(video);
   if (compact)
     return (
       <Link to={`/video/${video.id}`} className="card flex items-center gap-3 overflow-hidden p-2 pr-3 transition hover:border-gold-soft">

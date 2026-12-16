@@ -139,8 +139,9 @@ export function SettingsPage() {
           title="Lettura vocale"
           hint={
             <>
-              Usa la sintesi vocale del dispositivo (gratuita, anche offline se la voce italiana è installata). Su iPhone la lettura si interrompe se blocchi lo schermo o chiudi l'app: è un limite di
-              iOS per le app web.
+              Video-racconti, storie, preghiere, salmi dell'app e versetti del giorno hanno una voce registrata (sintetica, italiana): si sente su ogni telefono e viene salvata per l'offline
+              dopo il primo ascolto. Il resto della Bibbia usa la sintesi vocale del dispositivo: la voce scelta qui vale solo per quella. La velocità vale per entrambe. Se non senti nulla,
+              controlla il volume e, su iPhone, che l'interruttore del silenzioso sia spento.
             </>
           }
         >

@@ -77,8 +77,8 @@ export function AboutPage() {
               <strong>Preghiere originali:</strong> sono scritte per l'app e non vengono mai presentate come testi biblici.
             </li>
             <li>
-              <strong>Video-racconti:</strong> non sono filmati, ma animazioni create dall'app con illustrazioni originali, sottotitoli e la voce sintetica del dispositivo. Ogni scena mostra che cosa
-              è: testo biblico della Riveduta, racconto semplice, messaggio per oggi o preghiera.
+              <strong>Video-racconti:</strong> non sono filmati, ma animazioni create dall'app con illustrazioni originali, sottotitoli e una narrazione registrata con una voce sintetica italiana
+              (non è una persona reale). Ogni scena mostra che cosa è: testo biblico della Riveduta, racconto semplice, messaggio per oggi o preghiera.
             </li>
           </ul>
           <p>Ogni contenuto è verificabile: tocca un riferimento per aprire il passo nella Bibbia e leggerlo nel suo contesto.</p>

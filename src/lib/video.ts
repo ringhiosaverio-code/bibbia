@@ -44,14 +44,68 @@ export function sceneText(s: VideoScene): string {
   return s.text ?? '';
 }
 
-/** Testo da leggere con la voce del dispositivo (le virgolette non si pronunciano). */
+/** Testo letto dalla narrazione registrata (le virgolette non si pronunciano). */
 export function sceneNarration(s: VideoScene, video: VideoStory, index: number): string {
-  const text = sceneText(s)
-    .replace(/[«»…]/g, ' ')
-    .replace(/(^|[\s:])'|'(?=[\s.,;:!?]|$)/g, '$1')
+  return sceneCues(s, video, index)
+    .map((c) => c.say)
+    .join(' ');
+}
+
+/** Un sottotitolo: il testo mostrato e quello letto dalla voce (senza virgolette). */
+export interface Cue {
+  show: string;
+  say: string;
+  /** il titolo del video, letto all'inizio e mostrato come titolo, non come sottotitolo */
+  title?: boolean;
+}
+
+const speakable = (t: string) =>
+  t
+    .replace(/[«»…“”"]/g, ' ')
+    .replace(/[’‘]/g, "'")
+    .replace(/(^|[\s:(])'|'(?=[\s.,;:!?)]|$)/g, '$1')
+    .replace(/\s+—\s+|\s+–\s+/g, ', ')
     .replace(/\s+/g, ' ')
     .trim();
-  return index === 0 && s.kind === 'intro' ? `${video.title}. ${text}` : text;
+
+/** Spezza una frase troppo lunga al punto e virgola, ai due punti o alla virgola più vicini al centro. */
+function splitLong(t: string, max: number): string[] {
+  if (t.length <= max) return [t];
+  for (const sep of ['; ', ': ', ', ']) {
+    const cuts = [...t.matchAll(new RegExp(sep.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))].map((m) => m.index + 1);
+    const ok = cuts.filter((c) => c > 25 && t.length - c > 25);
+    if (ok.length) {
+      const mid = t.length / 2;
+      const cut = ok.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a));
+      return [...splitLong(t.slice(0, cut).trim(), max), ...splitLong(t.slice(cut).trim(), max)];
+    }
+  }
+  return [t];
+}
+
+/** Divide un testo in sottotitoli brevi (una o due frasi), come nei video. */
+export function splitCues(text: string, max = 150): string[] {
+  const sentences = text
+    .trim()
+    .split(/(?<=[.!?…]['»”)]?)\s+(?=[A-ZÀ-Ý«'“(])/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const merged: string[] = [];
+  for (const x of sentences) {
+    const prev = merged[merged.length - 1];
+    if (prev !== undefined && (prev.length < 40 || x.length < 25) && prev.length + x.length + 1 <= max) merged[merged.length - 1] = `${prev} ${x}`;
+    else merged.push(x);
+  }
+  return merged.flatMap((x) => splitLong(x, max));
+}
+
+/** Sottotitoli di una scena; la prima scena comincia con il titolo del video. */
+export function sceneCues(s: VideoScene, video: VideoStory, index: number): Cue[] {
+  const cues: Cue[] = splitCues(sceneText(s))
+    .map((show) => ({ show, say: speakable(show) }))
+    .filter((c) => /[\p{L}\p{N}]/u.test(c.say));
+  if (index === 0 && s.kind === 'intro') cues.unshift({ show: video.title, say: `${speakable(video.title)}.`, title: true });
+  return cues;
 }
 
 export function sceneRefLabel(s: VideoScene): string | null {

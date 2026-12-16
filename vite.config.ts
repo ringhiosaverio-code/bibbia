@@ -65,6 +65,18 @@ export default defineConfig({
               cacheableResponse: { statuses: [0, 200] },
             },
           },
+          {
+            // Voce registrata (MP3) di video-racconti e letture: salvata al primo ascolto, poi disponibile offline.
+            // rangeRequests: il lettore audio chiede pezzi del file (206) anche quando è già in cache.
+            urlPattern: ({ url }) => /\/(video|read)-audio\/[a-z0-9-]+\.mp3$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'voce-registrata-v1',
+              rangeRequests: true,
+              expiration: { maxEntries: 200 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
         ],
       },
       devOptions: { enabled: false },

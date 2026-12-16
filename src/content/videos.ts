@@ -4,8 +4,8 @@ import type { VideoStory } from '@/types/content';
  * Video-racconti: storie bibliche spiegate in modo semplice per chi si sente solo, senza motivazione,
  * in difficoltà o insicuro.
  *
- * Sono "video" generati dall'app: illustrazioni originali animate, sottotitoli e narrazione con
- * la voce del dispositivo. Regole dei copioni:
+ * Sono "video" generati dall'app: illustrazioni originali animate, sottotitoli e narrazione registrata
+ * (public/video-audio, vedi src/lib/videoAudio.ts). Regole dei copioni:
  * - le scene `story` sono un racconto semplice e fedele (parafrasi, discorso indiretto);
  *   le poche parole tra « » sono identiche alla Riveduta;
  * - le scene `word` contengono SOLO un riferimento: il testo arriva dalla Riveduta;

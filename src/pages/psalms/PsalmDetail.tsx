@@ -10,6 +10,7 @@ import { Bullets, Prose, Section, SourceBadge } from '@/components/ui/primitives
 import { PSALMS, PSALM_BY_NUMBER, PSALM_GROUPS } from '@/content';
 import { loadChapter, type ChapterData } from '@/lib/bible/loader';
 import { useTitle, useTrackView } from '@/lib/hooks';
+import { chapterSegments } from '@/lib/listen';
 
 export function PsalmDetail() {
   const { number = '' } = useParams();
@@ -71,7 +72,7 @@ export function PsalmDetail() {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <SourceBadge kind="bibbia" />
               {text && (
-                <ListenButton sourceId={sourceId} title={`Salmo ${n}`} segments={text.v.map((t, i) => ({ id: String(i + 1), text: t }))} label="Ascolta il salmo" />
+                <ListenButton sourceId={sourceId} title={`Salmo ${n}`} segments={chapterSegments(text.v)} label="Ascolta il salmo" />
               )}
             </div>
             {text?.s && <p className="mb-3 font-serif text-sm text-muted italic">{text.s}</p>}

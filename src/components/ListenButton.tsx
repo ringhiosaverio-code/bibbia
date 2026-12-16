@@ -2,13 +2,13 @@ import { Pause, Play, Volume2 } from 'lucide-react';
 import { useTts, ttsSupported, type TtsSegment } from '@/lib/tts';
 import { toast } from '@/components/ui/toast';
 
-/** Avvia la lettura vocale di un contenuto (sintesi vocale del dispositivo). */
+/** Avvia l'ascolto di un contenuto: voce registrata se disponibile, altrimenti voce del dispositivo. */
 export function ListenButton({ sourceId, title, segments, label = 'Ascolta', compact = false }: { sourceId: string; title: string; segments: TtsSegment[]; label?: string; compact?: boolean }) {
   const { status, sourceId: current, play, pause, resume } = useTts();
   const isThis = current === sourceId && status !== 'idle';
   const onClick = () => {
-    if (!ttsSupported()) {
-      toast('La lettura vocale non è disponibile su questo browser', 'info');
+    if (!ttsSupported(segments)) {
+      toast('La lettura ad alta voce non è disponibile su questo browser', 'info');
       return;
     }
     if (!isThis) play(sourceId, title, segments);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   MOMENTS,
@@ -18,9 +18,12 @@ import {
   VIDEO_THEMES,
   MOMENT_BY_ID,
 } from '@/content';
-import { sceneNarration, sceneText, tidyQuote, videoMinutes } from '@/lib/video';
+import { sceneCues, sceneNarration, sceneText, tidyQuote, videoMinutes } from '@/lib/video';
+import { audioEntry, narrationHash, videoAudio } from '@/lib/videoAudio';
 import { isValidPassage, isValidRef } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
+import { chapterSegments, prayerSegments, spokenText, storySegments, verseSegments, type ListenSegment } from '@/lib/listen';
+import { recordedReading } from '@/lib/readAudio';
 import type { Ref } from '@/types/content';
 
 function expectRef(ref: Ref, where: string) {
@@ -210,6 +213,72 @@ describe('Video-racconti', () => {
         expect(sceneNarration(s, v, i), where).not.toMatch(/[«»]/);
       });
     }
+  });
+
+  it('ogni video ha la narrazione registrata, aggiornata al copione e con i tempi di scene e sottotitoli', () => {
+    for (const v of VIDEOS) {
+      const e = audioEntry(v.id);
+      expect(e, `${v.id}: audio mancante (vedi scripts/video-audio/build_audio.py)`).toBeDefined();
+      expect(e!.hash, `${v.id}: il copione è cambiato, rigenera l'audio (vedi scripts/video-audio/build_audio.py)`).toBe(narrationHash(v));
+      expect(videoAudio(v), v.id).not.toBeNull();
+      expect(e!.starts.length, v.id).toBe(v.scenes.length);
+      const file = resolve(__dirname, `../public/video-audio/${v.id}.mp3`);
+      expect(existsSync(file), `${v.id}: file MP3 mancante`).toBe(true);
+      expect(statSync(file).size, v.id).toBeGreaterThan(100_000);
+      let last = -1;
+      v.scenes.forEach((s, i) => {
+        expect(e!.cues[i].length, `${v.id} scena ${i + 1}: sottotitoli`).toBe(sceneCues(s, v, i).length);
+        expect(e!.starts[i], `${v.id} scena ${i + 1}`).toBeGreaterThan(last);
+        for (const c of e!.cues[i]) {
+          expect(c, `${v.id} scena ${i + 1}: tempi in ordine`).toBeGreaterThanOrEqual(e!.starts[i]);
+          last = c;
+        }
+      });
+      expect(e!.duration, v.id).toBeGreaterThan(last);
+      expect(e!.duration / 60, `${v.id}: durata`).toBeLessThan(6);
+    }
+  });
+
+  it('storie, preghiere, salmi e versetti del giorno hanno la voce registrata, aggiornata al testo', () => {
+    const psa = JSON.parse(readFileSync(resolve(__dirname, '../public/bible/PSA.json'), 'utf8')) as { chapters: { v: string[] }[] };
+    const missing: string[] = [];
+    const check = (label: string, segs: ListenSegment[]) => {
+      const r = recordedReading(segs);
+      if (!r) return missing.push(label);
+      expect(existsSync(resolve(__dirname, `../public/read-audio/${r.key}.mp3`)), `${label}: file MP3 mancante`).toBe(true);
+      expect(r.starts.length, label).toBe(segs.length);
+      r.starts.forEach((t, i) => i && expect(t, label).toBeGreaterThan(r.starts[i - 1]));
+      expect(r.duration, label).toBeGreaterThan(r.starts[r.starts.length - 1]);
+    };
+    for (const st of STORIES) {
+      check(`storia ${st.id}`, storySegments(st));
+      if (st.prayer) check(`preghiera della storia ${st.id}`, prayerSegments(st.prayer));
+    }
+    for (const p of PRAYERS) check(`preghiera ${p.id}`, prayerSegments(p.text));
+    for (const m of MOMENTS) check(`preghiera del momento ${m.id}`, prayerSegments(m.prayer));
+    for (const t of THEMES) if (t.prayer) check(`preghiera del tema ${t.id}`, prayerSegments(t.prayer));
+    for (const p of PSALMS) {
+      if (p.prayer) check(`preghiera del salmo ${p.number}`, prayerSegments(p.prayer));
+      check(`salmo ${p.number}`, chapterSegments(psa.chapters[p.number - 1].v));
+    }
+    check('preghiera dello studio sul Salmo 91', prayerSegments(PSALM_91_STUDY.prayer));
+    for (const p of PATHS) p.days.forEach((d, i) => check(`percorso ${p.id}, giorno ${i + 1}`, prayerSegments([d.prayer])));
+    for (const v of VERSES) {
+      const text = (getQuoted(v.ref) ?? [])
+        .map((l) => l[1])
+        .join(' ')
+        .replace(/\s*\n\s*/g, ' ');
+      check(`versetto ${v.ref}`, verseSegments(v.ref, text));
+    }
+    expect(missing, 'testi senza voce registrata: rigenera con scripts/video-audio/build_readings.py').toEqual([]);
+  });
+
+  it('i riferimenti biblici vengono letti a parole', () => {
+    expect(spokenText('Elia. 1 Re 17–19.')).toBe('Elia. primo libro dei Re, capitoli da 17 a 19.');
+    expect(spokenText('(Giovanni 3:16).')).toBe('(Giovanni 3, versetto 16).');
+    expect(spokenText('Salmo 23:1-3')).toBe('Salmo 23, versetti da 1 a 3');
+    expect(spokenText('Genesi 6:9–9:17')).toBe('Genesi 6, versetto 9, fino al capitolo 9, versetto 17');
+    expect(spokenText('«Non temere»')).toBe('Non temere');
   });
 
   it('le parole tra « » nei racconti sono identiche alla Riveduta', () => {

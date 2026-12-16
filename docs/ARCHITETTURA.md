@@ -30,7 +30,8 @@ UI: VerseCard(ref) → getQuoted(ref) || loadChapter(libro, capitolo)
 | `lib/bible/loader.ts` | caricamento dei libri con cache in memoria; download completo per l'offline (`Cache Storage`) |
 | `lib/daily.ts` | contenuti del giorno, deterministici per data (stessi su tutti i dispositivi) |
 | `lib/liturgical.ts` | Pasqua (algoritmo gregoriano), tempi liturgici, feste |
-| `lib/tts.ts` | lettura vocale: interfaccia `TtsProvider`, implementazione Web Speech, coda per frasi, evidenziazione |
+| `lib/tts.ts` | ascolto: voce registrata (MP3, `lib/readAudio.ts`) se il testo è stato registrato, altrimenti voce del dispositivo (Web Speech, coda per frasi, controllo delle frasi "perse", errori mostrati all'utente); evidenziazione del paragrafo |
+| `lib/listen.ts` | testi da ascoltare (storie, preghiere, capitoli, versetti), costruiti una volta sola per pagine e script di registrazione; `spokenText` legge i riferimenti a parole |
 | `lib/share.ts` | condivisione testo e immagine del versetto (canvas → PNG, Web Share API, fallback download/copia) |
 | `lib/ics.ts` | file calendario con evento giornaliero e avviso |
 | `services/assistant/` | contratto `AssistantProvider` + motore locale (`local.ts`) |
@@ -67,7 +68,7 @@ Per collegare un modello AI in futuro: implementare `AssistantProvider` in un nu
 | Evoluzione | Punto di estensione |
 | --- | --- |
 | Account e sincronizzazione | `UserData` è serializzabile (`exportUserData` / `importData`): un adattatore può sincronizzarlo con Supabase/Firebase/proprio server |
-| Audio generato (TTS cloud) | nuova implementazione di `TtsProvider`; i segmenti (`TtsSegment`) restano identici per l'evidenziazione |
+| Altra voce (lettore umano, servizio professionale) | sostituire i file in `public/video-audio` e `public/read-audio` e i tempi nei manifest `src/content/videoAudio.json` e `readAudio.json` |
 | Notifiche push | il service worker gestisce già `notificationclick` (`public/sw-notifications.js`); servono iscrizione Web Push e un server VAPID |
 | Video verificati | campo `videos: VideoLink[]` delle storie, già visualizzato con `youtube-nocookie` |
 | Altre traduzioni | `loader.ts` legge `bible/<ID>.json`: basta una cartella per traduzione e una scelta nelle impostazioni |
@@ -82,6 +83,8 @@ Per collegare un modello AI in futuro: implementare `AssistantProvider` in un nu
 
 - **Dove si trovano**: scheda «Video» nella barra in basso (`BottomNav`, pagina `/video` con un gruppo per tema e ancore `#tema-…`) e sezione `VideosSection` in Home, con il video del giorno (`videoOfDay`, a rotazione su tutti i video) e i quattro gruppi.
 - **Dati** (`src/content/videos.ts`, tipi `VideoStory` e `VideoScene`): ogni video è una sequenza di scene con tipo (`intro`, `story`, `word`, `message`, `prayer`), illustrazione (`SceneArt`) e testo. Le scene `word` hanno solo il riferimento: il testo arriva dalla Riveduta (estratto in build e verificato dai test).
-- **Lettore** (`src/pages/videos/VideoPlayer.tsx`): le illustrazioni SVG si muovono lentamente (effetto Ken Burns in CSS) e si dissolvono tra una scena e l'altra; i sottotitoli seguono la scena. Con la voce, il lettore usa lo store `useTts`: ogni scena è un paragrafo, e la scena cambia quando la voce passa al paragrafo successivo. Senza voce (o se la voce non risponde) ogni scena dura il tempo di lettura del sottotitolo (`sceneDuration` in `src/lib/video.ts`).
+- **Audio**: la narrazione è registrata in anticipo (`scripts/video-audio/build_audio.py`, voce neurale Piper) in `public/video-audio/<id>.mp3`; il manifest `src/content/videoAudio.json` contiene l'inizio di ogni scena e di ogni sottotitolo e l'impronta del copione (`narrationHash`): se il copione cambia, l'audio non viene usato e i test lo segnalano.
+- **Lettore** (`src/pages/videos/VideoPlayer.tsx`): un vero lettore video. Il tempo dell'elemento `<audio>` guida scene e sottotitoli (`sceneCues` in `src/lib/video.ts` divide il testo in sottotitoli brevi); barra del tempo con capitoli, ±10 s, muto, sottotitoli, schermo intero, comandi da tastiera e dalla schermata di blocco. Senza audio (offline e file non salvato) il tempo è stimato e il video scorre con i sottotitoli.
+- **Animazioni** (`SceneArt` con `animated`, `SceneMotion.tsx`, classi `a-*`/`e-*` in `index.css`): movimenti continui (onde, fiamme, nuvole, uccelli, pioggia, scintille, viandanti) ed eventi legati alla scena (il sole che sorge, la pietra che rotola, il mare che si apre, i carri di fuoco che appaiono). `--off` fa ripartire le animazioni dal punto giusto dopo un salto; in pausa si fermano; con «riduci movimento» restano ferme. Fuori dal lettore le stesse illustrazioni sono statiche.
 - **Contenuti**: 44 video in quattro temi (solitudine, motivazione, momenti difficili, insicurezza), che oltre alle illustrazioni comuni usano 34 scene dedicate di `SceneArt` (grotta, ginestra, pruno, gregge, valle, prigione, Egitto, strettoio, fiaccole, mura, sicomoro, palazzo, tenda, casa, cenere, riva, cortile, scala, ossa, piscina, leoni, fornace, santuario, rovine, Getsemani, mano tesa, onde nella notte, abisso, carri di fuoco, Mar Rosso, pani e pesci, farina e olio, tavola del re, arca). `storyId` collega il video alla pagina della storia quando esiste; per gli altri resta il collegamento al testo nella Bibbia. I test controllano struttura, durata (2-6 minuti), riferimenti e ogni citazione tra « ».
-- **Evoluzione**: un `TtsProvider` esterno (voce professionale) o file audio registrati per scena si collegano senza cambiare i copioni; la stessa sequenza di scene può essere esportata in MP4 lato server (es. rendering delle SVG + audio).
+- **Evoluzione**: una voce diversa si collega sostituendo i file MP3 e i tempi nel manifest; la stessa sequenza di scene può essere esportata in MP4 lato server (rendering delle SVG + audio).

@@ -3,7 +3,7 @@ import { useTts } from '@/lib/tts';
 
 /** Lettore audio sempre visibile durante l'ascolto: si può navigare nell'app mentre si ascolta. */
 export function MiniPlayer() {
-  const { status, title, index, segments, sourceId, pause, resume, stop, next, prev } = useTts();
+  const { status, engine, title, index, segments, sourceId, pause, resume, stop, next, prev } = useTts();
   // i video-racconti hanno i loro comandi sullo schermo
   if (status === 'idle' || sourceId?.startsWith('video:')) return null;
   return (
@@ -13,7 +13,7 @@ export function MiniPlayer() {
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium">{title}</p>
           <p className="text-[0.7rem] text-[#c9c0b0]">
-            Parte {Math.min(index + 1, segments.length)} di {segments.length} · voce del dispositivo
+            Parte {Math.min(index + 1, segments.length)} di {segments.length} · {engine === 'recorded' ? 'voce registrata' : 'voce del dispositivo'}
           </p>
         </div>
         <button onClick={prev} className="rounded-full p-2 hover:bg-white/10" aria-label="Paragrafo precedente">

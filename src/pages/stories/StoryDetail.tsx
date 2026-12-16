@@ -12,13 +12,7 @@ import { VideoCard } from '@/components/VideoCard';
 import { formatPassage, formatRef, readerHref } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
 import { useTitle, useTrackView } from '@/lib/hooks';
-import type { Story } from '@/types/content';
-
-function blockText(b: Story['narrative'][number]): string {
-  if (typeof b === 'string') return b;
-  const lines = getQuoted(b.v) ?? [];
-  return `${lines.map((l) => l[1]).join(' ').replace(/\s*\n\s*/g, ' ')} (${formatRef(b.v)}).`;
-}
+import { storySegments } from '@/lib/listen';
 
 export function StoryDetail() {
   const { id = '' } = useParams();
@@ -43,7 +37,7 @@ export function StoryDetail() {
   const next = STORIES[idx + 1];
   const moments = MOMENTS.filter((m) => m.stories.includes(story.id));
   const videoStory = VIDEO_BY_STORY.get(story.id);
-  const segments = [{ id: 'title', text: `${story.title}. ${formatPassage(story.passage)}.` }, ...story.narrative.map((b, i) => ({ id: String(i), text: blockText(b) }))];
+  const segments = storySegments(story);
   const fav = { key: `story:${story.id}`, type: 'story' as const, title: story.title, subtitle: formatPassage(story.passage), href: `/storie/${story.id}` };
 
   return (
@@ -177,8 +171,8 @@ export function StoryDetail() {
                 <div>
                   <p className="font-medium">{videoStory ? 'Video esterni: nessuno verificato' : 'Nessun video verificato collegato'}</p>
                   <p className="mt-1 text-sm text-muted">
-                    Per non inserire collegamenti inventati, La Parola mostra solo video controllati uno per uno. Intanto puoi ascoltare il racconto completo con la voce del dispositivo: il testo
-                    qui sopra fa da trascrizione.
+                    Per non inserire collegamenti inventati, La Parola mostra solo video controllati uno per uno. Intanto puoi ascoltare il racconto completo con la voce registrata: il testo qui
+                    sopra fa da trascrizione.
                   </p>
                   <a
                     href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${story.title} Bibbia racconto`)}`}

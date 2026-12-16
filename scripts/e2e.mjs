@@ -197,7 +197,7 @@ async function main() {
   await page.waitForSelector('text=Chi dimora nel ritiro dell');
   ok('Salmo 91: testo integrale caricato');
 
-  // 10b. Video-racconti: elenco, collegamenti e lettore (senza voce: in automatico non c'è audio)
+  // 10b. Video-racconti: elenco, collegamenti e lettore (audio MP3 registrato, scene animate)
   await go('/video');
   for (const t of ['Quando ti senti solo', 'Quando ti senti insicuro', 'Elia sotto la ginestra', 'Davide e il gigante']) if (!(await page.getByText(t).count())) fail(`Video: manca «${t}»`);
   await shot('09-video-elenco');
@@ -225,29 +225,69 @@ async function main() {
 
   await go('/video/elia');
   const caption = () => page.getByTestId('video-caption').textContent();
-  await page.getByRole('button', { name: 'Disattiva la voce' }).click();
-  await page.getByRole('button', { name: 'Riproduci' }).last().click();
-  if (!(await caption())?.includes('stanco di tutto')) fail('Video: sottotitolo iniziale inatteso');
-  await page.waitForTimeout(1500);
-  const firstBar = await page.locator('[aria-hidden="true"] > button span span').first().evaluate((el) => parseFloat(el.style.width));
-  if (!(firstBar > 0)) fail('Video: la barra di avanzamento non si muove');
+  const audio = page.locator('audio');
+  const audioSrc = await audio.getAttribute('src');
+  if (!audioSrc?.endsWith('video-audio/elia.mp3')) fail(`Video: audio registrato mancante (${audioSrc})`);
+  const mp3 = await page.request.get(new URL(audioSrc, page.url()).href);
+  if (mp3.status() !== 200 || (await mp3.body()).length < 100_000) fail(`Video: il file audio non si scarica (${mp3.status()})`);
+  if (!(await page.getByText('Elia sotto la ginestra').first().count())) fail('Video: manca il titolo iniziale');
+  await page.getByRole('button', { name: 'Guarda il video: Elia sotto la ginestra' }).click();
+  await page.getByTestId('video-caption').waitFor({ timeout: 8000 });
+  if (!(await caption())?.includes('stanco di tutto')) fail(`Video: sottotitolo iniziale inatteso (${await caption()})`);
+  const playing = await audio.evaluate((a) => ({ t: a.currentTime, paused: a.paused }));
+  if (playing.paused || !(playing.t > 1)) fail(`Video: l'audio non sta suonando (${JSON.stringify(playing)})`);
+  // le scene si muovono davvero: animazioni CSS in corso dentro il disegno
+  const anims = await page.evaluate(
+    () =>
+      document
+        .querySelector('.video-frame svg.scene-anim')
+        ?.getAnimations({ subtree: true })
+        .filter((a) => a.playState === 'running').length ?? 0,
+  );
+  if (anims < 5) fail(`Video: la scena non è animata (${anims} animazioni)`);
+  const bar = await page
+    .locator('.video-frame + div .bg-gold-soft')
+    .first()
+    .evaluate((el) => parseFloat(el.style.width));
+  if (!(bar > 0)) fail('Video: la barra di avanzamento non si muove');
+  if (!/^0:0\d \/ 2:3\d$/.test((await page.getByText(/^\d:\d\d \/ \d:\d\d$/).textContent()) ?? '')) fail('Video: tempo trascorso / durata non mostrati');
   await page.screenshot({ path: `${OUT}/10-video-player.png` });
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Scena successiva' }).click();
-  await page.waitForTimeout(400);
-  if (!(await caption())?.includes('Prendi ora, o Eterno, l\'anima mia')) fail(`Video: citazione 1 Re 19:4 non mostrata (${await caption()})`);
+  await page.getByRole('button', { name: "Disattiva l'audio" }).click();
+  if (!(await audio.evaluate((a) => a.muted))) fail("Video: «Disattiva l'audio» non funziona");
+  await page.getByRole('button', { name: "Attiva l'audio" }).click();
+  // capitoli: la trascrizione porta alla scena con la citazione
+  await page.locator('ol button').nth(3).click();
+  await page.waitForTimeout(500);
+  if (!(await caption())?.includes("s'inoltrò nel deserto")) fail(`Video: citazione 1 Re 19:4 non mostrata (${await caption()})`);
   if (!(await page.getByText('1 Re 19:4 · Riveduta').count())) fail('Video: manca il riferimento della citazione');
+  const at = await audio.evaluate((a) => a.currentTime);
+  if (at < 33 || at > 36) fail(`Video: il salto di capitolo non sposta l'audio (${at})`);
+  await page.waitForTimeout(800);
   await page.screenshot({ path: `${OUT}/11-video-citazione.png` });
   await page.locator('ol button').last().click();
   await page.waitForTimeout(400);
   if (!(await caption())?.includes('Signore, a volte mi sento solo')) fail('Video: la trascrizione non porta alla scena scelta');
-  await page.getByRole('button', { name: 'Scena successiva' }).click();
-  await page.getByText('Fine del video-racconto').waitFor({ timeout: 3000 });
+  // verso la fine con la barra del tempo
+  await page.getByRole('slider', { name: 'Posizione nel video' }).fill('153');
+  await page.getByText('Fine del video-racconto').waitFor({ timeout: 8000 });
   await page.screenshot({ path: `${OUT}/12-video-fine.png` });
   await page.getByRole('button', { name: 'Rivedi' }).click();
-  await page.waitForTimeout(300);
-  if (!(await caption())?.includes('stanco di tutto')) fail('Video: «Rivedi» non riparte dall\'inizio');
+  await page.waitForTimeout(600);
+  if ((await audio.evaluate((a) => a.currentTime)) > 3) fail("Video: «Rivedi» non riparte dall'inizio");
   if (!(await page.getByRole('button', { name: 'Pausa' }).count())) fail('Video: dopo «Rivedi» il video non è in riproduzione');
-  ok('Video-racconti: elenco, collegamenti, lettore con scene, citazioni, trascrizione e fine');
+  await page.getByRole('button', { name: 'Pausa' }).last().click();
+  ok('Video-racconti: elenco, collegamenti, lettore animato con audio registrato, capitoli, citazioni e fine');
+  // 10c. Ascolto con la voce registrata (storia): il mini-lettore avanza da solo di paragrafo in paragrafo
+  await go('/storie/elia');
+  await page.getByRole('button', { name: 'Ascolta il racconto' }).click();
+  await page.getByText(/Parte 1 di \d+ · voce registrata/).waitFor({ timeout: 5000 });
+  await page.getByText(/Parte [2-9] di \d+ · voce registrata/).waitFor({ timeout: 12000 });
+  if (!(await page.locator('.tts-active').count())) fail('Ascolto: il paragrafo in lettura non è evidenziato');
+  await page.getByRole('button', { name: 'Paragrafo successivo' }).click();
+  await page.getByRole('button', { name: 'Interrompi ascolto' }).click();
+  await page.waitForTimeout(300);
+  if (await page.getByRole('button', { name: 'Interrompi ascolto' }).count()) fail('Ascolto: «Interrompi» non chiude il mini-lettore');
+  ok('Ascolto delle storie con la voce registrata');
 
   // 11. Tema scuro
   await go('/profilo/impostazioni');

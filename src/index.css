@@ -250,3 +250,196 @@
   .kb { animation: none; }
   .scene-in { animation-duration: 0.2s; }
 }
+
+/* Video-racconti: il riquadro è un "contenitore" per scalare i sottotitoli (unità cqw) */
+.video-frame { container-type: inline-size; }
+
+/* Barra di avanzamento: traccia trasparente sopra la barra dorata, solo il cursore è visibile */
+.video-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.video-range::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.video-range::-moz-range-track { height: 100%; background: transparent; }
+.video-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  border-radius: 9999px;
+  background: #f6d27e;
+  box-shadow: 0 0 0 3px rgb(0 0 0 / 0.35);
+}
+.video-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: #f6d27e;
+  box-shadow: 0 0 0 3px rgb(0 0 0 / 0.35);
+}
+
+/*
+ * Animazioni delle scene (solo dentro il lettore: classe .scene-anim).
+ * a-*: movimenti continui (onde, fiamme, nuvole, uccelli...).
+ * e-*: eventi che accadono una volta nella scena, in proporzione alla sua durata (--dur).
+ * --d sfasa il singolo elemento; --off è il punto della scena da cui si parte (salti, ripresa).
+ * Senza animazione ogni elemento resta nella sua posizione finale.
+ */
+@keyframes a-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes a-rock { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(-3px); } }
+@keyframes a-rock-big { from { transform: rotate(-9deg) translateY(2px); } to { transform: rotate(7deg) translateY(-5px); } }
+@keyframes a-drift { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+@keyframes a-cross { from { transform: translateX(-80px); } to { transform: translateX(480px); } }
+@keyframes a-cross-l { from { transform: translateX(80px); } to { transform: translateX(-480px); } }
+@keyframes a-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.6); } }
+@keyframes a-flicker {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(0.94, 1.1); }
+  50% { transform: scale(1.04, 0.95); }
+  75% { transform: scale(0.97, 1.07); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes a-twinkle { from { opacity: 0.2; } to { opacity: 1; } }
+@keyframes a-pulse { from { opacity: 0.55; transform: scale(0.97); } to { opacity: 1; transform: scale(1.04); } }
+@keyframes a-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes a-sway-s { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+@keyframes a-wave { from { transform: scaleX(1.08) translate(-9px, 0); } to { transform: scaleX(1.08) translate(9px, 4px); } }
+@keyframes a-swell { from { transform: translateY(0); } to { transform: translateY(5px); } }
+@keyframes a-shimmer { from { transform: translateX(-10px); opacity: 0.3; } to { transform: translateX(10px); opacity: 1; } }
+@keyframes a-up {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate(var(--dx, 6px), var(--dy, -60px)); opacity: 0; }
+}
+@keyframes a-rain { from { transform: translate(14px, -60px); } to { transform: translate(-30px, 240px); } }
+@keyframes a-flash {
+  0%, 88%, 100% { opacity: 0; }
+  89% { opacity: 0.85; }
+  90% { opacity: 0.1; }
+  92% { opacity: 0.6; }
+  95% { opacity: 0; }
+}
+@keyframes a-bolt {
+  0%, 88%, 100% { opacity: 0.15; }
+  89%, 93% { opacity: 1; }
+  90% { opacity: 0.3; }
+}
+@keyframes a-shoot {
+  0%, 82% { transform: translate(0, 0); opacity: 0; }
+  84% { opacity: 1; }
+  92%, 100% { transform: translate(-150px, 60px); opacity: 0; }
+}
+@keyframes a-float {
+  0% { transform: translate(0, 0); opacity: 0; }
+  30%, 70% { opacity: 0.85; }
+  100% { transform: translate(var(--dx, 18px), var(--dy, -14px)); opacity: 0; }
+}
+@keyframes a-swim { from { transform: translateX(-10px) rotate(-2deg); } to { transform: translateX(10px) rotate(2deg); } }
+@keyframes a-graze { 0%, 60% { transform: rotate(0); } 70%, 90% { transform: rotate(16deg); } 100% { transform: rotate(0); } }
+@keyframes a-breathe { from { transform: scale(1); } to { transform: scale(1.025, 1.04); } }
+@keyframes a-step { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes a-bucket { 0%, 10% { transform: translateY(0); } 45%, 60% { transform: translateY(26px); } 95%, 100% { transform: translateY(0); } }
+@keyframes a-rope { 0%, 10% { transform: scaleY(1); } 45%, 60% { transform: scaleY(1.68); } 95%, 100% { transform: scaleY(1); } }
+@keyframes a-climb { 0% { transform: translate(0, 0); opacity: 0; } 12%, 85% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes a-walk { from { transform: translate(var(--x0, 0px), var(--y0, 0px)); } to { transform: translate(var(--x1, 0px), var(--y1, 0px)); } }
+@keyframes a-walk-s { from { transform: translate(var(--x0, 0px), var(--y0, 0px)) scale(var(--s0, 1)); } to { transform: translate(var(--x1, 0px), var(--y1, 0px)) scale(var(--s1, 1)); } }
+
+@keyframes e-sunrise { from { transform: translateY(46px); } to { transform: translateY(-6px); } }
+@keyframes e-roll {
+  0%, 18% { transform: translateX(-78px) rotate(-200deg); }
+  48%, 100% { transform: translateX(0) rotate(0); }
+}
+@keyframes e-light { 0%, 30% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes e-part-l { 0%, 8% { transform: scaleX(1.32); } 40%, 100% { transform: scaleX(1); } }
+@keyframes e-part-r { 0%, 8% { transform: scaleX(1.32); } 40%, 100% { transform: scaleX(1); } }
+@keyframes e-cross-sea {
+  0%, 36% { transform: translateY(46px); opacity: 0; }
+  42% { opacity: 1; }
+  100% { transform: translateY(-34px); opacity: 1; }
+}
+@keyframes e-appear { from { opacity: 0; transform: scale(0.3) translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes e-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes e-reach { 0%, 18% { transform: translate(-8px, 5px) rotate(12deg); } 40%, 100% { transform: none; } }
+@keyframes e-home {
+  from { transform: translate(-96px, 20px) scale(1.15); }
+  to { transform: translate(0, 0) scale(1); }
+}
+@keyframes e-run { 0%, 35% { transform: translate(0, 0); } 100% { transform: translate(-44px, 6px); } }
+@keyframes e-peek { 0%, 20% { transform: translateY(8px); } 40%, 100% { transform: translateY(0); } }
+
+.scene-anim .a-bob { animation: a-bob 2.6s ease-in-out infinite alternate; }
+.scene-anim .a-rock { animation: a-rock 3.4s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.scene-anim .a-rock-big { animation: a-rock-big 1.9s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.scene-anim .a-drift { animation: a-drift 22s ease-in-out infinite alternate; }
+.scene-anim .a-cross { animation: a-cross 26s linear infinite; }
+.scene-anim .a-cross-l { animation: a-cross-l 30s linear infinite; }
+.scene-anim .a-flap { animation: a-flap 0.32s ease-in-out infinite alternate; transform-origin: 50% 70%; }
+.scene-anim .a-flicker { animation: a-flicker 1.1s ease-in-out infinite; transform-origin: 50% 100%; }
+.scene-anim .a-twinkle { animation: a-twinkle 2.2s ease-in-out infinite alternate; }
+.scene-anim .a-pulse { animation: a-pulse 3.6s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+.scene-anim .a-sway { animation: a-sway 3.8s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.scene-anim .a-sway-s { animation: a-sway-s 4.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.scene-anim .a-wave { animation: a-wave 4.2s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+.scene-anim .a-swell { animation: a-swell 3.2s ease-in-out infinite alternate; }
+.scene-anim .a-shimmer { animation: a-shimmer 3s ease-in-out infinite alternate; }
+.scene-anim .a-up { animation: a-up 3.4s ease-out infinite; }
+.scene-anim .a-rain { animation: a-rain 0.75s linear infinite; }
+.scene-anim .a-flash { animation: a-flash 7s linear infinite; }
+.scene-anim .a-bolt { animation: a-bolt 7s linear infinite; }
+.scene-anim .a-shoot { animation: a-shoot 11s ease-in infinite; }
+.scene-anim .a-float { animation: a-float 7s ease-in-out infinite; }
+.scene-anim .a-swim { animation: a-swim 3s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+.scene-anim .a-graze { animation: a-graze 6s ease-in-out infinite; transform-origin: 50% 100%; }
+.scene-anim .a-breathe { animation: a-breathe 3.2s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.scene-anim .a-step { animation: a-step 0.45s ease-in-out infinite alternate; transform-origin: 50% 0%; }
+.scene-anim .a-bucket { animation: a-bucket 7s ease-in-out infinite; }
+.scene-anim .a-rope { animation: a-rope 7s ease-in-out infinite; transform-origin: 50% 0%; }
+.scene-anim .a-climb { animation: a-climb 6s linear infinite; }
+.scene-anim .a-walk { animation: a-walk var(--dur, 12s) linear 1; }
+.scene-anim .a-walk-s { animation: a-walk-s var(--dur, 12s) linear 1; }
+
+.scene-anim .e-sunrise { animation: e-sunrise var(--dur, 12s) cubic-bezier(0.2, 0.6, 0.4, 1) 1; }
+.scene-anim .e-roll { animation: e-roll var(--dur, 12s) ease-in-out 1; transform-origin: 50% 50%; }
+.scene-anim .e-light { animation: e-light var(--dur, 12s) ease 1; }
+.scene-anim .e-part-l { animation: e-part-l var(--dur, 12s) cubic-bezier(0.5, 0, 0.3, 1) 1; transform-origin: 0% 50%; }
+.scene-anim .e-part-r { animation: e-part-r var(--dur, 12s) cubic-bezier(0.5, 0, 0.3, 1) 1; transform-origin: 100% 50%; }
+.scene-anim .e-cross-sea { animation: e-cross-sea var(--dur, 12s) linear 1; }
+.scene-anim .e-appear { animation: e-appear 1.4s cubic-bezier(0.2, 0.8, 0.3, 1.2) 1; transform-origin: 50% 100%; }
+.scene-anim .e-fade { animation: e-fade 2.4s ease 1; }
+.scene-anim .e-reach { animation: e-reach var(--dur, 12s) ease-in-out 1; transform-origin: 100% 100%; }
+.scene-anim .e-home { animation: e-home var(--dur, 12s) linear 1; transform-origin: 50% 100%; }
+.scene-anim .e-run { animation: e-run var(--dur, 12s) ease-in-out 1; }
+.scene-anim .e-peek { animation: e-peek var(--dur, 12s) ease-out 1; }
+
+/* Regola comune, dopo le singole animazioni: sfasamento, punto di partenza nella scena, pausa */
+.scene-anim .a {
+  animation-delay: calc(var(--d, 0s) - var(--off, 0s));
+  animation-fill-mode: both;
+  transform-box: fill-box;
+}
+.kb-paused .a { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-anim .a { animation: none !important; }
+}
+@keyframes a-glow { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes a-ripple { from { transform: scale(0.3); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes a-wing-l { from { transform: rotate(0); } to { transform: rotate(-24deg); } }
+@keyframes a-wing-r { from { transform: rotate(0); } to { transform: rotate(22deg); } }
+@keyframes a-glide { from { transform: translate(-8px, 3px); } to { transform: translate(8px, -4px); } }
+@keyframes e-tilt { 0%, 22% { transform: rotate(-38deg); } 46%, 100% { transform: rotate(0); } }
+.scene-anim .a-glow { animation: a-glow 3.4s ease-in-out infinite alternate; }
+.scene-anim .a-ripple { animation: a-ripple 3.6s ease-out infinite; transform-origin: 50% 50%; }
+.scene-anim .a-wing-l { animation: a-wing-l 0.9s ease-in-out infinite alternate; transform-origin: 100% 100%; }
+.scene-anim .a-wing-r { animation: a-wing-r 0.9s ease-in-out infinite alternate; transform-origin: 0% 100%; }
+.scene-anim .a-glide { animation: a-glide 4s ease-in-out infinite alternate; }
+.scene-anim .e-tilt { animation: e-tilt var(--dur, 12s) ease-in-out 1; transform-origin: 50% 100%; }
+/* Personaggi che camminano: si spostano e si rimpiccioliscono rispetto al disegno, non al proprio riquadro */
+.scene-anim .a.a-walk,
+.scene-anim .a.a-walk-s {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}

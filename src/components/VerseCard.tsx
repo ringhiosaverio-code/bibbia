@@ -8,6 +8,7 @@ import { ShareButton } from './ShareSheet';
 import { ListenButton } from './ListenButton';
 import { SourceBadge } from './ui/primitives';
 import { VERSE_BY_REF } from '@/content';
+import { verseSegments } from '@/lib/listen';
 import type { Ref } from '@/types/content';
 
 export function useVerses(ref: Ref): VerseLine[] | undefined {
@@ -83,7 +84,7 @@ export function VerseCard({ refId, label, variant = 'card', actions = true, chil
         </Link>
         {actions && (
           <div className="-mr-2 flex items-center">
-            <ListenButton compact sourceId={`verse:${refId}`} title={reference} segments={[{ id: refId, text: `${text}. ${reference}.` }]} />
+            <ListenButton compact sourceId={`verse:${refId}`} title={reference} segments={verseSegments(refId, text)} />
             <ShareButton title={reference} text={`«${text}»\n— ${reference} (Riveduta)`} verseImage={{ text, reference }} />
             <FavoriteButton fav={{ key: `verse:${refId}`, type: 'verse', title: reference, subtitle: text.slice(0, 120), href: readerHref(refId) }} />
           </div>

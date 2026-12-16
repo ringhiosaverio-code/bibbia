@@ -7,6 +7,7 @@ import { ListenButton, useActiveSegment } from './ListenButton';
 import { FavoriteButton, type FavInput } from './FavoriteButton';
 import { SourceBadge } from './ui/primitives';
 import { formatPassage } from '@/lib/bible/reference';
+import { prayerSegments } from '@/lib/listen';
 import { useUser } from '@/store/userStore';
 import { toast } from './ui/toast';
 import type { IconName, SceneName, Story } from '@/types/content';
@@ -67,7 +68,7 @@ export function PrayerBlock({ id, title, paragraphs, fav, eyebrow = 'Preghiera',
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3">
-        <ListenButton sourceId={sourceId} title={title} segments={paragraphs.map((t, i) => ({ id: String(i), text: t }))} />
+        <ListenButton sourceId={sourceId} title={title} segments={prayerSegments(paragraphs)} />
         {prayedButton && (
           <button
             className={prayed ? 'btn-gold' : 'btn-ghost'}

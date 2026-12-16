@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
-import { BookOpen, ChevronRight, Captions, CaptionsOff, Info, LifeBuoy, ListVideo, Maximize, Minimize, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, ChevronRight, Captions, CaptionsOff, Info, LifeBuoy, ListVideo, Maximize, Minimize, Pause, Play, RotateCcw, RotateCw, Volume2, VolumeX } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { NotFoundBlock } from '@/components/blocks';
 import { SceneArt } from '@/components/SceneArt';
@@ -12,12 +12,10 @@ import { toast } from '@/components/ui/toast';
 import { MOMENT_BY_ID, STORY_BY_ID, VIDEOS, VIDEO_BY_ID } from '@/content';
 import { formatPassage, readerHref } from '@/lib/bible/reference';
 import { useTitle, useTrackView } from '@/lib/hooks';
-import { ttsSupported, useTts } from '@/lib/tts';
-import { KIND_LABEL, sceneDuration, sceneMotion, sceneNarration, sceneRefLabel, sceneText, videoMinutes } from '@/lib/video';
-import { useUser } from '@/store/userStore';
+import { KIND_LABEL, sceneCues, sceneMotion, sceneRefLabel, sceneText } from '@/lib/video';
+import { videoAudio, videoLength } from '@/lib/videoAudio';
+import { useTts } from '@/lib/tts';
 import type { VideoStory } from '@/types/content';
-
-type Phase = 'ready' | 'playing' | 'paused' | 'ended';
 
 export function VideoPage() {
   const { id = '' } = useParams();
@@ -58,7 +56,7 @@ export function VideoPage() {
           <p className="eyebrow mb-1">{video.tagline}</p>
           <h1 className="title-display text-[2.1rem] leading-[1.1]">{video.title}</h1>
           <p className="mt-1 text-sm text-muted">
-            Video-racconto animato · circa {videoMinutes(video)} min · {formatPassage(video.passage)}
+            Video-racconto animato · circa {videoLength(video)} min · {formatPassage(video.passage)}
           </p>
         </header>
 
@@ -79,11 +77,8 @@ export function VideoPage() {
         <aside className="card mt-5 flex gap-3 p-4 text-sm text-muted">
           <Info className="mt-0.5 size-5 shrink-0 text-gold" />
           <p>
-            Video-racconto creato dall'app: illustrazioni originali, sottotitoli e narrazione con la voce sintetica del dispositivo (si cambia in{' '}
-            <Link to="/profilo/impostazioni" className="font-medium text-gold">
-              Impostazioni
-            </Link>
-            ). Solo le scene «Testo biblico · Riveduta» sono citazioni della Bibbia; il resto è racconto semplice, riflessione o preghiera.
+            Video-racconto creato dall'app: disegni e animazioni originali, sottotitoli e narrazione registrata con una voce sintetica italiana (non è una persona reale). Solo le scene «Testo biblico
+            · Riveduta» sono citazioni della Bibbia; il resto è racconto semplice, riflessione o preghiera. Le animazioni sono illustrative: i fatti sono quelli raccontati dalla voce.
           </p>
         </aside>
 
@@ -123,121 +118,215 @@ export function VideoPage() {
   );
 }
 
+type Phase = 'ready' | 'playing' | 'paused' | 'ended';
+
+interface Timeline {
+  duration: number;
+  /** inizio di ogni scena (secondi) */
+  starts: number[];
+  /** inizio di ogni sottotitolo, scena per scena */
+  cues: number[][];
+  src: string | null;
+}
+
+const countWords = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
+
+/** Senza audio registrato: tempi stimati sulla lettura dei sottotitoli. */
+function estimatedTimeline(video: VideoStory): Timeline {
+  let t = 0.6;
+  const starts: number[] = [];
+  const cues: number[][] = [];
+  video.scenes.forEach((s, i) => {
+    starts.push(i ? t - 0.45 : 0);
+    cues.push(
+      sceneCues(s, video, i).map((c, j) => {
+        const at = i || j ? t - 0.1 : 0;
+        t += Math.max(2.4, countWords(c.show) * 0.42 + 0.8) + 0.3;
+        return at;
+      }),
+    );
+    t += 0.9;
+  });
+  return { duration: t + 1, starts, cues, src: null };
+}
+
+const lastAtOrBefore = (arr: number[], t: number) => {
+  let k = 0;
+  for (let i = 0; i < arr.length; i++) if (arr[i] <= t + 0.001) k = i;
+  return k;
+};
+
+function fmtTime(sec: number) {
+  const s = Math.max(0, Math.floor(sec));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+interface Layer {
+  i: number;
+  key: number;
+  off: number;
+}
+
 function Player({ video }: { video: VideoStory }) {
-  const sourceId = `video:${video.id}`;
   const scenes = video.scenes;
-  const last = scenes.length - 1;
-  const rate = useUser((s) => s.settings.ttsRate);
-  const canSpeak = useMemo(() => ttsSupported(), []);
+  const recorded = useMemo(() => videoAudio(video), [video]);
+  const [audioFailed, setAudioFailed] = useState(false);
+  const tl: Timeline = useMemo(() => (recorded && !audioFailed ? { ...recorded, src: recorded.src } : estimatedTimeline(video)), [recorded, audioFailed, video]);
+  const useAudio = !!tl.src;
+  const cueLists = useMemo(() => scenes.map((s, i) => sceneCues(s, video, i)), [scenes, video]);
 
-  const [voice, setVoice] = useState(canSpeak);
-  const [subs, setSubs] = useState(true);
   const [phase, setPhase] = useState<Phase>('ready');
-  const [idx, setIdx] = useState(0);
-  const [run, setRun] = useState(0);
-  const [elapsed, setElapsed] = useState(0);
-  const [layers, setLayers] = useState([{ i: 0, k: 0 }]);
+  const [sceneIdx, setSceneIdx] = useState(0);
+  const [cueIdx, setCueIdx] = useState(0);
+  const [sec, setSec] = useState(0);
+  const [layers, setLayers] = useState<Layer[]>([{ i: 0, key: 0, off: 0 }]);
+  const [subs, setSubs] = useState(true);
+  const [muted, setMuted] = useState(false);
+  const [buffering, setBuffering] = useState(false);
   const [isFs, setIsFs] = useState(false);
+  const [pseudoFs, setPseudoFs] = useState(false);
+
   const boxRef = useRef<HTMLDivElement>(null);
-  /** true mentre aspettiamo che la voce legga questo video (per riconoscere la fine naturale) */
-  const expecting = useRef(false);
-  const idxRef = useRef(0);
-  idxRef.current = idx;
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const rangeRef = useRef<HTMLInputElement>(null);
+  const tRef = useRef(0);
+  const sceneRef = useRef(0);
+  const cueRef = useRef(0);
+  const keyRef = useRef(0);
 
-  const segments = useMemo(() => scenes.map((s, i) => ({ id: String(i), text: sceneNarration(s, video, i) })), [scenes, video]);
-  const durations = useMemo(() => scenes.map((s) => sceneDuration(s, voice ? rate : 1)), [scenes, voice, rate]);
+  const sceneDur = useCallback((i: number) => (i < scenes.length - 1 ? tl.starts[i + 1] : tl.duration) - tl.starts[i], [scenes.length, tl]);
 
-  const show = useCallback((i: number) => {
-    setIdx(i);
-    setRun((r) => r + 1);
-    setElapsed(0);
-  }, []);
-
-  const speakFrom = useCallback(
-    (i: number) => {
-      expecting.current = true;
-      setElapsed(0);
-      useTts.getState().play(sourceId, video.title, segments, i);
+  /** aggiorna scena, sottotitolo e barra in base al tempo; `jump` = salto (non dissolvenza) */
+  const sync = useCallback(
+    (t: number, jump = false) => {
+      tRef.current = t;
+      const pct = tl.duration ? (t / tl.duration) * 100 : 0;
+      if (barRef.current) barRef.current.style.width = `${Math.min(100, pct)}%`;
+      if (rangeRef.current && document.activeElement !== rangeRef.current) rangeRef.current.value = String(t);
+      const si = lastAtOrBefore(tl.starts, t);
+      const ci = lastAtOrBefore(tl.cues[si] ?? [0], t);
+      if (si !== sceneRef.current || jump) {
+        sceneRef.current = si;
+        setSceneIdx(si);
+        const layer = { i: si, key: ++keyRef.current, off: Math.max(0, t - tl.starts[si]) };
+        setLayers((ls) => (jump ? [layer] : [...ls.slice(-1), layer]));
+      }
+      if (ci !== cueRef.current || jump || si !== sceneRef.current) {
+        cueRef.current = ci;
+        setCueIdx(ci);
+      }
+      setSec((s) => (Math.floor(t) !== s ? Math.floor(t) : s));
     },
-    [sourceId, video.title, segments],
+    [tl],
   );
 
-  const silenceVoice = useCallback(() => {
-    expecting.current = false;
-    const t = useTts.getState();
-    if (t.sourceId === sourceId) t.stop();
-  }, [sourceId]);
-
-  const fallbackToSubtitles = useCallback(
-    (msg: string) => {
-      silenceVoice();
-      setVoice(false);
-      setSubs(true);
-      setElapsed(0);
-      toast(msg, 'info');
-    },
-    [silenceVoice],
-  );
-
-  // Dissolvenza: la scena precedente resta sotto finché la nuova non è comparsa.
+  // la scena precedente sparisce dopo la dissolvenza
   useEffect(() => {
-    setLayers((ls) => (ls[ls.length - 1]?.k === run ? ls : [...ls.slice(-1), { i: idx, k: run }]));
+    if (layers.length < 2) return;
     const t = window.setTimeout(() => setLayers((ls) => ls.slice(-1)), 1000);
     return () => window.clearTimeout(t);
-  }, [run, idx]);
+  }, [layers]);
 
-  // Orologio del video: fa avanzare la barra e, senza voce, cambia scena dopo il tempo di lettura.
+  // orologio: con l'audio segue l'audio, altrimenti il tempo reale
   useEffect(() => {
     if (phase !== 'playing') return;
-    let prev = performance.now();
-    const t = window.setInterval(() => {
-      const now = performance.now();
-      setElapsed((e) => e + (now - prev));
-      prev = now;
-    }, 200);
-    return () => window.clearInterval(t);
-  }, [phase]);
-
-  useEffect(() => {
-    if (phase !== 'playing') return;
-    if (!voice) {
-      if (elapsed >= durations[idx]) {
-        if (idx < last) show(idx + 1);
-        else setPhase('ended');
+    let raf = 0;
+    let last = performance.now();
+    const loop = (now: number) => {
+      const a = audioRef.current;
+      let t = useAudio && a ? a.currentTime : tRef.current + (now - last) / 1000;
+      last = now;
+      if (!useAudio && t >= tl.duration) {
+        t = tl.duration;
+        sync(t);
+        setPhase('ended');
+        return;
       }
-    } else if (elapsed > durations[idx] * 3 + 8000) {
-      // la voce del dispositivo si è bloccata: il video continua con i sottotitoli
-      fallbackToSubtitles('La voce del dispositivo non risponde: il video continua con i sottotitoli.');
-    }
-  }, [elapsed, phase, voice, idx, durations, last, show, fallbackToSubtitles]);
+      sync(t);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [phase, useAudio, tl, sync]);
 
-  // Con la voce, la scena segue il paragrafo letto; alla fine della lettura il video termina.
-  const ttsStatus = useTts((s) => s.status);
-  const ttsSource = useTts((s) => s.sourceId);
-  const ttsIndex = useTts((s) => s.index);
-  const ttsError = useTts((s) => s.error);
+  const fallbackToSilent = useCallback(() => {
+    if (audioFailed) return;
+    setAudioFailed(true);
+    setBuffering(false);
+    toast("L'audio non è disponibile (sei offline?): il video continua con i sottotitoli.", 'info');
+  }, [audioFailed]);
+
+  const play = () => {
+    // un'eventuale lettura in corso (storia, preghiera...) si ferma
+    if (useTts.getState().status !== 'idle') useTts.getState().stop();
+    if (phase === 'ended') {
+      sync(0, true);
+      if (audioRef.current) audioRef.current.currentTime = 0;
+    }
+    const a = audioRef.current;
+    if (useAudio && a) {
+      a.muted = muted;
+      const p = a.play();
+      p?.catch((e: DOMException) => {
+        if (e?.name === 'NotAllowedError') {
+          setPhase('paused');
+          toast('Tocca di nuovo ▶ per avviare il video', 'info');
+        } else if (e?.name !== 'AbortError') fallbackToSilent();
+      });
+    }
+    setPhase('playing');
+  };
+
+  const pause = () => {
+    audioRef.current?.pause();
+    setPhase('paused');
+  };
+
+  const toggle = () => (phase === 'playing' ? pause() : play());
+
+  const seek = (t: number) => {
+    const to = Math.max(0, Math.min(tl.duration - 0.05, t));
+    if (audioRef.current && useAudio) audioRef.current.currentTime = to;
+    sync(to, true);
+    if (phase === 'ended' || phase === 'ready') setPhase('paused');
+  };
+
+  const goScene = (i: number) => seek(tl.starts[Math.max(0, Math.min(scenes.length - 1, i))] + (i > 0 ? 0.05 : 0));
+
+  // quando l'audio cambia (per esempio dopo un errore), il tempo resta quello di prima
   useEffect(() => {
-    if (!voice) return;
-    if (ttsSource === sourceId && ttsStatus !== 'idle') {
-      if (ttsIndex !== idxRef.current) show(ttsIndex);
-      return;
-    }
-    if (ttsStatus === 'idle' && expecting.current) {
-      expecting.current = false;
-      if (ttsError) fallbackToSubtitles('La voce non è disponibile: il video continua con i sottotitoli.');
-      else setPhase('ended');
-    }
-  }, [ttsStatus, ttsSource, ttsIndex, ttsError, voice, sourceId, show, fallbackToSubtitles]);
+    sync(tRef.current, true);
+  }, [tl, sync]);
 
-  // Uscendo dalla pagina la voce si ferma.
-  useEffect(
-    () => () => {
-      expecting.current = false;
-      const t = useTts.getState();
-      if (t.sourceId === sourceId) t.stop();
-    },
-    [sourceId],
-  );
+  // Uscendo dalla pagina l'audio si ferma.
+  useEffect(() => () => audioRef.current?.pause(), []);
+
+  // Comandi dalla schermata di blocco / cuffie
+  useEffect(() => {
+    if (!('mediaSession' in navigator)) return;
+    const ms = navigator.mediaSession;
+    try {
+      ms.metadata = new MediaMetadata({
+        title: video.title,
+        artist: 'La Parola · video-racconto',
+        album: video.tagline,
+        artwork: [{ src: `${import.meta.env.BASE_URL}icons/icon-512.png`, sizes: '512x512', type: 'image/png' }],
+      });
+      ms.setActionHandler('seekbackward', () => seek(tRef.current - 10));
+      ms.setActionHandler('seekforward', () => seek(tRef.current + 10));
+    } catch {
+      /* non supportato */
+    }
+    return () => {
+      try {
+        ms.setActionHandler('seekbackward', null);
+        ms.setActionHandler('seekforward', null);
+      } catch {
+        /* */
+      }
+    };
+  });
 
   // Durante la visione lo schermo resta acceso (dove il browser lo permette).
   useEffect(() => {
@@ -257,6 +346,18 @@ function Player({ video }: { video: VideoStory }) {
     };
   }, [phase]);
 
+  // L'audio viene salvato anche per l'uso offline (una volta sola).
+  useEffect(() => {
+    if (!recorded || !('caches' in window)) return;
+    const t = window.setTimeout(() => {
+      caches
+        .match(recorded.src)
+        .then((hit) => (hit ? null : fetch(recorded.src).catch(() => null)))
+        .catch(() => {});
+    }, 2500);
+    return () => window.clearTimeout(t);
+  }, [recorded]);
+
   const fsEnabled = typeof document !== 'undefined' && !!document.fullscreenEnabled;
   useEffect(() => {
     const on = () => setIsFs(!!boxRef.current && document.fullscreenElement === boxRef.current);
@@ -264,83 +365,37 @@ function Player({ video }: { video: VideoStory }) {
     return () => document.removeEventListener('fullscreenchange', on);
   }, []);
   const toggleFs = () => {
+    if (!fsEnabled) {
+      setPseudoFs((v) => !v);
+      return;
+    }
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-    else boxRef.current?.requestFullscreen().catch(() => toast('Lo schermo intero non è disponibile', 'info'));
+    else
+      boxRef.current
+        ?.requestFullscreen()
+        .then(() => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> })?.lock?.('landscape').catch(() => {}))
+        .catch(() => setPseudoFs(true));
   };
-
-  const play = () => {
-    if (phase === 'ended') {
-      show(0);
-      if (voice) speakFrom(0);
-      setPhase('playing');
-      return;
-    }
-    if (voice) {
-      const t = useTts.getState();
-      if (phase === 'paused' && t.sourceId === sourceId && t.status === 'paused') {
-        expecting.current = true;
-        t.resume();
-      } else speakFrom(idx);
-    }
-    setPhase('playing');
-  };
-
-  const pause = () => {
-    if (voice) {
-      const t = useTts.getState();
-      if (t.sourceId === sourceId) t.pause();
-    }
-    setPhase('paused');
-  };
-
-  const end = () => {
-    silenceVoice();
-    setPhase('ended');
-  };
-
-  const goTo = (i: number) => {
-    if (i > last) return end();
-    const target = Math.max(0, i);
-    show(target);
-    if (phase === 'playing') {
-      if (voice) speakFrom(target);
-    } else {
-      silenceVoice();
-      setPhase('paused');
-    }
-  };
-
-  const toggle = () => (phase === 'playing' ? pause() : play());
-
-  const toggleVoice = () => {
-    if (!voice && !canSpeak) {
-      toast('La voce non è disponibile su questo browser: il video usa i sottotitoli', 'info');
-      return;
-    }
-    const next = !voice;
-    setVoice(next);
-    setElapsed(0);
-    if (!next) {
-      silenceVoice();
-      setSubs(true);
-    } else if (phase === 'playing') speakFrom(idx);
-  };
+  const full = isFs || pseudoFs;
 
   const onKey = (e: KeyboardEvent) => {
     if (e.target !== e.currentTarget) return;
     if (e.key === ' ' || e.key === 'k') {
       e.preventDefault();
       toggle();
-    } else if (e.key === 'ArrowRight') goTo(idx + 1);
-    else if (e.key === 'ArrowLeft') goTo(idx - 1);
-    else if (e.key === 'f' && fsEnabled) toggleFs();
+    } else if (e.key === 'ArrowRight') seek(tRef.current + 10);
+    else if (e.key === 'ArrowLeft') seek(tRef.current - 10);
+    else if (e.key === 'f') toggleFs();
+    else if (e.key === 'Escape' && pseudoFs) setPseudoFs(false);
   };
 
-  const scene = scenes[idx];
-  const text = sceneText(scene);
+  const scene = scenes[sceneIdx];
+  const cues = cueLists[sceneIdx];
+  const cue = cues[Math.min(cueIdx, cues.length - 1)];
   const refLabel = sceneRefLabel(scene);
-  const pct = phase === 'ended' ? 100 : Math.min(voice ? 96 : 100, (elapsed / durations[idx]) * 100);
+  const showTitle = sceneIdx === 0 && (cue?.title || phase === 'ready');
   const nextVideo = VIDEOS[(VIDEOS.findIndex((v) => v.id === video.id) + 1) % VIDEOS.length];
+  const moving = phase === 'playing' && !buffering;
 
   return (
     <>
@@ -349,47 +404,86 @@ function Player({ video }: { video: VideoStory }) {
         tabIndex={0}
         onKeyDown={onKey}
         role="region"
-        aria-label={`Video-racconto: ${video.title}`}
-        className={`scroll-mt-20 overflow-hidden bg-[#0d1224] text-[#f3ebdd] shadow-soft outline-none focus-visible:ring-2 focus-visible:ring-gold-soft ${isFs ? 'flex h-full flex-col' : 'rounded-3xl'}`}
+        aria-label={`Video: ${video.title}`}
+        className={`scroll-mt-20 overflow-hidden bg-black text-[#f3ebdd] shadow-soft outline-none focus-visible:ring-2 focus-visible:ring-gold-soft ${full ? 'flex flex-col' : 'rounded-3xl'} ${pseudoFs ? 'fixed inset-0 z-[100]' : ''} ${isFs ? 'h-full' : ''}`}
       >
-        {/* Schermo */}
-        <div className={`relative overflow-hidden ${isFs ? 'min-h-0 flex-1' : 'aspect-video'} ${phase === 'playing' ? '' : 'kb-paused'}`}>
-          {layers.map((l, j) => (
-            <div key={l.k} className={`absolute inset-0 ${j > 0 ? 'scene-in' : ''}`}>
-              <div className={`kb kb-${sceneMotion(scenes[l.i], l.i)} h-full w-full`} style={{ '--kb-dur': `${durations[l.i] + 1500}ms` } as CSSProperties}>
-                <SceneArt scene={scenes[l.i].scene} className="block h-full w-full" />
-              </div>
+        {/* Schermo del video */}
+        <div className={`video-frame relative overflow-hidden bg-[#0d1224] ${full ? 'min-h-0 flex-1' : 'aspect-video'} ${moving ? '' : 'kb-paused'}`}>
+          <div className={full ? 'absolute inset-0 grid place-items-center' : 'absolute inset-0'}>
+            <div className={full ? 'relative aspect-video max-h-full w-full max-w-[calc(100dvh*16/9)]' : 'absolute inset-0'}>
+              {layers.map((l, j) => (
+                <div key={l.key} className={`absolute inset-0 ${j > 0 ? 'scene-in' : ''}`}>
+                  <div className={`kb kb-${sceneMotion(scenes[l.i], l.i)} h-full w-full`} style={{ '--kb-dur': `${sceneDur(l.i) + 1.5}s`, animationDelay: `-${l.off}s` } as CSSProperties}>
+                    <SceneArt scene={scenes[l.i].scene} animated className="block h-full w-full" style={{ '--dur': `${Math.max(4, sceneDur(l.i))}s`, '--off': `${l.off}s` } as CSSProperties} />
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-
-          {/* tocco sullo schermo = play/pausa */}
-          {(phase === 'playing' || phase === 'paused') && <button className="absolute inset-0 cursor-pointer" onClick={toggle} aria-label={phase === 'playing' ? 'Pausa' : 'Riproduci'} tabIndex={-1} />}
-
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5">
-            <span className="rounded-full bg-black/55 px-2.5 py-1 text-[0.68rem] font-semibold tracking-wide text-white uppercase backdrop-blur-sm">{KIND_LABEL[scene.kind]}</span>
-            <span className="rounded-full bg-black/55 px-2 py-1 text-[0.68rem] font-medium text-white tabular-nums backdrop-blur-sm">
-              {idx + 1}/{scenes.length}
-            </span>
           </div>
 
-          {scene.kind === 'intro' && phase !== 'ready' && (
-            <div key={`t${run}`} className="caption-in pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pt-10 pb-3">
-              <p className="font-display text-2xl leading-tight font-semibold text-white sm:text-3xl">{video.title}</p>
-              <p className="text-sm text-white/80">{video.tagline}</p>
+          {/* tocco sullo schermo = play/pausa */}
+          {phase !== 'ready' && phase !== 'ended' && <button className="absolute inset-0 cursor-pointer" onClick={toggle} aria-label={phase === 'playing' ? 'Pausa' : 'Riproduci'} tabIndex={-1} />}
+
+          {phase !== 'ready' && (
+            <div className="pointer-events-none absolute top-0 left-0 p-2.5">
+              <span className="inline-block rounded-full bg-black/55 px-2.5 py-1 text-[0.66rem] font-semibold tracking-wide text-white uppercase backdrop-blur-sm">
+                {scene.kind === 'word' && refLabel ? `Bibbia · ${refLabel}` : KIND_LABEL[scene.kind]}
+              </span>
+            </div>
+          )}
+
+          {/* Titolo all'inizio */}
+          {showTitle && (
+            <div key="title" className="caption-in pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-[5%] pt-12 pb-[6%]">
+              <p className="eyebrow !text-gold-soft">Video-racconto</p>
+              <p className="font-display leading-tight font-semibold text-white" style={{ fontSize: 'clamp(1.5rem, 7cqw, 3.4rem)' }}>
+                {video.title}
+              </p>
+              <p className="text-white/85" style={{ fontSize: 'clamp(0.85rem, 3cqw, 1.4rem)' }}>
+                {video.tagline}
+              </p>
+            </div>
+          )}
+
+          {/* Sottotitoli sull'immagine */}
+          {subs && phase !== 'ready' && phase !== 'ended' && cue && !cue.title && (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-[3%] pb-[2.5%]">
+              <div key={`${sceneIdx}-${cueIdx}`} data-testid="video-caption" className="caption-in max-w-[96%] rounded-lg bg-black/50 px-2.5 py-1 text-center [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
+                <p
+                  className={
+                    scene.kind === 'word' ? 'font-display leading-snug text-[#fbf3e2] italic' : scene.kind === 'prayer' ? 'font-display leading-snug text-white italic' : 'leading-snug text-white'
+                  }
+                  style={{ fontSize: scene.kind === 'word' || scene.kind === 'prayer' ? 'clamp(0.84rem, 3.7cqw, 1.9rem)' : 'clamp(0.78rem, 3.4cqw, 1.75rem)' }}
+                >
+                  {cue.show}
+                </p>
+                {scene.kind === 'word' && refLabel && (
+                  <p className="font-semibold text-gold-soft" style={{ fontSize: 'clamp(0.66rem, 2.4cqw, 1.05rem)' }}>
+                    {refLabel} · Riveduta
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {buffering && phase === 'playing' && (
+            <div className="pointer-events-none absolute inset-0 grid place-items-center" role="status" aria-label="Caricamento">
+              <div className="size-10 animate-spin rounded-full border-2 border-white/80 border-t-transparent" />
+            </div>
+          )}
+
+          {phase === 'paused' && (
+            <div className="pointer-events-none absolute inset-0 grid place-items-center">
+              <span className="grid size-16 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm">
+                <Play className="ml-1 size-8 fill-current" />
+              </span>
             </div>
           )}
 
           {phase === 'ready' && (
-            <button onClick={play} className="absolute inset-0 flex flex-col items-center justify-end bg-gradient-to-t from-black/75 via-black/25 to-black/10 p-4 text-center">
-              <span className="mb-auto" />
-              <span className="grid size-16 place-items-center rounded-full bg-white/95 text-night shadow-soft">
-                <Play className="ml-1 size-7 fill-current" />
-              </span>
-              <span className="mt-auto pt-3">
-                <span className="block font-display text-2xl leading-tight font-semibold text-white">{video.title}</span>
-                <span className="block text-sm text-white/80">
-                  Guarda · circa {videoMinutes(video)} min · {canSpeak ? 'con voce e sottotitoli' : 'con sottotitoli'}
-                </span>
+            <button onClick={play} className="absolute inset-0 grid place-items-center" aria-label={`Guarda il video: ${video.title}`}>
+              <span className="mb-10 grid size-[4.5rem] place-items-center rounded-full bg-white/95 text-night shadow-soft transition hover:scale-105">
+                <Play className="ml-1 size-8 fill-current" />
               </span>
             </button>
           )}
@@ -412,70 +506,89 @@ function Player({ video }: { video: VideoStory }) {
           )}
         </div>
 
-        {/* Avanzamento: un segmento per scena */}
-        <div className="flex gap-1 px-3 pt-2.5" aria-hidden="true">
-          {scenes.map((_, i) => (
-            <button key={i} tabIndex={-1} onClick={() => goTo(i)} className="flex-1 py-1.5">
-              <span className="block h-1 overflow-hidden rounded-full bg-white/20">
-                <span className="block h-full rounded-full bg-gold-soft transition-[width] duration-200 ease-linear" style={{ width: `${i < idx ? 100 : i === idx ? pct : 0}%` }} />
-              </span>
-            </button>
-          ))}
-        </div>
-
-        {/* Sottotitoli */}
-        <div className={`px-4 pt-1 pb-3 sm:px-5 ${isFs ? 'min-h-[7rem]' : 'min-h-[9.5rem]'}`}>
-          {subs ? (
-            <div key={run} className="caption-in" data-testid="video-caption">
-              {scene.kind === 'word' ? (
-                <>
-                  <p className="font-display text-[1.18rem] leading-snug text-[#f8f0df] italic">{text}</p>
-                  {refLabel && scene.ref && (
-                    <Link to={readerHref(scene.ref)} className="mt-1.5 inline-block text-sm font-semibold text-gold-soft hover:underline">
-                      {refLabel} · Riveduta
-                    </Link>
-                  )}
-                </>
-              ) : (
-                <p className={scene.kind === 'prayer' ? 'font-display text-[1.15rem] leading-snug italic' : 'text-[1.02rem] leading-relaxed'}>{text}</p>
-              )}
+        {/* Barra del tempo */}
+        <div className="relative bg-[#0d1224] px-3 pt-2">
+          <div className="relative h-5">
+            <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-white/20">
+              <div ref={barRef} className="h-full rounded-full bg-gold-soft" style={{ width: '0%' }} />
             </div>
-          ) : (
-            <p className="pt-2 text-sm text-white/50">Sottotitoli nascosti</p>
-          )}
+            {tl.starts.slice(1).map((st, i) => (
+              <span key={i} className="pointer-events-none absolute top-1/2 h-2 w-0.5 -translate-y-1/2 bg-[#0d1224]/80" style={{ left: `${(st / tl.duration) * 100}%` }} />
+            ))}
+            <input
+              ref={rangeRef}
+              type="range"
+              min={0}
+              max={tl.duration}
+              step={0.1}
+              defaultValue={0}
+              onChange={(e) => seek(Number(e.currentTarget.value))}
+              aria-label="Posizione nel video"
+              aria-valuetext={`${fmtTime(sec)} di ${fmtTime(tl.duration)}`}
+              className="video-range absolute inset-0 h-full w-full cursor-pointer"
+            />
+          </div>
         </div>
 
         {/* Comandi */}
-        <div className="flex items-center gap-1 border-t border-white/10 px-2 py-2">
-          <CtrlButton label="Scena precedente" onClick={() => goTo(idx - 1)} disabled={idx === 0}>
-            <SkipBack className="size-5" />
-          </CtrlButton>
-          <button onClick={toggle} className="grid size-11 place-items-center rounded-full bg-gold-soft text-night transition hover:brightness-105" aria-label={phase === 'playing' ? 'Pausa' : 'Riproduci'}>
+        <div className="flex items-center gap-0.5 bg-[#0d1224] px-1.5 pt-0.5 pb-2">
+          <button onClick={toggle} className="grid size-10 place-items-center rounded-full text-white transition hover:bg-white/10" aria-label={phase === 'playing' ? 'Pausa' : 'Riproduci'}>
             {phase === 'playing' ? <Pause className="size-5 fill-current" /> : <Play className="ml-0.5 size-5 fill-current" />}
           </button>
-          <CtrlButton label="Scena successiva" onClick={() => goTo(idx + 1)}>
-            <SkipForward className="size-5" />
+          <CtrlButton label="Indietro di 10 secondi" onClick={() => seek(tRef.current - 10)}>
+            <RotateCcw className="size-5" />
           </CtrlButton>
-          <span className="ml-1 hidden text-xs text-white/60 tabular-nums sm:inline">
-            Scena {idx + 1} di {scenes.length}
+          <CtrlButton label="Avanti di 10 secondi" onClick={() => seek(tRef.current + 10)}>
+            <RotateCw className="size-5" />
+          </CtrlButton>
+          <span className="ml-1 text-xs text-white/75 tabular-nums" aria-live="off">
+            {fmtTime(sec)} / {fmtTime(tl.duration)}
           </span>
           <span className="flex-1" />
-          <CtrlButton label={voice ? 'Disattiva la voce' : 'Attiva la voce'} pressed={voice} onClick={toggleVoice}>
-            {voice ? <Volume2 className="size-5" /> : <VolumeX className="size-5" />}
-          </CtrlButton>
-          <CtrlButton label={subs ? 'Nascondi i sottotitoli' : 'Mostra i sottotitoli'} pressed={subs} onClick={() => setSubs((s) => !s)}>
-            {subs ? <Captions className="size-5" /> : <CaptionsOff className="size-5" />}
-          </CtrlButton>
-          {fsEnabled && (
-            <CtrlButton label={isFs ? 'Esci dallo schermo intero' : 'Schermo intero'} onClick={toggleFs}>
-              {isFs ? <Minimize className="size-5" /> : <Maximize className="size-5" />}
+          {useAudio && (
+            <CtrlButton
+              label={muted ? "Attiva l'audio" : "Disattiva l'audio"}
+              pressed={!muted}
+              onClick={() => {
+                setMuted((m) => {
+                  if (audioRef.current) audioRef.current.muted = !m;
+                  return !m;
+                });
+              }}
+            >
+              {muted ? <VolumeX className="size-5" /> : <Volume2 className="size-5" />}
             </CtrlButton>
           )}
+          <CtrlButton label={subs ? 'Nascondi i sottotitoli' : 'Mostra i sottotitoli'} pressed={subs} onClick={() => setSubs((v) => !v)}>
+            {subs ? <Captions className="size-5" /> : <CaptionsOff className="size-5" />}
+          </CtrlButton>
+          <CtrlButton label={full ? 'Esci dallo schermo intero' : 'Schermo intero'} onClick={() => (pseudoFs ? setPseudoFs(false) : toggleFs())}>
+            {full ? <Minimize className="size-5" /> : <Maximize className="size-5" />}
+          </CtrlButton>
         </div>
-      </div>
-      {!canSpeak && <p className="mt-2 px-1 text-xs text-muted">Su questo browser la voce sintetica non è disponibile: il video scorre da solo con i sottotitoli.</p>}
 
-      <Section eyebrow="Il testo del video" title="Trascrizione">
+        {recorded && !audioFailed && (
+          <audio
+            ref={audioRef}
+            src={recorded.src}
+            preload="auto"
+            onEnded={() => {
+              sync(tl.duration);
+              setPhase('ended');
+            }}
+            onWaiting={() => setBuffering(true)}
+            onPlaying={() => setBuffering(false)}
+            onCanPlay={() => setBuffering(false)}
+            onPause={() => {
+              if (phase === 'playing' && audioRef.current && !audioRef.current.ended) setPhase('paused');
+            }}
+            onError={fallbackToSilent}
+          />
+        )}
+      </div>
+      {!useAudio && <p className="mt-2 px-1 text-xs text-muted">Audio non disponibile: il video scorre con i sottotitoli.</p>}
+
+      <Section eyebrow="Capitoli e testo del video" title="Trascrizione">
         <ol className="space-y-2">
           {scenes.map((s, i) => {
             const ref = sceneRefLabel(s);
@@ -483,14 +596,14 @@ function Player({ video }: { video: VideoStory }) {
               <li key={i}>
                 <button
                   onClick={() => {
-                    goTo(i);
+                    goScene(i);
                     boxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
-                  aria-current={i === idx ? 'step' : undefined}
-                  className={`w-full rounded-2xl border p-3 text-left transition ${i === idx ? 'border-gold-soft bg-gold-bg/60' : 'border-line bg-card hover:border-gold-soft'}`}
+                  aria-current={i === sceneIdx ? 'step' : undefined}
+                  className={`w-full rounded-2xl border p-3 text-left transition ${i === sceneIdx ? 'border-gold-soft bg-gold-bg/60' : 'border-line bg-card hover:border-gold-soft'}`}
                 >
                   <span className="eyebrow">
-                    {i + 1}. {KIND_LABEL[s.kind]}
+                    <span className="tabular-nums">{fmtTime(tl.starts[i])}</span> · {KIND_LABEL[s.kind]}
                     {ref ? ` · ${ref}` : ''}
                   </span>
                   <span className={`mt-1 block ${s.kind === 'word' ? 'scripture italic' : 'text-[0.95rem]'}`}>{sceneText(s)}</span>
