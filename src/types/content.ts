@@ -51,7 +51,15 @@ export type SceneName =
   | 'house'
   | 'ashes'
   | 'shore'
-  | 'courtyard';
+  | 'courtyard'
+  | 'ladder'
+  | 'bones'
+  | 'pool'
+  | 'lions'
+  | 'furnace'
+  | 'temple'
+  | 'ruins'
+  | 'gethsemane';
 
 /** Nomi delle icone (lucide) usate nei contenuti; la mappa è in components/ContentIcon.tsx */
 export type IconName =
@@ -256,7 +264,7 @@ export interface PrayerGroupInfo {
 
 /* ---------- Video-racconti ---------- */
 
-export type VideoTheme = 'solitudine' | 'insicurezza';
+export type VideoTheme = 'solitudine' | 'motivazione' | 'difficolta' | 'insicurezza';
 
 /**
  * Tipo di scena di un video-racconto, mostrato sullo schermo:
@@ -282,9 +290,9 @@ export interface VideoScene {
 }
 
 export interface VideoStory {
-  /** coincide con l'id della storia biblica collegata */
   id: string;
-  storyId: string;
+  /** storia dell'app collegata (pagina "Storie bibliche"), se esiste */
+  storyId?: string;
   title: string;
   /** "Quando ti senti…" */
   tagline: string;

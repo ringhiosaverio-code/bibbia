@@ -11,6 +11,12 @@ export const KIND_LABEL: Record<VideoSceneKind, string> = {
   prayer: 'Preghiera',
 };
 
+const OPEN_QUOTE = /(^|[\s:(])'(?=[A-ZÀ-Ý])/g;
+// chiusura: dopo . ! ? oppure prima di . ! ? ; : (non le elisioni come «de' baccelli» o «Va',»)
+const CLOSE_QUOTE = /(?<=[.!?])'|'(?=[.!?;:](?:\s|$))|'$/g;
+const opens = (t: string) => [...t.matchAll(OPEN_QUOTE)].map((m) => m.index + m[1].length);
+const closes = (t: string) => [...t.matchAll(CLOSE_QUOTE)].map((m) => m.index);
+
 /**
  * Ritocchi SOLO tipografici per mostrare un versetto isolato: le parole restano quelle della Riveduta.
  * - versetto che inizia a metà frase → "…" davanti
@@ -19,10 +25,14 @@ export const KIND_LABEL: Record<VideoSceneKind, string> = {
  */
 export function tidyQuote(raw: string): string {
   let t = raw.replace(/\s*\n\s*/g, ' ').trim();
-  const hasOpen = /(^|[\s:(])'[A-ZÀ-Ý]/.test(t);
-  const endsClose = /'[.!?]?$/.test(t);
-  if (!hasOpen && endsClose) t = t.replace(/'([.!?]?)$/, '$1');
-  else if (hasOpen && !endsClose) t = /[;,:]$/.test(t) ? t.replace(/[;,:]$/, "…'") : `${t}'`;
+  // chiusa senza essere aperta (la citazione comincia in un versetto precedente): si toglie
+  const firstOpen = opens(t)[0] ?? Infinity;
+  const orphan = closes(t).find((c) => c < firstOpen);
+  if (orphan !== undefined) t = (t.slice(0, orphan) + t.slice(orphan + 1)).replace(/\s+-$/, '');
+  // aperta e non chiusa (la citazione continua nel versetto successivo): si chiude
+  const lastOpen = opens(t).at(-1);
+  const unclosed = lastOpen !== undefined && !closes(t).some((c) => c > lastOpen);
+  if (unclosed) t = /[;,:]$/.test(t) ? t.replace(/[;,:]$/, "…'") : `${t}'`;
   else if (/[;,:]$/.test(t)) t = t.replace(/[;,:]$/, '…');
   if (/^[a-zà-ù]/.test(t)) t = `…${t}`;
   return t;

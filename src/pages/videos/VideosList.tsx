@@ -14,11 +14,19 @@ export function VideosPage() {
       <Page>
         <h1 className="title-display px-1 text-[2.2rem] leading-tight">Storie che parlano a te</h1>
         <p className="reading mt-1 px-1">
-          Le storie bibliche più significative per quando ti senti solo o insicuro, spiegate in modo semplice: che cosa è successo e che cosa dice alla tua vita oggi.
+          Le storie bibliche più significative per quando ti senti solo, senza motivazione, in difficoltà o insicuro: spiegate in modo semplice, per ritrovare fiducia. Che cosa è successo e che cosa dice alla tua vita oggi.
         </p>
 
+        <nav aria-label="Gruppi di video" className="mt-4 flex flex-wrap gap-2 px-1">
+          {VIDEO_THEMES.map((t) => (
+            <button key={t.id} onClick={() => document.getElementById(`tema-${t.id}`)?.scrollIntoView({ behavior: 'smooth' })} className="chip">
+              {t.title}
+            </button>
+          ))}
+        </nav>
+
         {VIDEO_THEMES.map((t) => (
-          <Section key={t.id} eyebrow={`${VIDEOS.filter((v) => v.theme === t.id).length} video`} title={t.title}>
+          <Section key={t.id} id={`tema-${t.id}`} eyebrow={`${VIDEOS.filter((v) => v.theme === t.id).length} video`} title={t.title}>
             <p className="-mt-1 mb-3 px-1 text-sm text-muted">{t.text}</p>
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {VIDEOS.filter((v) => v.theme === t.id).map((v) => (

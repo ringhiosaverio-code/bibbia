@@ -96,7 +96,7 @@ async function main() {
     if (text.length < 40) fail(`pagina vuota: ${r}`);
     if (/non trovat/i.test(text) && r !== '/pagina-inesistente') fail(`contenuto non trovato: ${r}`);
   }
-  if (videoIds.length !== 16) fail(`video-racconti attesi: 16, trovati ${videoIds.length}`);
+  if (videoIds.length !== 30) fail(`video-racconti attesi: 30, trovati ${videoIds.length}`);
   ok(`${routes.length} pagine aperte (${videoIds.length} video, ${momentIds.length} momenti, ${storyIds.length} storie, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
 
   // 2. Home
@@ -205,6 +205,12 @@ async function main() {
   if (!(await page.locator('a[href="#/video/elia"]').count())) fail('Storia di Elia: manca il collegamento al video-racconto');
   await go('/momenti/solo');
   if (!(await page.locator('a[href="#/video/elia"]').count())) fail('Momento «solo»: manca il video di Elia');
+  await page.getByRole('button', { name: /Mostra tutti i \d+ video/ }).click();
+  const soloVideos = await page.locator('a[href^="#/video/"]').count();
+  if (soloVideos < 10) fail(`Momento «solo»: dopo «Mostra tutti» attesi almeno 10 video, trovati ${soloVideos}`);
+  await go('/video/agar');
+  if (!(await page.locator('a[href="#/bibbia/GEN/16"]').count())) fail('Video di Agar: manca il collegamento al testo biblico');
+  if (await page.locator('a[href^="#/storie/"]').count()) fail('Video di Agar: collegamento a una storia che non esiste');
   await go('/');
   if (!(await page.locator('a[href="#/video"]').count())) fail('Home: manca il collegamento ai video-racconti');
 

@@ -70,7 +70,7 @@ export function VideosPromo({ className = '' }: { className?: string }) {
       </div>
       <div className="min-w-0 flex-1">
         <p className="eyebrow">Video-racconti</p>
-        <p className="font-display text-lg leading-tight font-semibold">Quando ti senti solo o insicuro</p>
+        <p className="font-display text-lg leading-tight font-semibold">Quando ti senti solo, senza forze o in difficoltà</p>
         <p className="text-sm text-muted">{VIDEOS.length} storie bibliche spiegate in modo semplice</p>
       </div>
       <ChevronRight className="size-5 shrink-0 text-muted" />

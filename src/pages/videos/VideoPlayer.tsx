@@ -35,7 +35,7 @@ export function VideoPage() {
       </>
     );
 
-  const story = STORY_BY_ID.get(video.storyId);
+  const story = video.storyId ? STORY_BY_ID.get(video.storyId) : undefined;
   const fav = { key: `video:${video.id}`, type: 'video' as const, title: video.title, subtitle: video.tagline, href: `/video/${video.id}` };
   // i quattro video che seguono questo (lo stesso ordine del pulsante «Prossimo» a fine video)
   const at = VIDEOS.findIndex((v) => v.id === video.id);
@@ -91,7 +91,7 @@ export function VideoPage() {
           <div className="card divide-y divide-line overflow-hidden">
             {story && <RowLink to={`/storie/${story.id}`} icon={<BookOpen className="size-5" />} title="Leggi la storia completa" subtitle={story.title} />}
             <RowLink to={readerHref(video.passage)} icon={<BookOpen className="size-5" />} title="Leggi il testo nella Bibbia" subtitle={formatPassage(video.passage)} />
-            <RowLink to="/video" icon={<ListVideo className="size-5" />} title="Tutti i video-racconti" subtitle="Solitudine e insicurezza" />
+            <RowLink to="/video" icon={<ListVideo className="size-5" />} title="Tutti i video-racconti" subtitle={`${VIDEOS.length} storie per i momenti della vita`} />
           </div>
         </Section>
 

@@ -15,6 +15,7 @@ import {
   PRAYER_BY_ID,
   STORY_BY_ID,
   VIDEOS,
+  VIDEO_THEMES,
   MOMENT_BY_ID,
 } from '@/content';
 import { sceneNarration, sceneText, tidyQuote, videoMinutes } from '@/lib/video';
@@ -168,13 +169,19 @@ describe('Temi, percorsi, pensieri', () => {
 });
 
 describe('Video-racconti', () => {
-  it('16 storie per chi si sente solo o insicuro, collegate a storie e momenti esistenti', () => {
-    expect(VIDEOS).toHaveLength(16);
-    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana', 'zaccheo', 'bartimeo', 'figliol-prodigo', 'giobbe']);
+  it('30 storie in quattro temi, collegate a storie e momenti esistenti', () => {
+    expect(VIDEOS).toHaveLength(30);
+    expect(VIDEO_THEMES.map((t) => t.id)).toEqual(['solitudine', 'motivazione', 'difficolta', 'insicurezza']);
+    // l'ordine dei video segue quello dei temi (il pulsante «Prossimo» va al video successivo)
+    expect([...new Set(VIDEOS.map((v) => v.theme))]).toEqual(VIDEO_THEMES.map((t) => t.id));
+    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana', 'zaccheo', 'bartimeo', 'figliol-prodigo', 'giobbe', 'agar', 'anna', 'giacobbe-betel', 'getsemani']);
+    expect(VIDEOS.filter((v) => v.theme === 'motivazione').map((v) => v.id)).toEqual(['pesca-miracolosa', 'emmaus', 'neemia', 'ossa-secche', 'betesda']);
+    expect(VIDEOS.filter((v) => v.theme === 'difficolta').map((v) => v.id)).toEqual(['daniele', 'fornace', 'naufragio', 'lazzaro', 'giosafat']);
     expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia', 'abramo', 'ester', 'tempesta-sedata', 'pietro-rinnegamento']);
     unique(VIDEOS.map((v) => v.id), 'video');
+    unique(VIDEOS.flatMap((v) => (v.storyId ? [v.storyId] : [])), 'storia collegata a un video');
     for (const v of VIDEOS) {
-      expect(STORY_BY_ID.has(v.storyId), `${v.id}: storia inesistente`).toBe(true);
+      if (v.storyId) expect(STORY_BY_ID.has(v.storyId), `${v.id}: storia inesistente`).toBe(true);
       expect(isValidPassage(v.passage), `${v.id}: passo non valido ${v.passage}`).toBe(true);
       for (const m of v.moments) expect(MOMENT_BY_ID.has(m), `${v.id}: momento inesistente ${m}`).toBe(true);
       const minutes = videoMinutes(v);
@@ -225,6 +232,12 @@ describe('Video-racconti', () => {
       "Passiamo all'altra riva": 'MRK 4:35',
       'Donna, io non lo conosco': 'LUK 22:57',
       'È il Signore!': 'JHN 21:7',
+      'Abba, Padre!': 'MRK 14:36',
+      'però, alla tua parola, calerò le reti': 'LUK 5:5',
+      'Rimani con noi, perché si fa sera': 'LUK 24:29',
+      'la nostra speranza è perita': 'EZK 37:11',
+      'Signore, se tu fossi stato qui, mio fratello non sarebbe morto': 'JHN 11:32',
+      "Celebrate l'Eterno, perché la sua benignità dura in perpetuo!": '2CH 20:21',
     };
     const verse = (ref: string) => {
       const [book, cv] = ref.split(' ');
@@ -241,7 +254,7 @@ describe('Video-racconti', () => {
           expect(verse(ref), `${v.id}: «${m[1]}» non si trova in ${ref}`).toContain(m[1]);
           checked++;
         }
-    expect(checked).toBe(18);
+    expect(checked).toBe(24);
   });
 
   it('i ritocchi tipografici delle citazioni non cambiano le parole', () => {
@@ -249,6 +262,13 @@ describe('Video-racconti', () => {
     expect(tidyQuote("Ma Ruth rispose: 'Non insistere, il tuo Dio sarà il mio Dio;")).toBe("Ma Ruth rispose: 'Non insistere, il tuo Dio sarà il mio Dio…'");
     expect(tidyQuote("ma egli s'inoltrò nel deserto, dicendo: 'Basta!'")).toBe("…ma egli s'inoltrò nel deserto, dicendo: 'Basta!'");
     expect(tidyQuote("perché l'Eterno, il tuo Dio, sarà teco dovunque andrai'.")).toBe("…perché l'Eterno, il tuo Dio, sarà teco dovunque andrai.");
+    // virgolette aperte e chiuse nello stesso versetto: nessun ritocco
+    expect(tidyQuote("Ella rispose: 'Possa la tua serva trovar grazia agli occhi tuoi!' Così la donna se ne andò.")).toBe("Ella rispose: 'Possa la tua serva trovar grazia agli occhi tuoi!' Così la donna se ne andò.");
+    expect(tidyQuote("e diceva: 'Le loro mani si rilasseranno'. Ma tu, o Dio, fortifica ora le mie mani!")).toBe("…e diceva: 'Le loro mani si rilasseranno'. Ma tu, o Dio, fortifica ora le mie mani!");
+    // chiusura di una citazione iniziata prima, seguita dal trattino della Riveduta
+    expect(tidyQuote("e non sappiamo che fare, ma gli occhi nostri sono su te!' -")).toBe("…e non sappiamo che fare, ma gli occhi nostri sono su te!");
+    // le elisioni non sono virgolette
+    expect(tidyQuote("Gesù gli disse: Va', la tua fede ti ha salvato.")).toBe("Gesù gli disse: Va', la tua fede ti ha salvato.");
     const strip = (t: string) => t.replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     for (const v of VIDEOS)
       for (const s of v.scenes)

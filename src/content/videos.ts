@@ -1,7 +1,8 @@
 import type { VideoStory } from '@/types/content';
 
 /**
- * Video-racconti: storie bibliche spiegate in modo semplice per chi si sente solo o insicuro.
+ * Video-racconti: storie bibliche spiegate in modo semplice per chi si sente solo, senza motivazione,
+ * in difficoltà o insicuro.
  *
  * Sono "video" generati dall'app: illustrazioni originali animate, sottotitoli e narrazione con
  * la voce del dispositivo. Regole dei copioni:
@@ -512,6 +513,785 @@ export const VIDEOS: VideoStory[] = [
       },
     ],
   },
+  {
+    id: 'agar',
+    title: 'Agar e il Dio che vede',
+    tagline: 'Quando ti senti rifiutato e abbandonato',
+    theme: 'solitudine',
+    moments: ['solo', 'triste', 'momento-difficile', 'presenza'],
+    passage: 'GEN 16-21',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'well',
+        text: 'Ti è mai capitato di sentirti rifiutato, come se a nessuno importasse di te? Agar era una serva straniera, e per due volte si ritrovò sola nel deserto. Ma proprio lì scoprì che Dio la vedeva. Questa è la sua storia.',
+      },
+      {
+        kind: 'story',
+        scene: 'tent',
+        text: "Agar era una serva egiziana di Sarai, la moglie di Abramo. Sarai non aveva figli, e la diede ad Abramo perché avesse un figlio da lei. Ma quando Agar rimase incinta, tra le due donne nacquero disprezzo e durezza. Sarai la trattò duramente, e Agar fuggì nel deserto.",
+      },
+      {
+        kind: 'story',
+        scene: 'well',
+        text: "Presso una sorgente d'acqua, sulla via di Shur, l'angelo dell'Eterno la trovò. La chiamò per nome e le chiese da dove venisse e dove andasse. Le disse di tornare dalla sua padrona, e le fece una promessa:",
+      },
+      { kind: 'word', scene: 'well', ref: 'GEN 16:11' },
+      {
+        kind: 'story',
+        scene: 'well',
+        text: 'Ismaele vuol dire: Dio ascolta. E Agar, a sua volta, diede un nome al Signore che le aveva parlato.',
+      },
+      { kind: 'word', scene: 'well', ref: 'GEN 16:13' },
+      {
+        kind: 'story',
+        scene: 'desert',
+        text: "Atta-El-Roï significa, più o meno: tu sei il Dio che mi vede. Anni dopo, quando era già nato Isacco, Agar e suo figlio Ismaele furono mandati via. Abramo diede loro del pane e un otre d'acqua, e Agar andò errando nel deserto di Beer-Sceba.",
+      },
+      {
+        kind: 'story',
+        scene: 'desert',
+        text: "Quando l'acqua finì, lasciò il ragazzo sotto un arbusto e andò a sedersi lontano, a un tiro d'arco, per non vederlo morire. E là, da sola, alzò la voce e pianse.",
+      },
+      { kind: 'word', scene: 'desert', ref: 'GEN 21:17-18' },
+      { kind: 'word', scene: 'well', ref: 'GEN 21:19' },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Agar era straniera, serva, mandata via. Eppure Dio la trovò nel deserto, la chiamò per nome e ascoltò il suo pianto, e quello di suo figlio. Per chi la circondava contava poco, ma non per Dio.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Forse anche tu ti senti messo da parte, e pensi che a nessuno importi del tuo dolore. Dio vede anche te, là dove sei. E a volte apre i nostri occhi per farci scoprire un aiuto che era già vicino, come quel pozzo d’acqua.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore, tu sei il Dio che mi vede. Quando mi sento rifiutato e solo, ricordami che tu ascolti il mio pianto. Apri i miei occhi per vedere l’aiuto che mi metti accanto, e dammi la forza di rialzarmi. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'anna',
+    title: 'Anna, la preghiera nel pianto',
+    tagline: 'Quando nessuno capisce il tuo dolore',
+    theme: 'solitudine',
+    moments: ['solo', 'triste', 'momento-difficile', 'speranza'],
+    passage: '1SA 1:1-28',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'temple',
+        text: 'Ti è mai capitato di portare dentro un dolore che nessuno sembra capire, nemmeno chi ti vuole bene? Anna lo conosceva bene. Questa è la storia di una donna che portò a Dio tutto il suo pianto.',
+      },
+      {
+        kind: 'story',
+        scene: 'house',
+        text: "Anna era una delle due mogli di Elkana. L'altra, Peninna, aveva dei figli; Anna no. Ogni anno la famiglia saliva a Sciloh per adorare l'Eterno, e ogni anno Peninna la mortificava. Anna piangeva e non mangiava più.",
+      },
+      { kind: 'word', scene: 'house', ref: '1SA 1:8' },
+      {
+        kind: 'story',
+        scene: 'temple',
+        text: "Elkana l'amava davvero, ma forse non riusciva a capire fino in fondo il suo dolore. Così Anna, dopo il pasto, si alzò e andò davanti alla casa dell'Eterno. Con l'anima piena di amarezza, pregò piangendo dirottamente. Chiese un figlio, e promise di consacrarlo all'Eterno per tutta la vita.",
+      },
+      {
+        kind: 'story',
+        scene: 'temple',
+        text: 'Il sacerdote Eli la stava osservando. Anna parlava in cuor suo: si muovevano solo le labbra, ma non si sentiva la voce. Eli pensò che fosse ubriaca, e la rimproverò. Anche lui non aveva capito.',
+      },
+      { kind: 'word', scene: 'temple', ref: '1SA 1:15' },
+      {
+        kind: 'story',
+        scene: 'temple',
+        text: "Allora Eli le disse di andare in pace, e le augurò che il Dio d'Israele esaudisse la preghiera che gli aveva rivolto.",
+      },
+      { kind: 'word', scene: 'dawn', ref: '1SA 1:18' },
+      {
+        kind: 'story',
+        scene: 'house',
+        text: "Qualche tempo dopo Anna ebbe un figlio, e lo chiamò Samuele, perché, disse, lo aveva chiesto all'Eterno. Quel bambino diventò un grande profeta d'Israele.",
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Anna non trovò subito una soluzione, ma trovò un luogo dove versare il suo cuore: davanti a Dio. E prima ancora di avere un figlio, il suo volto non era più quello di prima. Quando nessuno ti capisce, Dio ascolta anche una preghiera senza voce.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Se porti un dolore che non riesci a spiegare, non tenerlo chiuso dentro. Puoi riversarlo davanti a Dio così com’è, anche piangendo. E se qualcuno ti fraintende, come Eli con Anna, non smettere di cercare chi sappia ascoltarti.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore, tu conosci il dolore che porto dentro e che nessuno vede. Come Anna, lo metto davanti a te, anche senza parole. Ascolta la mia preghiera, consolami e ridammi pace, e mettimi accanto persone che sappiano capirmi. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'giacobbe-betel',
+    title: 'Giacobbe e la scala del cielo',
+    tagline: 'Quando sei lontano da casa e ti senti solo',
+    theme: 'solitudine',
+    moments: ['solo', 'ansia', 'presenza', 'ricominciare'],
+    passage: 'GEN 28:10-22',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'ladder',
+        text: 'Ti è mai capitato di trovarti lontano da casa, magari per colpa di un tuo errore, e di sentirti completamente solo? Giacobbe passò una notte così, all’aperto, con una pietra per cuscino. E proprio lì Dio gli parlò.',
+      },
+      {
+        kind: 'story',
+        scene: 'path',
+        text: 'Giacobbe aveva ingannato suo padre Isacco per ricevere la benedizione destinata al fratello Esaù. Esaù prese a odiarlo e pensava di ucciderlo. Allora la madre, Rebecca, gli disse di fuggire a Charan, da suo fratello Labano.',
+      },
+      { kind: 'word', scene: 'night', ref: 'GEN 28:10-11' },
+      { kind: 'word', scene: 'ladder', ref: 'GEN 28:12' },
+      {
+        kind: 'story',
+        scene: 'ladder',
+        text: "Sopra la scala stava l'Eterno. Gli rinnovò le promesse fatte ad Abrahamo e a Isacco: quella terra sarebbe stata sua, e in lui sarebbero state benedette tutte le famiglie della terra. Poi aggiunse:",
+      },
+      { kind: 'word', scene: 'ladder', ref: 'GEN 28:15' },
+      { kind: 'word', scene: 'dawn', ref: 'GEN 28:16' },
+      {
+        kind: 'story',
+        scene: 'dawn',
+        text: "Al mattino Giacobbe prese la pietra su cui aveva dormito, la eresse come monumento e vi versò sopra dell'olio. Chiamò quel luogo Bethel, che vuol dire casa di Dio. E promise che, se Dio lo avesse accompagnato in quel viaggio, l'Eterno sarebbe stato il suo Dio.",
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Giacobbe non era un eroe senza macchia: stava scappando dalle conseguenze dei suoi sbagli. Eppure Dio non aspettò che fosse perfetto per venirgli incontro. In quella notte di solitudine gli promise: sono con te, e non ti abbandonerò.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Forse anche tu ti senti lontano, in un luogo che non senti tuo. Ricorda che cosa disse Giacobbe al risveglio: Dio era in quel luogo, e lui non lo sapeva. Anche nei posti più soli Dio può essere più vicino di quanto pensi.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore, quando mi sento lontano da casa e solo, ricordami che tu sei con me dovunque io vada. Perdona i miei sbagli e accompagnami nel cammino. Apri i miei occhi, perché riconosca che sei anche qui. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'getsemani',
+    title: 'Gesù nel Getsemani',
+    tagline: 'Quando anche gli amici ti lasciano solo',
+    theme: 'solitudine',
+    moments: ['solo', 'triste', 'momento-difficile', 'paura'],
+    passage: 'MRK 14:32-50',
+    care: 'Se la tristezza ti sembra insopportabile, non restare solo: chiedi a qualcuno di starti vicino, come fece Gesù con i suoi amici. Se pensi di farti del male, chiama subito il 112. Il Telefono Amico risponde allo 02 2327 2327.',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'gethsemane',
+        text: 'Ti è mai capitato di attraversare un momento terribile e di sentire che nemmeno gli amici erano davvero con te? Anche Gesù ha conosciuto questa solitudine, la notte prima della croce, in un podere chiamato Getsemani.',
+      },
+      {
+        kind: 'story',
+        scene: 'gethsemane',
+        text: "Dopo l'ultima cena, Gesù andò con i discepoli sul monte degli Ulivi, nel Getsemani. Disse loro di sedersi lì mentre lui pregava. Poi prese con sé Pietro, Giacomo e Giovanni, e cominciò a essere spaventato e angosciato.",
+      },
+      { kind: 'word', scene: 'gethsemane', ref: 'MAT 26:38' },
+      {
+        kind: 'story',
+        scene: 'gethsemane',
+        text: 'Andò un poco più avanti, si gettò a terra e pregava che, se fosse possibile, quell’ora passasse oltre da lui. Si rivolse a Dio con parole piene di confidenza: «Abba, Padre!»',
+      },
+      { kind: 'word', scene: 'gethsemane', ref: 'MRK 14:36' },
+      {
+        kind: 'story',
+        scene: 'night',
+        text: 'Poi tornò dai tre discepoli, quelli che aveva voluto accanto a sé.',
+      },
+      { kind: 'word', scene: 'night', ref: 'MRK 14:37' },
+      {
+        kind: 'story',
+        scene: 'gethsemane',
+        text: 'Per tre volte Gesù tornò a pregare, e per tre volte, tornando, trovò i discepoli addormentati: i loro occhi erano appesantiti. Il Vangelo di Luca aggiunge un particolare:',
+      },
+      { kind: 'word', scene: 'gethsemane', ref: 'LUK 22:43' },
+      {
+        kind: 'story',
+        scene: 'night',
+        text: 'Poco dopo arrivò Giuda, uno dei dodici, con una folla armata di spade e bastoni, e Gesù fu arrestato. E i discepoli, lasciatolo, fuggirono tutti.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Gesù sa che cosa vuol dire sentirsi soli nel momento più difficile. Non finse di essere forte: disse ai suoi amici quanto era triste e chiese loro di restare con lui. E portò la sua angoscia al Padre, con parole semplici e sincere.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Se stai attraversando una notte così, non sei il primo e non sei solo: Gesù ci è passato prima di te. Puoi pregare come lui, anche solo dicendo: Padre, aiutami. E puoi chiedere a qualcuno di vegliare con te: non è debolezza, lo ha fatto anche Gesù.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore Gesù, tu conosci la tristezza e la solitudine. Quando mi sento solo nel momento più difficile, insegnami a pregare come te: non come voglio io, ma come vuoi tu. Mandami conforto e persone che veglino con me. Amen.',
+      },
+    ],
+  },
+
+  /* ===================== MOTIVAZIONE ===================== */
+  {
+    id: 'pesca-miracolosa',
+    storyId: 'chiamata-discepoli',
+    title: 'Una notte senza pesci',
+    tagline: 'Quando hai fatto di tutto e non è servito',
+    theme: 'motivazione',
+    moments: ['scoraggiato', 'paura-di-fallire', 'ricominciare', 'sfida'],
+    passage: 'LUK 5:1-11',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'sea',
+        text: 'Ti è mai capitato di impegnarti tanto, per ore o per anni, e di ritrovarti con le mani vuote? Simone, un pescatore del lago di Gennesaret, aveva appena passato una notte così. Questa è la sua storia.',
+      },
+      {
+        kind: 'story',
+        scene: 'shore',
+        text: 'Una mattina Gesù stava insegnando sulla riva del lago, e la folla gli si stringeva intorno. Lì vicino c’erano due barche ferme: i pescatori erano scesi e lavavano le reti. Gesù salì sulla barca di Simone e da lì parlava alla gente.',
+      },
+      {
+        kind: 'story',
+        scene: 'sea',
+        text: 'Quando ebbe finito di parlare, disse a Simone di prendere il largo e di calare le reti per pescare. Proprio ora, dopo una notte intera di fatica inutile.',
+      },
+      { kind: 'word', scene: 'sea', ref: 'LUK 5:5' },
+      { kind: 'word', scene: 'sea', ref: 'LUK 5:6-7' },
+      {
+        kind: 'story',
+        scene: 'shore',
+        text: 'Simone, vedendo tutto questo, si gettò alle ginocchia di Gesù e gli disse di allontanarsi da lui, perché era un uomo peccatore. Era spaventato per quella pesca, e con lui i suoi compagni.',
+      },
+      { kind: 'word', scene: 'shore', ref: 'LUK 5:10-11' },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Simone era stanco e deluso: aveva fatto il suo lavoro con tutta la sua esperienza, e non aveva preso nulla. Forse non aveva più voglia di provarci. Eppure disse: «però, alla tua parola, calerò le reti». Non partì dall’entusiasmo, ma dalla fiducia.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Quando ti manca la motivazione, non devi aspettare di sentirti pieno di energia. A volte basta un piccolo passo di fiducia: riprovare ancora una volta, sulla parola di Gesù. E quella mattina non finì solo con le reti piene, ma con una vita nuova.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore Gesù, a volte mi sento stanco e deluso, come dopo una notte senza pesci. Dammi la forza di riprovare sulla tua parola, anche quando non ne ho voglia. Riempi le mie mani vuote e mostrami il senso di quello che faccio. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'emmaus',
+    storyId: 'risurrezione',
+    title: 'I due di Emmaus',
+    tagline: 'Quando hai perso la speranza',
+    theme: 'motivazione',
+    moments: ['scoraggiato', 'triste', 'speranza', 'presenza'],
+    passage: 'LUK 24:13-35',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'path',
+        text: 'Ti è mai capitato di veder crollare qualcosa in cui avevi messo tutto il cuore, e di non avere più voglia di niente? È successo a due discepoli di Gesù, lungo la strada per un villaggio chiamato Emmaus. Questa è la loro storia.',
+      },
+      {
+        kind: 'story',
+        scene: 'path',
+        text: 'Gesù era stato crocifisso. Il terzo giorno dopo la sua morte, due discepoli lasciavano Gerusalemme per andare a Emmaus. Lungo la strada parlavano tra loro di tutto quello che era accaduto.',
+      },
+      { kind: 'word', scene: 'path', ref: 'LUK 24:15-16' },
+      {
+        kind: 'story',
+        scene: 'path',
+        text: 'Lo sconosciuto chiese di che cosa stessero parlando, ed essi si fermarono, tristi. Uno dei due, Cleopa, gli raccontò di Gesù di Nazaret, un profeta potente in opere e in parole, condannato a morte e crocifisso. E disse:',
+      },
+      { kind: 'word', scene: 'path', ref: 'LUK 24:21' },
+      {
+        kind: 'story',
+        scene: 'path',
+        text: 'Raccontarono anche che alcune donne avevano trovato il sepolcro vuoto e dicevano che Gesù era vivo. Ma loro non riuscivano a crederci. Allora lo sconosciuto, cominciando da Mosè e da tutti i profeti, spiegò loro nelle Scritture ciò che riguardava il Cristo.',
+      },
+      {
+        kind: 'story',
+        scene: 'house',
+        text: 'Quando arrivarono al villaggio, lui fece come se volesse andare più lontano. Ma essi insistettero: «Rimani con noi, perché si fa sera». Ed egli entrò per restare con loro.',
+      },
+      { kind: 'word', scene: 'lamp', ref: 'LUK 24:30-31' },
+      { kind: 'word', scene: 'lamp', ref: 'LUK 24:32' },
+      {
+        kind: 'story',
+        scene: 'city',
+        text: 'In quella stessa ora si alzarono e tornarono a Gerusalemme. Trovarono gli undici riuniti, che dicevano: il Signore è veramente risuscitato! E raccontarono come lo avevano riconosciuto nello spezzare il pane.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'I due di Emmaus stavano andando via, delusi. Gesù li raggiunse proprio lì: camminò con loro, li lasciò raccontare la loro delusione e spiegò le Scritture. E quando lo riconobbero, si alzarono subito e rifecero tutta la strada fino a Gerusalemme.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Quando hai perso la motivazione, Gesù può camminare accanto a te anche se non lo riconosci. Ascoltare la sua Parola, spezzare il pane con altri, invitarlo a restare: sono modi semplici per lasciare che il cuore torni ad ardere.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore Gesù, a volte cammino triste e deluso, come i due di Emmaus. Cammina con me anche quando non ti riconosco. Resta con me, perché si fa sera, e riaccendi nel mio cuore la speranza. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'neemia',
+    title: 'Neemia e le mura da ricostruire',
+    tagline: 'Quando il lavoro è troppo e le forze mancano',
+    theme: 'motivazione',
+    moments: ['scoraggiato', 'sfida', 'coraggio', 'decisione'],
+    passage: 'NEH 1-8',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'ruins',
+        text: 'Ti è mai capitato di avere davanti un compito enorme, e di sentire che le forze ti stanno abbandonando? Neemia si trovò davanti a mura in rovina e a persone stanche e scoraggiate. Questa è la sua storia.',
+      },
+      {
+        kind: 'story',
+        scene: 'palace',
+        text: 'Neemia era un ebreo che viveva a Susa, alla corte del re di Persia Artaserse: era il suo coppiere. Un giorno seppe che a Gerusalemme le mura erano ancora rotte e le porte bruciate, e che chi era tornato là viveva nella miseria e nella vergogna.',
+      },
+      { kind: 'word', scene: 'ruins', ref: 'NEH 1:4' },
+      {
+        kind: 'story',
+        scene: 'palace',
+        text: 'Qualche tempo dopo il re si accorse della sua tristezza. Neemia ebbe una grandissima paura, ma pregò l’Iddio del cielo e chiese al re di mandarlo a ricostruire la città. E il re glielo concesse.',
+      },
+      {
+        kind: 'story',
+        scene: 'ruins',
+        text: 'A Gerusalemme Neemia radunò il popolo e disse: venite, ricostruiamo le mura! Tutti si misero al lavoro. Ma i nemici li deridevano: che cosa fanno questi Giudei spossati? Se una volpe ci salta sopra, farà crollare il loro muro!',
+      },
+      { kind: 'word', scene: 'ruins', ref: 'NEH 4:10' },
+      { kind: 'word', scene: 'ruins', ref: 'NEH 4:14' },
+      {
+        kind: 'story',
+        scene: 'ruins',
+        text: 'Così ripresero il lavoro: con una mano costruivano e con l’altra tenevano un’arma, per difendersi. Ma i nemici non smettevano di cercare di spaventarli.',
+      },
+      { kind: 'word', scene: 'ruins', ref: 'NEH 6:9' },
+      { kind: 'word', scene: 'walls', ref: 'NEH 6:15-16' },
+      {
+        kind: 'story',
+        scene: 'walls',
+        text: 'Poi il popolo si radunò per ascoltare la legge di Dio, e molti piangevano. Ma Neemia disse loro di non essere tristi, di far festa e di condividere il cibo con chi non aveva nulla:',
+      },
+      { kind: 'word', scene: 'dawn', ref: 'NEH 8:10' },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Neemia non ignorò la stanchezza del popolo, né la paura. Pregò, organizzò il lavoro, incoraggiò tutti a ricordarsi del Signore. E non fece tutto da solo: ognuno ricostruì un pezzo di muro, e insieme finirono in cinquantadue giorni.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Quando ti manca la motivazione, guarda un pezzo di muro alla volta. Chiedi a Dio, come Neemia, di fortificare le tue mani. E cerca la gioia che viene da lui: non quella che dipende da come vanno le cose, ma quella che dà la forza di continuare.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore, il lavoro che ho davanti mi sembra troppo e le forze mi mancano. Fortifica ora le mie mani. Aiutami a fare un passo alla volta, insieme agli altri, e fa’ che la tua gioia sia la mia forza. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'ossa-secche',
+    title: 'La valle delle ossa secche',
+    tagline: 'Quando ti senti spento dentro',
+    theme: 'motivazione',
+    moments: ['scoraggiato', 'triste', 'speranza', 'ricominciare'],
+    passage: 'EZK 37:1-14',
+    care: 'Se da molto tempo ti senti spento, senza energia né interesse per nulla, parlane con il tuo medico o con uno psicologo: può essere un segnale di depressione, che si può curare. Se pensi di farti del male, chiama subito il 112.',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'bones',
+        text: 'Ti è mai capitato di sentirti spento dentro, senza più energia né speranza, come se qualcosa in te si fosse seccato? Il profeta Ezechiele ebbe una visione proprio per un popolo che si sentiva così.',
+      },
+      {
+        kind: 'story',
+        scene: 'desert',
+        text: 'Ezechiele viveva in esilio, nel paese dei Caldei, insieme a tanti del suo popolo. Gerusalemme era stata distrutta, e molti pensavano che per loro fosse tutto finito. Un giorno ebbe una visione.',
+      },
+      { kind: 'word', scene: 'bones', ref: 'EZK 37:1-2' },
+      { kind: 'word', scene: 'bones', ref: 'EZK 37:3' },
+      {
+        kind: 'story',
+        scene: 'bones',
+        text: 'Dio gli disse di profetizzare su quelle ossa: lo spirito sarebbe entrato in loro e sarebbero tornate a vivere. Ezechiele ubbidì. Si sentì un rumore, ci fu un movimento, e le ossa si accostarono le une alle altre. Vennero muscoli, carne e pelle. Ma in loro non c’era ancora lo spirito.',
+      },
+      {
+        kind: 'story',
+        scene: 'bones',
+        text: 'Allora Dio gli disse di profetizzare allo spirito: di venire dai quattro venti e di soffiare su di loro, perché rivivessero.',
+      },
+      { kind: 'word', scene: 'dawn', ref: 'EZK 37:10' },
+      {
+        kind: 'story',
+        scene: 'dawn',
+        text: 'Poi Dio spiegò la visione: quelle ossa erano il suo popolo, che diceva: «la nostra speranza è perita». E aggiunse una promessa:',
+      },
+      { kind: 'word', scene: 'dawn', ref: 'EZK 37:14' },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'La visione non parlava di ossa vere, ma di persone stanche e senza speranza. Dio non rispose con un rimprovero, ma con una promessa: metterò in voi il mio spirito, e tornerete alla vita. E cominciò con una domanda: possono rivivere?',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Se ti senti spento, non devi trovare da solo la forza per rialzarti. Puoi rispondere come Ezechiele: Signore, tu lo sai. E chiedere a Dio di soffiare di nuovo vita dentro di te, un respiro alla volta, anche attraverso le persone che ti stanno accanto.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Spirito di Dio, a volte mi sento secco e spento dentro, come quelle ossa nella valle. Soffia su di me e ridammi vita. Riaccendi la speranza dove pensavo che fosse finita, e rimettimi in piedi. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'betesda',
+    title: 'L’uomo che aspettava da 38 anni',
+    tagline: 'Quando sei fermo da troppo tempo',
+    theme: 'motivazione',
+    moments: ['scoraggiato', 'solo', 'ricominciare', 'decisione'],
+    passage: 'JHN 5:1-15',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'pool',
+        text: 'Ti è mai capitato di sentirti bloccato da così tanto tempo da aver smesso di sperare che qualcosa cambi? Un uomo a Gerusalemme aspettava da trentotto anni. Questa è la storia del giorno in cui Gesù gli fece una domanda.',
+      },
+      { kind: 'word', scene: 'pool', ref: 'JHN 5:2-3' },
+      { kind: 'word', scene: 'pool', ref: 'JHN 5:5-6' },
+      { kind: 'word', scene: 'pool', ref: 'JHN 5:7' },
+      {
+        kind: 'story',
+        scene: 'pool',
+        text: 'Quell’uomo non rispose né sì né no. Raccontò la sua fatica: non aveva nessuno che lo aiutasse, e ogni volta un altro arrivava prima di lui. Forse, dopo tanti anni, aveva smesso di credere che qualcosa potesse cambiare.',
+      },
+      { kind: 'word', scene: 'pool', ref: 'JHN 5:8' },
+      {
+        kind: 'story',
+        scene: 'path',
+        text: "In quell'istante l'uomo fu guarito: prese il suo lettuccio e si mise a camminare. Dopo trentotto anni, camminava di nuovo.",
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Gesù vide quell’uomo tra tanti, sapeva da quanto tempo stava così, e gli chiese: vuoi guarire? Una domanda semplice, ma forse la più importante per chi è fermo da tanto: desideri ancora che qualcosa cambi?',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'L’uomo diceva: non ho nessuno. Gesù non gli spiegò come arrivare prima all’acqua: gli disse di alzarsi. Se ti senti bloccato e solo, porta a Gesù proprio questa fatica. E poi fai il primo passo che puoi: alzati, prendi il tuo lettuccio, comincia.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore Gesù, a volte mi sento fermo da troppo tempo, senza forze e senza nessuno che mi aiuti. Tu mi vedi e sai da quanto sto così. Ridammi il desiderio di guarire e la forza di alzarmi e camminare con te. Amen.',
+      },
+    ],
+  },
+
+  /* ===================== MOMENTI DIFFICILI ===================== */
+  {
+    id: 'daniele',
+    storyId: 'daniele',
+    title: 'Daniele nella fossa dei leoni',
+    tagline: 'Quando tutto sembra contro di te',
+    theme: 'difficolta',
+    moments: ['paura', 'momento-difficile', 'coraggio', 'presenza'],
+    passage: 'DAN 6',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'lions',
+        text: 'Ti è mai capitato di trovarti in una situazione difficile, con tante persone contro di te, senza aver fatto niente di male? Daniele ci si trovò, e finì in una fossa piena di leoni. Questa è la sua storia.',
+      },
+      {
+        kind: 'story',
+        scene: 'palace',
+        text: 'Daniele era un ebreo che serviva alla corte del re Dario. Si distingueva più di tutti gli altri capi, e il re pensava di metterlo a capo di tutto il regno. Ma gli altri capi cercarono un motivo per accusarlo.',
+      },
+      { kind: 'word', scene: 'palace', ref: 'DAN 6:4' },
+      {
+        kind: 'story',
+        scene: 'palace',
+        text: 'Allora convinsero il re a firmare un decreto che non si poteva cambiare: per trenta giorni, chi avesse rivolto una preghiera a qualsiasi dio o uomo, tranne che al re, sarebbe stato gettato nella fossa dei leoni.',
+      },
+      { kind: 'word', scene: 'lamp', ref: 'DAN 6:10' },
+      {
+        kind: 'story',
+        scene: 'lions',
+        text: 'Quegli uomini lo trovarono mentre pregava e lo denunciarono. Il re ne fu molto addolorato, e fino al tramonto cercò di salvarlo, ma il decreto non si poteva cambiare. Daniele fu gettato nella fossa dei leoni.',
+      },
+      { kind: 'word', scene: 'lions', ref: 'DAN 6:16' },
+      {
+        kind: 'story',
+        scene: 'night',
+        text: 'Una pietra fu posta sull’apertura della fossa. Il re passò la notte senza mangiare, e il sonno fuggì da lui. Al mattino presto corse alla fossa e chiamò Daniele con voce piena di dolore. E Daniele rispose:',
+      },
+      { kind: 'word', scene: 'dawn', ref: 'DAN 6:22' },
+      { kind: 'word', scene: 'dawn', ref: 'DAN 6:23' },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Daniele non cambiò le sue abitudini per paura: continuò a pregare come aveva sempre fatto, tre volte al giorno, con le finestre aperte. La sua fiducia non nacque nella fossa: era cresciuta giorno dopo giorno, nella preghiera.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Dio non tenne Daniele lontano dalla fossa, ma fu con lui dentro la fossa. Nei momenti difficili, avere fiducia non vuol dire sapere come andrà a finire: vuol dire continuare a rivolgersi a Dio, giorno dopo giorno, anche quando tutto sembra contro di te.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore, quando tutto sembra contro di me, aiutami a non perdere la fiducia in te. Insegnami a pregarti ogni giorno, come Daniele, nei giorni tranquilli e in quelli difficili. Chiudi la bocca dei leoni che mi fanno paura, e resta con me. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'fornace',
+    title: 'Tre giovani nella fornace',
+    tagline: 'Quando sei nel fuoco della prova',
+    theme: 'difficolta',
+    moments: ['paura', 'coraggio', 'momento-difficile', 'presenza'],
+    passage: 'DAN 3',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'furnace',
+        text: 'Ti è mai capitato di attraversare una prova così dura da sembrare un fuoco? Tre giovani ebrei, a Babilonia, finirono davvero dentro una fornace ardente. Ma lì dentro non erano soli. Questa è la loro storia.',
+      },
+      {
+        kind: 'story',
+        scene: 'city',
+        text: 'Il re Nebucadnetsar fece costruire una grande statua d’oro e ordinò che, al suono degli strumenti, tutti si prostrassero ad adorarla. Chi non l’avesse fatto sarebbe stato gettato in una fornace di fuoco ardente.',
+      },
+      {
+        kind: 'story',
+        scene: 'city',
+        text: 'Tre giovani ebrei, Shadrac, Meshac e Abed-nego, che il re aveva messo a capo degli affari della provincia di Babilonia, non si prostrarono. Il re, furioso, li fece chiamare, diede loro un’ultima possibilità e chiese quale dio li avrebbe liberati dalle sue mani. Essi risposero:',
+      },
+      { kind: 'word', scene: 'furnace', ref: 'DAN 3:17-18' },
+      {
+        kind: 'story',
+        scene: 'furnace',
+        text: 'Il re si riempì di furore. Fece scaldare la fornace sette volte più del solito, e i tre giovani, legati, furono gettati in mezzo al fuoco. Le fiamme erano così forti che uccisero gli uomini che li avevano gettati dentro.',
+      },
+      { kind: 'word', scene: 'furnace', ref: 'DAN 3:24-25' },
+      {
+        kind: 'story',
+        scene: 'dawn',
+        text: 'Il re si avvicinò alla fornace e li chiamò fuori. Uscirono, e tutti videro che il fuoco non aveva avuto alcun potere su di loro: nemmeno i capelli erano bruciati, e non avevano odore di fuoco. Il re stesso riconobbe che il loro Dio aveva mandato il suo angelo a liberarli.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'La fiducia dei tre giovani era forte, ma anche umile: sapevano che Dio poteva liberarli, e dissero che gli sarebbero rimasti fedeli anche se non lo avesse fatto. Non si fidavano di un risultato, ma di Dio stesso.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Dio non li tenne fuori dal fuoco: nel fuoco con loro c’era un quarto. Se stai attraversando una prova che brucia, non sei solo. Puoi fidarti di Dio anche senza sapere come andrà a finire. E ciò che ti lega, come le corde dei tre giovani, può perdere il suo potere.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore, sto attraversando un fuoco che mi spaventa. Dammi la fiducia dei tre giovani: credere che tu puoi liberarmi, e restarti fedele qualunque cosa accada. Cammina con me in mezzo alla prova e sciogli ciò che mi tiene legato. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'naufragio',
+    title: 'Paolo e il naufragio',
+    tagline: 'Quando ogni speranza sembra perduta',
+    theme: 'difficolta',
+    moments: ['paura', 'ansia', 'momento-difficile', 'speranza'],
+    passage: 'ACT 27',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'storm',
+        text: 'Ti è mai capitato di attraversare un periodo così buio da non vedere più una via d’uscita? Paolo e i suoi compagni di viaggio passarono quattordici giorni in balia di una tempesta. Questa è la loro storia.',
+      },
+      {
+        kind: 'story',
+        scene: 'sea',
+        text: 'Paolo era prigioniero e veniva portato per nave in Italia, per essere giudicato davanti a Cesare. Sulla nave erano duecentosettantasei persone. La stagione era ormai pericolosa: Paolo avvertì che il viaggio sarebbe stato rischioso, ma il centurione diede più ascolto al pilota e al padrone della nave.',
+      },
+      {
+        kind: 'story',
+        scene: 'storm',
+        text: 'Poco dopo si scatenò un vento violentissimo. La nave non riusciva a resistere e andava alla deriva. Gettarono in mare il carico, e poi perfino gli attrezzi della nave.',
+      },
+      { kind: 'word', scene: 'storm', ref: 'ACT 27:20' },
+      {
+        kind: 'story',
+        scene: 'storm',
+        text: 'Erano rimasti a lungo senza mangiare. Allora Paolo si alzò in mezzo a loro e disse:',
+      },
+      { kind: 'word', scene: 'storm', ref: 'ACT 27:22' },
+      {
+        kind: 'story',
+        scene: 'night',
+        text: 'Raccontò che quella notte gli era apparso un angelo di Dio, che gli aveva detto di non temere: Dio gli aveva donato tutti quelli che navigavano con lui. E aggiunse:',
+      },
+      { kind: 'word', scene: 'night', ref: 'ACT 27:25' },
+      {
+        kind: 'story',
+        scene: 'lamp',
+        text: 'Prima dell’alba, dopo quattordici giorni di attesa e di digiuno, Paolo invitò tutti a mangiare. Prese del pane, ringraziò Dio davanti a tutti e cominciò a mangiare. E tutti si fecero coraggio e mangiarono anch’essi.',
+      },
+      {
+        kind: 'story',
+        scene: 'shore',
+        text: 'La nave si incagliò e la poppa si sfasciò sotto le onde. Chi sapeva nuotare si gettò in mare, gli altri si aggrapparono a tavole e pezzi della nave. E tutti arrivarono salvi a terra. L’isola si chiamava Malta, e gli abitanti li accolsero accendendo un gran fuoco, per la pioggia e il freddo.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Paolo non negò la tempesta: la nave andò persa davvero. Ma in mezzo al buio portò una parola di speranza e un gesto semplice: ringraziare Dio e mangiare insieme. A volte la fiducia si ritrova così, un passo concreto alla volta.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Quando ogni speranza sembra perduta, ricorda che Dio vede anche quello che tu non vedi, come in quelle notti senza sole né stelle. Aggrappati a ciò che hai, fosse anche una tavola, e lasciati aiutare da chi ti accoglie, come gli abitanti di Malta.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore, sono in mezzo a una tempesta e non vedo né sole né stelle. Dammi una parola che mi faccia stare di buon cuore. Aiutami a fare un passo alla volta, a ringraziarti anche nel buio, e portami salvo a riva. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'lazzaro',
+    storyId: 'lazzaro',
+    title: 'Lazzaro e le lacrime di Gesù',
+    tagline: 'Quando Dio sembra arrivare tardi',
+    theme: 'difficolta',
+    moments: ['triste', 'momento-difficile', 'speranza', 'presenza'],
+    passage: 'JHN 11:1-45',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'tomb',
+        text: 'Ti è mai capitato di pregare per qualcosa di importante e di avere l’impressione che Dio arrivasse troppo tardi? Marta e Maria lo hanno vissuto, quando il loro fratello Lazzaro morì. Questa è la loro storia.',
+      },
+      { kind: 'word', scene: 'house', ref: 'JHN 11:3' },
+      {
+        kind: 'story',
+        scene: 'path',
+        text: 'Gesù amava Marta, Maria e Lazzaro. Eppure, quando seppe che Lazzaro era malato, si fermò ancora due giorni dov’era. Quando arrivò a Betania, Lazzaro era già da quattro giorni nel sepolcro, e molti erano venuti a consolare le due sorelle.',
+      },
+      { kind: 'word', scene: 'path', ref: 'JHN 11:21-22' },
+      { kind: 'word', scene: 'dawn', ref: 'JHN 11:25-26' },
+      {
+        kind: 'story',
+        scene: 'house',
+        text: 'Poi arrivò Maria. Si gettò ai piedi di Gesù e gli disse le stesse parole: «Signore, se tu fossi stato qui, mio fratello non sarebbe morto». Gesù la vide piangere, vide piangere anche quelli che erano con lei, e fu profondamente turbato. Chiese dove lo avessero messo.',
+      },
+      { kind: 'word', scene: 'tomb', ref: 'JHN 11:35-36' },
+      {
+        kind: 'story',
+        scene: 'tomb',
+        text: 'Il sepolcro era una grotta chiusa da una pietra. Gesù disse di toglierla. Marta obiettò che erano già passati quattro giorni. Ma Gesù le ricordò che, se avesse creduto, avrebbe visto la gloria di Dio. Tolsero la pietra, e Gesù ringraziò il Padre.',
+      },
+      { kind: 'word', scene: 'tomb', ref: 'JHN 11:43-44' },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Gesù sapeva che avrebbe risuscitato Lazzaro, eppure pianse con chi piangeva. Il suo ritardo non era indifferenza: il Vangelo dice che amava quella famiglia. Davanti al tuo dolore, Dio non resta freddo e lontano.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Quando Dio sembra arrivare tardi, puoi dirgli con sincerità quello che senti, come Marta e Maria: se tu fossi stato qui… E puoi aggrapparti alla sua promessa: io sono la risurrezione e la vita. I suoi tempi non sono sempre i nostri, ma la sua parola resta.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore Gesù, a volte mi sembra che tu arrivi tardi, e il dolore mi pesa. Grazie perché piangi con me e non mi lasci solo. Aumenta la mia fiducia nei tuoi tempi, e fammi vedere la tua gloria anche dove tutto sembra finito. Amen.',
+      },
+    ],
+  },
+  {
+    id: 'giosafat',
+    title: 'Giosafat: gli occhi rivolti a Dio',
+    tagline: 'Quando non sai più che cosa fare',
+    theme: 'difficolta',
+    moments: ['paura', 'ansia', 'decisione', 'momento-difficile'],
+    passage: '2CH 20:1-30',
+    scenes: [
+      {
+        kind: 'intro',
+        scene: 'valley',
+        text: 'Ti è mai capitato di trovarti davanti a un problema così grande da non sapere più che cosa fare? Il re Giosafat si trovò proprio così. E la sua preghiera può diventare anche la tua.',
+      },
+      {
+        kind: 'story',
+        scene: 'city',
+        text: "Un giorno arrivarono a Giosafat, re di Giuda, notizie terribili: una gran moltitudine di nemici stava avanzando contro di lui. Giosafat ebbe paura. Ma decise di cercare l'Eterno, e proclamò un digiuno in tutto Giuda.",
+      },
+      {
+        kind: 'story',
+        scene: 'temple',
+        text: "Da tutte le città la gente venne a Gerusalemme per cercare l'Eterno. Giosafat si alzò in mezzo all'assemblea, nella casa dell'Eterno, e pregò ad alta voce. Ricordò a Dio la sua potenza e le sue promesse, e alla fine disse:",
+      },
+      { kind: 'word', scene: 'temple', ref: '2CH 20:12' },
+      {
+        kind: 'story',
+        scene: 'temple',
+        text: "Tutto Giuda stava in piedi davanti all'Eterno, perfino i bambini. Allora lo spirito dell'Eterno venne su un levita di nome Jahaziel, che disse:",
+      },
+      { kind: 'word', scene: 'temple', ref: '2CH 20:15' },
+      {
+        kind: 'story',
+        scene: 'valley',
+        text: "La mattina dopo si misero in cammino. Giosafat esortò il popolo a credere nell'Eterno. E mise davanti all'esercito dei cantori, che lodavano Dio dicendo: «Celebrate l'Eterno, perché la sua benignità dura in perpetuo!»",
+      },
+      { kind: 'word', scene: 'valley', ref: '2CH 20:22' },
+      {
+        kind: 'story',
+        scene: 'dawn',
+        text: "Il quarto giorno si radunarono in una valle per benedire l'Eterno, e da allora la chiamarono Valle di Benedizione. Poi tornarono a Gerusalemme pieni di gioia, e il regno di Giosafat ebbe pace.",
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Giosafat ebbe paura, e non lo nascose. Ma la paura lo spinse verso Dio, non lontano da lui. La sua preghiera è onesta: non sappiamo che fare. Eppure finisce con una scelta di fiducia: i nostri occhi sono rivolti a te.',
+      },
+      {
+        kind: 'message',
+        scene: 'dawn',
+        text: 'Quando non sai più che cosa fare, non devi avere subito la soluzione. Puoi fermarti, pregare insieme ad altri e rivolgere lo sguardo a Dio. E puoi provare a fare come quei cantori: lodarlo prima ancora di vedere come andrà.',
+      },
+      {
+        kind: 'prayer',
+        scene: 'lamp',
+        text: 'Signore, oggi non so che cosa fare, e il problema che ho davanti mi sembra troppo grande. Ma i miei occhi sono rivolti a te. Combatti tu questa battaglia per me, dammi pace e insegnami a lodarti anche prima di vedere la soluzione. Amen.',
+      },
+    ],
+  },
 
   /* ===================== INSICUREZZA ===================== */
   {
@@ -1014,9 +1794,12 @@ export const VIDEOS: VideoStory[] = [
 ];
 
 export const VIDEO_BY_ID = new Map(VIDEOS.map((v) => [v.id, v]));
-export const VIDEO_BY_STORY = new Map(VIDEOS.map((v) => [v.storyId, v]));
+/** video collegati a una storia dell'app (al massimo uno per storia, lo controllano i test) */
+export const VIDEO_BY_STORY = new Map(VIDEOS.flatMap((v) => (v.storyId ? [[v.storyId, v] as const] : [])));
 
 export const VIDEO_THEMES: { id: VideoStory['theme']; title: string; text: string }[] = [
   { id: 'solitudine', title: 'Quando ti senti solo', text: 'Storie di persone che si sono sentite sole, tradite o escluse, e non sono state lasciate sole.' },
+  { id: 'motivazione', title: 'Quando non hai più motivazione', text: 'Storie di persone stanche, deluse o ferme da tempo, che hanno ritrovato la forza di ripartire.' },
+  { id: 'difficolta', title: 'Nei momenti difficili', text: 'Storie per avere fiducia in Dio, e ritrovarla, quando tutto sembra andare storto.' },
   { id: 'insicurezza', title: 'Quando ti senti insicuro', text: 'Storie di persone che si sentivano piccole o incapaci, e hanno trovato coraggio in Dio.' },
 ];

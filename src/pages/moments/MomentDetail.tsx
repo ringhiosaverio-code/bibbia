@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { ChevronRight, HeartHandshake, MessageCircleHeart } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
@@ -29,7 +30,6 @@ export function MomentDetail() {
   const psalms = m.psalms.map((n) => PSALM_BY_NUMBER.get(n)).filter((p) => !!p);
   const prayers = m.prayers.map((p) => PRAYER_BY_ID.get(p)).filter((p) => !!p);
   const others = MOMENTS.filter((x) => x.id !== m.id).slice(0, 40);
-  const videos = VIDEOS.filter((v) => v.moments.includes(m.id));
 
   return (
     <>
@@ -66,15 +66,7 @@ export function MomentDetail() {
           </Section>
         )}
 
-        {videos.length > 0 && (
-          <Section title="Guarda un video-racconto" eyebrow="Spiegato in modo semplice">
-            <div className="grid gap-3">
-              {videos.map((v) => (
-                <VideoCard key={v.id} video={v} compact />
-              ))}
-            </div>
-          </Section>
-        )}
+        <MomentVideos momentId={m.id} />
 
         <Section title="Riflessione">
           <Labeled title="Per fermarti a pensare">
@@ -141,5 +133,30 @@ export function MomentDetail() {
         </Section>
       </Page>
     </>
+  );
+}
+
+/** Video-racconti per un momento: prima i più pertinenti (il momento è tra i primi del video), poi gli altri su richiesta. */
+function MomentVideos({ momentId }: { momentId: string }) {
+  const [all, setAll] = useState(false);
+  const videos = VIDEOS.filter((v) => v.moments.includes(momentId))
+    .map((v, i) => ({ v, rank: v.moments.indexOf(momentId) * 100 + i }))
+    .sort((a, b) => a.rank - b.rank)
+    .map((x) => x.v);
+  if (!videos.length) return null;
+  const shown = all ? videos : videos.slice(0, 3);
+  return (
+    <Section title="Guarda un video-racconto" eyebrow="Spiegato in modo semplice">
+      <div className="grid gap-3">
+        {shown.map((v) => (
+          <VideoCard key={v.id} video={v} compact />
+        ))}
+      </div>
+      {videos.length > shown.length && (
+        <button onClick={() => setAll(true)} className="btn-ghost mt-3 w-full">
+          Mostra tutti i {videos.length} video per questo momento
+        </button>
+      )}
+    </Section>
   );
 }
