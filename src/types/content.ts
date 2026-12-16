@@ -59,7 +59,16 @@ export type SceneName =
   | 'furnace'
   | 'temple'
   | 'ruins'
-  | 'gethsemane';
+  | 'gethsemane'
+  | 'touch'
+  | 'waves'
+  | 'deep'
+  | 'chariots'
+  | 'redsea'
+  | 'loaves'
+  | 'jar'
+  | 'table'
+  | 'ark';
 
 /** Nomi delle icone (lucide) usate nei contenuti; la mappa è in components/ContentIcon.tsx */
 export type IconName =

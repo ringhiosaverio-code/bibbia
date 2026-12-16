@@ -170,14 +170,14 @@ describe('Temi, percorsi, pensieri', () => {
 
 describe('Video-racconti', () => {
   it('30 storie in quattro temi, collegate a storie e momenti esistenti', () => {
-    expect(VIDEOS).toHaveLength(30);
+    expect(VIDEOS).toHaveLength(44);
     expect(VIDEO_THEMES.map((t) => t.id)).toEqual(['solitudine', 'motivazione', 'difficolta', 'insicurezza']);
     // l'ordine dei video segue quello dei temi (il pulsante «Prossimo» va al video successivo)
     expect([...new Set(VIDEOS.map((v) => v.theme))]).toEqual(VIDEO_THEMES.map((t) => t.id));
-    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana', 'zaccheo', 'bartimeo', 'figliol-prodigo', 'giobbe', 'agar', 'anna', 'giacobbe-betel', 'getsemani']);
-    expect(VIDEOS.filter((v) => v.theme === 'motivazione').map((v) => v.id)).toEqual(['pesca-miracolosa', 'emmaus', 'neemia', 'ossa-secche', 'betesda']);
-    expect(VIDEOS.filter((v) => v.theme === 'difficolta').map((v) => v.id)).toEqual(['daniele', 'fornace', 'naufragio', 'lazzaro', 'giosafat']);
-    expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia', 'abramo', 'ester', 'tempesta-sedata', 'pietro-rinnegamento']);
+    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana', 'zaccheo', 'bartimeo', 'figliol-prodigo', 'giobbe', 'agar', 'anna', 'giacobbe-betel', 'getsemani', 'lebbroso', 'vedova-nain', 'maria-maddalena', 'mefibosheth']);
+    expect(VIDEOS.filter((v) => v.theme === 'motivazione').map((v) => v.id)).toEqual(['pesca-miracolosa', 'emmaus', 'neemia', 'ossa-secche', 'betesda', 'tsiklag', 'giona', 'noe']);
+    expect(VIDEOS.filter((v) => v.theme === 'difficolta').map((v) => v.id)).toEqual(['daniele', 'fornace', 'naufragio', 'lazzaro', 'giosafat', 'paolo-e-sila', 'vedova-sarepta', 'iairo', 'mar-rosso']);
+    expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia', 'abramo', 'ester', 'tempesta-sedata', 'pietro-rinnegamento', 'eliseo', 'pietro-acque', 'cinque-pani']);
     unique(VIDEOS.map((v) => v.id), 'video');
     unique(VIDEOS.flatMap((v) => (v.storyId ? [v.storyId] : [])), 'storia collegata a un video');
     for (const v of VIDEOS) {
@@ -238,6 +238,11 @@ describe('Video-racconti', () => {
       'la nostra speranza è perita': 'EZK 37:11',
       'Signore, se tu fossi stato qui, mio fratello non sarebbe morto': 'JHN 11:32',
       "Celebrate l'Eterno, perché la sua benignità dura in perpetuo!": '2CH 20:21',
+      'Dio ha visitato il suo popolo': 'LUK 7:16',
+      'Dacci oggi il nostro pane cotidiano': 'MAT 6:11',
+      'Non temere; solo abbi fede!': 'MRK 5:36',
+      'Vieni!': 'MAT 14:29',
+      'Signore, salvami!': 'MAT 14:30',
     };
     const verse = (ref: string) => {
       const [book, cv] = ref.split(' ');
@@ -254,7 +259,7 @@ describe('Video-racconti', () => {
           expect(verse(ref), `${v.id}: «${m[1]}» non si trova in ${ref}`).toContain(m[1]);
           checked++;
         }
-    expect(checked).toBe(24);
+    expect(checked).toBe(29);
   });
 
   it('i ritocchi tipografici delle citazioni non cambiano le parole', () => {

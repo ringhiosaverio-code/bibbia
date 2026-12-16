@@ -96,7 +96,7 @@ async function main() {
     if (text.length < 40) fail(`pagina vuota: ${r}`);
     if (/non trovat/i.test(text) && r !== '/pagina-inesistente') fail(`contenuto non trovato: ${r}`);
   }
-  if (videoIds.length !== 30) fail(`video-racconti attesi: 30, trovati ${videoIds.length}`);
+  if (videoIds.length !== 44) fail(`video-racconti attesi: 44, trovati ${videoIds.length}`);
   ok(`${routes.length} pagine aperte (${videoIds.length} video, ${momentIds.length} momenti, ${storyIds.length} storie, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
 
   // 2. Home
