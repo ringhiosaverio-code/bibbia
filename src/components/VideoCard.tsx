@@ -1,9 +1,10 @@
 import { Link } from 'react-router';
-import { ChevronRight, Play } from 'lucide-react';
+import { ChevronRight, MonitorPlay, Play } from 'lucide-react';
 import { SceneArt } from './SceneArt';
 import { videoMinutes } from '@/lib/video';
-import { VIDEOS } from '@/content';
-import type { VideoStory } from '@/types/content';
+import { VIDEOS, VIDEO_THEMES } from '@/content';
+import { Section, SeeAll } from '@/components/ui/primitives';
+import type { SceneName, VideoStory, VideoTheme } from '@/types/content';
 
 /**
  * Anteprima di un video-racconto: illustrazione, pulsante play, durata e titolo.
@@ -75,5 +76,44 @@ export function VideosPromo({ className = '' }: { className?: string }) {
       </div>
       <ChevronRight className="size-5 shrink-0 text-muted" />
     </Link>
+  );
+}
+
+/** Il video-racconto del giorno: cambia ogni giorno e li propone tutti, a rotazione. */
+export function videoOfDay(d = new Date()) {
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000);
+  return VIDEOS[day % VIDEOS.length];
+}
+
+const THEME_SCENE: Record<VideoTheme, SceneName> = { solitudine: 'broom', motivazione: 'shore', difficolta: 'redsea', insicurezza: 'chariots' };
+
+/** Sezione dedicata ai video-racconti nella Home: video del giorno e i quattro gruppi. */
+export function VideosSection({ className = '' }: { className?: string }) {
+  const today = videoOfDay();
+  return (
+    <Section id="video-racconti" eyebrow={`Video-racconti · ${VIDEOS.length} storie`} title="Storie bibliche in video" action={<SeeAll to="/video" label="Tutti" />} className={className}>
+      <p className="-mt-1 mb-3 px-1 text-sm text-muted">Le storie della Bibbia spiegate in modo semplice, per ritrovare fiducia quando ti senti solo, senza forze, in difficoltà o insicuro.</p>
+      <p className="mb-2 flex items-center gap-1.5 px-1 text-sm font-medium text-ink-soft">
+        <MonitorPlay className="size-4 text-gold" />
+        Il video di oggi
+      </p>
+      <VideoCard video={today} />
+      <div className="mt-3 grid grid-cols-2 gap-2.5">
+        {VIDEO_THEMES.map((t) => (
+          <Link key={t.id} to={`/video#tema-${t.id}`} className="card group relative block aspect-[16/10] overflow-hidden transition hover:border-gold-soft">
+            <SceneArt scene={THEME_SCENE[t.id]} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-3 text-white">
+              <p className="text-[0.68rem] font-semibold tracking-wide uppercase opacity-85">{VIDEOS.filter((v) => v.theme === t.id).length} video</p>
+              <p className="font-display text-[1.05rem] leading-tight font-semibold">{t.title}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+      <Link to="/video" className="btn-gold mt-3 w-full">
+        Guarda tutti i {VIDEOS.length} video-racconti
+        <ChevronRight className="size-4" />
+      </Link>
+    </Section>
   );
 }

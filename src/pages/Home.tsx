@@ -6,7 +6,7 @@ import { PrayerBlock, NotFoundBlock } from '@/components/blocks';
 import { SceneArt } from '@/components/SceneArt';
 import { ShareButton } from '@/components/ShareSheet';
 import { FavoriteButton } from '@/components/FavoriteButton';
-import { VideosPromo } from '@/components/VideoCard';
+import { VideosSection } from '@/components/VideoCard';
 import { Section, SeeAll, SourceBadge } from '@/components/ui/primitives';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { dailyFor, type Daily } from '@/lib/daily';
@@ -210,7 +210,7 @@ export function HomePage() {
           <QuickLink to="/motivazione" icon={<Sparkles className="size-5" />} title="Motivazione e fede" />
         </div>
 
-        <VideosPromo className="mt-3" />
+        <VideosSection />
 
         <ContinueCards />
 

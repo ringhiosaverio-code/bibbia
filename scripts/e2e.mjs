@@ -213,6 +213,15 @@ async function main() {
   if (await page.locator('a[href^="#/storie/"]').count()) fail('Video di Agar: collegamento a una storia che non esiste');
   await go('/');
   if (!(await page.locator('a[href="#/video"]').count())) fail('Home: manca il collegamento ai video-racconti');
+  // sezione dedicata in Home e scheda «Video» nella barra in basso
+  if (!(await page.getByText('Il video di oggi').count())) fail('Home: manca la sezione dei video-racconti');
+  const navVideo = page.getByRole('navigation', { name: 'Navigazione principale' }).getByRole('link', { name: 'Video' });
+  if (!(await navVideo.count())) fail('Barra in basso: manca la scheda «Video»');
+  await page.locator('a[href="#/video#tema-difficolta"]').click();
+  await page.waitForTimeout(1200);
+  const themeTop = await page.locator('#tema-difficolta').evaluate((el) => el.getBoundingClientRect().top);
+  if (themeTop < 0 || themeTop > 200) fail(`Home → «Nei momenti difficili»: la pagina non scorre al gruppo (top ${themeTop})`);
+  if ((await navVideo.getAttribute('aria-current')) !== 'page') fail('Barra in basso: la scheda «Video» non risulta attiva');
 
   await go('/video/elia');
   const caption = () => page.getByTestId('video-caption').textContent();

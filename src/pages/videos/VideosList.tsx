@@ -10,7 +10,7 @@ export function VideosPage() {
   useTitle('Video-racconti');
   return (
     <>
-      <TopBar title="Video-racconti" back="/momenti" />
+      <TopBar title="Video-racconti" back={false} />
       <Page>
         <h1 className="title-display px-1 text-[2.2rem] leading-tight">Storie che parlano a te</h1>
         <p className="reading mt-1 px-1">
