@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Copy, Image as ImageIcon, Share2 } from 'lucide-react';
+import { Copy, Image as ImageIcon, MessageCircle, Share2 } from 'lucide-react';
 import { Sheet } from '@/components/ui/Sheet';
 import { toast } from '@/components/ui/toast';
-import { IMAGE_THEMES, renderVerseImage, shareImage, shareText, type ImageTheme } from '@/lib/share';
+import { IMAGE_FORMATS, IMAGE_THEMES, renderVerseImage, shareImage, shareText, whatsappUrl, type ImageFormat, type ImageTheme } from '@/lib/share';
 
 const RESULT_MSG = {
   shared: 'Condiviso',
@@ -35,6 +35,7 @@ export function ShareButton({ title, text, verseImage, compact = true }: { title
 export function ShareSheet({ open, onClose, title, text, verseImage }: { open: boolean; onClose: () => void; title: string; text: string; verseImage?: { text: string; reference: string } }) {
   const [mode, setMode] = useState<'menu' | 'image'>('menu');
   const [theme, setTheme] = useState<ImageTheme>('notte');
+  const [format, setFormat] = useState<ImageFormat>('story');
   const [preview, setPreview] = useState<string | null>(null);
   const [blob, setBlob] = useState<Blob | null>(null);
 
@@ -46,7 +47,7 @@ export function ShareSheet({ open, onClose, title, text, verseImage }: { open: b
     if (mode !== 'image' || !verseImage) return;
     let url: string | null = null;
     let alive = true;
-    renderVerseImage(verseImage.text, verseImage.reference, theme).then((b) => {
+    renderVerseImage(verseImage.text, verseImage.reference, theme, format).then((b) => {
       if (!alive) return;
       url = URL.createObjectURL(b);
       setBlob(b);
@@ -56,7 +57,7 @@ export function ShareSheet({ open, onClose, title, text, verseImage }: { open: b
       alive = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [mode, theme, verseImage]);
+  }, [mode, theme, format, verseImage]);
 
   const doShareText = async () => {
     const r = await shareText(title, text);
@@ -74,7 +75,7 @@ export function ShareSheet({ open, onClose, title, text, verseImage }: { open: b
   };
   const doShareImage = async () => {
     if (!blob || !verseImage) return;
-    const name = `${verseImage.reference.replace(/[^\w]+/g, '-')}.png`;
+    const name = `${verseImage.reference.replace(/[^\w]+/g, '-')}${format === 'story' ? '-storia' : ''}.png`;
     const r = await shareImage(blob, name, verseImage.reference);
     if (RESULT_MSG[r]) toast(RESULT_MSG[r]);
     if (r !== 'cancelled') onClose();
@@ -89,10 +90,17 @@ export function ShareSheet({ open, onClose, title, text, verseImage }: { open: b
               <ImageIcon className="size-5 text-gold" />
               <div>
                 <p className="font-medium">Crea un'immagine</p>
-                <p className="text-sm text-muted">Versetto su sfondo elegante, pronto per i social</p>
+                <p className="text-sm text-muted">Versetto su sfondo elegante, anche in formato Storia per Instagram e WhatsApp</p>
               </div>
             </button>
           )}
+          <a href={whatsappUrl(text)} target="_blank" rel="noopener noreferrer" onClick={onClose} className="card flex items-center gap-3 p-4 text-left">
+            <MessageCircle className="size-5 text-gold" />
+            <div>
+              <p className="font-medium">Invia su WhatsApp</p>
+              <p className="text-sm text-muted">Apre WhatsApp con il testo pronto</p>
+            </div>
+          </a>
           <button onClick={doShareText} className="card flex items-center gap-3 p-4 text-left">
             <Share2 className="size-5 text-gold" />
             <div>
@@ -110,7 +118,14 @@ export function ShareSheet({ open, onClose, title, text, verseImage }: { open: b
         </div>
       ) : (
         <div>
-          <div className="mx-auto aspect-[4/5] w-full max-w-xs overflow-hidden rounded-2xl border border-line bg-card-2">
+          <div className="mb-3 flex justify-center gap-2">
+            {(Object.keys(IMAGE_FORMATS) as ImageFormat[]).map((f) => (
+              <button key={f} onClick={() => setFormat(f)} className={`chip ${format === f ? 'chip-active' : ''}`} aria-pressed={format === f}>
+                {IMAGE_FORMATS[f].label}
+              </button>
+            ))}
+          </div>
+          <div className={`mx-auto w-full overflow-hidden rounded-2xl border border-line bg-card-2 ${format === 'story' ? 'aspect-[9/16] max-w-[13rem]' : 'aspect-[4/5] max-w-xs'}`}>
             {preview ? <img src={preview} alt={`Anteprima: ${verseImage?.reference}`} className="size-full object-cover" /> : <div className="grid size-full place-items-center text-sm text-muted">Creazione dell'immagine…</div>}
           </div>
           <div className="mt-4 flex justify-center gap-2">
@@ -125,6 +140,11 @@ export function ShareSheet({ open, onClose, title, text, verseImage }: { open: b
             <Share2 className="size-4" />
             Condividi o salva l'immagine
           </button>
+          <p className="mt-3 text-center text-xs text-muted">
+            {format === 'story'
+              ? 'Per le Storie: scegli Instagram (o WhatsApp) nel menu di condivisione, oppure salva l’immagine e caricala dalla galleria.'
+              : IMAGE_FORMATS.post.hint}
+          </p>
         </div>
       )}
     </Sheet>

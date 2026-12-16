@@ -7,3 +7,11 @@ src/generated/
 test-results/
 playwright-report/
 .vite
+
+# generazione audio
+scripts/video-audio/.build-*.log
+src/content/.videoAudio.lock
+src/content/videoAudio.tmp
+src/content/videoFiles.json.lock
+src/content/videoFiles.json.tmp
+scripts/video-audio/__pycache__/

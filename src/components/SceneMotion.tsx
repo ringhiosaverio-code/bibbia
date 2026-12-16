@@ -240,17 +240,9 @@ const DAY: [number, number, number][] = [
   [300, 26, 1.25],
 ];
 
-const AMBIENT: Partial<Record<SceneName, () => ReactNode>> = {
+const AMBIENT: Partial<Record<SceneName, (bare: boolean) => ReactNode>> = {
   dawn: () => (
     <>
-      <Clouds
-        at={[
-          [80, 52, 1.1],
-          [320, 40, 1.3],
-        ]}
-        color="#fff6ea"
-        op={0.6}
-      />
       <Birds y={74} d={-5} color="#7a5a48" />
       <Birds y={56} n={2} d={-17} color="#8a6a58" size={0.8} />
     </>
@@ -261,18 +253,9 @@ const AMBIENT: Partial<Record<SceneName, () => ReactNode>> = {
       <Clouds at={[[110, 56, 1.6]]} color="#2a3566" op={0.7} />
     </>
   ),
-  sea: () => (
-    <>
-      <Clouds at={DAY} op={0.75} />
-      <Birds y={60} d={-8} color="#4a5a6a" />
-    </>
-  ),
-  storm: () => (
-    <>
-      <Rain />
-      <rect className="a a-flash" style={v({ '--d': '-5s' })} width="400" height="220" fill="#eef3ff" />
-    </>
-  ),
+  sea: () => <Birds y={60} d={-8} color="#4a5a6a" />,
+  // pioggia e lampi del temporale: li disegna CineFX (sceneLight: storm)
+
   mountain: () => (
     <>
       <Clouds
@@ -285,10 +268,9 @@ const AMBIENT: Partial<Record<SceneName, () => ReactNode>> = {
       <Birds y={46} n={1} d={-9} color="#4a4a50" size={1.4} />
     </>
   ),
-  path: () => (
+  path: (bare) => (
     <>
-      <Clouds at={DAY} op={0.6} color="#fffaf0" />
-      <Walker from={[184, 208]} to={[203, 128]} s0={1.5} s1={0.45} staff />
+      {!bare && <Walker from={[184, 208]} to={[203, 128]} s0={1.5} s1={0.45} staff />}
       <Birds y={62} d={-10} color="#7a6450" />
     </>
   ),
@@ -302,26 +284,16 @@ const AMBIENT: Partial<Record<SceneName, () => ReactNode>> = {
       op={0.8}
     />
   ),
-  lamp: () => <Motes box={[130, 50, 140, 110]} n={14} color="#ffe6a8" />,
   rainbow: () => <Birds y={92} d={-7} color="#5a6a5a" />,
-  desert: () => (
+  desert: (bare) => (
     <>
-      <Walker from={[-20, 168]} to={[170, 160]} s0={0.95} s1={0.85} color="#5a4030" staff />
+      {!bare && <Walker from={[-20, 172]} to={[170, 166]} s0={0.95} s1={0.85} color="#5a4030" staff />}
       <Birds y={50} n={2} d={-12} color="#6a5040" size={1.2} />
     </>
   ),
-  city: () => (
+  city: (bare) => (
     <>
-      <Clouds
-        at={[
-          [90, 50, 1],
-          [320, 64, 1.2],
-        ]}
-        color="#fff6ea"
-        op={0.55}
-      />
-      <Walker from={[30, 200]} to={[170, 200]} s0={0.8} color="#4e3a2e" />
-      <Walker from={[380, 204]} to={[250, 204]} s0={0.85} color="#5e4636" d={-2} />
+      {!bare && <Walker from={[30, 206]} to={[170, 206]} s0={0.8} color="#4e3a2e" />}
       <Birds y={70} d={-4} color="#6a5040" />
     </>
   ),
@@ -390,12 +362,7 @@ const AMBIENT: Partial<Record<SceneName, () => ReactNode>> = {
       <Birds y={40} d={-13} color="#5a6a5a" />
     </>
   ),
-  valley: () => (
-    <>
-      <Walker from={[204, 214]} to={[196, 150]} s0={1.3} s1={0.6} color="#4a3a30" staff />
-      <Birds y={54} d={-9} n={2} color="#5a4a40" />
-    </>
-  ),
+  valley: () => <Birds y={54} d={-9} n={2} color="#5a4a40" />,
   prison: () => <Motes box={[140, 90, 110, 120]} n={16} color="#fff0c8" />,
   egypt: () => (
     <>
@@ -410,10 +377,10 @@ const AMBIENT: Partial<Record<SceneName, () => ReactNode>> = {
     </>
   ),
   torches: () => <Sparks x={200} y={150} n={14} w={340} h={40} color="#ffcf6b" />,
-  walls: () => (
+  walls: (bare) => (
     <>
       <Clouds at={[[70, 50, 1]]} color="#fffaf0" op={0.55} />
-      <Walker from={[-10, 200]} to={[150, 198]} s0={0.75} color="#5a4030" />
+      {!bare && <Walker from={[-10, 200]} to={[150, 198]} s0={0.75} color="#5a4030" />}
       <Birds y={66} d={-8} color="#6a5040" />
     </>
   ),
@@ -432,13 +399,12 @@ const AMBIENT: Partial<Record<SceneName, () => ReactNode>> = {
   ladder: () => <Motes box={[160, 30, 150, 160]} n={14} color="#fff6dc" />,
   bones: () => <Wind rows={[90, 112, 140]} color="#ffffff" op={0.45} />,
   pool: () => <Birds y={40} n={2} d={-8} color="#6a5040" />,
-  lions: () => <Motes box={[120, 30, 160, 170]} n={16} color="#fff0c8" />,
   furnace: () => <Sparks x={200} y={150} n={18} w={150} h={110} />,
   temple: () => <Motes box={[160, 120, 80, 80]} n={8} color="#ffe6a8" />,
-  ruins: () => (
+  ruins: (bare) => (
     <>
       <Birds y={56} d={-9} color="#5a4040" />
-      <Walker from={[-10, 206]} to={[120, 204]} s0={0.8} color="#4a3a30" staff />
+      {!bare && <Walker from={[-10, 206]} to={[120, 204]} s0={0.8} color="#4a3a30" staff />}
     </>
   ),
   gethsemane: () => <Clouds at={[[240, 40, 1.5]]} color="#1e2848" op={0.6} />,
@@ -463,7 +429,8 @@ const AMBIENT: Partial<Record<SceneName, () => ReactNode>> = {
   ark: () => <Birds y={58} n={2} d={-9} color="#4a5060" />,
 };
 
-export function Ambient({ scene }: { scene: SceneName }) {
+/** bare: la scena ha la sua regia con personaggi: niente viandanti anonimi */
+export function Ambient({ scene, bare = false }: { scene: SceneName; bare?: boolean }) {
   const draw = AMBIENT[scene];
-  return draw ? <g pointerEvents="none">{draw()}</g> : null;
+  return draw ? <g pointerEvents="none">{draw(bare)}</g> : null;
 }

@@ -68,7 +68,19 @@ export type SceneName =
   | 'loaves'
   | 'jar'
   | 'table'
-  | 'ark';
+  | 'ark'
+  // ambientazioni delle storie aggiunte
+  | 'redshore'
+  | 'stable'
+  | 'shepherds'
+  | 'moriah'
+  | 'jabbok'
+  | 'manna'
+  | 'rephidim'
+  | 'sanctuary'
+  | 'jericho'
+  | 'roof'
+  | 'upperroom';
 
 /** Nomi delle icone (lucide) usate nei contenuti; la mappa è in components/ContentIcon.tsx */
 export type IconName =

@@ -18,6 +18,8 @@ interface AudioEntry {
   starts: number[];
   /** inizio di ogni sottotitolo, scena per scena, in secondi */
   cues: number[][];
+  /** voce usata per questo video (se manca, quella generale del manifesto) */
+  voice?: string;
 }
 
 const VIDEOS_AUDIO = (manifest as unknown as { voice: string; videos: Record<string, AudioEntry> }).videos;
@@ -59,4 +61,10 @@ export function videoLength(video: VideoStory): number {
 
 export function audioEntry(id: string): AudioEntry | undefined {
   return VIDEOS_AUDIO[id];
+}
+
+/** Voce con cui è stata registrata la narrazione del video. */
+export function audioVoice(id: string): string | undefined {
+  const e = VIDEOS_AUDIO[id];
+  return e ? (e.voice ?? AUDIO_VOICE) : undefined;
 }

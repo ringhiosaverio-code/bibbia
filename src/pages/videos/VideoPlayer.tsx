@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { BookOpen, ChevronRight, Captions, CaptionsOff, Info, LifeBuoy, ListVideo, Maximize, Minimize, Pause, Play, RotateCcw, RotateCw, Volume2, VolumeX } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { NotFoundBlock } from '@/components/blocks';
-import { SceneArt } from '@/components/SceneArt';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { ShareButton } from '@/components/ShareSheet';
 import { VideoCard } from '@/components/VideoCard';
@@ -12,12 +11,14 @@ import { toast } from '@/components/ui/toast';
 import { MOMENT_BY_ID, STORY_BY_ID, VIDEOS, VIDEO_BY_ID } from '@/content';
 import { formatPassage, readerHref } from '@/lib/bible/reference';
 import { useTitle, useTrackView } from '@/lib/hooks';
-import { KIND_LABEL, sceneCues, sceneMotion, sceneRefLabel, sceneText } from '@/lib/video';
+import { KIND_LABEL, sceneCues, sceneRefLabel, sceneText } from '@/lib/video';
 import { videoAudio, videoLength } from '@/lib/videoAudio';
 import { useTts } from '@/lib/tts';
 import { cachedAudioUrl } from '@/lib/audioCache';
-import { VIDEO_CAST } from '@/content/videoCast';
 import type { VideoStory } from '@/types/content';
+import { estimatedTimeline, lastAtOrBefore, type Layer, type Timeline } from '@/lib/videoTimeline';
+import { VideoScreen } from './VideoScreen';
+import { VideoShare } from './VideoShare';
 
 export function VideoPage() {
   const { id = '' } = useParams();
@@ -76,6 +77,8 @@ export function VideoPage() {
           </aside>
         )}
 
+        <VideoShare video={video} />
+
         <aside className="card mt-5 flex gap-3 p-4 text-sm text-muted">
           <Info className="mt-0.5 size-5 shrink-0 text-gold" />
           <p>
@@ -122,52 +125,11 @@ export function VideoPage() {
 
 type Phase = 'ready' | 'playing' | 'paused' | 'ended';
 
-interface Timeline {
-  duration: number;
-  /** inizio di ogni scena (secondi) */
-  starts: number[];
-  /** inizio di ogni sottotitolo, scena per scena */
-  cues: number[][];
-  src: string | null;
-}
-
-const countWords = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
-
-/** Senza audio registrato: tempi stimati sulla lettura dei sottotitoli. */
-function estimatedTimeline(video: VideoStory): Timeline {
-  let t = 0.6;
-  const starts: number[] = [];
-  const cues: number[][] = [];
-  video.scenes.forEach((s, i) => {
-    starts.push(i ? t - 0.45 : 0);
-    cues.push(
-      sceneCues(s, video, i).map((c, j) => {
-        const at = i || j ? t - 0.1 : 0;
-        t += Math.max(2.4, countWords(c.show) * 0.42 + 0.8) + 0.3;
-        return at;
-      }),
-    );
-    t += 0.9;
-  });
-  return { duration: t + 1, starts, cues, src: null };
-}
-
-const lastAtOrBefore = (arr: number[], t: number) => {
-  let k = 0;
-  for (let i = 0; i < arr.length; i++) if (arr[i] <= t + 0.001) k = i;
-  return k;
-};
-
 function fmtTime(sec: number) {
   const s = Math.max(0, Math.floor(sec));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-interface Layer {
-  i: number;
-  key: number;
-  off: number;
-}
 
 function Player({ video }: { video: VideoStory }) {
   const scenes = video.scenes;
@@ -406,11 +368,9 @@ function Player({ video }: { video: VideoStory }) {
     else if (e.key === 'Escape' && pseudoFs) setPseudoFs(false);
   };
 
-  const scene = scenes[sceneIdx];
   const cues = cueLists[sceneIdx];
   const cue = cues[Math.min(cueIdx, cues.length - 1)];
-  const refLabel = sceneRefLabel(scene);
-  const showTitle = sceneIdx === 0 && (cue?.title || phase === 'ready');
+  const showTitle = sceneIdx === 0 && (!!cue?.title || phase === 'ready');
   const nextVideo = VIDEOS[(VIDEOS.findIndex((v) => v.id === video.id) + 1) % VIDEOS.length];
   const moving = phase === 'playing' && !buffering;
 
@@ -426,62 +386,21 @@ function Player({ video }: { video: VideoStory }) {
       >
         {/* Schermo del video */}
         <div className={`video-frame relative overflow-hidden bg-[#0d1224] ${full ? 'min-h-0 flex-1' : 'aspect-video'} ${moving ? '' : 'kb-paused'}`}>
-          <div className={full ? 'absolute inset-0 grid place-items-center' : 'absolute inset-0'}>
-            <div className={full ? 'relative aspect-video max-h-full w-full max-w-[calc(100dvh*16/9)]' : 'absolute inset-0'}>
-              {layers.map((l, j) => (
-                <div key={l.key} className={`absolute inset-0 ${j > 0 ? 'scene-in' : ''}`}>
-                  <div className={`kb kb-${sceneMotion(scenes[l.i], l.i)} h-full w-full`} style={{ '--kb-dur': `${sceneDur(l.i) + 1.5}s`, animationDelay: `-${l.off}s` } as CSSProperties}>
-                    <SceneArt scene={scenes[l.i].scene} cast={VIDEO_CAST[video.id]?.[l.i]} animated className="block h-full w-full" style={{ '--dur': `${Math.max(4, sceneDur(l.i))}s`, '--off': `${l.off}s` } as CSSProperties} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <VideoScreen
+            video={video}
+            layers={layers}
+            sceneDur={sceneDur}
+            full={full}
+            sceneIdx={sceneIdx}
+            cueIdx={cueIdx}
+            cueLists={cueLists}
+            badge={phase !== 'ready'}
+            title={showTitle}
+            captions={subs && phase !== 'ready' && phase !== 'ended'}
+          />
 
           {/* tocco sullo schermo = play/pausa */}
           {phase !== 'ready' && phase !== 'ended' && <button className="absolute inset-0 cursor-pointer" onClick={toggle} aria-label={phase === 'playing' ? 'Pausa' : 'Riproduci'} tabIndex={-1} />}
-
-          {phase !== 'ready' && (
-            <div className="pointer-events-none absolute top-0 left-0 p-2.5">
-              <span className="inline-block rounded-full bg-black/55 px-2.5 py-1 text-[0.66rem] font-semibold tracking-wide text-white uppercase backdrop-blur-sm">
-                {scene.kind === 'word' && refLabel ? `Bibbia · ${refLabel}` : KIND_LABEL[scene.kind]}
-              </span>
-            </div>
-          )}
-
-          {/* Titolo all'inizio */}
-          {showTitle && (
-            <div key="title" className="caption-in pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-[5%] pt-12 pb-[6%]">
-              <p className="eyebrow !text-gold-soft">Video-racconto</p>
-              <p className="font-display leading-tight font-semibold text-white" style={{ fontSize: 'clamp(1.5rem, 7cqw, 3.4rem)' }}>
-                {video.title}
-              </p>
-              <p className="text-white/85" style={{ fontSize: 'clamp(0.85rem, 3cqw, 1.4rem)' }}>
-                {video.tagline}
-              </p>
-            </div>
-          )}
-
-          {/* Sottotitoli in alto, nel cielo: i personaggi della scena stanno nella parte bassa */}
-          {subs && phase !== 'ready' && phase !== 'ended' && cue && !cue.title && (
-            <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center px-[3%] pt-[max(2.4rem,9%)]">
-              <div key={`${sceneIdx}-${cueIdx}`} data-testid="video-caption" className="caption-in max-w-[96%] rounded-lg bg-black/50 px-2.5 py-1 text-center [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
-                <p
-                  className={
-                    scene.kind === 'word' ? 'font-display leading-snug text-[#fbf3e2] italic' : scene.kind === 'prayer' ? 'font-display leading-snug text-white italic' : 'leading-snug text-white'
-                  }
-                  style={{ fontSize: scene.kind === 'word' || scene.kind === 'prayer' ? 'clamp(0.84rem, 3.7cqw, 1.9rem)' : 'clamp(0.78rem, 3.4cqw, 1.75rem)' }}
-                >
-                  {cue.show}
-                </p>
-                {scene.kind === 'word' && refLabel && (
-                  <p className="font-semibold text-gold-soft" style={{ fontSize: 'clamp(0.66rem, 2.4cqw, 1.05rem)' }}>
-                    {refLabel} · Riveduta
-                  </p>
-                )}
-              </div>
-            </div>
-          )}
 
           {buffering && phase === 'playing' && (
             <div className="pointer-events-none absolute inset-0 grid place-items-center" role="status" aria-label="Caricamento">

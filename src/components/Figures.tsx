@@ -142,6 +142,22 @@ export const LOOKS: Record<string, Look> = {
   giuda: man('#6a6a3a', { head: 'hair', mantle: '#4a4a2a' }),
   lebbroso: man('#a8a090', { head: 'cloth', headc: '#8a8274', skin: '#c8a888', mantle: '#7a7264' }),
   paralitico: man('#a8957a', { head: 'bald', beardc: '#6a5a4a' }),
+  // storie aggiunte
+  mariamadre: woman('#e9e2d2', { mantle: '#3d6a9e', headc: '#3d6a9e' }),
+  giuseppesposo: man('#8a6a4a', { mantle: '#6a7a52', head: 'cloth', headc: '#d9ccb0' }),
+  pastore: man('#8a7a5a', { mantle: '#d9cdb4', head: 'cloth', headc: '#c9b994' }),
+  pastore2: old('#7a6448', { head: 'cloth', headc: '#e0d4bc' }),
+  pastore3: youth('#9a8460', { head: 'hair' }),
+  isaccogiovane: youth('#d9c8a4', { head: 'hair', s: 0.84 }),
+  // Samuele ragazzo, con l'efod di lino (1 Samuele 2:18)
+  samuelegiovane: youth('#ece6d6', { head: 'hair', s: 0.8 }),
+  tommaso: man('#6a5a3e', { mantle: '#8a3a32', head: 'curly', hair: '#3a2a1e' }),
+  cananea: woman('#8a4a5a', { headc: '#d9a84a', mantle: '#c99a3a' }),
+  hur: old('#5a6a4a', { head: 'turban', headc: '#e0d6c0' }),
+  erode: king('#6a2a4a', { mantle: '#c9a24a' }),
+  rode: woman('#c9a07a', { headc: '#efe6d6', s: 0.86 }),
+  lottatore: man('#d9d4c8', { mantle: '#b9b4a8', head: 'cloth', headc: '#c9c4b8', skin: '#c8a888' }),
+  giacobbezoppo: man('#7d5d3d', { mantle: '#a87b4a' }),
   ragazzo: child('#c0a060', { s: 0.72 }),
   ragazza: child('#e8d0d0', { head: 'long', hair: '#3a2418', s: 0.72 }),
   bambino: child('#c8b070'),
@@ -470,6 +486,10 @@ function Torso({ look, long }: { look: Look; long: boolean }) {
   return (
     <>
       <path d={`M-6.4 -46.6 C -8.6 -34 -${w} -20 -${w} ${hem} L ${w} ${hem} C ${w - 1} -20 8.6 -34 6.4 -46.6 Z`} fill={look.robe} />
+      {/* volume: lato in ombra (dietro) e luce sul davanti */}
+      <path d={`M-6.4 -46.6 C -8.6 -34 -${w} -20 -${w} ${hem} L -${(w * 0.3).toFixed(1)} ${hem} C -3.6 -20 -3.4 -34 -2.4 -46.9 Z`} fill="#1a0e06" opacity="0.16" />
+      <path d={`M6.4 -46.6 C 8.6 -34 ${w - 1} -20 ${w} ${hem} L ${(w - 2.6).toFixed(1)} ${hem} C ${(w - 3.8).toFixed(1)} -20 6.2 -34 4.6 -46.8 Z`} fill="#fff8ea" opacity="0.13" />
+      <path d={`M-${w} ${hem} L ${w} ${hem}`} stroke="#1a0e06" strokeOpacity="0.18" strokeWidth="1.2" />
       {look.stripes?.map((c, i) => (
         <path key={c} d={`M-${w - 1} ${-14 - i * 7} L ${w - 1} ${-16 - i * 7}`} stroke={c} strokeWidth="3" />
       ))}
@@ -885,16 +905,19 @@ export const THINGS: Record<string, ThingDraw> = {
       <ellipse cx="5" cy="-6" rx="3.6" ry="2.2" fill="#d9a35a" />
     </g>
   ),
+  // l'altare: con la posa "fire" il fuoco si accende al tempo t, altrimenti è spento
   altare: (it) => (
     <g>
       {range(12).map((i) => (
         <rect key={i} x={(i % 4) * 9 - 18} y={-7 - Math.floor(i / 4) * 6} width="9" height="6" rx="1.6" fill={['#9a958a', '#8a857a', '#a8a296'][i % 3]} stroke="#6a655a" strokeWidth="0.4" />
       ))}
-      <g {...fa(it.pose === 'fire' ? 'e-show' : undefined, at(it.t ?? 0.3))}>
+      {it.pose === 'fire' && (
+      <g {...fa('e-show', at(it.t ?? 0.3))}>
         <circle cx="0" cy="-30" r="34" fill="url(#cast-fire)" />
         <path className="fa f-flame" d="M0 -48 C 12 -36 12 -24 0 -20 C -12 -24 -12 -36 0 -48 Z" fill="#ff9a3a" />
         <path className="fa f-flame" style={{ '--d': '-0.3s' } as CSSProperties} d="M0 -38 C 6 -32 6 -26 0 -22 C -6 -26 -6 -32 0 -38 Z" fill="#ffe08a" />
       </g>
+      )}
     </g>
   ),
   fuococielo: (it) => (
@@ -968,6 +991,21 @@ export const THINGS: Record<string, ThingDraw> = {
   ),
   barca: (it) => (
     <g {...fa(it.pose === 'storm' ? 'f-rockbig' : 'f-rock')}>
+      {it.prop !== 'nomast' && (
+        <>
+          <path d="M8 -12 V -72" stroke="#5a3f2c" strokeWidth="2.4" />
+          <path d="M-14 -66 L 30 -66" stroke="#5a3f2c" strokeWidth="1.6" />
+          {it.prop !== 'nosail' &&
+            (it.pose === 'storm' ? (
+              <path d="M-12 -66 C -4 -60 22 -60 28 -66 L 26 -62 C 16 -56 -2 -56 -10 -62 Z" fill="#e6dcc8" />
+            ) : (
+              <>
+                <path d="M-12 -66 L 28 -66 C 34 -50 32 -32 26 -18 L -6 -18 C -2 -34 -6 -50 -12 -66 Z" fill="#f2ebdc" />
+                <path d="M8 -66 L 28 -66 C 34 -50 32 -32 26 -18 L 8 -18 Z" fill="#d9cfbc" />
+              </>
+            ))}
+        </>
+      )}
       {range(it.n ?? 0).map((i) => {
         const named = i === 0 && it.prop && LOOKS[it.prop];
         const look = named ? LOOKS[it.prop!] : [LOOKS.discepolo, LOOKS.pietro, LOOKS.discepolo2, LOOKS.andrea, LOOKS.discepolo3, LOOKS.giacomo][i % 6];
@@ -978,15 +1016,11 @@ export const THINGS: Record<string, ThingDraw> = {
           </g>
         );
       })}
-      <path d="M-52 -14 L 52 -14 L 40 4 L -40 4 Z" fill="#6b4b36" />
-      <path d="M-52 -14 L 52 -14" stroke="#8a6448" strokeWidth="3" />
-      {it.prop !== 'nomast' && (
-        <>
-          <path d="M8 -14 V -70" stroke="#5a3f2c" strokeWidth="2.4" />
-          {it.prop !== 'nosail' && <path d="M10 -68 C 34 -54 36 -34 10 -22 Z" fill="#f2ebdc" />}
-        </>
-      )}
-      <path {...fa('a-wave')} d="M-70 2 C -50 -4 -30 6 -10 0 S 30 -4 50 2 S 70 4 80 0 V 14 H -70 Z" fill="#46708f" opacity="0.9" />
+      <path d="M-56 -16 C -40 -12 40 -12 56 -16 C 50 -4 40 4 30 5 L -30 5 C -40 4 -50 -4 -56 -16 Z" fill="#6b4b36" />
+      <path d="M-52 -8 C -30 -4 30 -4 52 -8 M -44 -1 C -20 2 20 2 44 -1" stroke="#4e3424" strokeWidth="1" fill="none" />
+      <path d="M-56 -16 C -40 -12 40 -12 56 -16" stroke="#9a7252" strokeWidth="2.6" fill="none" />
+      <path d="M-56 -16 L -60 -22 M 56 -16 L 60 -22" stroke="#6b4b36" strokeWidth="3" strokeLinecap="round" />
+      <path {...fa('a-wave')} d="M-80 2 C -60 -4 -40 6 -20 0 S 20 -4 40 2 S 70 4 90 0 V 16 H -80 Z" fill={it.pose === 'storm' ? '#203d57' : '#46708f'} opacity="0.92" />
     </g>
   ),
   nave: (it) => (
@@ -1036,12 +1070,20 @@ export const THINGS: Record<string, ThingDraw> = {
       <path d="M-12 -48 C -10 -58 -4 -56 -2 -50 M12 -48 C 10 -58 4 -56 2 -50" stroke="#f0d070" strokeWidth="2" fill="none" />
     </g>
   ),
-  nuvola: (it) => (
-    <g {...fa('f-glow')}>
-      <path d="M-22 0 C -30 -40 -10 -80 -16 -140 C 0 -150 14 -150 20 -140 C 14 -80 30 -40 22 0 Z" fill={it.pose === 'fire' ? '#ffcf8a' : '#e8e2d6'} opacity="0.85" />
-      {it.pose === 'fire' && <circle cx="0" cy="-70" r="60" fill="url(#cast-fire)" />}
-    </g>
-  ),
+  nuvola: (it) => {
+    const fire = it.pose === 'fire';
+    return (
+      <g {...fa('f-glow')}>
+        {fire && <circle cx="0" cy="-80" r="90" fill="url(#cast-fire)" />}
+        <path d="M-24 0 C -34 -40 -12 -80 -20 -150 C -4 -162 14 -162 22 -150 C 14 -80 34 -40 24 0 Z" fill={fire ? '#ff9f45' : '#d9d4c8'} opacity="0.9" />
+        <path d="M-12 0 C -18 -40 -4 -84 -9 -146 C 0 -152 6 -152 10 -146 C 6 -84 18 -40 12 0 Z" fill={fire ? '#ffd27a' : '#efebe2'} opacity="0.95" />
+        <path d="M-4 0 C -6 -40 0 -90 -2 -140 C 1 -142 3 -142 4 -140 C 4 -90 7 -40 4 0 Z" fill={fire ? '#fff3c8' : '#ffffff'} opacity="0.9" />
+        {[-120, -86, -52, -20].map((y, i) => (
+          <ellipse key={y} cx={i % 2 ? 6 : -6} cy={y} rx={22 - i} ry="9" fill={fire ? '#ffb55a' : '#e6e1d6'} opacity="0.55" />
+        ))}
+      </g>
+    );
+  },
   ceppi: () => <rect x="-14" y="-5" width="28" height="6" rx="1" fill="#6a4a34" stroke="#3a2a1e" strokeWidth="0.6" />,
   zzz: () => (
     <g {...fa('f-zzz')} fill="#ffffff" opacity="0.85" fontFamily="sans-serif" fontWeight="700">
@@ -1130,18 +1172,131 @@ export const THINGS: Record<string, ThingDraw> = {
   stele: () => <path d="M-7 0 L -6 -30 C -5 -34 5 -34 6 -30 L 7 0 Z" fill="#9a958a" stroke="#6a655a" strokeWidth="0.8" />,
   arcanoe: (it) => (
     <g {...fa(it.pose === 'storm' ? 'f-rock' : undefined)}>
-      <path d="M-90 -30 L 90 -30 L 76 4 L -76 4 Z" fill="#6b4b36" />
-      <path d="M-84 -18 L 84 -18" stroke="#5a3e2c" strokeWidth="1.4" />
-      <rect x="-50" y="-58" width="100" height="28" fill="#8a6448" />
-      <path d="M-56 -58 L 0 -76 L 56 -58 Z" fill="#5a3e2c" />
-      <rect x="-8" y="-50" width="14" height="10" fill="#f6d27e" />
-      <path {...fa('a-wave')} d="M-120 2 C -90 -6 -60 8 -30 0 S 30 -6 60 2 S 100 4 120 0 V 16 H -120 Z" fill="#33506b" opacity="0.92" />
+      <path d="M-104 -32 H 104 L 86 4 H -86 Z" fill="#5e3e28" />
+      <g stroke="#3a2416" strokeWidth="1" opacity="0.8">
+        <line x1="-100" y1="-22" x2="100" y2="-22" />
+        <line x1="-96" y1="-13" x2="96" y2="-13" />
+        <line x1="-92" y1="-4" x2="92" y2="-4" />
+      </g>
+      <path d="M-74 -32 V -62 H 74 V -32 Z" fill="#7a5638" />
+      <path d="M-74 -52 H 74 M -74 -42 H 74" stroke="#5a3a26" strokeWidth="0.9" />
+      <path d="M-82 -60 L 0 -80 L 82 -60 Z" fill="#4a3020" />
+      <path d="M-82 -60 L 0 -80 L 0 -76 L -76 -58 Z" fill="#664530" />
+      <rect x="-52" y="-58" width="10" height="7" fill="#ffe3a8" opacity="0.85" />
+      <rect x="-10" y="-70" width="20" height="5" fill="#ffe3a8" opacity="0.85" />
+      <rect x="42" y="-58" width="10" height="7" fill="#ffe3a8" opacity="0.85" />
+      <path d="M-30 -32 V -46 H -14 V -32 Z" fill="#2e1c10" />
+      <path {...fa('a-wave')} d="M-130 2 C -100 -8 -70 8 -40 0 S 20 -8 50 2 S 100 6 130 -2 V 18 H -130 Z" fill="#203d57" opacity="0.94" />
+      <path {...fa('a-wave')} d="M-130 2 C -100 -8 -70 8 -40 0 S 20 -8 50 2 S 100 6 130 -2" stroke="#c3d6e0" strokeWidth="1.6" fill="none" opacity="0.7" />
+    </g>
+  ),
+  // il mare sul corridoio della scena redsea: open = si ritira (si apre la strada), close = ritorna
+  acque: (it) => (
+    <g {...fa(it.pose === 'open' ? 'e-drain' : it.pose === 'close' ? 'e-flood' : undefined, at(it.t ?? 0.2))}>
+      <path d="M-7 -100 H 7 L 124 36 H -124 Z" fill="url(#cast-sea)" />
+      <g stroke="#bfe6f2" strokeLinecap="round" fill="none" opacity="0.5">
+        <path d="M-14 -88 h 28 M -34 -66 h 60 M -56 -40 h 96 M -84 -8 h 150 M -104 18 h 196" strokeWidth="1.4" />
+      </g>
+      <path d="M-7 -100 H 7" stroke="#f2fdff" strokeWidth="3" />
+    </g>
+  ),
+  mangiatoia: () => (
+    <g>
+      <circle cx="0" cy="-16" r="34" fill="url(#cast-glow)" />
+      <path d="M-22 -14 H 22 L 16 0 H -16 Z" fill="#7a5636" />
+      <path d="M-20 -14 C -10 -22 10 -22 20 -14 Z" fill="#e8d6a0" />
+      <ellipse cx="0" cy="-17" rx="8.5" ry="4.6" fill="#f7efe0" />
+      <circle cx="7.4" cy="-18.6" r="3.1" fill="#e9b68a" />
+      <path d="M-18 0 L -22 6 M 18 0 L 22 6" stroke="#5a3e26" strokeWidth="2.4" />
+    </g>
+  ),
+  // la gloria del Signore: luce che si accende (al tempo t) e pulsa
+  gloria: (it) => (
+    <g {...fa('e-show', at(it.t ?? 0.1))}>
+      <circle cx="0" cy="-60" r={110 * it.s} fill="url(#cast-glow)" />
+      <g {...fa('f-glow')}>
+        {range(12).map((i) => (
+          <path key={i} transform={`rotate(${i * 30} 0 -60)`} d="M-3 -60 L 0 -190 L 3 -60 Z" fill="#fff6d8" opacity="0.35" />
+        ))}
+      </g>
+    </g>
+  ),
+  // l'ariete impigliato per le corna nel cespuglio (Genesi 22:13)
+  montone: () => (
+    <g {...fa('f-breathe')}>
+      <path d="M-10 -4 L -10 0 M -5 -4 L -5 0 M 5 -4 L 5 0 M 9 -4 L 9 0" stroke="#3a2e24" strokeWidth="1.8" />
+      <g fill="#cfc4ae">
+        <circle cx="-6" cy="-10" r="5.6" />
+        <circle cx="0" cy="-11.5" r="6.2" />
+        <circle cx="6" cy="-10" r="5.6" />
+        <ellipse cx="0" cy="-7.5" rx="11" ry="4.4" />
+      </g>
+      <ellipse cx="13" cy="-11" rx="3.8" ry="3" fill="#4a3a2e" />
+      <path d="M11 -14 C 6 -20 16 -24 18 -16 C 18 -13 15 -13 14 -15" stroke="#8a7458" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+    </g>
+  ),
+  // le mura di Gerico: stand = in piedi, fall = crollano al tempo t (Giosuè 6:20)
+  mura: (it) => {
+    const fall = it.pose === 'fall';
+    const t = it.t ?? 0.5;
+    return (
+      <g>
+        {range(8).map((i) => {
+          const x = -160 + i * 40;
+          return (
+            <g key={i} {...fa(fall ? 'e-wallfall' : undefined, { ...at(t + (i % 4) * 0.012), '--tilt': `${i % 2 ? 9 : -7}deg` })}>
+              <rect x={x} y="-42" width="40" height="42" fill={i % 2 ? '#c09a6c' : '#c9a678'} />
+              <rect x={x} y="-42" width="40" height="3" fill="#d9bb8e" />
+              {[0, 1, 2].map((k) => (
+                <rect key={k} x={x + 4 + k * 13} y="-49" width="7" height="7" fill="#b8956a" />
+              ))}
+              <path d={`M${x} -28 H ${x + 40} M ${x} -14 H ${x + 40} M ${x + 20} -42 V -28 M ${x + 10} -28 V -14 M ${x + 30} -14 V 0`} stroke="#9a7a56" strokeWidth="0.8" />
+            </g>
+          );
+        })}
+        <g {...fa(fall ? 'e-wallfall' : undefined, { ...at(t), '--tilt': '0deg' })}>
+          <rect x="-24" y="-34" width="48" height="34" rx="2" fill="#4a3426" />
+        </g>
+        {fall &&
+          range(7).map((i) => (
+            <circle key={i} {...fa('e-dust', at(t + 0.01 + i * 0.006))} cx={-150 + i * 50} cy="-18" r="30" fill="#e6d3b4" opacity="0" />
+          ))}
+      </g>
+    );
+  },
+  // il lettuccio calato dal tetto con le funi (Marco 2:4), con il paralitico disteso
+  calato: (it) => (
+    <g {...fa('e-lower', at(it.t ?? 0.3))}>
+      <path d="M-18 -4 L -14 -220 M 18 -4 L 14 -220" stroke="#8a7458" strokeWidth="1.2" />
+      <g transform="translate(-2 -3) scale(0.9)">
+        <Person look={LOOKS.paralitico} pose={POSES.lie} />
+      </g>
+      <path d="M-22 0 L 22 0 L 20 -3 L -20 -3 Z" fill="#b89a6a" stroke="#8a7a5a" strokeWidth="0.5" />
+    </g>
+  ),
+  // le due catene che legano Pietro ai due soldati (Atti 12:6) e che gli cadono dalle mani (12:7)
+  catene: (it) => (
+    <g {...fa(it.pose === 'fall' ? 'e-chains' : undefined, at(it.t ?? 0.5))}>
+      <g stroke="#9a9aa4" strokeWidth="2.4" strokeDasharray="3 1.6" fill="none" strokeLinecap="round">
+        <path d="M-6 -6 C -20 4 -38 2 -50 -14" />
+        <path d="M6 -6 C 20 4 38 2 50 -14" />
+      </g>
+      <g fill="none" stroke="#6a6a74" strokeWidth="1.8">
+        <circle cx="-6" cy="-6" r="3" />
+        <circle cx="6" cy="-6" r="3" />
+        <circle cx="-50" cy="-14" r="3" />
+        <circle cx="50" cy="-14" r="3" />
+      </g>
     </g>
   ),
   pietratomba: (it) => (
     <g {...fa(it.pose === 'roll' ? 'e-rollaway' : undefined, at(it.t ?? 0.4))}>
-      <circle cx="0" cy="-22" r="22" fill="#8a857a" stroke="#6a655a" strokeWidth="1.4" />
-      <circle cx="0" cy="-22" r="12" fill="none" stroke="#7a756a" strokeWidth="1" />
+      <circle cx="0" cy="-33" r="33" fill="#9b8670" />
+      <path d="M-33 -33 A 33 33 0 0 0 33 -33 A 33 26 0 0 1 -33 -33 Z" fill="#7d6a56" opacity="0.55" />
+      <circle cx="0" cy="-33" r="32" fill="none" stroke="#7d6a56" strokeWidth="2" />
+      <circle cx="0" cy="-33" r="22" fill="none" stroke="#86725c" strokeWidth="2.4" />
+      <path d="M-16 -55 C -8 -60 8 -60 18 -53" stroke="#c2ae96" strokeWidth="2" fill="none" />
+      <circle cx="0" cy="-33" r="3" fill="#7d6a56" />
     </g>
   ),
 };
@@ -1202,8 +1357,14 @@ function Actor({ it, ground, idx }: { it: CastItem; ground: number; idx: number 
     );
   } else inner = draw(it.pose);
 
+  const lying = ['lie', 'face', 'sit', 'kneel', 'bow'].includes(POSES[it.pose]?.base ?? 'up');
+  const shadowW = it.who === 'folla' ? ((it.n ?? 5) * 15) / 2 + 6 : lying ? 20 : 11;
+  const shadow = !thing && (it.y === undefined || it.y >= ground - 2) && !(LOOKS[it.who]?.wings) ? (
+    <ellipse cx={lying ? 4 : 1} cy="0.6" rx={shadowW} ry={lying ? 3.2 : 2.6} fill="#1a1008" opacity="0.2" />
+  ) : null;
   const posed = (
     <g transform={`scale(${flip ? -it.s : it.s} ${it.s})`} style={phase}>
+      {shadow}
       {inner}
     </g>
   );
@@ -1242,6 +1403,11 @@ export function Cast({ spec, ground = 196 }: { spec: string; ground?: number }) 
           <stop offset="0" stopColor="#ffb347" stopOpacity="0.55" />
           <stop offset="1" stopColor="#ffb347" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="cast-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4fa3bf" />
+          <stop offset="0.5" stopColor="#1f5f86" />
+          <stop offset="1" stopColor="#0f3352" />
+        </linearGradient>
         <linearGradient id="cast-beam" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff6d8" stopOpacity="0.9" />
           <stop offset="1" stopColor="#fff6d8" stopOpacity="0.05" />

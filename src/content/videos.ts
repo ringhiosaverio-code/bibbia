@@ -1,4 +1,5 @@
 import type { VideoStory } from '@/types/content';
+import { NEW_VIDEOS } from './videosNew';
 
 /**
  * Video-racconti: storie bibliche spiegate in modo semplice per chi si sente solo, senza motivazione,
@@ -971,6 +972,8 @@ export const VIDEOS: VideoStory[] = [
     ],
   },
 
+  ...NEW_VIDEOS.solitudine,
+
   /* ===================== MOTIVAZIONE ===================== */
   {
     id: 'pesca-miracolosa',
@@ -1434,6 +1437,8 @@ export const VIDEOS: VideoStory[] = [
       },
     ],
   },
+
+  ...NEW_VIDEOS.motivazione,
 
   /* ===================== MOMENTI DIFFICILI ===================== */
   {
@@ -1916,7 +1921,7 @@ export const VIDEOS: VideoStory[] = [
     scenes: [
       {
         kind: 'intro',
-        scene: 'redsea',
+        scene: 'redshore',
         text: 'Ti sei mai sentito con le spalle al muro, senza nessuna via di fuga? Il popolo di Israele si trovò proprio così: davanti il mare, alle spalle l’esercito del faraone. Questa è la storia di quella notte.',
       },
       {
@@ -1930,10 +1935,10 @@ export const VIDEOS: VideoStory[] = [
         scene: 'desert',
         text: "Per la paura se la presero con Mosè: dicevano che era meglio restare schiavi in Egitto piuttosto che morire nel deserto. Quando si ha tanta paura, perfino il passato peggiore può sembrare migliore del futuro.",
       },
-      { kind: 'word', scene: 'redsea', ref: 'EXO 14:13-14' },
+      { kind: 'word', scene: 'redshore', ref: 'EXO 14:13-14' },
       {
         kind: 'story',
-        scene: 'redsea',
+        scene: 'redshore',
         text: "Poi Dio disse a Mosè di far mettere in marcia il popolo e di stendere la mano sul mare. Quella notte la colonna di nuvola si mise tra il campo degli Egiziani e quello di Israele: da una parte era buio, dall'altra illuminava la notte.",
       },
       { kind: 'word', scene: 'redsea', ref: 'EXO 14:21-22' },
@@ -1960,6 +1965,8 @@ export const VIDEOS: VideoStory[] = [
       },
     ],
   },
+
+  ...NEW_VIDEOS.difficolta,
 
   /* ===================== INSICUREZZA ===================== */
   {
@@ -2628,6 +2635,7 @@ export const VIDEOS: VideoStory[] = [
       },
     ],
   },
+  ...NEW_VIDEOS.insicurezza,
 ];
 
 export const VIDEO_BY_ID = new Map(VIDEOS.map((v) => [v.id, v]));

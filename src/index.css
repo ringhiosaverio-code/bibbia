@@ -244,7 +244,7 @@
 .kb-left { animation-name: kb-left; }
 .kb-right { animation-name: kb-right; }
 .kb-paused .kb { animation-play-state: paused; }
-.scene-in { animation: scene-in 0.9s ease both; }
+.scene-in { animation: scene-in 1.3s cubic-bezier(0.4, 0, 0.2, 1) both; }
 .caption-in { animation: scene-in 0.5s ease both; }
 @media (prefers-reduced-motion: reduce) {
   .kb { animation: none; }
@@ -415,6 +415,9 @@
 .scene-anim .e-run { animation: e-run var(--dur, 12s) ease-in-out 1; }
 .scene-anim .e-peek { animation: e-peek var(--dur, 12s) ease-out 1; }
 
+@keyframes a-fall { 0% { transform: translateY(-4px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+.scene-anim .a-fall { animation: a-fall 2.4s linear infinite; }
+
 /* Regola comune, dopo le singole animazioni: sfasamento, punto di partenza nella scena, pausa */
 .scene-anim .a {
   animation-delay: calc(var(--d, 0s) - var(--off, 0s));
@@ -498,7 +501,7 @@
 @keyframes e-fly { 0% { transform: translateX(0); opacity: 0; } 2% { opacity: 1; } 100% { transform: translateX(var(--dx, 100px)); opacity: 1; } }
 @keyframes e-arc { 0% { transform: translateY(0); } 45% { transform: translateY(-16px); } 100% { transform: translateY(6px); } }
 @keyframes e-door { from { transform: scaleX(1); } to { transform: scaleX(0.12); } }
-@keyframes e-rollaway { from { transform: translateX(0) rotate(0); } to { transform: translateX(48px) rotate(220deg); } }
+@keyframes e-rollaway { from { transform: translateX(0) rotate(0); } to { transform: translateX(76px) rotate(132deg); } }
 .scene-anim .f-breathe { animation: f-breathe 3s ease-in-out infinite alternate; }
 .scene-anim .f-swing-a { animation: f-swing-a 0.44s ease-in-out infinite alternate; }
 .scene-anim .f-swing-b { animation: f-swing-b 0.44s ease-in-out infinite alternate; }
@@ -556,12 +559,33 @@
 .scene-anim .e-arc { animation: e-arc 0.7s linear 1; }
 .scene-anim .e-door { animation: e-door 1.2s ease-in-out 1; }
 .scene-anim .e-rollaway { animation: e-rollaway 2.4s ease-in-out 1; }
+@keyframes e-drain { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(34px); } }
+@keyframes e-flood { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes e-wallfall { 0% { transform: none; opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(34px) rotate(var(--tilt, 6deg)); opacity: 0; } }
+@keyframes e-dust { 0% { opacity: 0; transform: scale(0.3); } 30% { opacity: 0.85; } 100% { opacity: 0; transform: scale(1.8) translateY(-14px); } }
+@keyframes e-lower { from { transform: translateY(-150px); } to { transform: translateY(0); } }
+@keyframes e-chains { from { transform: translateY(0); opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
+.scene-anim .e-drain { animation: e-drain 3s ease-in 1; }
+.scene-anim .e-flood { animation: e-flood 2.6s ease-out 1; }
+.scene-anim .e-wallfall { animation: e-wallfall 1.6s cubic-bezier(0.5, 0, 0.8, 0.6) 1; }
+.scene-anim .e-dust { animation: e-dust 3.2s ease-out 1; }
+.scene-anim .e-lower { animation: e-lower 4s ease-in-out 1; }
+.scene-anim .e-chains { animation: e-chains 1.2s ease-in 1; }
 /* regola comune dei personaggi (dopo le singole animazioni) */
 .scene-anim .fa {
   animation-delay: calc(var(--d, 0s) - var(--off, 0s));
   animation-fill-mode: both;
   transform-box: view-box;
   transform-origin: 0 0;
+}
+.scene-anim .fa.e-rollaway,
+.scene-anim .fa.e-dust {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.scene-anim .fa.e-wallfall {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }
 .scene-anim .fa.f-flap,
 .scene-anim .fa.f-flame,
@@ -576,4 +600,116 @@
 @media (prefers-reduced-motion: reduce) {
   .scene-anim .fa { animation: none !important; }
   .scene-anim .fa.e-hide-q { opacity: 0; }
+}
+
+/*
+ * Effetti cinematografici del lettore (CineFX.tsx): luce, colore dell'ora, raggi, particelle,
+ * lampi, vignettatura e grana. Solo opacità e trasformazioni (composte dalla GPU).
+ */
+.cine { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cine > * { position: absolute; pointer-events: none; }
+.cine-grade { inset: 0; }
+.cine-bloom { inset: 0; background: radial-gradient(circle at var(--lx) var(--ly), rgb(var(--lc) / 0.42), rgb(var(--lc) / 0.12) 20%, transparent 46%); }
+.cine-day .cine-grade { background: linear-gradient(to bottom, rgb(255 246 222 / 0.10), transparent 40%, rgb(38 28 18 / 0.22)); }
+.cine-golden .cine-grade { background: linear-gradient(to bottom, rgb(255 168 92 / 0.20), rgb(255 196 120 / 0.06) 50%, rgb(70 30 12 / 0.32)); }
+.cine-dawn .cine-grade { background: linear-gradient(to bottom, rgb(255 150 130 / 0.18), rgb(255 210 160 / 0.04) 55%, rgb(60 22 40 / 0.30)); }
+.cine-dusk .cine-grade { background: linear-gradient(to bottom, rgb(80 40 110 / 0.26), rgb(255 140 90 / 0.08) 55%, rgb(28 10 30 / 0.40)); }
+.cine-night .cine-grade { background: linear-gradient(to bottom, rgb(8 16 50 / 0.22), transparent 45%, rgb(0 0 16 / 0.44)); }
+.cine-storm .cine-grade { background: linear-gradient(to bottom, rgb(18 26 40 / 0.38), rgb(30 40 56 / 0.14) 50%, rgb(0 4 12 / 0.48)); }
+.cine-interior .cine-grade { background: radial-gradient(ellipse at var(--lx) var(--ly), rgb(255 200 120 / 0.12), transparent 38%, rgb(18 8 4 / 0.52) 100%); }
+.cine-fire .cine-grade { background: radial-gradient(ellipse at var(--lx) var(--ly), rgb(255 150 60 / 0.18), transparent 48%), linear-gradient(to bottom, rgb(40 10 10 / 0.18), rgb(20 4 4 / 0.42)); }
+.cine-holy .cine-grade { background: radial-gradient(ellipse at var(--lx) var(--ly), rgb(255 246 220 / 0.32), transparent 56%), linear-gradient(to bottom, transparent 55%, rgb(40 24 10 / 0.26)); }
+.cine-deep .cine-grade { background: linear-gradient(to bottom, rgb(150 230 255 / 0.12), rgb(0 30 60 / 0.42)); }
+.cine-word .cine-bloom { background: radial-gradient(circle at var(--lx) var(--ly), rgb(var(--lc) / 0.5), rgb(var(--lc) / 0.16) 24%, transparent 52%); }
+
+.cine-rays {
+  left: var(--lx);
+  top: var(--ly);
+  width: 260%;
+  aspect-ratio: 1 / 1;
+  margin-left: -130%;
+  margin-top: -130%;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgb(var(--lc) / var(--ra)) 0deg 2.2deg, transparent 2.2deg 11deg, rgb(var(--lc) / var(--rb)) 11deg 12deg, transparent 12deg 19deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0, rgb(0 0 0 / 0.55) 12%, transparent 34%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0, rgb(0 0 0 / 0.55) 12%, transparent 34%);
+  animation: cine-spin 150s linear infinite;
+}
+.cine-halo { inset: -20%; background: radial-gradient(circle at 50% 40%, rgb(255 240 200 / 0.2), transparent 42%); animation: cine-breathe 6s ease-in-out infinite alternate; }
+@keyframes cine-spin { to { transform: rotate(360deg); } }
+@keyframes cine-breathe { from { opacity: 0.5; transform: scale(0.96); } to { opacity: 1; transform: scale(1.04); } }
+
+.cine-p { left: var(--px); top: var(--py); width: 3px; height: 3px; border-radius: 9999px; opacity: 0; animation: var(--pt) linear var(--pd) infinite; }
+.cine-p-dust { background: rgb(255 244 220 / 0.9); box-shadow: 0 0 4px rgb(255 240 200 / 0.8); animation-name: cine-dust; }
+.cine-p-embers {
+  left: calc(var(--lx) - 9% + var(--px) * 0.18);
+  top: calc(var(--ly) + var(--py) * 0.06);
+  background: rgb(255 196 100);
+  box-shadow: 0 0 6px rgb(255 140 40 / 0.9);
+  animation-name: cine-ember;
+  animation-duration: calc(var(--pt) * 0.45);
+}
+.cine-p-sparkles {
+  left: calc(var(--lx) - 16% + var(--px) * 0.32);
+  top: calc(var(--ly) - 16% + var(--py) * 0.32);
+  width: 4px;
+  height: 4px;
+  background: rgb(255 248 225);
+  box-shadow: 0 0 6px 1px rgb(255 236 180 / 0.9);
+  animation-name: cine-sparkle;
+  animation-duration: calc(var(--pt) * 0.5);
+}
+.cine-p-spray { top: calc(52% + var(--py) * 0.4); background: rgb(235 245 255 / 0.85); animation-name: cine-spray; animation-duration: calc(var(--pt) * 0.4); }
+.cine-p-bubbles { top: auto; bottom: -4%; width: 5px; height: 5px; background: transparent; border: 1px solid rgb(220 245 255 / 0.6); animation-name: cine-bubble; }
+@keyframes cine-dust { 0% { opacity: 0; transform: translate(0, 0) scale(var(--ps)); } 20% { opacity: 0.75; } 80% { opacity: 0.5; } 100% { opacity: 0; transform: translate(18px, -26px) scale(var(--ps)); } }
+@keyframes cine-ember { 0% { opacity: 0; transform: translate(0, 0) scale(var(--ps)); } 12% { opacity: 1; } 100% { opacity: 0; transform: translate(16px, -110px) scale(0.3); } }
+@keyframes cine-sparkle { 0%, 100% { opacity: 0; transform: scale(0.2); } 50% { opacity: 0.95; transform: scale(var(--ps)); } }
+@keyframes cine-spray { 0% { opacity: 0; transform: translate(0, 0) scale(var(--ps)); } 20% { opacity: 0.8; } 100% { opacity: 0; transform: translate(10px, -34px) scale(0.4); } }
+@keyframes cine-bubble { 0% { opacity: 0; transform: translateY(0) scale(var(--ps)); } 15% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-220px) scale(var(--ps)); } }
+
+.cine-rain {
+  left: -15%;
+  right: -15%;
+  top: -130px;
+  bottom: 0;
+  rotate: 10deg;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='130'%3E%3Cg stroke='rgb(205 220 240)' stroke-opacity='0.45' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M10 4v22'/%3E%3Cpath d='M52 40v18'/%3E%3Cpath d='M30 78v24'/%3E%3Cpath d='M74 92v16'/%3E%3Cpath d='M64 6v14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 90px 130px;
+  animation: cine-rain 0.55s linear infinite;
+}
+.cine-rain-near { background-size: 140px 202px; opacity: 0.7; animation-duration: 0.42s; top: -202px; }
+@keyframes cine-rain { to { transform: translateY(130px); } }
+.cine-rain-near { animation-name: cine-rain-near; }
+@keyframes cine-rain-near { to { transform: translateY(202px); } }
+
+.cine-flash { inset: 0; background: radial-gradient(ellipse at var(--lx) 18%, rgb(235 240 255 / 0.85), rgb(200 210 240 / 0.32) 62%); opacity: 0; animation: cine-flash 7.3s linear infinite; }
+@keyframes cine-flash { 0%, 61% { opacity: 0; } 62% { opacity: 0.7; } 63% { opacity: 0.08; } 65% { opacity: 0.5; } 69%, 100% { opacity: 0; } }
+
+.cine-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 78% 72% at 50% 46%, transparent 56%, rgb(0 0 0 / 0.42) 100%); }
+.cine-grain { position: absolute; inset: -40px; background-size: 128px 128px; animation: cine-grain 0.9s steps(1) infinite; }
+@keyframes cine-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-23px, 11px); }
+  40% { transform: translate(17px, -29px); }
+  60% { transform: translate(-9px, 31px); }
+  80% { transform: translate(29px, 7px); }
+}
+
+/* Dissolvenze: luce dorata prima della Parola, risveglio lento nella preghiera */
+.cine-dissolve { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.cine-dissolve-word { background: radial-gradient(circle at 50% 42%, rgb(255 246 222), rgb(255 226 170 / 0.85) 60%); animation: cine-dissolve 2s ease-out both; }
+.cine-dissolve-prayer { background: rgb(10 8 14); animation: cine-dissolve 2.4s ease-out both; }
+@keyframes cine-dissolve { from { opacity: 0.6; } to { opacity: 0; } }
+
+/* Titolo del video */
+.cine-title { animation: cine-title-in 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.cine-rule { transform-origin: left center; animation: cine-rule 1.8s 0.5s ease both; }
+.cine-sub { animation: scene-in 1.4s 0.9s ease both; }
+@keyframes cine-title-in { from { opacity: 0; letter-spacing: 0.12em; transform: translateY(10px); } to { opacity: 1; letter-spacing: 0.01em; transform: none; } }
+@keyframes cine-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.kb-paused .cine-a,
+.kb-paused .cine-dissolve { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .cine-a { animation: none !important; }
+  .cine-p, .cine-flash, .cine-rain { display: none; }
 }

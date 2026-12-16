@@ -1,6 +1,7 @@
 """
-Registra le letture dell'app (storie, preghiere, salmi, versetti del giorno) con la stessa voce
-neurale dei video-racconti (Kokoro, voce "Sara", offline e gratuita).
+Registra le letture dell'app (storie, preghiere, salmi, versetti del giorno) con la voce neurale
+Kokoro «Sara» (voice_kokoro.py, offline e gratuita). Per passare alla voce narrante dei video
+(Chatterbox, voice.py) basta importare da `voice`: tutte le letture verrebbero rifatte (molte ore).
 
 Uso:
   node scripts/video-audio/export-readings.mjs /tmp/readings.json
@@ -13,7 +14,7 @@ import json, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from voice import Voice, VOICE  # noqa: E402
+from voice_kokoro import Voice, VOICE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / 'public' / 'read-audio'

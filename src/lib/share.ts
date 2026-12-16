@@ -20,6 +20,11 @@ export async function shareText(title: string, text: string, url?: string): Prom
   }
 }
 
+/** Apre WhatsApp con il testo pronto da inviare (link ufficiale wa.me, funziona su telefono e computer). */
+export function whatsappUrl(text: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
+
 export type ImageTheme = 'notte' | 'avorio' | 'alba';
 
 export const IMAGE_THEMES: Record<ImageTheme, { label: string; bg: [string, string]; text: string; ref: string; accent: string }> = {
@@ -45,9 +50,21 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): st
   return out;
 }
 
-export async function renderVerseImage(text: string, reference: string, theme: ImageTheme): Promise<Blob> {
-  const W = 1080;
-  const H = 1350;
+/** post = 4:5 (1080×1350, feed); story = 9:16 (1080×1920, Storie di Instagram / Stato di WhatsApp) */
+export type ImageFormat = 'post' | 'story';
+
+export const IMAGE_FORMATS: Record<ImageFormat, { label: string; hint: string; w: number; h: number }> = {
+  post: { label: 'Post 4:5', hint: 'Per il feed dei social', w: 1080, h: 1350 },
+  story: { label: 'Storia 9:16', hint: 'Per le Storie di Instagram e lo Stato di WhatsApp', w: 1080, h: 1920 },
+};
+
+export async function renderVerseImage(text: string, reference: string, theme: ImageTheme, format: ImageFormat = 'post'): Promise<Blob> {
+  const W = IMAGE_FORMATS[format].w;
+  const H = IMAGE_FORMATS[format].h;
+  const story = format === 'story';
+  // nelle Storie l'interfaccia copre circa 250 px in alto e 300 px in basso: il contenuto resta nel mezzo
+  const top = story ? 300 : 130;
+  const bottom = story ? H - 330 : H - 80;
   const t = IMAGE_THEMES[theme];
   try {
     await Promise.all([
@@ -69,7 +86,7 @@ export async function renderVerseImage(text: string, reference: string, theme: I
   ctx.fillRect(0, 0, W, H);
 
   // alone luminoso
-  const glow = ctx.createRadialGradient(W / 2, H * 0.18, 10, W / 2, H * 0.18, W * 0.7);
+  const glow = ctx.createRadialGradient(W / 2, top + 60, 10, W / 2, top + 60, W * 0.7);
   glow.addColorStop(0, theme === 'notte' ? 'rgba(224,194,117,0.22)' : 'rgba(255,255,255,0.45)');
   glow.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = glow;
@@ -82,24 +99,43 @@ export async function renderVerseImage(text: string, reference: string, theme: I
   ctx.strokeRect(54, 54, W - 108, H - 108);
   ctx.globalAlpha = 1;
 
+  // nelle Storie: raggi di luce morbidi dall'alto
+  if (story) {
+    ctx.save();
+    const rays = ctx.createLinearGradient(0, top, 0, H * 0.85);
+    rays.addColorStop(0, theme === 'notte' ? 'rgba(243,223,166,0.13)' : 'rgba(255,255,255,0.4)');
+    rays.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rays;
+    for (let i = -2; i <= 2; i++) {
+      ctx.beginPath();
+      ctx.moveTo(W / 2 + i * 14, top + 20);
+      ctx.lineTo(W / 2 + i * 300 - 70, H);
+      ctx.lineTo(W / 2 + i * 300 + 70, H);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   // piccola croce
   ctx.fillStyle = t.accent;
-  ctx.fillRect(W / 2 - 3, 130, 6, 54);
-  ctx.fillRect(W / 2 - 20, 146, 40, 6);
+  ctx.fillRect(W / 2 - 3, top, 6, 54);
+  ctx.fillRect(W / 2 - 20, top + 16, 40, 6);
 
   // testo del versetto, dimensione adattiva
   const maxW = W - 220;
-  let size = 58;
+  let size = story ? 66 : 58;
   let lines: string[] = [];
   const quote = `«${text.replace(/\s*\n\s*/g, ' ').trim()}»`;
+  const room = bottom - top - (story ? 420 : 350);
   for (; size >= 30; size -= 2) {
     ctx.font = `italic 400 ${size}px "Lora Variable", Georgia, serif`;
     lines = wrap(ctx, quote, maxW);
-    if (lines.length * size * 1.45 < H - 560) break;
+    if (lines.length * size * 1.45 < room) break;
   }
   const lh = size * 1.45;
   const blockH = lines.length * lh;
-  let y = (H - blockH) / 2 + size * 0.3;
+  let y = (top + 54 + bottom - 140 - blockH) / 2 + size * 0.3;
   ctx.fillStyle = t.text;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -109,7 +145,7 @@ export async function renderVerseImage(text: string, reference: string, theme: I
   }
 
   // riferimento
-  ctx.font = '600 46px "Cormorant Garamond", Georgia, serif';
+  ctx.font = `600 ${story ? 54 : 46}px "Cormorant Garamond", Georgia, serif`;
   ctx.fillStyle = t.ref;
   ctx.fillText(reference, W / 2, y + 50);
 
@@ -117,9 +153,9 @@ export async function renderVerseImage(text: string, reference: string, theme: I
   ctx.font = '500 24px "Inter Variable", system-ui, sans-serif';
   ctx.globalAlpha = 0.7;
   ctx.fillStyle = t.text;
-  ctx.fillText('LA PAROLA · Ogni giorno con Dio', W / 2, H - 112);
+  ctx.fillText('LA PAROLA · Ogni giorno con Dio', W / 2, bottom - 32);
   ctx.font = '400 20px "Inter Variable", system-ui, sans-serif';
-  ctx.fillText('Bibbia Riveduta (Luzzi), dominio pubblico', W / 2, H - 80);
+  ctx.fillText('Bibbia Riveduta (Luzzi), dominio pubblico', W / 2, bottom);
   ctx.globalAlpha = 1;
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob'))), 'image/png'));

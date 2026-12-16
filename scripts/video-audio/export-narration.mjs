@@ -14,7 +14,7 @@ const vite = await createServer({ root, server: { middlewareMode: true }, appTyp
 try {
   const { VIDEOS } = await vite.ssrLoadModule('/src/content/videos.ts');
   const { narrationFor, narrationHash } = await vite.ssrLoadModule('/src/lib/videoAudio.ts');
-  const videos = VIDEOS.map((v) => ({ id: v.id, hash: narrationHash(v), scenes: narrationFor(v) }));
+  const videos = VIDEOS.map((v) => ({ id: v.id, hash: narrationHash(v), kinds: v.scenes.map((s) => s.kind), scenes: narrationFor(v) }));
   writeFileSync(out, JSON.stringify({ videos }, null, 1));
   console.log(`Narrazione esportata: ${videos.length} video`);
 } finally {

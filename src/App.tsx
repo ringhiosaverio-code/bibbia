@@ -32,6 +32,8 @@ const PathDetail = page(() => import('@/pages/paths/PathDetail'), 'PathDetail');
 const PathDayPage = page(() => import('@/pages/paths/PathDay'), 'PathDayPage');
 const VideosPage = page(() => import('@/pages/videos/VideosList'), 'VideosPage');
 const VideoPage = page(() => import('@/pages/videos/VideoPlayer'), 'VideoPage');
+// registrazione dei video scaricabili (scripts/video-render), fuori dalla cornice dell'app
+const VideoRender = page(() => import('@/pages/videos/VideoRender'), 'VideoRenderPage');
 const Assistant = page(() => import('@/pages/Assistant'), 'AssistantPage');
 const SearchPage = page(() => import('@/pages/Search'), 'SearchPage');
 const Profile = page(() => import('@/pages/profile/Profile'), 'ProfilePage');
@@ -97,6 +99,14 @@ export function App() {
   return (
     <HashRouter>
       <Routes>
+        <Route
+          path="render/video/:id"
+          element={
+            <Suspense fallback={null}>
+              <VideoRender />
+            </Suspense>
+          }
+        />
         <Route element={<Shell />}>
           <Route index element={<Home />} />
           <Route path="giorno/:date" element={<DayPage />} />

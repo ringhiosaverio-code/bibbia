@@ -1,0 +1,81 @@
+{
+ "videos": {
+  "abramo": {
+   "hash": "fe0d271f4fb62",
+   "voice": "kokoro-if_sara",
+   "bytes": 3527905,
+   "duration": 186.8,
+   "audio": "7cd0d390b3b2"
+  },
+  "cinque-pani": {
+   "hash": "2ab8981cc5ebf",
+   "voice": "kokoro-if_sara",
+   "bytes": 2883641,
+   "duration": 158.9,
+   "audio": "74635b08d28d"
+  },
+  "daniele": {
+   "hash": "517b086f6e8b2",
+   "voice": "kokoro-if_sara",
+   "bytes": 3744501,
+   "duration": 195.1,
+   "audio": "77b75ab6964e"
+  },
+  "davide-e-golia": {
+   "hash": "1fcf10bcac8b8c",
+   "voice": "kokoro-if_sara",
+   "bytes": 3755923,
+   "duration": 181.3,
+   "audio": "7e6ee63e944a"
+  },
+  "eliseo": {
+   "hash": "90057baeda240",
+   "voice": "kokoro-if_sara",
+   "bytes": 2967864,
+   "duration": 150.7,
+   "audio": "d31258e9b5f5"
+  },
+  "ester": {
+   "hash": "181bab26d577e5",
+   "voice": "kokoro-if_sara",
+   "bytes": 4003572,
+   "duration": 220.8,
+   "audio": "7af2d31d9009"
+  },
+  "fornace": {
+   "hash": "496f521a778a",
+   "voice": "kokoro-if_sara",
+   "bytes": 3174957,
+   "duration": 173.8,
+   "audio": "85d25e104110"
+  },
+  "gedeone": {
+   "hash": "1203e72da0fa78",
+   "voice": "kokoro-if_sara",
+   "bytes": 2882806,
+   "duration": 152.7,
+   "audio": "e9d802af687a"
+  },
+  "giacobbe-betel": {
+   "hash": "19b9f8fa49268b",
+   "voice": "chatterbox-it-narratrice-v1",
+   "bytes": 2729073,
+   "duration": 151.6,
+   "audio": "8fecb875a254"
+  },
+  "giona": {
+   "hash": "182e8ff2913328",
+   "voice": "kokoro-if_sara",
+   "bytes": 4178866,
+   "duration": 191.9,
+   "audio": "615b27c3716b"
+  },
+  "maria-maddalena": {
+   "hash": "599375bcdb8f0",
+   "voice": "chatterbox-it-narratrice-v1",
+   "bytes": 2991807,
+   "duration": 171.6,
+   "audio": "ae897aa9e46a"
+  }
+ }
+}

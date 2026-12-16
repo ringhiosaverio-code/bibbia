@@ -27,7 +27,7 @@ const storyIds = ['ot1', 'ot2', 'ot3', 'ot4', 'nt1', 'nt2', 'nt3', 'nt4'].flatMa
 const psalmNums = ids('src/content/psalms.ts', /^    number: (\d+),/gm);
 const prayerIds = ids('src/content/prayers.ts', /^    id: '([a-z-]+)'/gm);
 const themeIds = ids('src/content/themes.ts', /^    id: '([a-z-]+)'/gm);
-const videoIds = ids('src/content/videos.ts', /^    id: '([a-z-]+)'/gm);
+const videoIds = [...ids('src/content/videos.ts', /^    id: '([a-z-]+)'/gm), ...ids('src/content/videosNew.ts', /^      id: '([a-z-]+)'/gm)];
 const pathIds = [...ids('src/content/paths/short.ts', /^    id: '([a-z0-9-]+)'/gm), ...ids('src/content/paths/long.ts', /^    id: '([a-z0-9-]+)'/gm)];
 
 // gruppo di processi separato: alla fine si chiude anche il processo figlio di npx
@@ -96,7 +96,7 @@ async function main() {
     if (text.length < 40) fail(`pagina vuota: ${r}`);
     if (/non trovat/i.test(text) && r !== '/pagina-inesistente') fail(`contenuto non trovato: ${r}`);
   }
-  if (videoIds.length !== 44) fail(`video-racconti attesi: 44, trovati ${videoIds.length}`);
+  if (videoIds.length !== 55) fail(`video-racconti attesi: 55, trovati ${videoIds.length}`);
   ok(`${routes.length} pagine aperte (${videoIds.length} video, ${momentIds.length} momenti, ${storyIds.length} storie, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
 
   // 2. Home
@@ -107,6 +107,23 @@ async function main() {
   for (const t of ['La Parola per te', 'Preghiera di oggi', 'Storia di oggi', 'Pensiero di oggi']) if (!(await page.getByText(t, { exact: false }).count())) fail(`Home: manca «${t}»`);
   await shot('01-home');
   ok('Home con versetto, preghiera, storia e pensiero del giorno');
+
+  // 2b. Condivisione del versetto: WhatsApp e immagine in formato Storia (9:16) o post (4:5)
+  await page.locator('article').filter({ has: page.locator('blockquote') }).first().getByRole('button', { name: 'Condividi', exact: true }).click();
+  const wa = await page.getByRole('link', { name: /Invia su WhatsApp/ }).getAttribute('href');
+  if (!wa?.startsWith('https://wa.me/?text=') || !decodeURIComponent(wa).includes('Riveduta')) fail(`Condivisione: link WhatsApp inatteso (${wa})`);
+  await page.getByRole('button', { name: /Crea un'immagine/ }).click();
+  const imgSize = async () => {
+    await page.waitForFunction(() => document.querySelector('img[alt^="Anteprima"]')?.complete, null, { timeout: 8000 });
+    return page.locator('img[alt^="Anteprima"]').evaluate((i) => `${i.naturalWidth}x${i.naturalHeight}`);
+  };
+  if ((await imgSize()) !== '1080x1920') fail(`Immagine del versetto: formato Storia atteso 1080x1920, trovato ${await imgSize()}`);
+  await shot('01b-versetto-storia');
+  await page.getByRole('button', { name: 'Post 4:5' }).click();
+  await page.waitForFunction(() => document.querySelector('img[alt^="Anteprima"]')?.naturalHeight === 1350, null, { timeout: 8000 }).catch(() => {});
+  if ((await imgSize()) !== '1080x1350') fail(`Immagine del versetto: formato post atteso 1080x1350, trovato ${await imgSize()}`);
+  await page.keyboard.press('Escape');
+  ok('Condivisione del versetto: WhatsApp, immagine Storia 9:16 e post 4:5');
 
   // 3. Momento con l'esempio richiesto (Isaia 41:10 + Giosuè)
   await go('/momenti/paura-di-fallire');
@@ -278,6 +295,37 @@ async function main() {
   if (!(await page.getByRole('button', { name: 'Pausa' }).count())) fail('Video: dopo «Rivedi» il video non è in riproduzione');
   await page.getByRole('button', { name: 'Pausa' }).last().click();
   ok('Video-racconti: elenco, collegamenti, lettore animato con audio registrato, capitoli, citazioni e fine');
+  // 10b-bis. Scarica e condividi: file MP4 aggiornato e link per WhatsApp (un video del primo gruppo e uno nuovo,
+  // tra quelli che hanno il file), e un video senza file che offre solo il link
+  const withFile = Object.keys(JSON.parse(readFileSync(new URL('../src/content/videoFiles.json', import.meta.url), 'utf8')).videos);
+  const newIds = ids('src/content/videosNew.ts', /^      id: '([a-z-]+)'/gm);
+  const picks = [withFile.find((id) => !newIds.includes(id)), withFile.find((id) => newIds.includes(id))].filter(Boolean);
+  if (!picks.length) fail('Video-racconti: nessun video ha il file MP4');
+  for (const id of picks) {
+    await go(`/video/${id}`);
+    const card = page.locator('section', { hasText: 'Scarica e condividi' });
+    await card.waitFor({ timeout: 8000 });
+    const href = await card.locator('a[download]').getAttribute('href');
+    if (!href?.endsWith(`video-files/${id}.mp4`)) fail(`Video ${id}: manca il file MP4 da scaricare (${href})`);
+    else {
+      const mp4 = await page.request.get(new URL(href, BASE).href);
+      const body = await mp4.body();
+      if (mp4.status() !== 200 || body.length < 500_000 || body.subarray(4, 8).toString() !== 'ftyp') fail(`Video ${id}: il file MP4 non si scarica (${mp4.status()}, ${body.length} byte)`);
+    }
+    const link = await card.getByRole('link', { name: 'Invia il link su WhatsApp' }).getAttribute('href');
+    if (!link?.startsWith('https://wa.me/?text=') || !decodeURIComponent(link).includes(`/video/${id}`)) fail(`Video ${id}: link WhatsApp inatteso (${link})`);
+  }
+  const noFile = videoIds.find((id) => !withFile.includes(id));
+  if (noFile) {
+    await go(`/video/${noFile}`);
+    const card = page.locator('section', { hasText: 'Scarica e condividi' });
+    await card.waitFor({ timeout: 8000 });
+    if (await card.locator('a[download]').count()) fail(`Video ${noFile}: offre un file MP4 che non esiste`);
+    if (!(await card.getByText(/riceverà il link/).count())) fail(`Video ${noFile}: manca la spiegazione dell'invio del link`);
+    const link = await card.getByRole('link', { name: 'Invia il link su WhatsApp' }).getAttribute('href');
+    if (!decodeURIComponent(link ?? '').includes(`/video/${noFile}`)) fail(`Video ${noFile}: link WhatsApp inatteso (${link})`);
+  }
+  ok(`Video-racconti: MP4 da scaricare e condividere (${picks.join(', ')}), link per WhatsApp${noFile ? ` (senza file: ${noFile})` : ''}`);
   // 10c. Ascolto con la voce registrata (storia): il mini-lettore avanza da solo di paragrafo in paragrafo
   await go('/storie/elia');
   await page.getByRole('button', { name: 'Ascolta il racconto' }).click();

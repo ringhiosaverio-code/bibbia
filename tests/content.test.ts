@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
@@ -16,10 +17,13 @@ import {
   STORY_BY_ID,
   VIDEOS,
   VIDEO_THEMES,
+  VIDEO_BY_ID,
   MOMENT_BY_ID,
 } from '@/content';
 import { sceneCues, sceneNarration, sceneText, tidyQuote, videoMinutes } from '@/lib/video';
 import { audioEntry, narrationHash, videoAudio } from '@/lib/videoAudio';
+import { videoFile } from '@/lib/videoFiles';
+import videoFiles from '@/content/videoFiles.json';
 import { isValidPassage, isValidRef } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
 import { chapterSegments, prayerSegments, spokenText, storySegments, verseSegments, type ListenSegment } from '@/lib/listen';
@@ -172,15 +176,15 @@ describe('Temi, percorsi, pensieri', () => {
 });
 
 describe('Video-racconti', () => {
-  it('30 storie in quattro temi, collegate a storie e momenti esistenti', () => {
-    expect(VIDEOS).toHaveLength(44);
+  it('55 storie in quattro temi, collegate a storie e momenti esistenti', () => {
+    expect(VIDEOS).toHaveLength(55);
     expect(VIDEO_THEMES.map((t) => t.id)).toEqual(['solitudine', 'motivazione', 'difficolta', 'insicurezza']);
     // l'ordine dei video segue quello dei temi (il pulsante «Prossimo» va al video successivo)
     expect([...new Set(VIDEOS.map((v) => v.theme))]).toEqual(VIDEO_THEMES.map((t) => t.id));
-    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana', 'zaccheo', 'bartimeo', 'figliol-prodigo', 'giobbe', 'agar', 'anna', 'giacobbe-betel', 'getsemani', 'lebbroso', 'vedova-nain', 'maria-maddalena', 'mefibosheth']);
-    expect(VIDEOS.filter((v) => v.theme === 'motivazione').map((v) => v.id)).toEqual(['pesca-miracolosa', 'emmaus', 'neemia', 'ossa-secche', 'betesda', 'tsiklag', 'giona', 'noe']);
-    expect(VIDEOS.filter((v) => v.theme === 'difficolta').map((v) => v.id)).toEqual(['daniele', 'fornace', 'naufragio', 'lazzaro', 'giosafat', 'paolo-e-sila', 'vedova-sarepta', 'iairo', 'mar-rosso']);
-    expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia', 'abramo', 'ester', 'tempesta-sedata', 'pietro-rinnegamento', 'eliseo', 'pietro-acque', 'cinque-pani']);
+    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana', 'zaccheo', 'bartimeo', 'figliol-prodigo', 'giobbe', 'agar', 'anna', 'giacobbe-betel', 'getsemani', 'lebbroso', 'vedova-nain', 'maria-maddalena', 'mefibosheth', 'natale', 'cananea']);
+    expect(VIDEOS.filter((v) => v.theme === 'motivazione').map((v) => v.id)).toEqual(['pesca-miracolosa', 'emmaus', 'neemia', 'ossa-secche', 'betesda', 'tsiklag', 'giona', 'noe', 'risurrezione', 'manna', 'braccia-alzate', 'gerico']);
+    expect(VIDEOS.filter((v) => v.theme === 'difficolta').map((v) => v.id)).toEqual(['daniele', 'fornace', 'naufragio', 'lazzaro', 'giosafat', 'paolo-e-sila', 'vedova-sarepta', 'iairo', 'mar-rosso', 'abramo-isacco', 'giacobbe-lotta', 'paralitico', 'pietro-carcere']);
+    expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia', 'abramo', 'ester', 'tempesta-sedata', 'pietro-rinnegamento', 'eliseo', 'pietro-acque', 'cinque-pani', 'centurione']);
     unique(VIDEOS.map((v) => v.id), 'video');
     unique(VIDEOS.flatMap((v) => (v.storyId ? [v.storyId] : [])), 'storia collegata a un video');
     for (const v of VIDEOS) {
@@ -236,6 +240,24 @@ describe('Video-racconti', () => {
       });
       expect(e!.duration, v.id).toBeGreaterThan(last);
       expect(e!.duration / 60, `${v.id}: durata`).toBeLessThan(6);
+    }
+  });
+
+  it('i file MP4 da scaricare e condividere corrispondono al copione, alla voce e alla narrazione registrata', () => {
+    // un video senza file resta condivisibile con il link (VideoShare); un file elencato deve essere quello giusto
+    const listed = (videoFiles as unknown as { videos: Record<string, { bytes: number; duration: number; audio: string }> }).videos;
+    expect(Object.keys(listed).length, 'nessun file MP4 nel manifesto').toBeGreaterThan(0);
+    for (const [id, f] of Object.entries(listed)) {
+      const v = VIDEO_BY_ID.get(id);
+      expect(v, `${id}: video inesistente nel manifesto dei file MP4`).toBeDefined();
+      const file = resolve(__dirname, `../public/video-files/${id}.mp4`);
+      expect(existsSync(file), `${id}: file MP4 mancante`).toBe(true);
+      expect(statSync(file).size, `${id}: il file MP4 non corrisponde al manifesto`).toBe(f.bytes);
+      const mp3 = readFileSync(resolve(__dirname, `../public/video-audio/${id}.mp3`));
+      expect(f.audio, `${id}: la narrazione è stata registrata di nuovo, rifai l'MP4 (scripts/video-render/render-mp4.mjs)`).toBe(createHash('sha1').update(mp3).digest('hex').slice(0, 12));
+      const offered = videoFile(v!);
+      expect(offered, `${id}: MP4 non aggiornato al copione o alla voce (vedi scripts/video-render/render-mp4.mjs)`).not.toBeNull();
+      expect(Math.abs(offered!.duration - audioEntry(id)!.duration), `${id}: durata dell'MP4`).toBeLessThan(5);
     }
   });
 
@@ -312,6 +334,8 @@ describe('Video-racconti', () => {
       'Non temere; solo abbi fede!': 'MRK 5:36',
       'Vieni!': 'MAT 14:29',
       'Signore, salvami!': 'MAT 14:30',
+      'Signore, aiutami!': 'MAT 15:25',
+      'Pace a voi!': 'JHN 20:20',
     };
     const verse = (ref: string) => {
       const [book, cv] = ref.split(' ');
@@ -328,7 +352,7 @@ describe('Video-racconti', () => {
           expect(verse(ref), `${v.id}: «${m[1]}» non si trova in ${ref}`).toContain(m[1]);
           checked++;
         }
-    expect(checked).toBe(29);
+    expect(checked).toBe(31);
   });
 
   it('i ritocchi tipografici delle citazioni non cambiano le parole', () => {

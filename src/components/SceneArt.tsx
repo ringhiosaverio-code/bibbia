@@ -1,7 +1,9 @@
 import type { SceneName } from '@/types/content';
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { Ambient } from './SceneMotion';
 import { Cast, GROUND } from './Figures';
+import { an, glow, sky, stars, type Draw } from './sceneKit';
+import { SETS, type SetName } from './SceneSets';
 
 /**
  * Illustrazioni originali, minimaliste, disegnate in SVG per LA PAROLA.
@@ -13,114 +15,13 @@ export function SceneArt({ scene, className = '', animated = false, style, cast 
   return (
     <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" className={`${className} ${animated ? 'scene-anim' : ''}`} style={style} aria-hidden="true" role="img">
       {SCENES[scene](g, !!cast)}
-      {animated && <Ambient scene={scene} />}
+      {animated && <Ambient scene={scene} bare={!!cast} />}
       {cast && <Cast spec={cast} ground={GROUND[scene] ?? 198} />}
     </svg>
   );
 }
 
-/** bare: senza le sagome fisse dei personaggi (quando la scena ha la sua regia con personaggi animati) */
-type Draw = (g: (n: string) => string, bare?: boolean) => ReactNode;
-
-/**
- * Classi di animazione: hanno effetto solo dentro il lettore video (svg con classe .scene-anim, vedi index.css).
- * d sfasa l'elemento (secondi); vars aggiunge altre variabili CSS.
- */
-const an = (k: string, d = 0, vars: Record<string, string> = {}) => ({
-  className: `a ${k}`,
-  style: { '--d': `${d}s`, ...vars } as CSSProperties,
-});
-
-const sky = (g: (n: string) => string, a: string, b: string) => (
-  <>
-    <defs>
-      <linearGradient id={g('sky')} x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor={a} />
-        <stop offset="1" stopColor={b} />
-      </linearGradient>
-    </defs>
-    <rect width="400" height="220" fill={`url(#${g('sky')})`} />
-  </>
-);
-
-const glow = (g: (n: string) => string, cx: number, cy: number, r: number, color: string, op = 0.55) => (
-  <>
-    <defs>
-      <radialGradient id={g('glow')} cx="0.5" cy="0.5" r="0.5">
-        <stop offset="0" stopColor={color} stopOpacity={op} />
-        <stop offset="1" stopColor={color} stopOpacity="0" />
-      </radialGradient>
-    </defs>
-    <circle cx={cx} cy={cy} r={r} fill={`url(#${g('glow')})`} />
-  </>
-);
-
-const stars = (seed: number, n = 26, color = '#fff6dc') =>
-  Array.from({ length: n }, (_, i) => {
-    const x = (i * 97 + seed * 31) % 400;
-    const y = (i * 53 + seed * 17) % 120;
-    const r = i % 5 === 0 ? 1.6 : 0.9;
-    return (
-      <g key={i} {...(i % 3 === 1 ? {} : an('a-twinkle', -((i * 0.37) % 2.2)))}>
-        <circle cx={x} cy={y + 6} r={r} fill={color} opacity={0.5 + (i % 3) * 0.2} />
-      </g>
-    );
-  });
-
-const SCENES: Record<SceneName, Draw> = {
-  dawn: (g) => (
-    <>
-      {sky(g, '#f3c9a1', '#fbf1e2')}
-      <g {...an('e-sunrise')}>
-        {glow(g, 200, 150, 150, '#fff1c9', 0.9)}
-        <circle cx="200" cy="150" r="38" fill="#f6d27a" />
-      </g>
-      <path d="M0 150 C 80 120 150 135 220 150 S 340 130 400 140 V220 H0Z" fill="#d8b48a" />
-      <path d="M0 175 C 90 150 170 165 250 178 S 360 160 400 168 V220 H0Z" fill="#b98e66" />
-      <path d="M0 200 C 120 182 260 196 400 188 V220 H0Z" fill="#8f6b50" />
-    </>
-  ),
-  night: (g) => (
-    <>
-      {sky(g, '#0e1430', '#2a3566')}
-      {stars(3)}
-      <g {...an('a-glow')}>{glow(g, 300, 55, 70, '#f3e7c4', 0.35)}</g>
-      <circle cx="300" cy="55" r="20" fill="#f3e7c4" />
-      <circle cx="309" cy="49" r="18" fill="#1a2247" />
-      <path d="M0 170 C 70 150 130 160 200 172 S 330 150 400 160 V220 H0Z" fill="#141b3a" />
-      <path d="M0 195 C 110 178 240 192 400 182 V220 H0Z" fill="#0b1026" />
-    </>
-  ),
-  sea: (g) => (
-    <>
-      {sky(g, '#bcd5e6', '#f7efe1')}
-      {glow(g, 300, 90, 80, '#fff3d0', 0.8)}
-      <circle cx="300" cy="92" r="22" fill="#f5d98e" />
-      <path d="M0 120 H400 V220 H0Z" fill="#7fa6bf" />
-      <path {...an('a-wave', -1.4)} d="M0 140 C 40 132 80 148 120 140 S 200 132 240 140 S 320 148 400 138 V220 H0Z" fill="#5e88a6" />
-      <g {...an('a-rock')}>
-        <path d="M150 126 L190 126 L184 134 L156 134Z" fill="#6b4b36" />
-        <path d="M170 126 V100 L184 122Z" fill="#fbf6ec" />
-      </g>
-      <path {...an('a-wave', -3)} d="M0 170 C 50 160 100 178 150 168 S 250 160 300 170 S 370 176 400 166 V220 H0Z" fill="#46708f" />
-    </>
-  ),
-  storm: (g) => (
-    <>
-      {sky(g, '#3b4560', '#6d7a93')}
-      <path {...an('a-bolt', -5)} d="M232 60 L214 98 L230 98 L212 138 L252 86 L234 86 L250 60Z" fill="#f4d77c" />
-      <ellipse {...an('a-drift', -4, { animationDuration: '9s' })} cx="110" cy="50" rx="90" ry="28" fill="#2c3550" />
-      <ellipse {...an('a-drift', -11, { animationDuration: '12s' })} cx="270" cy="40" rx="110" ry="32" fill="#283049" />
-      <path {...an('a-wave', -1, { animationDuration: '1.9s' })} d="M0 140 C 40 118 80 156 130 130 S 210 110 250 138 S 340 150 400 124 V220 H0Z" fill="#33506b" />
-      <g {...an('a-rock-big')}>
-        <g transform="rotate(-12 160 140)">
-          <path d="M130 138 L186 138 L178 150 L138 150Z" fill="#5a3f2e" />
-          <path d="M156 138 V104 L176 134Z" fill="#e9e1d1" />
-        </g>
-      </g>
-      <path {...an('a-wave', -2.2, { animationDuration: '1.6s' })} d="M0 172 C 60 150 110 186 170 160 S 280 150 330 172 S 380 178 400 166 V220 H0Z" fill="#253c54" />
-    </>
-  ),
+const BASE: Omit<Record<SceneName, Draw>, SetName> = {
   mountain: (g) => (
     <>
       {sky(g, '#cfe0ea', '#f8f1e4')}
@@ -131,16 +32,6 @@ const SCENES: Record<SceneName, Draw> = {
       <path d="M160 220 L290 80 L420 220Z" fill="#6f8099" />
       <path d="M272 100 L290 80 L310 104 L298 99 L290 108 L282 99Z" fill="#fbf7ef" />
       <path d="M0 200 C 100 176 260 196 400 180 V220 H0Z" fill="#5d6e5c" />
-    </>
-  ),
-  path: (g) => (
-    <>
-      {sky(g, '#f1d3b0', '#fbf4e8')}
-      {glow(g, 210, 105, 110, '#fff3d4', 0.9)}
-      <circle cx="210" cy="105" r="20" fill="#f4d27e" />
-      <path d="M0 120 C 90 104 160 116 210 118 S 330 104 400 114 V220 H0Z" fill="#b9a27b" />
-      <path d="M0 150 C 100 134 190 146 260 152 S 360 140 400 146 V220 H0Z" fill="#9a8460" />
-      <path d="M206 118 C 212 140 180 150 196 170 S 250 196 230 220 L 150 220 C 180 196 150 180 170 160 S 204 140 202 118Z" fill="#efe2c6" />
     </>
   ),
   olive: (g) => (
@@ -182,70 +73,6 @@ const SCENES: Record<SceneName, Draw> = {
         <ellipse cx="300" cy="100" rx="7" ry="3" fill="#7d9467" transform="rotate(-20 300 100)" />
         <ellipse cx="308" cy="110" rx="7" ry="3" fill="#93a97a" transform="rotate(25 308 110)" />
       </g>
-    </>
-  ),
-  lamp: (g) => (
-    <>
-      {sky(g, '#2a2130', '#4a3a3a')}
-      <g {...an('a-glow')}>{glow(g, 200, 92, 120, '#ffd88a', 0.6)}</g>
-      <g {...an('a-flicker')}>
-        <path d="M200 60 C 190 76 192 90 200 98 C 208 90 210 76 200 60Z" fill="#ffd36b" />
-        <path d="M200 72 C 196 80 197 88 200 92 C 203 88 204 80 200 72Z" fill="#fff3c4" />
-      </g>
-      <path d="M140 118 C 150 100 250 100 270 112 L300 104 C 290 120 272 128 252 132 C 230 144 170 144 150 134 C 140 130 136 124 140 118Z" fill="#b5835a" />
-      <ellipse cx="196" cy="110" rx="26" ry="6" fill="#8d6243" />
-      <path d="M0 170 H400 V220 H0Z" fill="#241b24" />
-      <path d="M150 140 L250 140 L240 170 L160 170Z" fill="#7a573e" opacity="0.6" />
-    </>
-  ),
-  rainbow: (g) => (
-    <>
-      {sky(g, '#d7e6ee', '#f8f3e8')}
-      {['#e8a0a0', '#efc48d', '#ecdf98', '#a9cf9f', '#9cbfe0', '#b7a6db'].map((c, i) => (
-        <g key={c} {...an('e-fade', 0.6 + i * 0.45)}>
-          <path d={`M${40 + i * 10} 200 A ${160 - i * 10} ${150 - i * 10} 0 0 1 ${360 - i * 10} 200`} stroke={c} strokeWidth="10" fill="none" opacity="0.85" />
-        </g>
-      ))}
-      <ellipse {...an('a-drift', -5)} cx="80" cy="60" rx="48" ry="16" fill="#fffdf8" />
-      <ellipse {...an('a-drift', -14)} cx="320" cy="46" rx="56" ry="18" fill="#fffdf8" />
-      <path d="M0 180 C 100 160 260 180 400 166 V220 H0Z" fill="#9cb38b" />
-      <path d="M0 202 C 140 188 260 200 400 192 V220 H0Z" fill="#7f9870" />
-    </>
-  ),
-  desert: (g) => (
-    <>
-      {sky(g, '#f2cfa2', '#fbf0dc')}
-      {glow(g, 300, 70, 90, '#fff0c2', 0.9)}
-      <circle cx="300" cy="70" r="26" fill="#f6cf72" />
-      <path d="M0 150 C 80 120 150 150 230 140 S 350 118 400 130 V220 H0Z" fill="#e2b67a" />
-      <path d="M0 182 C 120 156 220 186 300 172 S 380 160 400 166 V220 H0Z" fill="#c9965c" />
-      <path d="M90 150 C 92 130 96 112 94 96" stroke="#6b4f33" strokeWidth="4" fill="none" />
-      <path
-        {...an('a-sway-s')}
-        d="M94 96 C 80 90 70 96 64 104 M94 96 C 108 88 120 92 126 100 M94 96 C 90 84 80 80 72 82 M94 96 C 100 84 112 80 120 84"
-        stroke="#5f7d4e"
-        strokeWidth="5"
-        fill="none"
-        strokeLinecap="round"
-      />
-    </>
-  ),
-  city: (g) => (
-    <>
-      {sky(g, '#e9b98f', '#f8ecda')}
-      {glow(g, 200, 150, 160, '#fff0c8', 0.8)}
-      <g fill="#8a6a52">
-        <rect x="40" y="130" width="320" height="60" />
-        <rect x="60" y="112" width="40" height="30" />
-        <rect x="140" y="100" width="60" height="40" />
-        <path d="M150 100 A 20 20 0 0 1 190 100Z" />
-        <rect x="230" y="116" width="50" height="24" />
-        <rect x="300" y="106" width="30" height="34" />
-        {Array.from({ length: 16 }, (_, i) => (
-          <rect key={i} x={40 + i * 20} y="124" width="10" height="8" />
-        ))}
-      </g>
-      <path d="M0 186 C 120 172 280 190 400 178 V220 H0Z" fill="#6e5442" />
     </>
   ),
   garden: (g) => (
@@ -290,25 +117,6 @@ const SCENES: Record<SceneName, Draw> = {
       <rect x="194" y="40" width="12" height="84" fill="#5a4334" />
       <rect x="172" y="60" width="56" height="10" fill="#5a4334" />
       <path d="M0 204 C 120 190 280 206 400 196 V220 H0Z" fill="#8a6d55" />
-    </>
-  ),
-  tomb: (g) => (
-    <>
-      {sky(g, '#f5cfa6', '#fbf2e3')}
-      {glow(g, 300, 120, 140, '#fff3cf', 1)}
-      <circle cx="300" cy="120" r="24" fill="#f6d382" />
-      <path d="M60 190 C 60 120 100 80 170 80 C 240 80 270 120 270 190Z" fill="#b39a80" />
-      <path d="M130 190 C 130 150 145 128 170 128 C 195 128 210 150 210 190Z" fill="#3c2f2a" />
-      <g {...an('e-light')}>
-        <path d="M138 190 C 138 156 150 136 170 136 C 190 136 202 156 202 190Z" fill="#fff1c6" opacity="0.35" />
-      </g>
-      <g {...an('e-roll')}>
-        <circle cx="250" cy="168" r="30" fill="#9a8269" />
-        <circle cx="250" cy="168" r="22" fill="none" stroke="#8a735c" strokeWidth="3" />
-        <path d="M236 156 L264 180" stroke="#8a735c" strokeWidth="2" />
-      </g>
-      <path d="M0 186 C 120 176 280 192 400 182 V220 H0Z" fill="#8e9a6c" />
-      <path {...an('a-sway')} d="M30 186 C 32 176 36 172 40 170 M44 188 C 46 178 50 174 54 174" stroke="#6f7f52" strokeWidth="3" fill="none" />
     </>
   ),
   fire: (g) => (
@@ -450,42 +258,6 @@ const SCENES: Record<SceneName, Draw> = {
         </g>
       ))}
       <path d="M362 206 V124 C 362 110 378 110 378 122" stroke="#6b4f33" strokeWidth="4" fill="none" strokeLinecap="round" />
-    </>
-  ),
-  valley: (g) => (
-    <>
-      {sky(g, '#e9d2b0', '#f9f1e3')}
-      {glow(g, 200, 70, 90, '#fff3d0', 0.8)}
-      <path d="M-10 220 L-10 90 C 40 80 110 100 170 160 L190 220Z" fill="#b59b78" />
-      <path d="M410 220 L410 84 C 360 76 290 100 230 160 L210 220Z" fill="#a58a68" />
-      <path d="M140 220 C 175 186 225 186 260 220Z" fill="#c9b08a" />
-      <path d="M172 220 C 188 198 212 196 228 220Z" fill="#8fb4c4" />
-      <path {...an('a-shimmer')} d="M186 214 C 192 211 198 213 204 211" stroke="#e9f3f4" strokeWidth="1.5" fill="none" />
-      {[
-        [188, 212],
-        [199, 206],
-        [211, 214],
-        [203, 217],
-        [193, 205],
-      ].map(([x, y], i) => (
-        <ellipse key={i} cx={x} cy={y} rx="3" ry="2" fill="#efe7d6" />
-      ))}
-      {[
-        [30, 96],
-        [62, 102],
-        [94, 114],
-      ].map(([x, y], i) => (
-        <path key={`l${i}`} d={`M${x - 12} ${y} L${x} ${y - 14} L${x + 12} ${y}Z`} fill="#7a5a3e" />
-      ))}
-      {[
-        [312, 98],
-        [346, 92],
-        [380, 96],
-      ].map(([x, y], i) => (
-        <path key={`r${i}`} d={`M${x - 15} ${y} L${x} ${y - 19} L${x + 15} ${y}Z`} fill="#4c3a30" />
-      ))}
-      <line x1="284" y1="150" x2="296" y2="60" stroke="#3a2c24" strokeWidth="3" />
-      <path d="M296 60 l-5 11 l9 1z" fill="#3a2c24" />
     </>
   ),
   prison: (g) => (
@@ -633,7 +405,7 @@ const SCENES: Record<SceneName, Draw> = {
       )}
     </>
   ),
-  palace: (g) => (
+  palace: (g, bare) => (
     <>
       {sky(g, '#3a2d4a', '#b07a6a')}
       <g {...an('a-glow')}>{glow(g, 200, 130, 150, '#ffd98a', 0.55)}</g>
@@ -649,12 +421,14 @@ const SCENES: Record<SceneName, Draw> = {
       ))}
       <path d="M80 186 H320 V196 H80Z" fill="#c9a97a" />
       <path d="M60 196 H340 V206 H60Z" fill="#b8966a" />
-      <g {...an('e-tilt')}>
-        <g transform="rotate(-14 200 176)">
-          <rect x="198" y="112" width="4" height="64" rx="2" fill="#f2c94c" />
-          <circle cx="200" cy="110" r="7" fill="#ffd96b" />
+      {!bare && (
+        <g {...an('e-tilt')}>
+          <g transform="rotate(-14 200 176)">
+            <rect x="198" y="112" width="4" height="64" rx="2" fill="#f2c94c" />
+            <circle cx="200" cy="110" r="7" fill="#ffd96b" />
+          </g>
         </g>
-      </g>
+      )}
       <path d="M0 206 H400 V220 H0Z" fill="#5a4238" />
     </>
   ),
@@ -670,26 +444,6 @@ const SCENES: Record<SceneName, Draw> = {
       <line x1="150" y1="116" x2="150" y2="104" stroke="#6e5442" strokeWidth="3" strokeLinecap="round" />
       <line x1="232" y1="190" x2="226" y2="140" stroke="#8a6a52" strokeWidth="3" strokeLinecap="round" />
       <path d="M0 200 C 120 190 280 206 400 194 V220 H0Z" fill="#11162e" />
-    </>
-  ),
-  house: (g) => (
-    <>
-      {sky(g, '#e7a98a', '#f6dcc0')}
-      <g {...an('a-glow')}>{glow(g, 255, 140, 110, '#ffe2a0', 0.75)}</g>
-      <path d="M0 150 C 100 140 260 154 400 144 V220 H0Z" fill="#c9a27a" />
-      <path d="M0 196 C 120 186 200 200 400 188 V220 H0Z" fill="#b08a64" />
-      <rect x="210" y="104" width="90" height="62" fill="#a07a58" />
-      <path d="M200 106 L255 72 L310 106Z" fill="#7a5a40" />
-      <rect x="244" y="130" width="22" height="36" fill="#ffd98e" />
-      <rect x="220" y="118" width="14" height="12" fill="#ffe3a8" />
-      <rect x="276" y="118" width="14" height="12" fill="#ffe3a8" />
-      <path d="M248 166 C 224 180 150 188 110 202 S 30 216 0 220 H 64 C 120 210 176 198 206 188 S 254 176 262 166Z" fill="#ecdab8" />
-      <g {...an('e-home')}>
-        <g {...an('a-bob', 0, { animationDuration: '0.5s' })}>
-          <circle cx="160" cy="176" r="5" fill="#6e5442" />
-          <path d="M153 196 C 153 182 167 182 167 196Z" fill="#6e5442" />
-        </g>
-      </g>
     </>
   ),
   ashes: (g, bare) => (
@@ -884,32 +638,6 @@ const SCENES: Record<SceneName, Draw> = {
         </>
       )}
       <path d="M322 184 C 328 175 352 175 358 184Z" fill="#8a6a52" />
-    </>
-  ),
-  lions: (g) => (
-    <>
-      {sky(g, '#2a2230', '#4a3a3a')}
-      <ellipse cx="200" cy="8" rx="70" ry="22" fill="#f8e2a8" opacity="0.9" />
-      <g {...an('a-glow')}>{glow(g, 200, 130, 150, '#ffe2a0', 0.35)}</g>
-      <g {...an('a-glow', -1.6)}>
-        <path d="M140 10 L96 220 H304 L260 10Z" fill="#ffe7b0" opacity="0.12" />
-      </g>
-      <path d="M0 0 H124 C 104 80 84 150 64 220 H0Z" fill="#231c24" />
-      <path d="M400 0 H276 C 296 80 316 150 336 220 H400Z" fill="#231c24" />
-      <path d="M0 198 C 120 190 280 206 400 194 V220 H0Z" fill="#1c161c" />
-      <circle cx="200" cy="140" r="7" fill="#3a2e30" />
-      <path d="M188 198 L192 152 C 196 147 204 147 208 152 L212 198Z" fill="#3a2e30" />
-      {[
-        [112, 190, 1],
-        [292, 192, -1],
-      ].map(([x, y, d]) => (
-        <g key={x} transform={`translate(${x} ${y}) scale(${d} 1)`} fill="#5a4636">
-          <ellipse {...an('a-breathe', -x / 100)} cx="0" cy="0" rx="30" ry="10" />
-          <circle cx="-28" cy="-9" r="13" />
-          <circle cx="-32" cy="-7" r="6" fill="#6e5844" />
-          <path {...an('a-sway', -x / 70)} d="M28 -2 C 42 -8 48 2 40 6" stroke="#5a4636" strokeWidth="3" fill="none" strokeLinecap="round" />
-        </g>
-      ))}
     </>
   ),
   furnace: (g, bare) => (
@@ -1168,47 +896,6 @@ const SCENES: Record<SceneName, Draw> = {
       <path d="M0 212 H400 V220 H0Z" fill="#2a1e1e" />
     </>
   ),
-  redsea: (g, bare) => (
-    <>
-      {sky(g, '#e6c29a', '#f8ecdc')}
-      {glow(g, 200, 92, 90, '#fff4d0', 0.9)}
-      <path d="M196 92 H204 L250 220 H150Z" fill="#e2c99a" />
-      <path d="M200 92 L 200 220" stroke="#d2b684" strokeWidth="2" strokeDasharray="4 8" />
-      <g {...an('e-part-l')}>
-        <path d="M0 40 C 40 34 80 52 120 50 C 150 50 176 70 196 92 L 150 220 H0Z" fill="#3f7394" />
-        <path d="M0 40 C 40 34 80 52 120 50 C 150 50 176 70 196 92 L 190 108 C 170 86 146 70 118 68 C 80 68 40 54 0 60Z" fill="#7fb0cc" />
-        <g stroke="#a9cde0" strokeOpacity="0.45" strokeWidth="2" fill="none" strokeLinecap="round">
-          <path {...an('a-shimmer')} d="M20 110 C 60 104 100 116 140 112" />
-          <path {...an('a-shimmer', -1.5)} d="M10 160 C 50 152 90 166 130 160" />
-        </g>
-      </g>
-      <g {...an('e-part-r')}>
-        <path d="M400 40 C 360 34 320 52 280 50 C 250 50 224 70 204 92 L 250 220 H400Z" fill="#3f7394" />
-        <path d="M400 40 C 360 34 320 52 280 50 C 250 50 224 70 204 92 L 210 108 C 230 86 254 70 282 68 C 320 68 360 54 400 60Z" fill="#7fb0cc" />
-        <g stroke="#a9cde0" strokeOpacity="0.45" strokeWidth="2" fill="none" strokeLinecap="round">
-          <path {...an('a-shimmer', -0.8)} d="M380 110 C 340 104 300 116 260 112" />
-          <path {...an('a-shimmer', -2.2)} d="M390 160 C 350 152 310 166 270 160" />
-        </g>
-      </g>
-      {!bare && (
-        <>
-          <g fill="#6a4c3a">
-            {[
-              [198, 132, 2.4],
-              [206, 150, 3],
-              [192, 168, 3.6],
-              [210, 192, 4.4],
-            ].map(([x, y, r], i) => (
-              <g key={y} {...an('e-cross-sea', (3 - i) * 0.6)}>
-                <circle cx={x} cy={y} r={r} />
-                <path d={`M${x - r * 1.4} ${y + r * 3.6} C ${x - r * 1.4} ${y + r} ${x + r * 1.4} ${y + r} ${x + r * 1.4} ${y + r * 3.6}Z`} />
-              </g>
-            ))}
-          </g>
-        </>
-      )}
-    </>
-  ),
   loaves: (g) => (
     <>
       {sky(g, '#cfe3e8', '#f6efdd')}
@@ -1302,28 +989,6 @@ const SCENES: Record<SceneName, Draw> = {
       <path d="M0 196 H400 V220 H0Z" fill="#3a2a30" />
     </>
   ),
-  ark: (g) => (
-    <>
-      {sky(g, '#7d8ea6', '#e9e2d6')}
-      {glow(g, 300, 70, 110, '#fff2cf', 0.75)}
-      <ellipse {...an('a-drift', -4)} cx="110" cy="46" rx="120" ry="22" fill="#6a7890" opacity="0.6" />
-      <ellipse {...an('a-drift', -13)} cx="60" cy="64" rx="90" ry="14" fill="#6a7890" opacity="0.45" />
-      <path d="M300 150 L330 112 L348 126 L366 104 L400 150Z" fill="#7a8a7a" />
-      <path d="M0 146 H400 V220 H0Z" fill="#6f8fa6" />
-      <path {...an('a-wave', -1.2)} d="M0 162 C 60 154 120 168 180 160 S 300 152 400 162 V220 H0Z" fill="#5a7e98" />
-      <g {...an('a-rock', 0, { animationDuration: '4.4s' })}>
-        <path d="M70 148 H250 L232 176 H92Z" fill="#7a5236" />
-        <path d="M70 148 H250 L246 154 H74Z" fill="#8f6444" />
-        <path d="M100 148 V124 H220 V148Z" fill="#9a6e4c" />
-        <path d="M92 126 L160 104 L228 126Z" fill="#6e4a30" />
-        <rect x="150" y="130" width="20" height="10" fill="#ffe3a8" />
-        <g stroke="#6a4630" strokeWidth="1.5">
-          <line x1="92" y1="160" x2="228" y2="160" />
-          <line x1="98" y1="168" x2="222" y2="168" />
-        </g>
-      </g>
-      <path {...an('a-glide')} d="M262 92 C 268 86 274 88 278 92 C 282 88 288 86 294 92 C 286 92 282 96 278 98 C 274 96 270 92 262 92Z" fill="#fbf6ec" />
-      <path {...an('a-wave', -2.6)} d="M0 190 C 100 180 300 196 400 186 V220 H0Z" fill="#4a6c86" />
-    </>
-  ),
 };
+
+const SCENES: Record<SceneName, Draw> = { ...BASE, ...SETS };
