@@ -44,7 +44,14 @@ export type SceneName =
   | 'egypt'
   | 'winepress'
   | 'torches'
-  | 'walls';
+  | 'walls'
+  | 'sycamore'
+  | 'palace'
+  | 'tent'
+  | 'house'
+  | 'ashes'
+  | 'shore'
+  | 'courtyard';
 
 /** Nomi delle icone (lucide) usate nei contenuti; la mappa è in components/ContentIcon.tsx */
 export type IconName =

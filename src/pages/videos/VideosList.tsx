@@ -20,9 +20,9 @@ export function VideosPage() {
         {VIDEO_THEMES.map((t) => (
           <Section key={t.id} eyebrow={`${VIDEOS.filter((v) => v.theme === t.id).length} video`} title={t.title}>
             <p className="-mt-1 mb-3 px-1 text-sm text-muted">{t.text}</p>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {VIDEOS.filter((v) => v.theme === t.id).map((v) => (
-                <VideoCard key={v.id} video={v} />
+                <VideoCard key={v.id} video={v} tile />
               ))}
             </div>
           </Section>

@@ -168,10 +168,10 @@ describe('Temi, percorsi, pensieri', () => {
 });
 
 describe('Video-racconti', () => {
-  it('8 storie per chi si sente solo o insicuro, collegate a storie e momenti esistenti', () => {
-    expect(VIDEOS).toHaveLength(8);
-    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana']);
-    expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia']);
+  it('16 storie per chi si sente solo o insicuro, collegate a storie e momenti esistenti', () => {
+    expect(VIDEOS).toHaveLength(16);
+    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana', 'zaccheo', 'bartimeo', 'figliol-prodigo', 'giobbe']);
+    expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia', 'abramo', 'ester', 'tempesta-sedata', 'pietro-rinnegamento']);
     unique(VIDEOS.map((v) => v.id), 'video');
     for (const v of VIDEOS) {
       expect(STORY_BY_ID.has(v.storyId), `${v.id}: storia inesistente`).toBe(true);
@@ -216,6 +216,15 @@ describe('Video-racconti', () => {
       'io sarò teco': 'EXO 3:12',
       'uomo forte e valoroso': 'JDG 6:12',
       'io non ti lascerò e non ti abbandonerò': 'JOS 1:5',
+      'Gesù, Figliuol di Davide, abbi pietà di me!': 'MRK 10:47',
+      'Chiamatelo!': 'MRK 10:49',
+      "Sta' di buon cuore! Alzati! Egli ti chiama": 'MRK 10:49',
+      'tu sei sempre meco': 'LUK 15:31',
+      'consolatori molesti': 'JOB 16:2',
+      "s'io debbo perire ch'io perisca!": 'EST 4:16',
+      "Passiamo all'altra riva": 'MRK 4:35',
+      'Donna, io non lo conosco': 'LUK 22:57',
+      'È il Signore!': 'JHN 21:7',
     };
     const verse = (ref: string) => {
       const [book, cv] = ref.split(' ');
@@ -232,7 +241,7 @@ describe('Video-racconti', () => {
           expect(verse(ref), `${v.id}: «${m[1]}» non si trova in ${ref}`).toContain(m[1]);
           checked++;
         }
-    expect(checked).toBe(9);
+    expect(checked).toBe(18);
   });
 
   it('i ritocchi tipografici delle citazioni non cambiano le parole', () => {

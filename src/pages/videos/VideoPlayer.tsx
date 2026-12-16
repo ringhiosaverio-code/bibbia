@@ -5,6 +5,7 @@ import { TopBar, Page } from '@/components/layout/TopBar';
 import { NotFoundBlock } from '@/components/blocks';
 import { SceneArt } from '@/components/SceneArt';
 import { FavoriteButton } from '@/components/FavoriteButton';
+import { ShareButton } from '@/components/ShareSheet';
 import { VideoCard } from '@/components/VideoCard';
 import { RowLink, Section } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/toast';
@@ -36,11 +37,22 @@ export function VideoPage() {
 
   const story = STORY_BY_ID.get(video.storyId);
   const fav = { key: `video:${video.id}`, type: 'video' as const, title: video.title, subtitle: video.tagline, href: `/video/${video.id}` };
-  const others = [...VIDEOS.filter((v) => v.theme === video.theme), ...VIDEOS.filter((v) => v.theme !== video.theme)].filter((v) => v.id !== video.id);
+  // i quattro video che seguono questo (lo stesso ordine del pulsante «Prossimo» a fine video)
+  const at = VIDEOS.findIndex((v) => v.id === video.id);
+  const others = [1, 2, 3, 4].map((k) => VIDEOS[(at + k) % VIDEOS.length]);
 
   return (
     <>
-      <TopBar title="Video-racconto" back="/video" actions={<FavoriteButton fav={fav} />} />
+      <TopBar
+        title="Video-racconto"
+        back="/video"
+        actions={
+          <>
+            <ShareButton title={video.title} text={`${video.title}: ${video.tagline.toLowerCase()}.\nUn video-racconto da «La Parola» (${formatPassage(video.passage)})\n\n${window.location.href}`} />
+            <FavoriteButton fav={fav} />
+          </>
+        }
+      />
       <Page>
         <header className="mb-4 px-1">
           <p className="eyebrow mb-1">{video.tagline}</p>
@@ -102,6 +114,9 @@ export function VideoPage() {
               <VideoCard key={v.id} video={v} compact />
             ))}
           </div>
+          <Link to="/video" className="mt-3 inline-flex items-center gap-1 px-1 text-sm font-medium text-gold">
+            Tutti i {VIDEOS.length} video-racconti <ChevronRight className="size-4" />
+          </Link>
         </Section>
       </Page>
     </>

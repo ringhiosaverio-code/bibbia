@@ -540,4 +540,145 @@ const SCENES: Record<SceneName, Draw> = {
       <path d="M0 204 C 140 194 260 208 400 198 V220 H0Z" fill="#9a8460" />
     </>
   ),
+  sycamore: (g) => (
+    <>
+      {sky(g, '#f2cfa0', '#fbf2e2')}
+      {glow(g, 100, 64, 90, '#fff2c8', 0.9)}
+      <circle cx="100" cy="64" r="20" fill="#f4d07a" />
+      <path d="M0 150 C 100 138 260 152 400 140 V220 H0Z" fill="#d8b68a" />
+      <path d="M0 182 C 120 172 280 186 400 176 V220 H0Z" fill="#c9a06e" />
+      <path d="M274 184 C 278 160 272 140 262 122 L 276 118 C 286 138 290 152 292 166 C 296 150 306 136 320 128 L 328 136 C 312 148 304 166 302 184Z" fill="#7a5a40" />
+      <ellipse cx="262" cy="106" rx="58" ry="28" fill="#6f8a4e" />
+      <ellipse cx="322" cy="114" rx="46" ry="24" fill="#6f8a4e" />
+      <ellipse cx="292" cy="88" rx="52" ry="26" fill="#7d9a58" />
+      <circle cx="304" cy="116" r="5" fill="#5a3e2c" />
+      <path d="M298 130 C 298 122 310 122 310 130Z" fill="#5a3e2c" />
+      <g fill="#8a6a52">
+        {[34, 58, 82, 106, 130, 154, 178, 202].map((x, i) => (
+          <g key={x} transform={`translate(${x} ${i % 2 ? 4 : 0})`}>
+            <circle cx="0" cy="164" r="6" />
+            <path d="M-9 190 C -9 174 9 174 9 190Z" />
+          </g>
+        ))}
+      </g>
+    </>
+  ),
+  palace: (g) => (
+    <>
+      {sky(g, '#3a2d4a', '#b07a6a')}
+      {glow(g, 200, 130, 150, '#ffd98a', 0.55)}
+      <path d="M70 70 H330 L314 56 H86Z" fill="#d8b77e" />
+      <rect x="70" y="70" width="260" height="12" fill="#c69e62" />
+      <rect x="182" y="96" width="36" height="90" fill="#ffe7b0" opacity="0.35" />
+      {[84, 124, 164, 224, 264, 304].map((x) => (
+        <g key={x}>
+          <rect x={x} y="82" width="12" height="104" fill="#e8d2a6" />
+          <rect x={x - 4} y="82" width="20" height="6" fill="#d2b07a" />
+          <rect x={x - 4} y="180" width="20" height="6" fill="#d2b07a" />
+        </g>
+      ))}
+      <path d="M80 186 H320 V196 H80Z" fill="#c9a97a" />
+      <path d="M60 196 H340 V206 H60Z" fill="#b8966a" />
+      <g transform="rotate(-14 200 176)">
+        <rect x="198" y="112" width="4" height="64" rx="2" fill="#f2c94c" />
+        <circle cx="200" cy="110" r="7" fill="#ffd96b" />
+      </g>
+      <path d="M0 206 H400 V220 H0Z" fill="#5a4238" />
+    </>
+  ),
+  tent: (g) => (
+    <>
+      {sky(g, '#0f1531', '#38406c')}
+      {stars(19, 64)}
+      {glow(g, 150, 170, 70, '#ffcf8a', 0.55)}
+      <path d="M0 176 C 100 164 280 180 400 168 V220 H0Z" fill="#1b2140" />
+      <path d="M86 188 L150 116 L214 188Z" fill="#8a6a52" />
+      <path d="M150 116 L214 188 H190Z" fill="#6e5442" />
+      <path d="M138 188 L150 148 L163 188Z" fill="#ffd38a" />
+      <line x1="150" y1="116" x2="150" y2="104" stroke="#6e5442" strokeWidth="3" strokeLinecap="round" />
+      <line x1="232" y1="190" x2="226" y2="140" stroke="#8a6a52" strokeWidth="3" strokeLinecap="round" />
+      <path d="M0 200 C 120 190 280 206 400 194 V220 H0Z" fill="#11162e" />
+    </>
+  ),
+  house: (g) => (
+    <>
+      {sky(g, '#e7a98a', '#f6dcc0')}
+      {glow(g, 255, 140, 110, '#ffe2a0', 0.75)}
+      <path d="M0 150 C 100 140 260 154 400 144 V220 H0Z" fill="#c9a27a" />
+      <path d="M0 196 C 120 186 200 200 400 188 V220 H0Z" fill="#b08a64" />
+      <rect x="210" y="104" width="90" height="62" fill="#a07a58" />
+      <path d="M200 106 L255 72 L310 106Z" fill="#7a5a40" />
+      <rect x="244" y="130" width="22" height="36" fill="#ffd98e" />
+      <rect x="220" y="118" width="14" height="12" fill="#ffe3a8" />
+      <rect x="276" y="118" width="14" height="12" fill="#ffe3a8" />
+      <path d="M248 166 C 224 180 150 188 110 202 S 30 216 0 220 H 64 C 120 210 176 198 206 188 S 254 176 262 166Z" fill="#ecdab8" />
+      <circle cx="160" cy="176" r="5" fill="#6e5442" />
+      <path d="M153 196 C 153 182 167 182 167 196Z" fill="#6e5442" />
+    </>
+  ),
+  ashes: (g) => (
+    <>
+      {sky(g, '#5d5866', '#a89a96')}
+      <path d="M0 160 C 100 150 260 166 400 154 V220 H0Z" fill="#7a7070" />
+      {glow(g, 200, 180, 80, '#ffb070', 0.35)}
+      <path d="M110 190 C 140 160 260 160 290 190Z" fill="#9b928c" />
+      <path d="M140 190 C 160 174 240 174 260 190Z" fill="#b3aaa2" />
+      {[170, 196, 222, 184, 210].map((x, i) => (
+        <circle key={x} cx={x} cy={i < 3 ? 185 : 180} r="1.8" fill="#ff9a50" opacity="0.8" />
+      ))}
+      {[150, 180, 230, 260, 205].map((x, i) => (
+        <circle key={x} cx={x} cy={150 - i * 14} r="1.6" fill="#e8e2dc" opacity={0.5 - i * 0.07} />
+      ))}
+      <circle cx="206" cy="160" r="6" fill="#4e4646" />
+      <path d="M192 182 C 190 170 198 164 208 166 C 218 168 222 176 222 182Z" fill="#4e4646" />
+      <path d="M306 198 C 310 188 326 186 334 194 L 326 200Z" fill="#a8704a" />
+      <path d="M0 198 C 120 190 280 206 400 194 V220 H0Z" fill="#5e5656" />
+    </>
+  ),
+  shore: (g) => (
+    <>
+      {sky(g, '#f3c3a6', '#dfe8ee')}
+      {glow(g, 90, 112, 90, '#fff0c8', 0.9)}
+      <circle cx="90" cy="114" r="18" fill="#f8d68a" />
+      <path d="M0 120 H400 V220 H0Z" fill="#9db6c6" />
+      <path d="M0 136 C 60 130 120 142 180 136 S 300 130 400 138 V220 H0Z" fill="#7e9fb4" />
+      <path d="M56 134 L104 134 L98 143 L62 143Z" fill="#6b4b36" />
+      <path d="M78 134 V110 L94 130Z" fill="#fbf6ec" />
+      <path d="M140 220 C 190 178 280 160 400 158 V220Z" fill="#d9c29a" />
+      <path d="M200 220 C 240 196 320 184 400 182 V220Z" fill="#c8ae84" />
+      <g transform="translate(300 180)">
+        <path d="M2 -20 C -8 -32 10 -40 0 -56" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <ellipse cx="0" cy="6" rx="22" ry="5" fill="#5a4034" />
+        <path d="M-7 4 C -11 -6 -2 -12 0 -18 C 2 -10 11 -8 7 4Z" fill="#f59e42" />
+        <path d="M-3 4 C -5 -2 0 -6 1 -10 C 2 -5 6 -3 3 4Z" fill="#ffd36b" />
+      </g>
+    </>
+  ),
+  courtyard: (g) => (
+    <>
+      {sky(g, '#141a36', '#3b3456')}
+      {stars(23, 18)}
+      <rect x="0" y="96" width="400" height="124" fill="#2f2a40" />
+      <path d="M50 220 V152 A 26 26 0 0 1 102 152 V220Z" fill="#191624" />
+      {glow(g, 200, 170, 120, '#ffb347', 0.5)}
+      <g transform="translate(336 96)" fill="#141020">
+        <path d="M-12 0 C -16 -12 -6 -18 2 -16 C 2 -22 8 -26 12 -22 L 18 -20 L 13 -17 C 14 -10 11 -3 5 0Z" />
+        <path d="M6 -27 L8 -31 L10 -27 L12 -30 L13 -25Z" />
+        <path d="M-12 -2 C -24 -8 -24 -22 -16 -26 C -18 -18 -14 -10 -8 -6Z" />
+        <path d="M-2 0 V7 M4 0 V7" stroke="#141020" strokeWidth="2" />
+      </g>
+      {[150, 252].map((x) => (
+        <g key={x} fill="#1d1828">
+          <circle cx={x} cy="168" r="8" />
+          <path d={`M${x - 14} 204 C ${x - 14} 180 ${x + 14} 180 ${x + 14} 204Z`} />
+        </g>
+      ))}
+      <g transform="translate(200 190)">
+        <path d="M-28 10 L28 10 L22 4 L-22 4Z" fill="#4a3a30" />
+        <path d="M-12 4 C -20 -14 -6 -24 0 -40 C 6 -24 20 -14 12 4Z" fill="#f59e42" />
+        <path d="M-5 4 C -9 -6 -2 -12 0 -22 C 3 -12 9 -6 5 4Z" fill="#ffd36b" />
+      </g>
+      <path d="M0 200 H400 V220 H0Z" fill="#221e30" />
+    </>
+  ),
 };
