@@ -3,6 +3,7 @@ import { Download, LoaderCircle, MessageCircle, Send } from 'lucide-react';
 import { Section } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/toast';
 import { whatsappUrl } from '@/lib/share';
+import { lowerFirst } from '@/lib/text';
 import { formatMB, videoFile, type VideoFile } from '@/lib/videoFiles';
 import type { VideoStory } from '@/types/content';
 
@@ -30,7 +31,7 @@ function fmtDuration(sec: number) {
 export function VideoShare({ video }: { video: VideoStory }) {
   const file = videoFile(video);
   const pageUrl = window.location.href;
-  const message = `${video.title}: ${video.tagline.toLowerCase()}.\nUn video-racconto da «La Parola»\n${pageUrl}`;
+  const message = `${video.title}: ${lowerFirst(video.tagline)}.\nUn video-racconto da «La Parola»\n${pageUrl}`;
 
   return (
     <Section title="Scarica e condividi">

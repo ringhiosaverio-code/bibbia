@@ -629,4 +629,14 @@ export const VIDEO_CAST: Record<string, Record<number, string>> = {
     5: 'folla stand 70 n4; gesu talk 150 f; centurione bow 222 f',
     6: 'lettuccio stand 262 y198 h.4; servo lie/stand.4 262 y196; centurione walk/raise.6 40>200',
   },
+  tommaso: {
+    0: 'tommaso sad 200',
+    1: 'pietro sit/praise.6 120; giovanni sit/praise.62 158; discepolo sit/praise.64 272 f; discepolo2 sit 304 f; gesu stand/bless.4 214 t.25',
+    2: 'tommaso walk 40>200',
+    3: 'tommaso talk 140; pietro talk 232 f; giovanni stand 264 f; discepolo stand 296 f',
+    4: 'tommaso sad 150; pietro sittalk 252 f; giovanni sit 284 f',
+    5: 'tommaso stand 150; gesu stand/reach.45 212 f t.15; pietro stand 270 f; giovanni stand 300 f',
+    6: 'tommaso kneel 158; gesu reach 212 f; pietro stand 270 f; giovanni stand 300 f',
+    7: 'tommaso kneel 158; gesu bless 212 f; pietro stand 270 f; giovanni stand 300 f',
+  },
 };

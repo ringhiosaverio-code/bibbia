@@ -11,6 +11,7 @@ import { toast } from '@/components/ui/toast';
 import { MOMENT_BY_ID, STORY_BY_ID, VIDEOS, VIDEO_BY_ID } from '@/content';
 import { formatPassage, readerHref } from '@/lib/bible/reference';
 import { useTitle, useTrackView } from '@/lib/hooks';
+import { lowerFirst } from '@/lib/text';
 import { KIND_LABEL, sceneCues, sceneRefLabel, sceneText } from '@/lib/video';
 import { videoAudio, videoLength } from '@/lib/videoAudio';
 import { useTts } from '@/lib/tts';
@@ -49,7 +50,7 @@ export function VideoPage() {
         back="/video"
         actions={
           <>
-            <ShareButton title={video.title} text={`${video.title}: ${video.tagline.toLowerCase()}.\nUn video-racconto da «La Parola» (${formatPassage(video.passage)})\n\n${window.location.href}`} />
+            <ShareButton title={video.title} text={`${video.title}: ${lowerFirst(video.tagline)}.\nUn video-racconto da «La Parola» (${formatPassage(video.passage)})\n\n${window.location.href}`} />
             <FavoriteButton fav={fav} />
           </>
         }

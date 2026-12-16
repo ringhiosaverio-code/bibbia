@@ -35,3 +35,8 @@ export function hashString(s: string): number {
 export function plural(n: number, one: string, many: string): string {
   return `${n} ${n === 1 ? one : many}`;
 }
+
+/** «Quando Dio sembra lontano» → «quando Dio sembra lontano»: minuscola solo la prima lettera, i nomi restano maiuscoli. */
+export function lowerFirst(s: string): string {
+  return s.charAt(0).toLowerCase() + s.slice(1);
+}

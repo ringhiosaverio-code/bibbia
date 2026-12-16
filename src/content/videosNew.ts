@@ -655,5 +655,55 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
         },
       ],
     },
+    {
+      id: 'tommaso',
+      title: 'Tommaso e i suoi dubbi',
+      tagline: 'Quando i dubbi ti bloccano',
+      theme: 'insicurezza',
+      moments: ['fiducia-in-me', 'paura', 'speranza', 'ricominciare'],
+      passage: 'JHN 20:19-29',
+      scenes: [
+        {
+          kind: 'intro',
+          scene: 'upperroom',
+          text: 'Hai mai avuto dubbi così forti da non riuscire più a credere? Tommaso li aveva. E Gesù tornò proprio per lui. Questa è la sua storia.',
+        },
+        {
+          kind: 'story',
+          scene: 'upperroom',
+          text: 'La sera di Pasqua i discepoli erano riuniti con le porte chiuse, per paura. Gesù venne, si fermò in mezzo a loro e disse: «Pace a voi!» Poi mostrò loro le mani e il costato, e i discepoli si rallegrarono.',
+        },
+        {
+          kind: 'story',
+          scene: 'path',
+          text: 'Ma Tommaso, uno dei dodici, quella sera non c’era. Non aveva visto niente: aveva solo il racconto degli altri, ed era troppo poco per credere.',
+        },
+        { kind: 'word', scene: 'upperroom', ref: 'JHN 20:25' },
+        {
+          kind: 'story',
+          scene: 'upperroom',
+          text: 'Passarono otto giorni. Possiamo solo immaginare come si sentisse Tommaso, l’unico a non aver visto, in mezzo agli altri pieni di gioia. Ma non se ne andò: otto giorni dopo era di nuovo lì con loro.',
+        },
+        { kind: 'word', scene: 'upperroom', ref: 'JHN 20:26-27' },
+        { kind: 'word', scene: 'upperroom', ref: 'JHN 20:28' },
+        { kind: 'word', scene: 'upperroom', ref: 'JHN 20:29' },
+        {
+          kind: 'message',
+          scene: 'dawn',
+          text: 'Gesù non lasciò Tommaso solo con i suoi dubbi. Tornò, e gli offrì proprio quello di cui aveva bisogno. E Tommaso, che aveva dubitato più di tutti, disse una delle più belle confessioni di fede del Vangelo.',
+        },
+        {
+          kind: 'message',
+          scene: 'dawn',
+          text: 'Avere dubbi non ti esclude dall’amore di Dio. Puoi portarli a lui con sincerità, restando vicino a chi crede. E l’ultima parola di Gesù è per noi, che non lo abbiamo visto: beati quelli che non hanno visto, e hanno creduto.',
+        },
+        { kind: 'word', scene: 'dawn', ref: 'MRK 9:24' },
+        {
+          kind: 'prayer',
+          scene: 'lamp',
+          text: 'Signore Gesù, tu conosci i miei dubbi e non ti spaventano. Vieni anche nella mia stanza chiusa e portami la tua pace. Io credo: aiuta la mia incredulità. Fa’ che anch’io possa dirti con tutto il cuore: Signore mio e Dio mio. Amen.',
+        },
+      ],
+    },
   ],
 };

@@ -21,7 +21,7 @@ import { dailyFor } from '@/lib/daily';
 import { dayKey } from '@/lib/date';
 import { currentStreak } from '@/lib/stats';
 import { buildDailyIcs } from '@/lib/ics';
-import { normalize } from '@/lib/text';
+import { lowerFirst, normalize } from '@/lib/text';
 import { detectCrisis, localRespond, respondForMoment } from '@/services/assistant/local';
 import { highlightTerms, prepareBibleSearch, searchBible, searchContent } from '@/services/search';
 import { MOMENTS, VERSE_BY_REF } from '@/content';
@@ -188,5 +188,12 @@ describe('ricerca', () => {
   it('evidenzia i termini cercati', () => {
     const parts = highlightTerms('Il Signore è il mio pastore', 'pastore');
     expect(parts.filter((p) => p.hit).map((p) => p.t)).toEqual(['pastore']);
+  });
+});
+
+describe('testi da condividere', () => {
+  it('nel messaggio del video solo la prima lettera diventa minuscola («Dio» resta maiuscolo)', () => {
+    expect(lowerFirst('Quando non sai riconoscere la voce di Dio')).toBe('quando non sai riconoscere la voce di Dio');
+    expect(lowerFirst('')).toBe('');
   });
 });
