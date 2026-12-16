@@ -3,6 +3,7 @@ import { useUser } from '@/store/userStore';
 import { toast } from '@/components/ui/toast';
 import { spokenText, type ListenSegment } from '@/lib/listen';
 import { recordedReading, type RecordedReading } from '@/lib/readAudio';
+import { cachedAudioUrl } from '@/lib/audioCache';
 
 /**
  * Ascolto dei testi, con due voci:
@@ -179,10 +180,20 @@ export const useTts = create<TtsState>((set, get) => {
     a.addEventListener('play', () => {
       if (get().engine === 'recorded' && get().status === 'paused') set({ status: 'playing' });
     });
-    a.addEventListener('error', () => {
-      if (get().engine !== 'recorded' || get().status === 'idle' || !a.getAttribute('src')) return;
-      // file non raggiungibile (offline e non ancora salvato): si continua con la voce del dispositivo
+    a.addEventListener('error', async () => {
+      if (get().engine !== 'recorded' || get().status === 'idle' || !a.getAttribute('src') || !recorded) return;
       const from = get().index;
+      // offline: se il file è già salvato sul telefono si legge dalla cache
+      if (!a.src.startsWith('blob:')) {
+        const blob = await cachedAudioUrl(recorded.src);
+        if (blob) {
+          a.src = blob;
+          a.addEventListener('loadedmetadata', () => (a.currentTime = recorded?.starts[from] ?? 0), { once: true });
+          a.play().catch(() => set({ status: 'paused' }));
+          return;
+        }
+      }
+      // file non raggiungibile: si continua con la voce del dispositivo
       startDevice(from);
       toast('Voce registrata non disponibile offline: continuo con la voce del dispositivo.', 'info');
     });
@@ -196,7 +207,7 @@ export const useTts = create<TtsState>((set, get) => {
     a.playbackRate = useUser.getState().settings.ttsRate;
     a.defaultPlaybackRate = a.playbackRate;
     const at = rec.starts[startAt] ?? 0;
-    if (!a.src.endsWith(rec.src)) a.src = rec.src;
+    if (!a.src.endsWith(rec.src)) a.src = rec.src; // sempre dalla rete se online: avvio immediato al tocco (iPhone)
     const seekTo = () => {
       try {
         a.currentTime = at;

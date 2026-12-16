@@ -15,6 +15,7 @@ import { useTitle, useTrackView } from '@/lib/hooks';
 import { KIND_LABEL, sceneCues, sceneMotion, sceneRefLabel, sceneText } from '@/lib/video';
 import { videoAudio, videoLength } from '@/lib/videoAudio';
 import { useTts } from '@/lib/tts';
+import { cachedAudioUrl } from '@/lib/audioCache';
 import type { VideoStory } from '@/types/content';
 
 export function VideoPage() {
@@ -171,6 +172,21 @@ function Player({ video }: { video: VideoStory }) {
   const scenes = video.scenes;
   const recorded = useMemo(() => videoAudio(video), [video]);
   const [audioFailed, setAudioFailed] = useState(false);
+  // se il file è già salvato sul telefono si usa quello (offline e più rapido)
+  const [audioSrc, setAudioSrc] = useState(recorded?.src);
+  useEffect(() => {
+    if (!recorded) return;
+    let url: string | null = null;
+    let alive = true;
+    cachedAudioUrl(recorded.src).then((u) => {
+      url = u;
+      if (u && alive && audioRef.current && audioRef.current.paused && audioRef.current.currentTime === 0) setAudioSrc(u);
+    });
+    return () => {
+      alive = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [recorded]);
   const tl: Timeline = useMemo(() => (recorded && !audioFailed ? { ...recorded, src: recorded.src } : estimatedTimeline(video)), [recorded, audioFailed, video]);
   const useAudio = !!tl.src;
   const cueLists = useMemo(() => scenes.map((s, i) => sceneCues(s, video, i)), [scenes, video]);
@@ -570,7 +586,7 @@ function Player({ video }: { video: VideoStory }) {
         {recorded && !audioFailed && (
           <audio
             ref={audioRef}
-            src={recorded.src}
+            src={audioSrc}
             preload="auto"
             onEnded={() => {
               sync(tl.duration);
