@@ -10,7 +10,7 @@ import { VideoScreen } from './VideoScreen';
 declare global {
   interface Window {
     /** usato da scripts/video-render/render-mp4.mjs */
-    __LP_RENDER__?: { id: string; duration: number; audio: string | null; step: (t: number) => void };
+    __LP_RENDER__?: { id: string; duration: number; starts: number[]; cues: number[][]; audio: string | null; step: (t: number) => void };
   }
 }
 
@@ -73,7 +73,7 @@ function VideoRenderScreen({ id, site }: { id: string; site: string | null }) {
         a.currentTime = (t - b) * 1000;
       }
     };
-    window.__LP_RENDER__ = { id: video.id, duration: tl.duration, audio: recorded?.src ?? null, step };
+    window.__LP_RENDER__ = { id: video.id, duration: tl.duration, starts: tl.starts, cues: tl.cues, audio: recorded?.src ?? null, step };
     return () => {
       delete window.__LP_RENDER__;
     };

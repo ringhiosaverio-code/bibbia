@@ -558,6 +558,55 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
   /* ===================== INSICUREZZA ===================== */
   insicurezza: [
     {
+      id: 'samuele',
+      title: 'Samuele ascolta nella notte',
+      tagline: 'Quando non sai riconoscere la voce di Dio',
+      theme: 'insicurezza',
+      moments: ['decisione', 'fiducia-in-me', 'non-abbastanza', 'presenza'],
+      passage: '1SA 3:1-21',
+      scenes: [
+        {
+          kind: 'intro',
+          scene: 'sanctuary',
+          text: 'Ti sei mai chiesto se Dio parla davvero, e come potresti riconoscere la sua voce? Samuele era solo un ragazzo quando lo scoprì, in una notte silenziosa. Questa è la sua storia.',
+        },
+        {
+          kind: 'story',
+          scene: 'sanctuary',
+          text: 'Il giovane Samuele serviva il Signore nel santuario di Silo, sotto la guida del vecchio sacerdote Eli. In quei giorni la parola del Signore era rara, e le visioni non erano frequenti. Eli era anziano, e la sua vista cominciava a indebolirsi.',
+        },
+        { kind: 'word', scene: 'sanctuary', ref: '1SA 3:3-4' },
+        {
+          kind: 'story',
+          scene: 'sanctuary',
+          text: 'Samuele corse da Eli: eccomi, mi hai chiamato. Ma Eli rispose: non ti ho chiamato, torna a dormire. Successe una seconda volta, e poi una terza. Samuele non conosceva ancora il Signore, e la sua parola non gli era ancora stata rivelata.',
+        },
+        { kind: 'word', scene: 'sanctuary', ref: '1SA 3:9' },
+        { kind: 'word', scene: 'sanctuary', ref: '1SA 3:10' },
+        {
+          kind: 'story',
+          scene: 'temple',
+          text: 'Da quella notte Samuele crebbe, e il Signore era con lui. Il Signore non lasciò cadere a vuoto nessuna delle sue parole, e tutto Israele riconobbe che Samuele era un profeta del Signore.',
+        },
+        {
+          kind: 'message',
+          scene: 'dawn',
+          text: 'Samuele non riconobbe subito la voce di Dio: ci vollero tre chiamate e l’aiuto di Eli. Non devi sapere già tutto. Dio è paziente, chiama di nuovo, e spesso ci mette accanto qualcuno che ci aiuta a capire.',
+        },
+        {
+          kind: 'message',
+          scene: 'dawn',
+          text: 'La risposta di Samuele è semplice: parla, il tuo servo ascolta. Non serve essere grandi o sicuri di sé. Basta fare un po’ di silenzio nel cuore, aprire la Bibbia e restare in ascolto.',
+        },
+        { kind: 'word', scene: 'dawn', ref: 'JHN 10:27' },
+        {
+          kind: 'prayer',
+          scene: 'lamp',
+          text: 'Signore, a volte non so riconoscere la tua voce in mezzo a tante altre. Chiamami ancora, con pazienza, e mettimi accanto chi mi aiuti a capire. Parla, Signore: il tuo servo ascolta. Amen.',
+        },
+      ],
+    },
+    {
       id: 'centurione',
       title: 'La fede del centurione',
       tagline: 'Quando ti senti indegno',

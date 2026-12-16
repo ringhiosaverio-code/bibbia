@@ -611,6 +611,15 @@ export const VIDEO_CAST: Record<string, Record<number, string>> = {
     7: 'pietro stand 30 h.2; rode stand/run.4 76>232; donna pray 270 f; folla pray 318 n3 f',
     8: 'rode talk 214; folla talk/fear.55 306 n4 f; pietro walk 30>120 t.55',
   },
+  samuele: {
+    0: 'samuelegiovane sleep 200',
+    1: 'eli sit 128; samuelegiovane reach 312',
+    2: 'samuelegiovane sleep/sit.6 200',
+    3: 'eli sleep 84; samuelegiovane run/talk.4 260>132',
+    4: 'eli sittalk 96; samuelegiovane stand 142 f',
+    5: 'samuelegiovane sleep/kneel.35 200; luce stand 228 s.7 t.15',
+    6: 'folla stand 96 n3; samuele talk 200; folla stand 304 n4 f',
+  },
   centurione: {
     0: 'centurione walk 380>250',
     1: 'lettuccio stand 262 y198; servo lie 262 y195; centurione sad 210',

@@ -1,7 +1,8 @@
 /**
  * Crea i file MP4 scaricabili dei video-racconti (immagini dell'app + narrazione registrata).
  *
- * Uso (con l'app avviata, per esempio `npm run build && npx vite preview --port 5200`):
+ * Uso (con l'app compilata e servita, per esempio `npm run build && npx vite preview --port 5200`; non il server di
+ * sviluppo, che si ricarica mentre l'audio viene rigenerato; dopo aver rifatto un audio rifare anche la build):
  *   node scripts/video-render/render-mp4.mjs --base http://127.0.0.1:5200/ [--site dominio/percorso] [--worker 1/2] [--force] [id ...]
  * Opzioni: --out (cartella, predefinita public/video-files), --fps 15, --width 854, --height 480, --crf 31, --abr 56k.
  * Senza --force salta i video il cui MP4 è già aggiornato (copione e voce): se il lavoro si interrompe basta rilanciarlo.
@@ -9,6 +10,7 @@
  *
  * Per ogni video apre la pagina #/render/video/<id>, fa avanzare l'orologio virtuale fotogramma per fotogramma
  * (window.__LP_RENDER__.step), salva lo schermo e passa le immagini a ffmpeg insieme all'MP3 della narrazione.
+ * Se l'app servita ha tempi diversi da src/content/videoAudio.json (build vecchia) il video viene saltato.
  * Aggiorna src/content/videoFiles.json (dimensione, impronta del copione e dell'MP3), che l'app usa per mostrare
  * «Scarica» e «Condividi» solo quando il file corrisponde al video attuale.
  */
@@ -89,11 +91,13 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => console.error('errore nella pagina:', e.message));
 
+let failed = 0;
 for (const id of ids) {
   const entry = audioManifest.videos[id];
   const mp3 = resolve(ROOT, 'public/video-audio', `${id}.mp3`);
   if (!entry || !existsSync(mp3)) {
     console.error(`${id}: manca l'audio registrato, salto`);
+    failed++;
     continue;
   }
   if (!force && upToDate(id, entry, mp3)) {
@@ -105,9 +109,20 @@ for (const id of ids) {
   await page.goto(`${base}?r=${id}#/render/video/${id}${site ? `?site=${encodeURIComponent(site)}` : ''}`);
   await page.waitForFunction((want) => window.__LP_RENDER__?.id === want, id, { timeout: 30000 });
   await page.evaluate(() => document.fonts.ready);
-  const info = await page.evaluate(() => ({ duration: window.__LP_RENDER__.duration, audio: window.__LP_RENDER__.audio }));
+  const info = await page.evaluate(() => {
+    const r = window.__LP_RENDER__;
+    return { duration: r.duration, starts: r.starts, cues: r.cues, audio: r.audio };
+  });
   if (!info.audio) {
     console.error(`${id}: l'audio non corrisponde al copione attuale, salto`);
+    failed++;
+    continue;
+  }
+  // l'app servita deve avere i tempi dell'MP3 sul disco, altrimenti scene e sottotitoli andrebbero fuori sincrono
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  if (info.duration !== entry.duration || !same(info.starts, entry.starts) || !same(info.cues, entry.cues)) {
+    console.error(`${id}: l'app servita ha tempi diversi da src/content/videoAudio.json: rifai la build (npm run build) e riprova`);
+    failed++;
     continue;
   }
   const frames = Math.ceil(info.duration * fps);
@@ -143,3 +158,7 @@ for (const id of ids) {
   console.log(`${id}: ${frames} fotogrammi, ${(bytes / 1048576).toFixed(1)} MB, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 await browser.close();
+if (failed) {
+  console.error(`${failed} video non registrati`);
+  process.exitCode = 1;
+}

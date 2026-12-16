@@ -14,4 +14,5 @@ src/content/.videoAudio.lock
 src/content/videoAudio.tmp
 src/content/videoFiles.json.lock
 src/content/videoFiles.json.tmp
+public/video-files/.*.tmp.mp4
 scripts/video-audio/__pycache__/

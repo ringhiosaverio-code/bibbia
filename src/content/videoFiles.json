@@ -70,12 +70,61 @@
    "duration": 191.9,
    "audio": "615b27c3716b"
   },
+  "giosafat": {
+   "hash": "1f26f2a3d7846a",
+   "voice": "kokoro-if_sara",
+   "bytes": 3606065,
+   "duration": 178.3,
+   "audio": "c388daf7b020"
+  },
+  "giosue": {
+   "hash": "2fb570469a85a",
+   "voice": "kokoro-if_sara",
+   "bytes": 2439360,
+   "duration": 135.7,
+   "audio": "fc80ce46e45c"
+  },
+  "iairo": {
+   "hash": "45e25b3b41587",
+   "voice": "kokoro-if_sara",
+   "bytes": 3351485,
+   "duration": 183.7,
+   "audio": "375be3c68ac1"
+  },
+  "lazzaro": {
+   "hash": "83be2ca5ae34d",
+   "voice": "kokoro-if_sara",
+   "bytes": 3232515,
+   "duration": 170.6,
+   "audio": "09ce3803caf1"
+  },
+  "mar-rosso": {
+   "hash": "1e75c8fdef797a",
+   "voice": "kokoro-if_sara",
+   "bytes": 3646544,
+   "duration": 176.3,
+   "audio": "b4728ccc0396"
+  },
   "maria-maddalena": {
    "hash": "599375bcdb8f0",
    "voice": "chatterbox-it-narratrice-v1",
    "bytes": 2991807,
    "duration": 171.6,
    "audio": "ae897aa9e46a"
+  },
+  "mose": {
+   "hash": "9fd42834f8e8d",
+   "voice": "kokoro-if_sara",
+   "bytes": 2996102,
+   "duration": 162.6,
+   "audio": "d1b43be236f1"
+  },
+  "naufragio": {
+   "hash": "1a8b3051cc387b",
+   "voice": "kokoro-if_sara",
+   "bytes": 4895545,
+   "duration": 168.6,
+   "audio": "ca9f138ee8e8"
   }
  }
 }
