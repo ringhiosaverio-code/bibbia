@@ -250,7 +250,7 @@ async function main() {
     .first()
     .evaluate((el) => parseFloat(el.style.width));
   if (!(bar > 0)) fail('Video: la barra di avanzamento non si muove');
-  if (!/^0:0\d \/ 2:3\d$/.test((await page.getByText(/^\d:\d\d \/ \d:\d\d$/).textContent()) ?? '')) fail('Video: tempo trascorso / durata non mostrati');
+  if (!/^0:0\d \/ \d:\d\d$/.test((await page.getByText(/^\d:\d\d \/ \d:\d\d$/).textContent()) ?? '')) fail('Video: tempo trascorso / durata non mostrati');
   await page.screenshot({ path: `${OUT}/10-video-player.png` });
   await page.getByRole('button', { name: "Disattiva l'audio" }).click();
   if (!(await audio.evaluate((a) => a.muted))) fail("Video: «Disattiva l'audio» non funziona");
@@ -261,14 +261,15 @@ async function main() {
   if (!(await caption())?.includes("s'inoltrò nel deserto")) fail(`Video: citazione 1 Re 19:4 non mostrata (${await caption()})`);
   if (!(await page.getByText('1 Re 19:4 · Riveduta').count())) fail('Video: manca il riferimento della citazione');
   const at = await audio.evaluate((a) => a.currentTime);
-  if (at < 33 || at > 36) fail(`Video: il salto di capitolo non sposta l'audio (${at})`);
+  const eliaAudio = JSON.parse(readFileSync(new URL('../src/content/videoAudio.json', import.meta.url), 'utf8')).videos.elia;
+  if (Math.abs(at - eliaAudio.starts[3]) > 1.5) fail(`Video: il salto di capitolo non sposta l'audio (${at}, atteso ${eliaAudio.starts[3]})`);
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${OUT}/11-video-citazione.png` });
   await page.locator('ol button').last().click();
   await page.waitForTimeout(400);
   if (!(await caption())?.includes('Signore, a volte mi sento solo')) fail('Video: la trascrizione non porta alla scena scelta');
   // verso la fine con la barra del tempo
-  await page.getByRole('slider', { name: 'Posizione nel video' }).fill('153');
+  await page.getByRole('slider', { name: 'Posizione nel video' }).fill(String(Math.floor(eliaAudio.duration - 2)));
   await page.getByText('Fine del video-racconto').waitFor({ timeout: 8000 });
   await page.screenshot({ path: `${OUT}/12-video-fine.png` });
   await page.getByRole('button', { name: 'Rivedi' }).click();

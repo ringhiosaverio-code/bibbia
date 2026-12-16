@@ -53,7 +53,7 @@ export const VIDEOS: VideoStory[] = [
       },
       {
         kind: 'story',
-        scene: 'storm',
+        scene: 'mountain',
         text: "Allora passò un vento forte e impetuoso, che spaccava i monti e spezzava le rocce. Poi venne un terremoto. Ma l'Eterno non era nel vento, e non era nel terremoto.",
       },
       { kind: 'word', scene: 'cave', ref: '1KI 19:12' },
@@ -463,7 +463,7 @@ export const VIDEOS: VideoStory[] = [
       },
       {
         kind: 'story',
-        scene: 'storm',
+        scene: 'ruins',
         text: "Poi, in un solo giorno, arrivarono notizie terribili, una dopo l'altra. Aveva perso il bestiame e i servi. E un gran vento aveva fatto crollare la casa dove erano riuniti i suoi figli: erano morti tutti.",
       },
       { kind: 'word', scene: 'ashes', ref: 'JOB 1:20-21' },
@@ -487,7 +487,7 @@ export const VIDEOS: VideoStory[] = [
       { kind: 'word', scene: 'dawn', ref: 'JOB 19:25' },
       {
         kind: 'story',
-        scene: 'storm',
+        scene: 'desert',
         text: "Alla fine l'Eterno rispose a Giobbe dal seno della tempesta. Non gli spiegò il perché delle sue sofferenze: gli fece molte domande sulla terra, sul mare, sulle stelle e sugli animali, e gli mostrò la sua grandezza. E Giobbe disse:",
       },
       { kind: 'word', scene: 'dawn', ref: 'JOB 42:5' },

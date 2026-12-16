@@ -349,3 +349,29 @@ describe('Video-racconti', () => {
         if (s.kind === 'word') expect(strip(sceneText(s))).toBe(strip(getQuoted(s.ref!)!.map((l) => l[1]).join(' ')));
   });
 });
+
+describe('Regia dei video (personaggi)', () => {
+  it('ogni scena di racconto, citazione o apertura ha i suoi personaggi, scritti correttamente', async () => {
+    const { VIDEO_CAST } = await import('@/content/videoCast');
+    const { castProblems } = await import('@/components/Figures');
+    const { VIDEOS } = await import('@/content');
+    const problems: string[] = [];
+    for (const v of VIDEOS) {
+      const cast = VIDEO_CAST[v.id];
+      if (!cast) {
+        problems.push(`${v.id}: nessuna regia`);
+        continue;
+      }
+      v.scenes.forEach((s, i) => {
+        const needed = s.kind === 'story' || s.kind === 'intro' || (s.kind === 'word' && !['dawn', 'olive', 'rainbow'].includes(s.scene));
+        if (needed && !cast[i]) problems.push(`${v.id} #${i} (${s.kind}): senza personaggi`);
+      });
+      for (const [i, spec] of Object.entries(cast)) {
+        if (!v.scenes[Number(i)]) problems.push(`${v.id} #${i}: scena inesistente`);
+        for (const p of castProblems(spec)) problems.push(`${v.id} #${i}: ${p}`);
+      }
+    }
+    for (const id of Object.keys(VIDEO_CAST)) if (!VIDEOS.some((v) => v.id === id)) problems.push(`${id}: video inesistente`);
+    expect(problems).toEqual([]);
+  });
+});

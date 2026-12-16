@@ -77,7 +77,7 @@ export function AboutPage() {
               <strong>Preghiere originali:</strong> sono scritte per l'app e non vengono mai presentate come testi biblici.
             </li>
             <li>
-              <strong>Video-racconti:</strong> non sono filmati, ma animazioni create dall'app con illustrazioni originali, sottotitoli e una narrazione registrata con una voce sintetica italiana
+              <strong>Video-racconti:</strong> non sono filmati, ma animazioni create dall'app: illustrazioni originali con i personaggi della storia che si muovono, sottotitoli e una narrazione registrata con una voce sintetica italiana (Kokoro, voce «Sara»)
               (non è una persona reale). Ogni scena mostra che cosa è: testo biblico della Riveduta, racconto semplice, messaggio per oggi o preghiera.
             </li>
           </ul>

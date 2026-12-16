@@ -16,6 +16,7 @@ import { KIND_LABEL, sceneCues, sceneMotion, sceneRefLabel, sceneText } from '@/
 import { videoAudio, videoLength } from '@/lib/videoAudio';
 import { useTts } from '@/lib/tts';
 import { cachedAudioUrl } from '@/lib/audioCache';
+import { VIDEO_CAST } from '@/content/videoCast';
 import type { VideoStory } from '@/types/content';
 
 export function VideoPage() {
@@ -430,7 +431,7 @@ function Player({ video }: { video: VideoStory }) {
               {layers.map((l, j) => (
                 <div key={l.key} className={`absolute inset-0 ${j > 0 ? 'scene-in' : ''}`}>
                   <div className={`kb kb-${sceneMotion(scenes[l.i], l.i)} h-full w-full`} style={{ '--kb-dur': `${sceneDur(l.i) + 1.5}s`, animationDelay: `-${l.off}s` } as CSSProperties}>
-                    <SceneArt scene={scenes[l.i].scene} animated className="block h-full w-full" style={{ '--dur': `${Math.max(4, sceneDur(l.i))}s`, '--off': `${l.off}s` } as CSSProperties} />
+                    <SceneArt scene={scenes[l.i].scene} cast={VIDEO_CAST[video.id]?.[l.i]} animated className="block h-full w-full" style={{ '--dur': `${Math.max(4, sceneDur(l.i))}s`, '--off': `${l.off}s` } as CSSProperties} />
                   </div>
                 </div>
               ))}
@@ -461,9 +462,9 @@ function Player({ video }: { video: VideoStory }) {
             </div>
           )}
 
-          {/* Sottotitoli sull'immagine */}
+          {/* Sottotitoli in alto, nel cielo: i personaggi della scena stanno nella parte bassa */}
           {subs && phase !== 'ready' && phase !== 'ended' && cue && !cue.title && (
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-[3%] pb-[2.5%]">
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center px-[3%] pt-[max(2.4rem,9%)]">
               <div key={`${sceneIdx}-${cueIdx}`} data-testid="video-caption" className="caption-in max-w-[96%] rounded-lg bg-black/50 px-2.5 py-1 text-center [text-shadow:0_1px_3px_rgb(0_0_0/0.8)]">
                 <p
                   className={

@@ -443,3 +443,137 @@
   transform-box: view-box;
   transform-origin: 0 0;
 }
+
+/*
+ * Personaggi dei video (src/components/Figures.tsx): ogni parte ruota attorno alla propria
+ * articolazione (origine locale 0 0). f-*: movimenti continui; e-*: eventi a una frazione della scena.
+ */
+@keyframes f-breathe { from { transform: scaleY(1); } to { transform: scaleY(1.014); } }
+@keyframes f-swing-a { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes f-swing-b { from { transform: rotate(22deg); } to { transform: rotate(-22deg); } }
+@keyframes f-bob { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
+@keyframes f-limp { from { transform: translateY(0) rotate(0); } to { transform: translateY(-1px) rotate(3deg); } }
+@keyframes f-talk { from { transform: rotate(0); } to { transform: rotate(-28deg); } }
+@keyframes f-nod { from { transform: rotate(-2deg); } to { transform: rotate(5deg); } }
+@keyframes f-wave { from { transform: rotate(6deg); } to { transform: rotate(-14deg); } }
+@keyframes f-press { from { transform: rotate(4deg); } to { transform: rotate(-6deg); } }
+@keyframes f-touch { from { transform: rotate(14deg); } to { transform: rotate(-4deg); } }
+@keyframes f-praise { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes f-praise-b { from { transform: rotate(9deg); } to { transform: rotate(-9deg); } }
+@keyframes f-hop { from { transform: translateY(0); } to { transform: translateY(-3.4px); } }
+@keyframes f-sob { from { transform: translateY(0); } to { transform: translateY(0.9px); } }
+@keyframes f-tremble { from { transform: translateX(-0.6px); } to { transform: translateX(0.6px); } }
+@keyframes f-shout { from { transform: translateY(0) scale(1); } to { transform: translateY(-1px) scale(1.02); } }
+@keyframes f-spin { from { transform: rotate(0); } to { transform: rotate(-360deg); } }
+@keyframes f-chop { from { transform: rotate(-10deg); } to { transform: rotate(40deg); } }
+@keyframes f-work { from { transform: rotate(-8deg); } to { transform: rotate(26deg); } }
+@keyframes f-tilt { from { transform: rotate(0); } to { transform: rotate(-28deg); } }
+@keyframes f-eat { from { transform: rotate(0); } to { transform: rotate(34deg); } }
+@keyframes f-row { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes f-rowbody { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes f-sleep { from { transform: translateY(0); } to { transform: translateY(-0.8px); } }
+@keyframes f-sink { from { transform: translateY(0); } to { transform: translateY(5px); } }
+@keyframes f-wings { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
+@keyframes f-flame { from { transform: scale(1, 1); } to { transform: scale(0.84, 1.14); } }
+@keyframes f-glow { from { opacity: 0.55; } to { opacity: 1; } }
+@keyframes f-graze { 0%, 60% { transform: rotate(0); } 80%, 100% { transform: rotate(4deg); } }
+@keyframes f-roar { from { transform: scale(1); } to { transform: scale(1.05); } }
+@keyframes f-glide { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+@keyframes f-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.5); } }
+@keyframes f-crow { from { transform: rotate(0); } to { transform: rotate(-9deg); } }
+@keyframes f-swimfish { from { transform: translate(-4px, 0); } to { transform: translate(4px, -2px); } }
+@keyframes f-flop { from { transform: translateY(0) rotate(0); } to { transform: translateY(-2px) rotate(-14deg); } }
+@keyframes f-whale { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes f-rock { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg) translateY(-2px); } }
+@keyframes f-rockbig { from { transform: rotate(-8deg) translateY(2px); } to { transform: rotate(7deg) translateY(-5px); } }
+@keyframes f-zzz { 0% { transform: translate(0, 0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(6px, -14px); opacity: 0; } }
+@keyframes f-drop { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+@keyframes f-windline { 0% { transform: translateX(-30px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateX(60px); opacity: 0; } }
+@keyframes f-flyby { from { transform: translateX(0); } to { transform: translateX(var(--dx, 120px)); } }
+@keyframes e-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes e-hide { from { opacity: 1; } to { opacity: 0; } }
+@keyframes e-move { from { transform: translateX(0); } to { transform: translateX(var(--dx, 0px)); } }
+@keyframes e-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes e-strike { 0% { opacity: 0; } 15% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes e-fly { 0% { transform: translateX(0); opacity: 0; } 2% { opacity: 1; } 100% { transform: translateX(var(--dx, 100px)); opacity: 1; } }
+@keyframes e-arc { 0% { transform: translateY(0); } 45% { transform: translateY(-16px); } 100% { transform: translateY(6px); } }
+@keyframes e-door { from { transform: scaleX(1); } to { transform: scaleX(0.12); } }
+@keyframes e-rollaway { from { transform: translateX(0) rotate(0); } to { transform: translateX(48px) rotate(220deg); } }
+.scene-anim .f-breathe { animation: f-breathe 3s ease-in-out infinite alternate; }
+.scene-anim .f-swing-a { animation: f-swing-a 0.44s ease-in-out infinite alternate; }
+.scene-anim .f-swing-b { animation: f-swing-b 0.44s ease-in-out infinite alternate; }
+.scene-anim .f-bob { animation: f-bob 0.22s ease-in-out infinite alternate; }
+.scene-anim .f-limp { animation: f-limp 0.8s ease-in-out infinite alternate; }
+.scene-anim .f-talk { animation: f-talk 0.6s ease-in-out infinite alternate; }
+.scene-anim .f-nod { animation: f-nod 1.3s ease-in-out infinite alternate; }
+.scene-anim .f-wave { animation: f-wave 0.7s ease-in-out infinite alternate; }
+.scene-anim .f-press { animation: f-press 1.6s ease-in-out infinite alternate; }
+.scene-anim .f-touch { animation: f-touch 2.2s ease-in-out infinite alternate; }
+.scene-anim .f-praise { animation: f-praise 1.5s ease-in-out infinite alternate; }
+.scene-anim .f-praise-b { animation: f-praise-b 1.5s ease-in-out infinite alternate; }
+.scene-anim .f-hop { animation: f-hop 0.45s ease-in-out infinite alternate; }
+.scene-anim .f-sob { animation: f-sob 0.35s ease-in-out infinite alternate; }
+.scene-anim .f-tremble { animation: f-tremble 0.12s linear infinite alternate; }
+.scene-anim .f-shout { animation: f-shout 0.5s ease-in-out infinite alternate; }
+.scene-anim .f-spin { animation: f-spin 0.55s linear infinite; }
+.scene-anim .f-chop { animation: f-chop 0.7s ease-in-out infinite alternate; }
+.scene-anim .f-work { animation: f-work 0.9s ease-in-out infinite alternate; }
+.scene-anim .f-work-b { animation: f-work 0.9s ease-in-out infinite alternate-reverse; }
+.scene-anim .f-tilt { animation: f-tilt 2.2s ease-in-out infinite alternate; }
+.scene-anim .f-eat { animation: f-eat 1.2s ease-in-out infinite alternate; }
+.scene-anim .f-row { animation: f-row 1.4s ease-in-out infinite alternate; }
+.scene-anim .f-rowbody { animation: f-rowbody 1.4s ease-in-out infinite alternate; }
+.scene-anim .f-sleep { animation: f-sleep 2.6s ease-in-out infinite alternate; }
+.scene-anim .f-sink { animation: f-sink 2.4s ease-in-out infinite alternate; }
+.scene-anim .f-wings { animation: f-wings 1.3s ease-in-out infinite alternate; }
+.scene-anim .f-flame { animation: f-flame 0.5s ease-in-out infinite alternate; }
+.scene-anim .f-glow { animation: f-glow 2.4s ease-in-out infinite alternate; }
+.scene-anim .f-graze { animation: f-graze 4s ease-in-out infinite alternate; }
+.scene-anim .f-roar { animation: f-roar 1s ease-in-out infinite alternate; }
+.scene-anim .f-glide { animation: f-glide 1.6s ease-in-out infinite alternate; }
+.scene-anim .f-flap { animation: f-flap 0.3s ease-in-out infinite alternate; }
+.scene-anim .f-crow { animation: f-crow 1s ease-in-out infinite alternate; }
+.scene-anim .f-swimfish { animation: f-swimfish 2s ease-in-out infinite alternate; }
+.scene-anim .f-flop { animation: f-flop 0.5s ease-in-out infinite alternate; }
+.scene-anim .f-whale { animation: f-whale 3s ease-in-out infinite alternate; }
+.scene-anim .f-rock { animation: f-rock 3.2s ease-in-out infinite alternate; }
+.scene-anim .f-rockbig { animation: f-rockbig 1.9s ease-in-out infinite alternate; }
+.scene-anim .f-zzz { animation: f-zzz 2.4s ease-out infinite; }
+.scene-anim .f-drop { animation: f-drop 1.2s ease-in infinite; }
+.scene-anim .f-windline { animation: f-windline 2.2s ease-in-out infinite; }
+.scene-anim .f-flyby { animation: f-flyby var(--dur, 12s) linear 1; }
+.scene-anim .f-fast { animation-duration: 0.26s; }
+.scene-anim .f-bob.f-fast { animation-duration: 0.13s; }
+.scene-anim .f-slow { animation-duration: 0.8s; }
+.scene-anim .e-show { animation: e-show 0.8s ease 1; }
+.scene-anim .e-hide { animation: e-hide 0.8s ease 1; }
+.scene-anim .e-show-q { animation: e-show 0.15s linear 1; }
+.scene-anim .e-hide-q { animation: e-hide 0.15s linear 1; }
+.scene-anim .e-move { animation: e-move var(--mdur, 12s) ease-in-out 1; }
+.scene-anim .e-pop { animation: e-pop 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.3) 1; }
+.scene-anim .e-strike { animation: e-strike 2.4s ease 1; }
+.scene-anim .e-fly { animation: e-fly 0.7s linear 1; }
+.scene-anim .e-arc { animation: e-arc 0.7s linear 1; }
+.scene-anim .e-door { animation: e-door 1.2s ease-in-out 1; }
+.scene-anim .e-rollaway { animation: e-rollaway 2.4s ease-in-out 1; }
+/* regola comune dei personaggi (dopo le singole animazioni) */
+.scene-anim .fa {
+  animation-delay: calc(var(--d, 0s) - var(--off, 0s));
+  animation-fill-mode: both;
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+.scene-anim .fa.f-flap,
+.scene-anim .fa.f-flame,
+.scene-anim .fa.e-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.scene-anim .fa.f-wings { transform-box: fill-box; transform-origin: 100% 50%; }
+.scene-anim .fa.e-door { transform-box: fill-box; transform-origin: 0% 50%; }
+.scene-anim .fa.e-rollaway { transform-box: fill-box; transform-origin: 50% 50%; }
+.kb-paused .fa { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .scene-anim .fa { animation: none !important; }
+  .scene-anim .fa.e-hide-q { opacity: 0; }
+}
