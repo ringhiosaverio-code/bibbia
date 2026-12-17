@@ -17,6 +17,7 @@ import { STORIES_OT9 } from './ot9';
 import { STORIES_OT10 } from './ot10';
 import { STORIES_NT5 } from './nt5';
 import { STORIES_NT6 } from './nt6';
+import { STORIES_NT7 } from './nt7';
 
 /** Storie scritte per prime: la scheda completa (spiegazione semplice, domande, emozioni) sta in storyExtras.ts. */
 const FIRST: Story[] = [...STORIES_OT1, ...STORIES_OT2, ...STORIES_OT3, ...STORIES_OT4, ...STORIES_NT1, ...STORIES_NT2, ...STORIES_NT3, ...STORIES_NT4].map((s) => ({
@@ -25,7 +26,7 @@ const FIRST: Story[] = [...STORIES_OT1, ...STORIES_OT2, ...STORIES_OT3, ...STORI
 }));
 
 /** Tutte le storie, in ordine cronologico secondo il catalogo (src/content/catalog.ts). */
-const ALL: Story[] = [...FIRST, ...STORIES_OT5, ...STORIES_OT6, ...STORIES_OT7, ...STORIES_OT8, ...STORIES_OT9, ...STORIES_OT10, ...STORIES_NT5, ...STORIES_NT6];
+const ALL: Story[] = [...FIRST, ...STORIES_OT5, ...STORIES_OT6, ...STORIES_OT7, ...STORIES_OT8, ...STORIES_OT9, ...STORIES_OT10, ...STORIES_NT5, ...STORIES_NT6, ...STORIES_NT7];
 
 const byId = new Map(ALL.map((s) => [s.id, s]));
 export const STORIES: Story[] = [...CATALOG_ORDER.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])), ...ALL.filter((s) => !CATALOG_ORDER.includes(s.id))];
