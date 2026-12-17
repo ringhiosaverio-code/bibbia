@@ -254,12 +254,8 @@ async function main() {
   const playing = await audio.evaluate((a) => ({ t: a.currentTime, paused: a.paused }));
   if (playing.paused || !(playing.t > 1)) fail(`Video: l'audio non sta suonando (${JSON.stringify(playing)})`);
   // le scene si muovono davvero: animazioni CSS in corso dentro il disegno
-  const anims = await page.evaluate(
-    () =>
-      document
-        .querySelector('.video-frame svg.scene-anim')
-        ?.getAnimations({ subtree: true })
-        .filter((a) => a.playState === 'running').length ?? 0,
+  const anims = await page.evaluate(() =>
+    [...document.querySelectorAll('.video-frame svg.scene-anim')].reduce((n, svg) => n + svg.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length, 0),
   );
   if (anims < 5) fail(`Video: la scena non è animata (${anims} animazioni)`);
   const bar = await page
@@ -295,9 +291,72 @@ async function main() {
   if (!(await page.getByRole('button', { name: 'Pausa' }).count())) fail('Video: dopo «Rivedi» il video non è in riproduzione');
   await page.getByRole('button', { name: 'Pausa' }).last().click();
   ok('Video-racconti: elenco, collegamenti, lettore animato con audio registrato, capitoli, citazioni e fine');
+  // 10b-ter. Regia di camera, musica e suoni d'ambiente, scene avanti/indietro, volumi separati e tre modalità
+  await go('/video/davide-e-golia');
+  const dg = JSON.parse(readFileSync(new URL('../src/content/videoAudio.json', import.meta.url), 'utf8')).videos['davide-e-golia'];
+  const box = page.locator('[data-mode]');
+  if ((await box.getAttribute('data-mode')) !== 'cinema') fail('Video: la modalità iniziale non è «Video»');
+  await page.getByRole('button', { name: 'Guarda il video: Davide e il gigante' }).click();
+  await page.getByTestId('video-caption').waitFor({ timeout: 8000 });
+  if (!(await page.waitForFunction(() => document.querySelector('[data-mode]')?.getAttribute('data-music') === 'on', null, { timeout: 8000 }).catch(() => null)))
+    fail("Video: la musica e i suoni d'ambiente non partono");
+  // la camera si muove davvero: l'inquadratura del disegno (viewBox) cambia mentre il video scorre
+  const view = () => page.locator('.video-frame svg.scene-anim').first().getAttribute('viewBox');
+  const v1 = await view();
+  await page.waitForTimeout(1200);
+  const v2 = await view();
+  if (!v1 || v1 === v2 || v1 === '0 0 400 220') fail(`Video: la camera non si muove (${v1} → ${v2})`);
+  if ((await page.evaluate(() => navigator.mediaSession?.metadata?.title)) !== 'Davide e il gigante') fail('Video: titolo mancante nei comandi multimediali del sistema');
+  const now = () => audio.evaluate((a) => a.currentTime);
+  const sceneOf = (t) => dg.starts.findLastIndex((st) => st <= t + 0.05);
+  const k0 = sceneOf(await now());
+  await page.getByRole('button', { name: 'Scena successiva' }).click();
+  await page.waitForTimeout(300);
+  const tNext = await now();
+  if (Math.abs(tNext - dg.starts[k0 + 1]) > 1.2) fail(`Video: «Scena successiva» non porta alla scena ${k0 + 2} (${tNext}, atteso ${dg.starts[k0 + 1]})`);
+  await page.getByRole('button', { name: 'Scena precedente' }).click();
+  await page.waitForTimeout(300);
+  const tPrev = await now();
+  if (Math.abs(tPrev - dg.starts[k0]) > 1.2) fail(`Video: «Scena precedente» non torna alla scena ${k0 + 1} (${tPrev}, atteso ${dg.starts[k0]})`);
+  // volumi separati di voce, musica e suoni
+  await page.getByRole('button', { name: 'Volume di voce, musica e suoni' }).click();
+  const mixer = page.getByTestId('video-mixer');
+  await mixer.waitFor({ timeout: 4000 });
+  await mixer.getByRole('slider', { name: 'Volume: voce' }).fill('40');
+  if (Math.abs((await audio.evaluate((a) => a.volume)) - 0.4) > 0.01) fail('Video: il volume della voce non cambia');
+  await mixer.getByRole('slider', { name: 'Volume: musica' }).fill('20');
+  await mixer.getByRole('slider', { name: "Volume: suoni d'ambiente" }).fill('35');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('la-parola:user') ?? '{}').state?.settings?.video);
+  if (saved?.voice !== 0.4 || saved?.music !== 0.2 || saved?.amb !== 0.35) fail(`Video: i volumi non vengono ricordati (${JSON.stringify(saved)})`);
+  await page.screenshot({ path: `${OUT}/12b-video-volumi.png` });
+  // Racconto illustrato: immagini con movimenti leggeri e testo narrato, la frase in corso evidenziata
+  await page.getByRole('radio', { name: /Illustrato/ }).click();
+  await page.getByTestId('video-narration').waitFor({ timeout: 4000 });
+  if ((await box.getAttribute('data-mode')) !== 'illustrato') fail('Video: la modalità «Illustrato» non si attiva');
+  // (mentre la voce legge il titolo del video nessuna frase del racconto è ancora in corso)
+  if (!(await page.getByTestId('video-narration').locator('[aria-current="true"]').first().waitFor({ timeout: 6000 }).then(() => true, () => false)))
+    fail('Illustrato: la frase in corso non è evidenziata');
+  if (await audio.evaluate((a) => a.paused)) fail("Illustrato: cambiando modalità la voce si è fermata");
+  await page.screenshot({ path: `${OUT}/12c-video-illustrato.png` });
+  // Solo audio: niente disegni animati, la frase in corso e i comandi; si può bloccare lo schermo
+  await page.getByRole('radio', { name: /Solo audio/ }).click();
+  await page.getByText(/^Solo audio · scena \d+ di \d+$/).waitFor({ timeout: 4000 });
+  if (await page.locator('.video-frame svg.scene-anim').count()) fail('Solo audio: lo schermo mostra ancora le scene animate');
+  if (await page.getByRole('button', { name: 'Schermo intero' }).count()) fail('Solo audio: offre lo schermo intero');
+  if ((await audio.evaluate((a) => a.paused)) || (await box.getAttribute('data-music')) !== 'on') fail('Solo audio: voce o musica ferme');
+  await page.screenshot({ path: `${OUT}/12d-video-solo-audio.png` });
+  await page.getByRole('button', { name: 'Pausa' }).last().click();
+  if ((await box.getAttribute('data-music')) !== 'off') fail('Video: in pausa la musica continua');
+  // si torna alla modalità video e ai volumi iniziali
+  await page.getByRole('radio', { name: /^Video/ }).click();
+  for (const [n, v] of [['Volume: voce', '100'], ['Volume: musica', '70'], ["Volume: suoni d'ambiente", '70']]) await mixer.getByRole('slider', { name: n }).fill(v);
+  ok('Video-racconti: regia di camera, musica e suoni d\'ambiente, scene avanti/indietro, volumi separati, modalità Illustrato e Solo audio');
   // 10b-bis. Scarica e condividi: file MP4 aggiornato e link per WhatsApp (un video del primo gruppo e uno nuovo,
   // tra quelli che hanno il file), e un video senza file che offre solo il link
-  const withFile = Object.keys(JSON.parse(readFileSync(new URL('../src/content/videoFiles.json', import.meta.url), 'utf8')).videos);
+  // solo i file registrati con il motore attuale (regia, musica e suoni) vengono offerti dall'app
+  const engine = Number(readFileSync(new URL('../src/lib/videoFiles.ts', import.meta.url), 'utf8').match(/VIDEO_ENGINE = (\d+)/)[1]);
+  const fileEntries = JSON.parse(readFileSync(new URL('../src/content/videoFiles.json', import.meta.url), 'utf8')).videos;
+  const withFile = Object.keys(fileEntries).filter((id) => fileEntries[id].engine === engine);
   const newIds = ids('src/content/videosNew.ts', /^      id: '([a-z-]+)'/gm);
   const picks = [withFile.find((id) => !newIds.includes(id)), withFile.find((id) => newIds.includes(id))].filter(Boolean);
   if (!picks.length) fail('Video-racconti: nessun video ha il file MP4');

@@ -4,12 +4,14 @@
  * Uso (con l'app compilata e servita, per esempio `npm run build && npx vite preview --port 5200`; non il server di
  * sviluppo, che si ricarica mentre l'audio viene rigenerato; dopo aver rifatto un audio rifare anche la build):
  *   node scripts/video-render/render-mp4.mjs --base http://127.0.0.1:5200/ [--site dominio/percorso] [--worker 1/2] [--force] [id ...]
- * Opzioni: --out (cartella, predefinita public/video-files), --fps 15, --width 854, --height 480, --crf 31, --abr 56k.
+ * Opzioni: --out (cartella, predefinita public/video-files), --fps 24, --width 854, --height 480, --crf 31, --abr 72k.
  * Senza --force salta i video il cui MP4 è già aggiornato (copione e voce): se il lavoro si interrompe basta rilanciarlo.
  * Con --worker K/N lavora solo sui video numero K, K+N, K+2N… (da 0), per usare più processi in parallelo.
  *
  * Per ogni video apre la pagina #/render/video/<id>, fa avanzare l'orologio virtuale fotogramma per fotogramma
- * (window.__LP_RENDER__.step), salva lo schermo e passa le immagini a ffmpeg insieme all'MP3 della narrazione.
+ * (window.__LP_RENDER__.step), salva lo schermo e passa le immagini a ffmpeg insieme alla colonna sonora:
+ * narrazione registrata, musica e suoni d'ambiente, mixati dalla pagina stessa (window.__LP_RENDER__.mix)
+ * con lo stesso codice e gli stessi livelli del lettore.
  * Se l'app servita ha tempi diversi da src/content/videoAudio.json (build vecchia) il video viene saltato.
  * Aggiorna src/content/videoFiles.json (dimensione, impronta del copione e dell'MP3), che l'app usa per mostrare
  * «Scarica» e «Condividi» solo quando il file corrisponde al video attuale.
@@ -35,11 +37,13 @@ const opt = (name, def) => {
 };
 const base = opt('base', 'http://127.0.0.1:5199/');
 const outDir = resolve(ROOT, opt('out', 'public/video-files'));
-const fps = Number(opt('fps', '15'));
+/** versione del motore (deve coincidere con VIDEO_ENGINE in src/lib/videoFiles.ts) */
+const ENGINE = 2;
+const fps = Number(opt('fps', '24'));
 const width = Number(opt('width', '854'));
 const height = Number(opt('height', '480'));
 const crf = opt('crf', '31');
-const abr = opt('abr', '56k');
+const abr = opt('abr', '72k');
 const site = opt('site', '');
 const worker = opt('worker', '');
 const force = args.includes('--force');
@@ -61,7 +65,7 @@ const fileHash = (file) => createHash('sha1').update(readFileSync(file)).digest(
 const upToDate = (id, entry, mp3) => {
   const f = readManifest().videos[id];
   const file = resolve(outDir, `${id}.mp4`);
-  return !!f && f.hash === entry.hash && f.voice === voiceOf(entry) && f.audio === fileHash(mp3) && existsSync(file) && statSync(file).size === f.bytes;
+  return !!f && f.engine === ENGINE && f.hash === entry.hash && f.voice === voiceOf(entry) && f.audio === fileHash(mp3) && existsSync(file) && statSync(file).size === f.bytes;
 };
 /** Aggiorna il manifesto con un blocco su file, perché più processi possono scriverlo insieme. */
 function updateManifest(fn) {
@@ -125,6 +129,12 @@ for (const id of ids) {
     failed++;
     continue;
   }
+  // colonna sonora: la pagina mixa voce, musica e ambiente e la consegna a pezzi (WAV stereo)
+  const wavPath = resolve(outDir, `.${id}.tmp.wav`);
+  const wavLen = await page.evaluate(() => window.__LP_RENDER__.mix());
+  const parts = [];
+  for (let at = 0; at < wavLen; at += 4 << 20) parts.push(Buffer.from(await page.evaluate(([a, b]) => window.__LP_RENDER__.mixChunk(a, b), [at, Math.min(wavLen, at + (4 << 20))]), 'base64'));
+  writeFileSync(wavPath, Buffer.concat(parts));
   const frames = Math.ceil(info.duration * fps);
   const tmp = resolve(outDir, `.${id}.tmp.mp4`);
   const ff = spawn(
@@ -132,10 +142,10 @@ for (const id of ids) {
     [
       '-y', '-loglevel', 'error',
       '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-      '-i', mp3,
+      '-i', wavPath,
       '-map', '0:v', '-map', '1:a',
       '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', crf, '-pix_fmt', 'yuv420p', '-g', String(fps * 4),
-      '-c:a', 'aac', '-b:a', abr, '-ac', '1',
+      '-c:a', 'aac', '-b:a', abr, '-ac', '2',
       '-movflags', '+faststart', '-shortest',
       tmp,
     ],
@@ -149,11 +159,12 @@ for (const id of ids) {
   }
   ff.stdin.end();
   await done;
+  unlinkSync(wavPath);
   const file = resolve(outDir, `${id}.mp4`);
   renameSync(tmp, file);
   const bytes = statSync(file).size;
   updateManifest((m) => {
-    m.videos[id] = { hash: entry.hash, voice: voiceOf(entry), audio: fileHash(mp3), bytes, duration: Math.round(info.duration * 10) / 10 };
+    m.videos[id] = { engine: ENGINE, hash: entry.hash, voice: voiceOf(entry), audio: fileHash(mp3), bytes, duration: Math.round(info.duration * 10) / 10 };
   });
   console.log(`${id}: ${frames} fotogrammi, ${(bytes / 1048576).toFixed(1)} MB, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }

@@ -2,15 +2,26 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useParams, useSearchParams } from 'react-router';
 import { VIDEO_BY_ID } from '@/content';
+import { composeScore, renderMix } from '@/lib/soundtrack';
 import { sceneCues } from '@/lib/video';
 import { videoAudio } from '@/lib/videoAudio';
 import { estimatedTimeline, lastAtOrBefore, type Layer } from '@/lib/videoTimeline';
-import { VideoScreen } from './VideoScreen';
+import { VideoScreen, type CameraDriver } from './VideoScreen';
 
 declare global {
   interface Window {
     /** usato da scripts/video-render/render-mp4.mjs */
-    __LP_RENDER__?: { id: string; duration: number; starts: number[]; cues: number[][]; audio: string | null; step: (t: number) => void };
+    __LP_RENDER__?: {
+      id: string;
+      duration: number;
+      starts: number[];
+      cues: number[][];
+      audio: string | null;
+      step: (t: number) => void;
+      /** mixa voce, musica e ambiente; restituisce la lunghezza del WAV, letto poi a pezzi con mixChunk */
+      mix: () => Promise<number>;
+      mixChunk: (from: number, to: number) => string;
+    };
   }
 }
 
@@ -46,6 +57,7 @@ function VideoRenderScreen({ id, site }: { id: string; site: string | null }) {
   const sceneRef = useRef(0);
   const keyRef = useRef(0);
   const layerAt = useRef(0);
+  const camRef: CameraDriver = useRef(null);
 
   useEffect(() => {
     if (!video || !tl) return;
@@ -62,18 +74,34 @@ function VideoRenderScreen({ id, site }: { id: string; site: string | null }) {
         setCueIdx(lastAtOrBefore(tl.cues[si] ?? [0], t));
         setEnding(t >= tl.duration - END_CARD);
       });
+      // inquadrature della regia al tempo virtuale
+      camRef.current?.(t);
       // ogni animazione parte quando compare (come nel lettore) e viene fermata al tempo virtuale
       for (const a of document.getAnimations()) {
         let b = born.get(a);
         if (b === undefined) {
-          b = t;
+          // il titolo è già al suo posto dal primo fotogramma, che fa da anteprima del file (WhatsApp, galleria)
+          const el = (a.effect as KeyframeEffect | null)?.target;
+          b = t < 0.05 && el?.closest('[data-title]') ? t - 10 : t;
           born.set(a, b);
         }
         a.pause();
         a.currentTime = (t - b) * 1000;
       }
     };
-    window.__LP_RENDER__ = { id: video.id, duration: tl.duration, starts: tl.starts, cues: tl.cues, audio: recorded?.src ?? null, step };
+    let wav: Uint8Array | null = null;
+    const mix = async () => {
+      const blob = await renderMix(composeScore(video, tl.starts, tl.duration), recorded?.src ?? null);
+      wav = new Uint8Array(await blob.arrayBuffer());
+      return wav.length;
+    };
+    const mixChunk = (from: number, to: number) => {
+      let s = '';
+      const part = wav ? wav.subarray(from, to) : new Uint8Array();
+      for (let i = 0; i < part.length; i += 0x8000) s += String.fromCharCode(...part.subarray(i, i + 0x8000));
+      return btoa(s);
+    };
+    window.__LP_RENDER__ = { id: video.id, duration: tl.duration, starts: tl.starts, cues: tl.cues, audio: recorded?.src ?? null, step, mix, mixChunk };
     return () => {
       delete window.__LP_RENDER__;
     };
@@ -91,6 +119,8 @@ function VideoRenderScreen({ id, site }: { id: string; site: string | null }) {
         video={video}
         layers={layers}
         sceneDur={sceneDur}
+        starts={tl.starts}
+        camRef={camRef}
         sceneIdx={sceneIdx}
         cueIdx={cueIdx}
         cueLists={cueLists}

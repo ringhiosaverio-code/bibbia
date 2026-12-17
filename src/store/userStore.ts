@@ -72,7 +72,19 @@ export interface Settings {
   /** ultimo giorno in cui è stata mostrata ciascuna notifica */
   lastNotified: Record<string, string>;
   name: string;
+  /** lettore dei video-racconti: modalità, sottotitoli e volumi (0-1) */
+  video: VideoPrefs;
 }
+
+export type VideoMode = 'cinema' | 'illustrato' | 'audio';
+export interface VideoPrefs {
+  mode: VideoMode;
+  subs: boolean;
+  voice: number;
+  music: number;
+  amb: number;
+}
+export const DEFAULT_VIDEO_PREFS: VideoPrefs = { mode: 'cinema', subs: true, voice: 1, music: 0.7, amb: 0.7 };
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
@@ -84,6 +96,7 @@ export const DEFAULT_SETTINGS: Settings = {
   prayerReminder: { enabled: false, times: ['21:30'] },
   lastNotified: {},
   name: '',
+  video: DEFAULT_VIDEO_PREFS,
 };
 
 export interface UserData {

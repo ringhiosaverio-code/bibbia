@@ -77,9 +77,10 @@ export function AboutPage() {
               <strong>Preghiere originali:</strong> sono scritte per l'app e non vengono mai presentate come testi biblici.
             </li>
             <li>
-              <strong>Video-racconti:</strong> non sono filmati, ma animazioni create dall'app: illustrazioni originali con i personaggi della storia che si muovono, sottotitoli e una narrazione registrata con una voce sintetica italiana
-              (non è una persona reale). Ogni scena mostra che cosa è: testo biblico della Riveduta, racconto semplice, messaggio per oggi o preghiera. Ogni video si può inviare su WhatsApp e,
-              quando il suo file MP4 è pronto, anche scaricare o condividere come video.
+              <strong>Video-racconti:</strong> non sono filmati, ma animazioni create dall'app: illustrazioni originali con i personaggi della storia che si muovono, una regia di camera calcolata
+              dall'app, musica e suoni originali, sottotitoli e una narrazione registrata con una voce sintetica italiana (non è una persona reale). Ciò che la Bibbia non dice (gesti, espressioni,
+              ambienti) è ricostruito con prudenza. Ogni scena mostra che cosa è: testo biblico della Riveduta, racconto semplice, messaggio per oggi o preghiera. Si possono guardare come video,
+              come racconto illustrato o ascoltare soltanto. Ogni video si può inviare su WhatsApp e, quando il suo file MP4 è pronto, anche scaricare o condividere come video.
             </li>
           </ul>
           <p>Ogni contenuto è verificabile: tocca un riferimento per aprire il passo nella Bibbia e leggerlo nel suo contesto.</p>
@@ -131,9 +132,10 @@ export function AboutPage() {
             <li>Caratteri: Cormorant Garamond, Lora e Inter (SIL Open Font License), inclusi nell'app.</li>
             <li>Icone: Lucide (licenza ISC).</li>
             <li>Illustrazioni: disegni originali in SVG realizzati per La Parola.</li>
+            <li>Musica e suoni d'ambiente dei video-racconti: originali, generati dall'app mentre il video scorre (Web Audio API), senza file esterni né licenze.</li>
             <li>
               Voci registrate (sintetiche, generate in anticipo e senza servizi a pagamento): Chatterbox multilingue di Resemble AI (licenza MIT) per la voce narrante dei video, con il timbro di una voce
-              sintetica Kokoro «Sara» (licenza Apache 2.0); Kokoro «Sara» per le altre letture e per i video non ancora rifatti con la voce nuova.
+              sintetica Kokoro «Sara» (licenza Apache 2.0); Kokoro «Sara» per le altre letture (storie, preghiere, salmi e versetti del giorno).
             </li>
             <li>Calendario liturgico: date calcolate secondo il rito romano (Pasqua gregoriana).</li>
           </ul>

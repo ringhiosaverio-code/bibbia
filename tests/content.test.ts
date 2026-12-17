@@ -22,7 +22,7 @@ import {
 } from '@/content';
 import { sceneCues, sceneNarration, sceneText, tidyQuote, videoMinutes } from '@/lib/video';
 import { audioEntry, narrationHash, videoAudio } from '@/lib/videoAudio';
-import { videoFile } from '@/lib/videoFiles';
+import { VIDEO_ENGINE, videoFile } from '@/lib/videoFiles';
 import videoFiles from '@/content/videoFiles.json';
 import { isValidPassage, isValidRef } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
@@ -259,6 +259,9 @@ describe('Video-racconti', () => {
       expect(offered, `${id}: MP4 non aggiornato al copione o alla voce (vedi scripts/video-render/render-mp4.mjs)`).not.toBeNull();
       expect(Math.abs(offered!.duration - audioEntry(id)!.duration), `${id}: durata dell'MP4`).toBeLessThan(5);
     }
+    // lo script che registra i file e l'app usano la stessa versione del motore (regia, musica, 24 fps)
+    const script = readFileSync(resolve(__dirname, '../scripts/video-render/render-mp4.mjs'), 'utf8');
+    expect(Number(script.match(/const ENGINE = (\d+);/)?.[1]), 'ENGINE in render-mp4.mjs').toBe(VIDEO_ENGINE);
   });
 
   it('storie, preghiere, salmi e versetti del giorno hanno la voce registrata, aggiornata al testo', () => {

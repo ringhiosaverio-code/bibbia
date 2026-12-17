@@ -163,6 +163,20 @@ Una frase con un difetto reale si rigenera togliendo il suo file dalla cache del
 | 0:30 | E quivi era un uomo, che da trentott'anni era infermo. | Qui vi ero un uomo che da 38 anni era infermo. |
 | 1:13 | In quell'istante l'uomo fu guarito: prese il suo lettuccio e si mise a camminare. | in quell 'istante l 'uomo fu guarito, presa il sole tuccio e si mise a camminare. |
 
+## Giona e la seconda possibilità (`giona`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 1:12 | Nel buio, nel ventre del pesce, Giona pregò. | nel buio, nel ventre del pesce, John apregò. |
+| 1:16 | La sua preghiera parla di acque che lo avvolgevano e di alghe attorno al capo, ma anche di un Dio che ascolta. | La sua preghiera parla di acqua e che lo avvolgevano i dialoghi attorno al capo, ma anche di un dio che ascolta. |
+
+## Noè e la lunga attesa (`noe`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 0:00 | Noè e la lunga attesa. | Non è, è la lunga attesa. |
+| 0:57 | Per tutto quel tempo la Bibbia non riporta neppure una parola di Dio a Noè. | Per tutto questo tempo la Bibbia non riporta neppure una parola di Dio a Noè. |
+
 ## La manna nel deserto (`manna`)
 
 | Tempo | Testo | Che cosa ha capito il riconoscitore |
@@ -186,6 +200,52 @@ Una frase con un difetto reale si rigenera togliendo il suo file dalla cache del
 | 0:29 | E l'Eterno disse a Giosuè: Vedi, io do in tua mano Gerico, il suo re, i suoi prodi guerrieri. | E le terno di Sergio Sue, vedi io do in tua mano Jerico il suo re e i suoi prodi guerrieri. |
 | 1:26 | La settima volta, come i sacerdoti sonavan le trombe, Giosuè disse al popolo: Gridate! perché l'Eterno v'ha dato la città. | la settima volta, come i sacerdoti suonavano le trombe, Josué disse al popolo gridate perché l 'eterno va dato la città. |
 | 1:39 | e avvenne che quando il popolo ebbe udito il suono delle trombe diè in un gran grido, e le mura crollarono. | e avvenne che quando il popolo abbia odito il suono delle trombe tie in un gran grido e le mura crollarono. |
+
+## Daniele nella fossa dei leoni (`daniele`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 1:33 | Allora il re diede l'ordine, e Daniele fu menato e gettato nella fossa de leoni. | Allora è reddia dell 'ordine e Daniele fumenato e gettato nella fossa delleoni. |
+
+## Tre giovani nella fornace (`fornace`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 1:28 | Quelli risposero e dissero al re: Certo o re! | quelli risposere disserò a re, certo o re? |
+
+## Paolo e il naufragio (`naufragio`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 1:57 | Paolo non negò la tempesta: la nave andò persa davvero. | Aulo non ne gola tempesta, la nave andò persa davvero. |
+
+## Giosafat: gli occhi rivolti a Dio (`giosafat`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 0:00 | Giosafat: gli occhi rivolti a Dio. | Chi rosa fa, gli occhi rivolte a Dio. |
+| 0:14 | Un giorno arrivarono a Giosafat, re di Giuda, notizie terribili: una gran moltitudine di nemici stava avanzando contro di lui. Giosafat ebbe paura. | un giorno arrivarono a Josaphat, re di Giuda, a notizie terribili, una gran moltitudine di nemici stava avanzando contro di lui. Josaphat ebbe paura. |
+| 1:05 | E Jahaziel disse: Porgete orecchio, voi tutti di Giuda, e voi abitanti di Gerusalemme, e tu, o re Giosafat! | Eiaziel disse, porgete orecchio, voi tutti di Giuda e voi abitanti di Gerusalemme, e tu, oreggiosa fat. |
+| 1:23 | La mattina dopo si misero in cammino. Giosafat esortò il popolo a credere nell'Eterno. | la mattina dopo si misero in cammino, Joseph Fatt esortò il popolo a credere nell 'eterno. |
+| 1:59 | Poi tornarono a Gerusalemme pieni di gioia, e il regno di Giosafat ebbe pace. | Poi tornarono a Gerusalemme pieni di gioia e il Regno di Giosaphate e Bepace. |
+
+## La vedova di Sarepta (`vedova-sarepta`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 2:11 | È quello che Gesù ci insegna a chiedere: Dacci oggi il nostro pane cotidiano . | è quello che Gesù ci insegna a chiedere, daci oggi il nostro pane quotidiano. |
+
+## Iairo e la donna che toccò il mantello (`iairo`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 1:10 | Ma Gesù le disse: Figliuola, la tua fede t'ha salvata; vattene in pace e sii guarita del tuo flagello. | ma Gesù le disse, figliuola la tua fede da salvata, vatten in pace e sei guarita del tuo flagello. |
+
+## Il popolo davanti al Mar Rosso (`mar-rosso`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 1:07 | L'Eterno combatterà per voi, e voi ve ne starete queti. | Eterno combatterà per voi e voi venestarete quei. |
 
 ## Abramo sul monte Moria (`abramo-isacco`)
 
@@ -211,6 +271,66 @@ Una frase con un difetto reale si rigenera togliendo il suo file dalla cache del
 | Tempo | Testo | Che cosa ha capito il riconoscitore |
 | --- | --- | --- |
 | 0:16 | In quel tempo il re Erode cominciò a perseguitare alcuni della chiesa. | In quel tempo il lei erò e cominciò a perseguitare alcuni della chiesa. |
+
+## Mosè e il pruno ardente (`mose`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 0:00 | Mosè e il pruno ardente. | Mosè è il prun ardente. |
+| 0:51 | E Mosè disse a Dio: Chi son io per andare da Faraone e per trarre i figliuoli d'Israele dall'Egitto? | E' Mosè disse a Dio, chi sonnio per andare da Farahone per trare i figliuoli d 'Israele dall 'Egitto? |
+
+## Gedeone, il più piccolo (`gedeone`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 0:11 | Per sette anni i Madianiti avevano oppresso Israele. | Per 7 anni i Madianiti avevano presso Israele. |
+
+## Giosuè davanti al Giordano (`giosue`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 0:09 | Questa era la situazione di Giosuè. | Questa era la situazione di Josué. |
+| 0:12 | Per quarant'anni Mosè aveva guidato il popolo d'Israele nel deserto, e Giosuè era stato il suo aiutante. | Per 40 anni Mosè aveva guidato il popolo di Israele nel deserto e Josué era stato il suo aiutante. |
+| 0:23 | Ora toccava a Giosuè guidare un intero popolo. | Ora toccava a Josué guidare un intero popolo. |
+| 1:23 | E la Bibbia dice: l'Eterno fu con Giosuè. | E la Bibbia dice l 'eterno fu con Josué. |
+
+## Davide e il gigante (`davide-e-golia`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 0:00 | Davide e il gigante. | David è il gigante. |
+| 0:34 | giacché l'Eterno non guarda a quello a cui guarda l'uomo: l'uomo riguarda all'apparenza, ma l'Eterno riguarda al cuore. | Già che l 'eterno non guarda quello a cui guarda l 'uomo, l 'uomo riguarda l 'apparenza, ma l 'eterno riguarda il cuore. |
+| 1:18 | Ma il re Saul gli disse che era solo un giovanetto. | Alresa Ulli disse che era solo un giovanetto. |
+| 1:30 | E Saul disse a Davide: Va, e l'Eterno sia teco. | esauldi si adavide, va e le termose a teco. |
+| 2:30 | Dio non guarda all'apparenza, ma al cuore. | Dio non guarda l 'apparenza, ma il cuore. |
+
+## Abramo sotto le stelle (`abramo`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 0:00 | Abramo sotto le stelle. | Abriamo sotto le stelle. |
+| 2:00 | V'ha egli cosa che sia troppo difficile per l'Eterno? | va egli cose che sia troppo difficile per l 'eterno? |
+| 2:18 | Abrahamo aveva cento anni. | Brahamo aveva 100 anni. |
+
+## Ester, regina per un tempo come questo (`ester`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 1:46 | E disse: s'io debbo perire ch'io perisca! | e disse se ho debbo perire chi operisca. |
+
+## La tempesta sul lago (`tempesta-sedata`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 0:38 | Or egli stava a poppa, dormendo sul guanciale. | Ai, orelli stava a poppa, dormendo sul guanciale. |
+| 1:01 | Ed egli, destatosi, sgridò il vento e disse al mare: Taci, calmati! | ed egli d 'estatosi sgridò il vento e di salmare tacci calmati. |
+
+## Cinque pani e due pesci (`cinque-pani`)
+
+| Tempo | Testo | Che cosa ha capito il riconoscitore |
+| --- | --- | --- |
+| 0:00 | Cinque pani e due pesci. | 5 panni e 2 pesci. |
+| 1:12 | Ma Gesù fece sedere la gente sull'erba, circa cinquemila uomini, e prese proprio quei pani. | Ma Gesù fece sedere la gente sull 'erba, circa 5 .000 uomini, e prese proprio quei pani. |
 
 ## Samuele ascolta nella notte (`samuele`)
 

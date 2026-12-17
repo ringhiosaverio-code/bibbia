@@ -1,5 +1,5 @@
 import type { SceneName, VideoSceneKind } from '@/types/content';
-import { useMemo, type CSSProperties } from 'react';
+import { useMemo, type CSSProperties, type Ref } from 'react';
 import { SCENE_LIGHT, type Motes } from './sceneLight';
 
 /**
@@ -10,7 +10,7 @@ import { SCENE_LIGHT, type Motes } from './sceneLight';
  *   stesso contenitore della scena, così segue i movimenti di camera e la dissolvenza.
  * ScreenFX: vignettatura e grana della pellicola, fisse sopra tutto il video.
  */
-export function SceneLight({ scene, kind }: { scene: SceneName; kind?: VideoSceneKind }) {
+export function SceneLight({ scene, kind, rootRef }: { scene: SceneName; kind?: VideoSceneKind; rootRef?: Ref<HTMLDivElement> }) {
   const L = SCENE_LIGHT[scene];
   const vars = {
     '--lx': `${(L.x / 400) * 100}%`,
@@ -22,7 +22,7 @@ export function SceneLight({ scene, kind }: { scene: SceneName; kind?: VideoScen
   // nella Parola di Dio la luce si fa un poco più calda e intensa
   const holy = kind === 'word';
   return (
-    <div className={`cine cine-${L.mood} ${holy ? 'cine-word' : ''}`} style={vars} aria-hidden="true">
+    <div ref={rootRef} className={`cine cine-${L.mood} ${holy ? 'cine-word' : ''}`} style={vars} aria-hidden="true">
       <div className="cine-grade" />
       <div className="cine-bloom" />
       {(L.rays ?? 0) > 0 && <div className="cine-rays cine-a" />}

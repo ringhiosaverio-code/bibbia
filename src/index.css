@@ -465,6 +465,10 @@
 @keyframes f-praise-b { from { transform: rotate(9deg); } to { transform: rotate(-9deg); } }
 @keyframes f-hop { from { transform: translateY(0); } to { transform: translateY(-3.4px); } }
 @keyframes f-sob { from { transform: translateY(0); } to { transform: translateY(0.9px); } }
+/* volto: battito delle palpebre, bocca che parla, lacrime */
+@keyframes f-blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(0.12); } }
+@keyframes f-mouth { from { transform: scaleY(0.35); } to { transform: scaleY(1.15); } }
+@keyframes f-tear { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: translateY(4.5px); opacity: 0; } }
 @keyframes f-tremble { from { transform: translateX(-0.6px); } to { transform: translateX(0.6px); } }
 @keyframes f-shout { from { transform: translateY(0) scale(1); } to { transform: translateY(-1px) scale(1.02); } }
 @keyframes f-spin { from { transform: rotate(0); } to { transform: rotate(-360deg); } }
@@ -516,6 +520,9 @@
 .scene-anim .f-praise-b { animation: f-praise-b 1.5s ease-in-out infinite alternate; }
 .scene-anim .f-hop { animation: f-hop 0.45s ease-in-out infinite alternate; }
 .scene-anim .f-sob { animation: f-sob 0.35s ease-in-out infinite alternate; }
+.scene-anim .f-blink { animation: f-blink 4.3s linear infinite; }
+.scene-anim .f-mouth { animation: f-mouth 0.28s ease-in-out infinite alternate; }
+.scene-anim .f-tear { animation: f-tear 2.2s ease-in infinite; }
 .scene-anim .f-tremble { animation: f-tremble 0.12s linear infinite alternate; }
 .scene-anim .f-shout { animation: f-shout 0.5s ease-in-out infinite alternate; }
 .scene-anim .f-spin { animation: f-spin 0.55s linear infinite; }
@@ -594,6 +601,8 @@
   transform-origin: 50% 100%;
 }
 .scene-anim .fa.f-wings { transform-box: fill-box; transform-origin: 100% 50%; }
+.scene-anim .fa.f-blink,
+.scene-anim .fa.f-mouth { transform-box: fill-box; transform-origin: 50% 50%; }
 .scene-anim .fa.e-door { transform-box: fill-box; transform-origin: 0% 50%; }
 .scene-anim .fa.e-rollaway { transform-box: fill-box; transform-origin: 50% 50%; }
 .kb-paused .fa { animation-play-state: paused; }

@@ -1,402 +1,459 @@
 {
  "videos": {
   "abramo": {
+   "engine": 2,
    "hash": "fe0d271f4fb62",
-   "voice": "kokoro-if_sara",
-   "bytes": 3527905,
-   "duration": 186.8,
-   "audio": "7cd0d390b3b2"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "342af0e3bf4a",
+   "bytes": 4251368,
+   "duration": 187.3
   },
   "abramo-isacco": {
+   "engine": 2,
    "hash": "1cb5ccc0f3a31b",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "8815e8b97e02",
-   "bytes": 3374764,
+   "bytes": 4398123,
    "duration": 193.8
   },
   "agar": {
+   "engine": 2,
    "hash": "14418d0c9fda5",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "63456cf8c3ff",
-   "bytes": 2852844,
+   "bytes": 3665149,
    "duration": 170.9
   },
   "anna": {
+   "engine": 2,
    "hash": "af82ef15a99ec",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "44855deaff8c",
-   "bytes": 2688527,
+   "bytes": 3608775,
    "duration": 161.9
   },
   "bartimeo": {
+   "engine": 2,
    "hash": "17766adf2901e6",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "2e23d6322947",
-   "bytes": 2320287,
+   "bytes": 2964844,
    "duration": 131.5
   },
   "betesda": {
+   "engine": 2,
    "hash": "17819b97a30203",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "143822f10619",
-   "bytes": 2147389,
+   "bytes": 2738855,
    "duration": 128.2
   },
   "braccia-alzate": {
+   "engine": 2,
    "hash": "bdb3ee770a557",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "6522af7d76f5",
-   "bytes": 2662706,
+   "bytes": 3377545,
    "duration": 144.1
   },
   "cananea": {
+   "engine": 2,
    "hash": "a9404b917ec70",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "62b3258e40a7",
-   "bytes": 2620971,
+   "bytes": 3433693,
    "duration": 147
   },
   "centurione": {
+   "engine": 2,
    "hash": "499c057d18f5a",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "5eb6b5139bba",
-   "bytes": 2136352,
+   "bytes": 2807585,
    "duration": 121
   },
   "cinque-pani": {
+   "engine": 2,
    "hash": "2ab8981cc5ebf",
-   "voice": "kokoro-if_sara",
-   "bytes": 2883641,
-   "duration": 158.9,
-   "audio": "74635b08d28d"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "cf58134ecf07",
+   "bytes": 3495342,
+   "duration": 154.9
   },
   "daniele": {
+   "engine": 2,
    "hash": "517b086f6e8b2",
-   "voice": "kokoro-if_sara",
-   "bytes": 3744501,
-   "duration": 195.1,
-   "audio": "77b75ab6964e"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "54356258bf35",
+   "bytes": 4433930,
+   "duration": 195.7
   },
   "davide-e-golia": {
+   "engine": 2,
    "hash": "1fcf10bcac8b8c",
-   "voice": "kokoro-if_sara",
-   "bytes": 3755923,
-   "duration": 181.3,
-   "audio": "7e6ee63e944a"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "fc7dfd86325c",
+   "bytes": 4626347,
+   "duration": 174
   },
   "elia": {
+   "engine": 2,
    "hash": "1c7db6333acc49",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "cf1b4ef36b5e",
-   "bytes": 3029485,
+   "bytes": 3843048,
    "duration": 168.3
   },
   "eliseo": {
+   "engine": 2,
    "hash": "90057baeda240",
-   "voice": "kokoro-if_sara",
-   "bytes": 2967864,
-   "duration": 150.7,
-   "audio": "d31258e9b5f5"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "f27c8245d613",
+   "bytes": 3539724,
+   "duration": 148.5
   },
   "emmaus": {
+   "engine": 2,
    "hash": "2a3e8a92a0b15",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "dc742c1cbc30",
-   "bytes": 3253147,
+   "bytes": 4291009,
    "duration": 176.5
   },
   "ester": {
+   "engine": 2,
    "hash": "181bab26d577e5",
-   "voice": "kokoro-if_sara",
-   "bytes": 4003572,
-   "duration": 220.8,
-   "audio": "7af2d31d9009"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "5c45b0187741",
+   "bytes": 4781417,
+   "duration": 211
   },
   "figliol-prodigo": {
+   "engine": 2,
    "hash": "4dfee52262bce",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "a03c63178a43",
-   "bytes": 3013123,
+   "bytes": 3839525,
    "duration": 170.2
   },
   "fornace": {
+   "engine": 2,
    "hash": "496f521a778a",
-   "voice": "kokoro-if_sara",
-   "bytes": 3174957,
-   "duration": 173.8,
-   "audio": "85d25e104110"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "694df4d64f30",
+   "bytes": 3798491,
+   "duration": 169.6
   },
   "gedeone": {
+   "engine": 2,
    "hash": "1203e72da0fa78",
-   "voice": "kokoro-if_sara",
-   "bytes": 2882806,
-   "duration": 152.7,
-   "audio": "e9d802af687a"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "3759b73b6b4b",
+   "bytes": 3529919,
+   "duration": 147.6
   },
   "gerico": {
+   "engine": 2,
    "hash": "11bdeac031e6b4",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "87a3cca436d9",
-   "bytes": 3042504,
+   "bytes": 3997734,
    "duration": 164.3
   },
   "getsemani": {
+   "engine": 2,
    "hash": "16483cda3d6537",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "7e8b6cf2d022",
-   "bytes": 2594475,
+   "bytes": 3284284,
    "duration": 146.6
   },
   "giacobbe-betel": {
+   "engine": 2,
    "hash": "19b9f8fa49268b",
    "voice": "chatterbox-it-narratrice-v1",
-   "bytes": 2729073,
-   "duration": 151.6,
-   "audio": "8fecb875a254"
+   "audio": "8fecb875a254",
+   "bytes": 3345468,
+   "duration": 151.6
   },
   "giacobbe-lotta": {
+   "engine": 2,
    "hash": "ac6e6e7d39f4b",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "1286bb666623",
-   "bytes": 2991666,
+   "bytes": 3805455,
    "duration": 171.4
   },
   "giobbe": {
+   "engine": 2,
    "hash": "51ba200c3ad7b",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "a94a23568cc6",
-   "bytes": 3589078,
+   "bytes": 4631423,
    "duration": 217.5
   },
   "giona": {
+   "engine": 2,
    "hash": "182e8ff2913328",
-   "voice": "kokoro-if_sara",
-   "bytes": 4178866,
-   "duration": 191.9,
-   "audio": "615b27c3716b"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "b621fb2d1536",
+   "bytes": 4879472,
+   "duration": 189.1
   },
   "giosafat": {
+   "engine": 2,
    "hash": "1f26f2a3d7846a",
-   "voice": "kokoro-if_sara",
-   "bytes": 3606065,
-   "duration": 178.3,
-   "audio": "c388daf7b020"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "15765f8a67cb",
+   "bytes": 4237360,
+   "duration": 171.4
   },
   "giosue": {
+   "engine": 2,
    "hash": "2fb570469a85a",
-   "voice": "kokoro-if_sara",
-   "bytes": 2439360,
-   "duration": 135.7,
-   "audio": "fc80ce46e45c"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "6a052d6215ba",
+   "bytes": 2845196,
+   "duration": 128.8
   },
   "giuseppe": {
+   "engine": 2,
    "hash": "139f3ce803bfdc",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "5ba2cd0d449b",
-   "bytes": 2862692,
+   "bytes": 3710835,
    "duration": 157.6
   },
   "iairo": {
+   "engine": 2,
    "hash": "45e25b3b41587",
-   "voice": "kokoro-if_sara",
-   "bytes": 3351485,
-   "duration": 183.7,
-   "audio": "375be3c68ac1"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "68b75d3a816a",
+   "bytes": 4050113,
+   "duration": 172
   },
   "lazzaro": {
+   "engine": 2,
    "hash": "83be2ca5ae34d",
-   "voice": "kokoro-if_sara",
-   "bytes": 3232515,
-   "duration": 170.6,
-   "audio": "09ce3803caf1"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "1f998f645e47",
+   "bytes": 3730791,
+   "duration": 161.7
   },
   "lebbroso": {
+   "engine": 2,
    "hash": "166679d2606be5",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "3cd1c9bbc61c",
-   "bytes": 2567133,
+   "bytes": 3433319,
    "duration": 154.3
   },
   "manna": {
+   "engine": 2,
    "hash": "1e7e53b94fc3f",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "a9d4d7ac6398",
-   "bytes": 2876334,
+   "bytes": 3850226,
    "duration": 165.4
   },
   "mar-rosso": {
+   "engine": 2,
    "hash": "1e75c8fdef797a",
-   "voice": "kokoro-if_sara",
-   "bytes": 3646544,
-   "duration": 176.3,
-   "audio": "b4728ccc0396"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "054f9a983504",
+   "bytes": 4383276,
+   "duration": 170.7
   },
   "maria-maddalena": {
+   "engine": 2,
    "hash": "599375bcdb8f0",
    "voice": "chatterbox-it-narratrice-v1",
-   "bytes": 2991807,
-   "duration": 171.6,
-   "audio": "ae897aa9e46a"
+   "audio": "ae897aa9e46a",
+   "bytes": 3898749,
+   "duration": 171.6
   },
   "mefibosheth": {
+   "engine": 2,
    "hash": "867e66c3eeb82",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "46cca2125fbb",
-   "bytes": 3354691,
+   "bytes": 4399743,
    "duration": 190.9
   },
   "mose": {
+   "engine": 2,
    "hash": "9fd42834f8e8d",
-   "voice": "kokoro-if_sara",
-   "bytes": 2996102,
-   "duration": 162.6,
-   "audio": "d1b43be236f1"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "6f19b0d7aa0f",
+   "bytes": 3438467,
+   "duration": 150
   },
   "natale": {
+   "engine": 2,
    "hash": "144fa37ba79b0f",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "abea550b5f9e",
-   "bytes": 3579011,
+   "bytes": 4530751,
    "duration": 187.1
   },
   "naufragio": {
+   "engine": 2,
    "hash": "1a8b3051cc387b",
-   "voice": "kokoro-if_sara",
-   "bytes": 4895545,
-   "duration": 168.6,
-   "audio": "ca9f138ee8e8"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "b8b8400f6baf",
+   "bytes": 5569341,
+   "duration": 163.1
   },
   "neemia": {
+   "engine": 2,
    "hash": "1991e46750333e",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "6adb0b92409c",
-   "bytes": 3821350,
+   "bytes": 5077346,
    "duration": 216.2
   },
   "noe": {
+   "engine": 2,
    "hash": "122b29de3144e0",
-   "voice": "kokoro-if_sara",
-   "bytes": 4350377,
-   "duration": 187.2,
-   "audio": "6d942d4c9beb"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "4dbc85239785",
+   "bytes": 5105416,
+   "duration": 186.8
   },
   "ossa-secche": {
+   "engine": 2,
    "hash": "ea2cfc9d6846b",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "5f956f7b80d5",
-   "bytes": 2850297,
+   "bytes": 3666413,
    "duration": 160.9
   },
   "paolo-e-sila": {
+   "engine": 2,
    "hash": "f77b5b8d8596",
-   "voice": "kokoro-if_sara",
-   "bytes": 3218761,
-   "duration": 172.9,
-   "audio": "894b7e205fbc"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "8e2591602db6",
+   "bytes": 3786519,
+   "duration": 171.3
   },
   "paralitico": {
+   "engine": 2,
    "hash": "1f46c4abab13ab",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "5836e12a77e6",
-   "bytes": 2570486,
+   "bytes": 3114865,
    "duration": 139
   },
   "pesca-miracolosa": {
+   "engine": 2,
    "hash": "14f00c5f83ef72",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "e506caf90d45",
-   "bytes": 2567869,
+   "bytes": 3317071,
    "duration": 142.6
   },
   "pietro-acque": {
+   "engine": 2,
    "hash": "13bd410cbdfbd3",
-   "voice": "kokoro-if_sara",
-   "bytes": 3212280,
-   "duration": 138.9,
-   "audio": "450badb64677"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "26aaf7cef7c0",
+   "bytes": 3586301,
+   "duration": 133.1
   },
   "pietro-carcere": {
+   "engine": 2,
    "hash": "7f4a06a7f8e34",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "63a053e73b18",
-   "bytes": 3063474,
+   "bytes": 3950925,
    "duration": 164.2
   },
   "pietro-rinnegamento": {
+   "engine": 2,
    "hash": "139fd4581a67a5",
-   "voice": "kokoro-if_sara",
-   "bytes": 3871739,
-   "duration": 211.3,
-   "audio": "1b71b2700f03"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "71779126b913",
+   "bytes": 4636053,
+   "duration": 202.1
   },
   "risurrezione": {
+   "engine": 2,
    "hash": "12fcc106ad6200",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "b55735e0289f",
-   "bytes": 2984898,
+   "bytes": 3941182,
    "duration": 166.4
   },
   "rut": {
+   "engine": 2,
    "hash": "1decca856ed132",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "93ffd69f3f63",
-   "bytes": 2901792,
+   "bytes": 3722300,
    "duration": 163.5
   },
   "samaritana": {
+   "engine": 2,
    "hash": "1a343cab4cb441",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "828478e1fd7f",
-   "bytes": 2606864,
+   "bytes": 3344341,
    "duration": 149.9
   },
   "samuele": {
+   "engine": 2,
    "hash": "d139a35f02a7",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "9495e875af24",
-   "bytes": 2597786,
+   "bytes": 3142397,
    "duration": 138.7
   },
   "tempesta-sedata": {
+   "engine": 2,
    "hash": "77c764d032bfa",
-   "voice": "kokoro-if_sara",
-   "bytes": 3965761,
-   "duration": 133.5,
-   "audio": "8fe647444ad0"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "b8493bd0ed9b",
+   "bytes": 4601492,
+   "duration": 130.3
   },
   "tommaso": {
+   "engine": 2,
    "hash": "1e3830478e174e",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "463ffc480b01",
-   "bytes": 2569055,
+   "bytes": 3379600,
    "duration": 148.4
   },
   "tsiklag": {
+   "engine": 2,
    "hash": "7bd8ecb2d8429",
-   "voice": "kokoro-if_sara",
-   "bytes": 3576051,
-   "duration": 193.9,
-   "audio": "ed2dbc615be7"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "34254f1212f8",
+   "bytes": 4422931,
+   "duration": 188.9
   },
   "vedova-nain": {
+   "engine": 2,
    "hash": "a71d840c6bcf6",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "8baa20d0d2a0",
-   "bytes": 2603285,
+   "bytes": 3423483,
    "duration": 149.1
   },
   "vedova-sarepta": {
+   "engine": 2,
    "hash": "1990e1d50f7f38",
-   "voice": "kokoro-if_sara",
-   "bytes": 3094620,
-   "duration": 177.8,
-   "audio": "a22770892bfe"
+   "voice": "chatterbox-it-narratrice-v1",
+   "audio": "e385009fe3c2",
+   "bytes": 3807999,
+   "duration": 174
   },
   "zaccheo": {
+   "engine": 2,
    "hash": "e529f34be9136",
    "voice": "chatterbox-it-narratrice-v1",
    "audio": "387639b0b8d0",
-   "bytes": 2636873,
+   "bytes": 3573377,
    "duration": 146.8
   }
  }

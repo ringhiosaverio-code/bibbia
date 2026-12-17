@@ -1,5 +1,5 @@
 import type { SceneName } from '@/types/content';
-import { useId, type CSSProperties } from 'react';
+import { useId, type CSSProperties, type Ref } from 'react';
 import { Ambient } from './SceneMotion';
 import { Cast, GROUND } from './Figures';
 import { an, glow, sky, stars, type Draw } from './sceneKit';
@@ -9,14 +9,34 @@ import { SETS, type SetName } from './SceneSets';
  * Illustrazioni originali, minimaliste, disegnate in SVG per LA PAROLA.
  * Ogni scena evoca un'immagine biblica (alba, mare, monte, sentiero, colomba...).
  */
-export function SceneArt({ scene, className = '', animated = false, style, cast }: { scene: SceneName; className?: string; animated?: boolean; style?: CSSProperties; cast?: string }) {
+export function SceneArt({
+  scene,
+  className = '',
+  animated = false,
+  style,
+  cast,
+  part = 'all',
+  viewBox = '0 0 400 220',
+  svgRef,
+}: {
+  scene: SceneName;
+  className?: string;
+  animated?: boolean;
+  style?: CSSProperties;
+  cast?: string;
+  /** solo lo sfondo ("set") o solo i personaggi ("cast"): i due livelli separati della regia dei video */
+  part?: 'all' | 'set' | 'cast';
+  /** inquadratura iniziale (la regia la aggiorna poi direttamente) */
+  viewBox?: string;
+  svgRef?: Ref<SVGSVGElement>;
+}) {
   const uid = useId().replace(/:/g, '');
   const g = (n: string) => `${uid}-${n}`;
   return (
-    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" className={`${className} ${animated ? 'scene-anim' : ''}`} style={style} aria-hidden="true" role="img">
-      {SCENES[scene](g, !!cast)}
-      {animated && <Ambient scene={scene} bare={!!cast} />}
-      {cast && <Cast spec={cast} ground={GROUND[scene] ?? 198} />}
+    <svg ref={svgRef} viewBox={viewBox} preserveAspectRatio="xMidYMid slice" className={`${className} ${animated ? 'scene-anim' : ''}`} style={style} aria-hidden="true" role="img">
+      {part !== 'cast' && SCENES[scene](g, !!cast)}
+      {part !== 'cast' && animated && <Ambient scene={scene} bare={!!cast} />}
+      {part !== 'set' && cast && <Cast spec={cast} ground={GROUND[scene] ?? 198} />}
     </svg>
   );
 }

@@ -7,10 +7,14 @@ import type { CSSProperties, ReactNode } from 'react';
  *   "davide run/sling.5 60>150 +sling; golia stand/fall.62 300 f; stone fly 160>290 t.55 h.64"
  * Un elemento per ogni ";":  <chi> <posa>[/<posa2>.<quando>] <x>[><x2>] [opzioni]
  *   chi     personaggio (LOOKS) o oggetto (THINGS)
- *   posa    vedi POSES; "/posa2.6" = cambia posa al 60% della scena
+ *   posa    vedi POSES; "/posa2.6" = cambia posa al 60% della scena;
+ *           "/posa2@parola" = cambia posa quando la voce dice «parola» (anche "t@parola", "h@parola";
+ *           "@2" = all'inizio della frase 2 della scena, contando da 0): vedi src/lib/sceneCast.ts
  *   x>x2    posizione (0-400); con x2 si sposta (fino al cambio di posa, o fino alla fine)
  *   f       guarda a sinistra (senza f guarda a destra; spostandosi guarda dove va)
  *   s1.3    scala    y180 suolo    t.3 compare al 30%    h.8 scompare all'80%
+ *           (per gli oggetti di SELF_TIMED, come le mura o le catene, t è invece il momento del loro evento:
+ *           sono in scena dall'inizio e al tempo t crollano, cadono, si aprono, si accendono…)
  *   n4      quanti (folla, pani, ceste, equipaggio)     +bastone  oggetto in mano
  */
 
@@ -320,10 +324,12 @@ export function parseCast(spec: string): CastItem[] {
       const [pose, p2] = poseTok.split('/');
       const it: CastItem = { who, pose, x: 0, s: 1, flip: false };
       if (p2) {
-        const m = /^([a-z]+)(\.\d+)?$/.exec(p2);
+        // posa/altra.45 = cambia posa al 45% della scena; posa/altra@parola = quando la voce dice «parola»
+        // (gli agganci alle parole vengono tradotti in frazioni da src/lib/sceneCast.ts; qui valgono metà scena)
+        const m = /^([a-z]+)(\.\d+|@[a-zàèéìòù0-9]+)?$/.exec(p2);
         if (!m) throw new Error(`regia: posa "${p2}" non valida in "${part}"`);
         it.pose2 = m[1];
-        it.at2 = m[2] ? Number(m[2]) : 0.5;
+        it.at2 = m[2]?.startsWith('.') ? Number(m[2]) : 0.5;
       }
       const [a, b] = posTok.split('>');
       it.x = Number(a);
@@ -331,7 +337,11 @@ export function parseCast(spec: string): CastItem[] {
       for (const r of rest) {
         if (r === 'f') it.flip = true;
         else if (r[0] === '+') it.prop = r.slice(1);
-        else if (/^[sytnh]-?[\d.]+$/.test(r)) {
+        else if (/^[th]@[a-zàèéìòù0-9]+$/.test(r)) {
+          // momento agganciato a una parola non ancora tradotto (vedi src/lib/sceneCast.ts)
+          if (r[0] === 't') it.t = 0.3;
+          else it.h = 0.7;
+        } else if (/^[sytnh]-?[\d.]+$/.test(r)) {
           const v = Number(r.slice(1));
           if (r[0] === 's') it.s = v;
           else if (r[0] === 'y') it.y = v;
@@ -387,7 +397,73 @@ function Arm({ a, color, skin, anim, fanim, prop }: { a: [number, number]; color
   );
 }
 
-function HeadShape({ look }: { look: Look }) {
+/** espressione del volto (visibile nei primi piani della regia) */
+export type Face = 'calm' | 'talk' | 'shout' | 'fear' | 'sad' | 'weep' | 'joy' | 'focus' | 'closed';
+
+const FACE_OF: Record<string, Face> = {
+  talk: 'talk', sittalk: 'talk', thronetalk: 'talk', tabletalk: 'talk', call: 'talk', bless: 'joy',
+  shout: 'shout', fight: 'shout',
+  fear: 'fear', sink: 'fear', swim: 'fear',
+  sad: 'sad', beg: 'sad', sitbeg: 'sad', limp: 'sad',
+  weep: 'weep', kneelweep: 'weep', sitweep: 'weep',
+  raise: 'joy', praise: 'joy', dance: 'joy', kneelraise: 'joy', sitraise: 'joy', hug: 'joy', give: 'joy',
+  sling: 'focus', throw: 'focus', run: 'focus', march: 'focus', guard: 'focus', work: 'focus', build: 'focus',
+  glean: 'focus', thresh: 'focus', row: 'focus', reach: 'focus', stretch: 'focus', point: 'focus', touch: 'focus', pour: 'focus',
+  pray: 'closed', kneel: 'closed', sitpray: 'closed', bow: 'closed', prostrate: 'closed', sleep: 'closed', lie: 'closed', fallen: 'closed',
+};
+export const faceOf = (pose: string): Face => FACE_OF[pose] ?? 'calm';
+
+/** sopracciglio (dall'esterno verso il naso) e bocca per ogni espressione; il volto guarda a destra */
+const BROW: Record<Face, string> = {
+  calm: 'M3.1 -56.5 L 6.1 -56.9',
+  talk: 'M3.1 -56.7 L 6.1 -57.1',
+  shout: 'M3.1 -57.2 L 6.3 -55.7',
+  fear: 'M3.1 -56.2 L 6 -57.9',
+  sad: 'M3.1 -56.1 L 6 -57.5',
+  weep: 'M3.1 -56 L 6 -57.6',
+  joy: 'M3 -57.2 Q 4.6 -58.2 6.1 -57.4',
+  focus: 'M3.1 -56.7 L 6.2 -56.1',
+  closed: 'M3.1 -56.6 L 6.1 -56.8',
+};
+
+function FaceParts({ face, hair, skin }: { face: Face; hair: string; skin: string }) {
+  const ink = '#2a1d16';
+  const closed = face === 'closed';
+  return (
+    <g className="face">
+      {/* orecchio */}
+      <ellipse cx="-0.9" cy="-52.4" rx="1.25" ry="1.8" fill={shade(skin)} />
+      {/* occhio: aperto (con battito delle palpebre) o chiuso */}
+      {closed ? (
+        <path d="M3.7 -54 Q 4.6 -53.1 5.5 -54" stroke={ink} strokeWidth="0.55" fill="none" strokeLinecap="round" />
+      ) : (
+        <g {...fa('f-blink')}>
+          <ellipse cx="4.6" cy="-54.2" rx={face === 'fear' ? 1.05 : 0.85} ry={face === 'fear' ? 1.25 : 1.05} fill={ink} />
+          <circle cx="4.95" cy="-54.6" r="0.28" fill="#fff8ea" opacity="0.85" />
+        </g>
+      )}
+      <path d={BROW[face]} stroke={hair === '#e9e4da' ? '#b8b0a2' : hair} strokeWidth="0.75" strokeLinecap="round" fill="none" />
+      {/* bocca */}
+      {face === 'shout' ? (
+        <ellipse cx="6.3" cy="-49.6" rx="1.05" ry="1.35" fill="#4a1e1a" />
+      ) : face === 'fear' ? (
+        <ellipse cx="6.4" cy="-49.5" rx="0.7" ry="0.95" fill="#4a1e1a" />
+      ) : face === 'talk' ? (
+        <ellipse {...fa('f-mouth')} cx="6.4" cy="-49.6" rx="0.9" ry="0.75" fill="#4a1e1a" />
+      ) : face === 'joy' ? (
+        <path d="M5 -50.3 Q 6.2 -48.9 7.4 -50.4" stroke="#5a2a22" strokeWidth="0.6" fill="none" strokeLinecap="round" />
+      ) : face === 'sad' || face === 'weep' ? (
+        <path d="M5.1 -49.2 Q 6.2 -50.2 7.3 -49.3" stroke="#5a2a22" strokeWidth="0.6" fill="none" strokeLinecap="round" />
+      ) : (
+        <path d="M5.3 -49.8 L 7.2 -50" stroke="#5a2a22" strokeWidth="0.55" strokeLinecap="round" />
+      )}
+      {/* lacrime */}
+      {face === 'weep' && <path {...fa('f-tear')} d="M4.3 -52.6 C 3.8 -51.6 3.9 -50.9 4.4 -50.8 C 4.9 -50.9 5 -51.6 4.3 -52.6 Z" fill="#cfe6f5" opacity="0.9" />}
+    </g>
+  );
+}
+
+function HeadShape({ look, face = 'calm' }: { look: Look; face?: Face }) {
   const skin = look.skin ?? SK.a;
   const hc = look.headc ?? '#e8dcc4';
   const hair = look.hair ?? '#3b2a1e';
@@ -471,10 +547,10 @@ function HeadShape({ look }: { look: Look }) {
     <>
       {back}
       <circle cx="0.8" cy="-53" r="7" fill={skin} />
-      <circle cx="4.6" cy="-54.2" r="0.95" fill="#2a1d16" />
       <path d="M7.4 -53 L 8.6 -51.4 L 7.2 -51" fill={skin} />
       {look.beard === 'short' && <path d="M-2.6 -50.6 C -1 -44.6 5.6 -44.2 7.8 -49.8 L 6.4 -50.2 C 4.6 -48.4 1.6 -48.4 0 -50.8 Z" fill={bc} />}
       {look.beard === 'long' && <path d="M-2.8 -51 C -2.6 -42 3 -37.6 5.4 -38.4 C 6.6 -42 8.2 -46 7.8 -50 L 6.4 -50.2 C 4.6 -48.4 1.6 -48.4 0 -51 Z" fill={bc} />}
+      <FaceParts face={face} hair={hair} skin={skin} />
       {front}
     </>
   );
@@ -501,7 +577,7 @@ function Torso({ look, long }: { look: Look; long: boolean }) {
 }
 
 /** una persona, con i piedi in (0,0), rivolta a destra */
-export function Person({ look, pose, prop }: { look: Look; pose: Pose; prop?: string }) {
+export function Person({ look, pose, prop, face }: { look: Look; pose: Pose; prop?: string; face?: Face }) {
   const skin = look.skin ?? SK.a;
   const sleeve = look.robe;
   const long = !!look.dress;
@@ -520,7 +596,7 @@ export function Person({ look, pose, prop }: { look: Look; pose: Pose; prop?: st
       <Torso look={look} long={long && pose.base === 'up'} />
       <g transform={`rotate(${pose.head ?? 0} 0 -47)`}>
         <g {...fa(a.head, { transformOrigin: '0 -47px' } as unknown as Record<string, string>)}>
-          <HeadShape look={look} />
+          <HeadShape look={look} face={face} />
         </g>
       </g>
       <g transform="translate(1 -43)">
@@ -1303,6 +1379,13 @@ export const THINGS: Record<string, ThingDraw> = {
 
 /* --------------------------------------------------------------- scena */
 
+/**
+ * Oggetti per cui "t" non è il momento in cui compaiono ma quello del loro evento: partono (il sasso), si
+ * accendono (il fuoco dal cielo, la luce, l'altare), crollano (le mura), cadono (le catene), si aprono (la porta,
+ * le acque), rotolano (la pietra del sepolcro). Sono in scena fin dall'inizio (o compaiono da sé).
+ */
+export const SELF_TIMED = /^(sasso_volo|fuococielo|luce|altare|porta|acque|mura|catene|pietratomba)$/;
+
 /** suolo di default (y) per scena */
 export const GROUND: Record<string, number> = { egypt: 214 };
 
@@ -1327,7 +1410,7 @@ function Actor({ it, ground, idx }: { it: CastItem; ground: number; idx: number 
         const sc = 0.88 + ((i * 7) % 5) * 0.03;
         return (
           <g key={i} transform={`translate(${ox} ${-(i % 3) * 2}) scale(${sc})`} style={{ '--d': `${-i * 0.37}s` } as CSSProperties}>
-            <Person look={look} pose={POSES[pose] ?? POSES.stand} />
+            <Person look={look} pose={POSES[pose] ?? POSES.stand} face={faceOf(pose)} />
           </g>
         );
       });
@@ -1336,7 +1419,7 @@ function Actor({ it, ground, idx }: { it: CastItem; ground: number; idx: number 
     if (!look) return null;
     return (
       <g transform={look.s ? `scale(${look.s})` : undefined}>
-        <Person look={look} pose={POSES[pose] ?? POSES.stand} prop={it.prop} />
+        <Person look={look} pose={POSES[pose] ?? POSES.stand} prop={it.prop} face={faceOf(pose)} />
       </g>
     );
   };
@@ -1385,7 +1468,7 @@ function Actor({ it, ground, idx }: { it: CastItem; ground: number; idx: number 
     ) : (
       posed
     );
-  const shown = it.t !== undefined && it.who !== 'sasso_volo' && it.who !== 'fuococielo' && it.who !== 'luce' ? <g {...fa('e-show', at(it.t))}>{moved}</g> : moved;
+  const shown = it.t !== undefined && !SELF_TIMED.test(it.who) ? <g {...fa('e-show', at(it.t))}>{moved}</g> : moved;
   const hidden = it.h !== undefined && it.who !== 'ossa' ? <g {...fa('e-hide', at(it.h))}>{shown}</g> : shown;
   return <g transform={`translate(${it.x} ${y})`}>{hidden}</g>;
 }
