@@ -120,7 +120,8 @@ export type IconName =
   | 'leaf'
   | 'cross'
   | 'dove'
-  | 'candle';
+  | 'candle'
+  | 'briefcase';
 
 /** Versetto annotato della libreria: base per Momenti, versetto del giorno, assistente, temi. */
 export interface VerseEntry {
@@ -171,6 +172,27 @@ export interface VideoLink {
   verifiedAt: string;
 }
 
+/** Emozioni con cui si può cercare una storia («mi sento…»). */
+export type Emotion =
+  | 'paura'
+  | 'ansia'
+  | 'solitudine'
+  | 'tristezza'
+  | 'scoraggiamento'
+  | 'dubbio'
+  | 'colpa'
+  | 'rabbia'
+  | 'stanchezza'
+  | 'smarrimento'
+  | 'speranza'
+  | 'fiducia'
+  | 'coraggio'
+  | 'gratitudine'
+  | 'gioia'
+  | 'pace'
+  | 'amore'
+  | 'perdono';
+
 export interface Story {
   id: string;
   title: string;
@@ -190,30 +212,104 @@ export interface Story {
   keyVerse: Ref;
   prayer: string[];
   videos?: VideoLink[];
+  /** «In parole semplici»: spiegazione per chi non conosce la Bibbia */
+  simple?: string[];
+  /** versetti collegati (oltre al versetto chiave e alle citazioni del racconto) */
+  related?: Ref[];
+  /** domande di riflessione personale */
+  questions?: string[];
+  /** emozioni per cui la storia può aiutare (ricerca per emozione) */
+  emotions?: Emotion[];
+  /** quando è avvenuta, in modo prudente («XIX–XVIII sec. a.C., date discusse») */
+  when?: string;
 }
 
-export type PsalmGroup = 'protezione' | 'forza' | 'fiducia' | 'sofferenza' | 'lode';
+/** Parti della scheda aggiunte alle storie scritte prima (src/content/storyExtras.ts). */
+export type StoryExtra = Required<Pick<Story, 'simple' | 'related' | 'questions' | 'emotions' | 'when'>>;
+
+/** Una voce del catalogo: l'id di una storia, oppure l'id con il titolo con cui la presenta quella categoria. */
+export type CatalogItem = string | { id: string; as: string };
+
+/** Categoria del catalogo degli episodi (Antico e Nuovo Testamento, in ordine cronologico). */
+export interface CatalogCategory {
+  id: string;
+  testament: 'AT' | 'NT';
+  title: string;
+  description: string;
+  scene: SceneName;
+  items: CatalogItem[];
+}
+
+/** Personaggio del catalogo: la stessa figura (aspetto, abiti) compare in tutte le scene e in tutti gli stili. */
+export interface Character {
+  /** nome come compare nelle storie (campo `characters`) */
+  name: string;
+  /** altri modi in cui compare nelle storie («Simon Pietro», «Pietro») */
+  aliases?: string[];
+  /** chi è, in una riga */
+  role: string;
+  /** aspetto nelle animazioni (chiave di LOOKS in components/Figures.tsx) */
+  look?: string;
+  testament: 'AT' | 'NT';
+}
+
+/** Argomenti per cui si cercano i salmi (un salmo ne ha uno o più). */
+export type PsalmTopic =
+  | 'protezione'
+  | 'fiducia'
+  | 'coraggio'
+  | 'paura'
+  | 'sofferenza'
+  | 'pentimento'
+  | 'gratitudine'
+  | 'lode'
+  | 'speranza'
+  | 'pace'
+  | 'perdono'
+  | 'giustizia';
 
 export interface Psalm {
   number: number;
   title: string;
-  group: PsalmGroup;
+  /** argomenti (12) per la ricerca; il primo è il principale */
+  topics: PsalmTopic[];
+  /** spiegazione semplice, in una o due frasi */
   summary: string;
   keyVerse: Ref;
+  /** approfondimento: il salmo letto con calma */
   explanation: string[];
-  context: string;
-  why: string;
+  context?: string;
+  why?: string;
   when: string[];
-  reflection: string[];
+  reflection?: string[];
   prayer: string[];
   featured?: boolean;
 }
+
+export type PrayerCategory =
+  | 'mattino'
+  | 'sera'
+  | 'notte'
+  | 'protezione'
+  | 'famiglia'
+  | 'figli'
+  | 'salute'
+  | 'difficolta'
+  | 'paura'
+  | 'serenita'
+  | 'perdono'
+  | 'grazie'
+  | 'partita'
+  | 'esame'
+  | 'lavoro'
+  | 'coraggio'
+  | 'ripartire';
 
 export interface Prayer {
   id: string;
   title: string;
   icon: IconName;
-  group: 'giorno' | 'sfide' | 'cuore' | 'relazioni' | 'fede';
+  group: PrayerCategory;
   intro: string;
   verses: Ref[];
   text: string[];
@@ -259,8 +355,8 @@ export interface Thought {
   ref?: Ref;
 }
 
-export interface PsalmGroupInfo {
-  id: PsalmGroup;
+export interface PsalmTopicInfo {
+  id: PsalmTopic;
   title: string;
   description: string;
   icon: IconName;
@@ -278,9 +374,10 @@ export interface PsalmStudy {
 }
 
 export interface PrayerGroupInfo {
-  id: Prayer['group'];
+  id: PrayerCategory;
   title: string;
   description: string;
+  icon: IconName;
 }
 
 /* ---------- Video-racconti ---------- */

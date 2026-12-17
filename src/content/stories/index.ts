@@ -1,4 +1,6 @@
 import type { Story } from '@/types/content';
+import { CATALOG_ORDER } from '../catalog';
+import { STORY_EXTRAS } from '../storyExtras';
 import { STORIES_OT1 } from './ot1';
 import { STORIES_OT2 } from './ot2';
 import { STORIES_OT3 } from './ot3';
@@ -7,15 +9,18 @@ import { STORIES_NT1 } from './nt1';
 import { STORIES_NT2 } from './nt2';
 import { STORIES_NT3 } from './nt3';
 import { STORIES_NT4 } from './nt4';
+import { STORIES_OT5 } from './ot5';
+import { STORIES_OT6 } from './ot6';
+import { STORIES_OT7 } from './ot7';
 
-/** Biblioteca delle storie bibliche, in ordine canonico approssimativo. */
-export const STORIES: Story[] = [
-  ...STORIES_OT1,
-  ...STORIES_OT2,
-  ...STORIES_OT3,
-  ...STORIES_OT4,
-  ...STORIES_NT1,
-  ...STORIES_NT2,
-  ...STORIES_NT3,
-  ...STORIES_NT4,
-];
+/** Storie scritte per prime: la scheda completa (spiegazione semplice, domande, emozioni) sta in storyExtras.ts. */
+const FIRST: Story[] = [...STORIES_OT1, ...STORIES_OT2, ...STORIES_OT3, ...STORIES_OT4, ...STORIES_NT1, ...STORIES_NT2, ...STORIES_NT3, ...STORIES_NT4].map((s) => ({
+  ...s,
+  ...STORY_EXTRAS[s.id],
+}));
+
+/** Tutte le storie, in ordine cronologico secondo il catalogo (src/content/catalog.ts). */
+const ALL: Story[] = [...FIRST, ...STORIES_OT5, ...STORIES_OT6, ...STORIES_OT7];
+
+const byId = new Map(ALL.map((s) => [s.id, s]));
+export const STORIES: Story[] = [...CATALOG_ORDER.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])), ...ALL.filter((s) => !CATALOG_ORDER.includes(s.id))];

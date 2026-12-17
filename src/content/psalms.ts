@@ -1,24 +1,30 @@
-import type { Psalm, PsalmGroupInfo, PsalmStudy } from '@/types/content';
+import type { Psalm, PsalmStudy, PsalmTopicInfo } from '@/types/content';
 
 /**
  * Salmi per tema. Il testo integrale viene caricato dalla Bibbia Riveduta (dominio pubblico).
  * Le attribuzioni ("di Davide", ecc.) riportano i titoli presenti nel testo biblico,
  * che la tradizione ha conservato; gli studiosi ne discutono l'origine.
  */
-export const PSALM_GROUPS: PsalmGroupInfo[] = [
-  { id: 'protezione', title: 'Protezione', description: 'Salmi per affidarsi a Dio quando ci si sente esposti, minacciati o fragili.', icon: 'shield' },
-  { id: 'forza', title: 'Forza e coraggio', description: 'Salmi per ritrovare forza nelle prove e coraggio per andare avanti.', icon: 'mountain' },
-  { id: 'fiducia', title: 'Fiducia', description: 'Salmi per imparare ad abbandonarsi a Dio, anche nella sete e nell\'attesa.', icon: 'anchor' },
-  { id: 'sofferenza', title: 'Sofferenza e perdono', description: 'Salmi per portare a Dio il dolore, le lacrime, la colpa e il bisogno di perdono.', icon: 'cloud-rain' },
-  { id: 'lode', title: 'Lode e gratitudine', description: 'Salmi per ringraziare e lodare Dio con tutto il cuore.', icon: 'sun' },
+export const PSALM_TOPICS: PsalmTopicInfo[] = [
+  { id: 'protezione', title: 'Protezione', description: 'Per affidarsi a Dio quando ci si sente esposti, minacciati o fragili.', icon: 'shield' },
+  { id: 'fiducia', title: 'Fiducia', description: 'Per imparare ad abbandonarsi a Dio, anche nell\'attesa e quando non arrivano risposte.', icon: 'anchor' },
+  { id: 'coraggio', title: 'Coraggio', description: 'Per ritrovare forza nelle prove e andare avanti.', icon: 'mountain' },
+  { id: 'paura', title: 'Paura', description: 'Per le notti agitate, le minacce e le ansie che non si lasciano spegnere.', icon: 'wind' },
+  { id: 'sofferenza', title: 'Sofferenza', description: 'Per portare a Dio il dolore, le lacrime, il lutto e il silenzio.', icon: 'cloud-rain' },
+  { id: 'pentimento', title: 'Pentimento', description: 'Per riconoscere i propri errori senza nascondersi e tornare a Dio.', icon: 'undo' },
+  { id: 'gratitudine', title: 'Gratitudine', description: 'Per dire grazie e ricordare ciò che Dio ha fatto.', icon: 'gift' },
+  { id: 'lode', title: 'Lode', description: 'Per cantare a Dio con gioia, anche con le parole di altri.', icon: 'sun' },
+  { id: 'speranza', title: 'Speranza', description: 'Per attendere l\'alba quando è ancora buio.', icon: 'sunrise' },
+  { id: 'pace', title: 'Pace', description: 'Per riposare in Dio e ritrovare quiete interiore.', icon: 'dove' },
+  { id: 'perdono', title: 'Perdono', description: 'Per ricevere perdono e imparare a darlo.', icon: 'handshake' },
+  { id: 'giustizia', title: 'Giustizia', description: 'Per chi subisce un torto e per chi desidera un mondo giusto.', icon: 'scale' },
 ];
 
 export const PSALMS: Psalm[] = [
-  // ——— PROTEZIONE ———
   {
     number: 23,
     title: 'Il Signore è il mio pastore',
-    group: 'protezione',
+    topics: ['fiducia', 'pace', 'protezione'],
     summary: 'Il salmo più amato: Dio come pastore che guida, nutre, accompagna anche nella valle oscura e accoglie nella sua casa.',
     keyVerse: 'PSA 23:1',
     explanation: [
@@ -41,7 +47,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 27,
     title: 'Il Signore è la mia luce',
-    group: 'protezione',
+    topics: ['coraggio', 'paura', 'fiducia'],
     summary: 'Un canto di fiducia che diventa supplica: Dio è luce e salvezza; il desiderio più grande è stare con Lui; e chi aspetta in Lui trova coraggio.',
     keyVerse: 'PSA 27:1',
     explanation: [
@@ -64,7 +70,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 46,
     title: 'Dio è il nostro rifugio',
-    group: 'protezione',
+    topics: ['protezione', 'pace', 'fiducia'],
     summary: 'Anche se la terra trema e i mari si agitano, Dio è rifugio e forza. Un invito a fermarsi e a riconoscere che Lui è Dio.',
     keyVerse: 'PSA 46:1',
     explanation: [
@@ -87,7 +93,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 91,
     title: 'All\'ombra dell\'Onnipotente',
-    group: 'protezione',
+    topics: ['protezione', 'paura', 'fiducia'],
     featured: true,
     summary: 'Il grande salmo della protezione: chi dimora presso Dio trova rifugio sotto le sue ali. Una promessa di presenza fedele, non una formula magica.',
     keyVerse: 'PSA 91:1-2',
@@ -111,7 +117,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 121,
     title: 'Il mio aiuto viene dal Signore',
-    group: 'protezione',
+    topics: ['protezione', 'fiducia', 'speranza'],
     summary: 'Il canto del pellegrino che alza gli occhi ai monti: Dio non dorme mai, custodisce ogni passo, il partire e il ritornare.',
     keyVerse: 'PSA 121:1-2',
     explanation: [
@@ -134,7 +140,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 140,
     title: 'Liberami dall\'uomo violento',
-    group: 'protezione',
+    topics: ['protezione', 'giustizia', 'paura'],
     summary: 'La preghiera di chi è ferito da cattiveria, parole velenose e ingiustizia, e affida a Dio la propria difesa.',
     keyVerse: 'PSA 140:12',
     explanation: [
@@ -155,11 +161,10 @@ export const PSALMS: Psalm[] = [
     ],
   },
 
-  // ——— FORZA E CORAGGIO ———
   {
     number: 18,
     title: 'Ti amo, Signore, mia forza',
-    group: 'forza',
+    topics: ['coraggio', 'gratitudine', 'protezione'],
     summary: 'Il grande canto di ringraziamento di Davide liberato dai nemici: Dio è roccia, fortezza, scudo, e rende saldi i passi.',
     keyVerse: 'PSA 18:2',
     explanation: [
@@ -182,7 +187,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 31,
     title: 'Nelle tue mani',
-    group: 'forza',
+    topics: ['fiducia', 'sofferenza', 'protezione'],
     summary: 'Un salmo di chi è sotto pressione, dimenticato, "simile a un vaso rotto", eppure si affida: "I miei giorni sono in tua mano".',
     keyVerse: 'PSA 31:14-15',
     explanation: [
@@ -205,7 +210,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 34,
     title: 'Gustate e vedete quanto è buono il Signore',
-    group: 'forza',
+    topics: ['sofferenza', 'gratitudine', 'paura'],
     summary: 'Un canto di gratitudine nato da un momento di pericolo: Dio risponde, libera dalle paure ed è vicino a chi ha il cuore spezzato.',
     keyVerse: 'PSA 34:18',
     explanation: [
@@ -228,7 +233,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 62,
     title: 'In Dio solo riposa l\'anima mia',
-    group: 'forza',
+    topics: ['fiducia', 'pace', 'speranza'],
     summary: 'Un salmo di quiete interiore: in mezzo alle pressioni, l\'anima trova riposo solo in Dio, roccia e salvezza.',
     keyVerse: 'PSA 62:1',
     explanation: [
@@ -251,7 +256,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 138,
     title: 'Mi hai riempito di coraggio',
-    group: 'forza',
+    topics: ['coraggio', 'gratitudine', 'fiducia'],
     summary: 'Un canto di ringraziamento per la preghiera esaudita: Dio dà coraggio, ridà vita nella difficoltà e porta a compimento la sua opera.',
     keyVerse: 'PSA 138:3',
     explanation: [
@@ -272,11 +277,10 @@ export const PSALMS: Psalm[] = [
     ],
   },
 
-  // ——— FIDUCIA ———
   {
     number: 16,
     title: 'Tu sei il mio bene',
-    group: 'fiducia',
+    topics: ['fiducia', 'gratitudine', 'pace'],
     summary: 'Un canto di fiducia e di gioia: Dio è il bene più grande, la parte di eredità, la guida sul sentiero della vita.',
     keyVerse: 'PSA 16:8',
     explanation: [
@@ -299,7 +303,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 37,
     title: 'Affida al Signore la tua via',
-    group: 'fiducia',
+    topics: ['fiducia', 'giustizia', 'pace'],
     summary: 'Un salmo di saggezza per chi si agita vedendo il successo dei malvagi: fidati, fa\' il bene, aspetta con pazienza.',
     keyVerse: 'PSA 37:5',
     explanation: [
@@ -322,7 +326,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 42,
     title: 'Come la cerva anela ai corsi d\'acqua',
-    group: 'fiducia',
+    topics: ['speranza', 'sofferenza', 'fiducia'],
     summary: 'Il salmo della sete di Dio e della nostalgia: tra lacrime e ricordi, il salmista dialoga con la propria anima e la invita a sperare.',
     keyVerse: 'PSA 42:1',
     explanation: [
@@ -345,7 +349,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 56,
     title: 'Quando ho paura, confido in te',
-    group: 'fiducia',
+    topics: ['paura', 'fiducia', 'coraggio'],
     summary: 'Una preghiera nata in un momento di pericolo reale: la paura c\'è, ma diventa occasione di fiducia. Dio raccoglie ogni lacrima.',
     keyVerse: 'PSA 56:3',
     explanation: [
@@ -368,7 +372,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 63,
     title: 'Ti cerco dall\'alba',
-    group: 'fiducia',
+    topics: ['fiducia', 'lode', 'speranza'],
     summary: 'Nel deserto, assetato, il salmista cerca Dio fin dal mattino e scopre che il suo amore vale più della vita.',
     keyVerse: 'PSA 63:1',
     explanation: [
@@ -389,11 +393,10 @@ export const PSALMS: Psalm[] = [
     ],
   },
 
-  // ——— SOFFERENZA E PERDONO ———
   {
     number: 6,
     title: 'Il Signore ha ascoltato il mio pianto',
-    group: 'sofferenza',
+    topics: ['sofferenza', 'pentimento', 'speranza'],
     summary: 'La preghiera di chi è esausto, malato, in lacrime ogni notte, e scopre che Dio ascolta il suo pianto.',
     keyVerse: 'PSA 6:9',
     explanation: [
@@ -416,7 +419,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 13,
     title: 'Fino a quando, Signore?',
-    group: 'sofferenza',
+    topics: ['sofferenza', 'speranza', 'fiducia'],
     summary: 'Un salmo breve che contiene un viaggio intero: dal grido "fino a quando?" alla fiducia e al canto.',
     keyVerse: 'PSA 13:5',
     explanation: [
@@ -439,7 +442,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 22,
     title: 'Dio mio, perché mi hai abbandonato?',
-    group: 'sofferenza',
+    topics: ['sofferenza', 'speranza', 'lode'],
     summary: 'Il salmo del grido più profondo, pregato da Gesù sulla croce. Inizia nell\'abbandono e termina nella lode che raggiunge tutti i popoli.',
     keyVerse: 'PSA 22:24',
     explanation: [
@@ -462,7 +465,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 51,
     title: 'Crea in me un cuore puro',
-    group: 'sofferenza',
+    topics: ['pentimento', 'perdono'],
     summary: 'La grande preghiera di pentimento (il "Miserere"): riconoscere la colpa, affidarsi alla misericordia, chiedere un cuore nuovo.',
     keyVerse: 'PSA 51:10',
     explanation: [
@@ -485,7 +488,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 130,
     title: 'Dal profondo a te grido',
-    group: 'sofferenza',
+    topics: ['perdono', 'speranza', 'pentimento'],
     summary: 'Il "De profundis": un grido dalle profondità che diventa attesa fiduciosa, perché presso Dio c\'è perdono e redenzione.',
     keyVerse: 'PSA 130:5',
     explanation: [
@@ -506,11 +509,10 @@ export const PSALMS: Psalm[] = [
     ],
   },
 
-  // ——— LODE ———
   {
     number: 100,
     title: 'Servite il Signore con gioia',
-    group: 'lode',
+    topics: ['lode', 'gratitudine'],
     summary: 'Un breve inno che invita tutta la terra a entrare con gioia e gratitudine alla presenza di Dio, che è buono e fedele per sempre.',
     keyVerse: 'PSA 100:5',
     explanation: [
@@ -533,7 +535,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 103,
     title: 'Benedici il Signore, anima mia',
-    group: 'lode',
+    topics: ['gratitudine', 'perdono', 'lode'],
     summary: 'Un inno alla misericordia di Dio: perdona, guarisce, redime, corona d\'amore. Come un padre, conosce la nostra fragilità.',
     keyVerse: 'PSA 103:2',
     explanation: [
@@ -556,7 +558,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 117,
     title: 'Lodate il Signore, popoli tutti',
-    group: 'lode',
+    topics: ['lode'],
     summary: 'Il salmo più breve della Bibbia: due versetti che chiamano tutti i popoli a lodare Dio per il suo amore e la sua fedeltà.',
     keyVerse: 'PSA 117:2',
     explanation: [
@@ -578,7 +580,7 @@ export const PSALMS: Psalm[] = [
   {
     number: 150,
     title: 'Ogni essere che respira lodi il Signore',
-    group: 'lode',
+    topics: ['lode', 'gratitudine'],
     summary: 'L\'ultimo salmo: una sinfonia di lode con tutti gli strumenti, fino all\'invito finale a ogni vivente.',
     keyVerse: 'PSA 150:6',
     explanation: [

@@ -1,5 +1,5 @@
 import {
-  Activity, Anchor, BedDouble, BookOpen, Bird, CloudLightning, CloudRain, Compass, Cross, Feather, Flag, Flame,
+  Activity, Anchor, BedDouble, BookOpen, Bird, Briefcase, CloudLightning, CloudRain, Compass, Cross, Feather, Flag, Flame,
   Gift, Handshake, Heart, Hourglass, House, Leaf, Moon, Mountain, RefreshCw, Scale, Shield, Signpost, Sparkles,
   Sprout, Star, Sun, Sunrise, Target, Trophy, Undo2, User, Users, Wind, Zap, type LucideIcon,
 } from 'lucide-react';
@@ -43,6 +43,7 @@ const MAP: Record<IconName, LucideIcon> = {
   cross: Cross,
   dove: Bird,
   candle: Flame,
+  briefcase: Briefcase,
 };
 
 export function ContentIcon({ name, className = 'size-5' }: { name: IconName; className?: string }) {

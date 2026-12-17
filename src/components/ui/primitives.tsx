@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { ChevronRight, BookOpen, PenLine, HandHeart } from 'lucide-react';
+import { ChevronRight, BookOpen, PenLine, HandHeart, Lightbulb } from 'lucide-react';
 
 export function Section({ title, eyebrow, action, children, className = '', id }: { title?: string; eyebrow?: string; action?: ReactNode; children: ReactNode; className?: string; id?: string }) {
   return (
@@ -39,9 +39,10 @@ export function Prose({ paragraphs, className = '' }: { paragraphs: string[]; cl
 }
 
 /** Etichetta che distingue chiaramente il tipo di testo (regola di accuratezza dei contenuti). */
-export function SourceBadge({ kind }: { kind: 'bibbia' | 'riflessione' | 'preghiera' | 'parafrasi' }) {
+export function SourceBadge({ kind }: { kind: 'bibbia' | 'parafrasi' | 'interpretazione' | 'riflessione' | 'preghiera' }) {
   const cfg = {
     bibbia: { label: 'Testo biblico · Riveduta', cls: 'bg-gold-bg text-gold', Icon: BookOpen },
+    interpretazione: { label: 'Interpretazione', cls: 'bg-card-2 text-muted', Icon: Lightbulb },
     riflessione: { label: 'Riflessione', cls: 'bg-card-2 text-muted', Icon: PenLine },
     preghiera: { label: 'Preghiera originale', cls: 'bg-card-2 text-sage', Icon: HandHeart },
     parafrasi: { label: 'Racconto in parafrasi', cls: 'bg-card-2 text-rose', Icon: PenLine },

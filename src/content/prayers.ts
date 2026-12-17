@@ -5,20 +5,31 @@ import type { Prayer, PrayerGroupInfo } from '@/types/content';
  * Ogni preghiera è collegata ad alcuni versetti della Riveduta.
  */
 export const PRAYER_GROUPS: PrayerGroupInfo[] = [
-  { id: 'giorno', title: 'Ritmo della giornata', description: 'Per iniziare, chiudere e custodire le ore del giorno e della notte.' },
-  { id: 'sfide', title: 'Sfide e scelte', description: 'Per gare, esami, prove, decisioni e per trovare la propria strada.' },
-  { id: 'cuore', title: 'Il cuore e le emozioni', description: 'Per paura, ansia, delusione, malattia e per ritrovare la pace.' },
-  { id: 'relazioni', title: 'Famiglia e relazioni', description: 'Per la famiglia, le persone care e i momenti di solitudine.' },
-  { id: 'fede', title: 'Fede e cammino', description: 'Per ritrovare la fede, chiedere perdono, ricominciare e ringraziare.' },
+  { id: 'mattino', title: 'Al mattino', description: 'Per cominciare la giornata affidandola a Dio.', icon: 'sunrise' },
+  { id: 'sera', title: 'Alla sera', description: 'Per chiudere la giornata con gratitudine e senza rimorsi.', icon: 'moon' },
+  { id: 'notte', title: 'Prima di dormire', description: 'Per consegnare la notte, i pensieri e le persone care.', icon: 'bed' },
+  { id: 'protezione', title: 'Protezione', description: 'Per sentirsi custoditi, in casa e in viaggio.', icon: 'shield' },
+  { id: 'famiglia', title: 'Famiglia', description: 'Per la casa, le persone care e i legami che pesano o che consolano.', icon: 'home' },
+  { id: 'figli', title: 'Per i figli', description: 'Per chi è genitore, nonno o educatore, e per i figli stessi.', icon: 'sprout' },
+  { id: 'salute', title: 'Salute', description: 'Per la malattia, la guarigione e chi si prende cura.', icon: 'activity' },
+  { id: 'difficolta', title: 'Momenti difficili', description: 'Per le giornate in cui tutto pesa: delusioni, solitudine, scelte difficili.', icon: 'cloud-rain' },
+  { id: 'paura', title: 'Contro la paura', description: 'Per paure, ansie e preoccupazioni che non si spengono.', icon: 'wind' },
+  { id: 'serenita', title: 'Serenità', description: 'Per ritrovare calma, equilibrio e pace interiore.', icon: 'dove' },
+  { id: 'perdono', title: 'Perdono', description: 'Per chiedere perdono, concederlo e perdonare se stessi.', icon: 'undo' },
+  { id: 'grazie', title: 'Ringraziamento', description: 'Per dire grazie, a tavola e nella vita.', icon: 'gift' },
+  { id: 'partita', title: 'Prima di una partita', description: 'Per gare e competizioni: lealtà, serenità, gratitudine per il corpo.', icon: 'trophy' },
+  { id: 'esame', title: 'Prima di un esame', description: 'Per esami, colloqui e prove in cui ci si mette in gioco.', icon: 'book-open' },
+  { id: 'lavoro', title: 'Lavoro e vocazione', description: 'Per il lavoro, lo studio e la ricerca della propria strada.', icon: 'briefcase' },
+  { id: 'coraggio', title: 'Coraggio', description: 'Per affrontare sfide e trovare forza quando non ne hai.', icon: 'flame' },
+  { id: 'ripartire', title: 'Ricominciare', description: 'Per ripartire dopo un errore, una caduta o un periodo di lontananza.', icon: 'refresh' },
 ];
 
 export const PRAYERS: Prayer[] = [
-  // ——— GIORNO ———
   {
     id: 'mattino',
     title: 'Preghiera del mattino',
     icon: 'sunrise',
-    group: 'giorno',
+    group: 'mattino',
     intro: 'Per affidare a Dio la giornata appena iniziata, prima di prendere in mano il telefono e gli impegni.',
     verses: ['LAM 3:22-23', 'PSA 118:24', 'PSA 143:8'],
     text: [
@@ -32,7 +43,7 @@ export const PRAYERS: Prayer[] = [
     id: 'sera',
     title: 'Preghiera della sera',
     icon: 'moon',
-    group: 'giorno',
+    group: 'sera',
     intro: 'Per rileggere la giornata davanti a Dio: ringraziare, chiedere perdono, consegnare ciò che resta in sospeso.',
     verses: ['PSA 103:1-2', '1JN 1:9', 'PSA 4:8'],
     text: [
@@ -46,7 +57,7 @@ export const PRAYERS: Prayer[] = [
     id: 'prima-di-dormire',
     title: 'Preghiera prima di dormire',
     icon: 'bed',
-    group: 'giorno',
+    group: 'notte',
     intro: 'Una preghiera breve e serena per lasciare andare i pensieri e addormentarsi affidati a Dio.',
     verses: ['PSA 4:8', 'MAT 11:28-30', 'PSA 121:1-2'],
     text: [
@@ -60,7 +71,7 @@ export const PRAYERS: Prayer[] = [
     id: 'protezione',
     title: 'Preghiera per la protezione',
     icon: 'shield',
-    group: 'giorno',
+    group: 'protezione',
     intro: 'Per chiedere a Dio di custodire te, la tua casa, i tuoi viaggi e le persone che ami. Non una formula, ma un affidamento.',
     verses: ['PSA 121:1-2', 'PSA 46:1', 'NUM 6:24-26'],
     text: [
@@ -71,12 +82,11 @@ export const PRAYERS: Prayer[] = [
     ],
   },
 
-  // ——— SFIDE ———
   {
     id: 'partita',
     title: 'Preghiera prima di una partita o competizione',
     icon: 'trophy',
-    group: 'sfide',
+    group: 'partita',
     intro: 'Per vivere lo sport con impegno, lealtà e serenità. Non per chiedere di vincere a ogni costo, ma per dare il meglio.',
     verses: ['COL 3:23', '2TI 1:7', '1CO 9:24-25'],
     text: [
@@ -90,7 +100,7 @@ export const PRAYERS: Prayer[] = [
     id: 'esame',
     title: 'Preghiera prima di un esame',
     icon: 'book-open',
-    group: 'sfide',
+    group: 'esame',
     intro: 'Per affrontare un esame, un colloquio o una verifica con calma e lucidità, dopo aver fatto la propria parte.',
     verses: ['JAS 1:5', 'PHP 4:6-7', 'ISA 41:10'],
     text: [
@@ -104,7 +114,7 @@ export const PRAYERS: Prayer[] = [
     id: 'sfida',
     title: 'Preghiera per affrontare una sfida',
     icon: 'mountain',
-    group: 'sfide',
+    group: 'coraggio',
     intro: 'Per un momento impegnativo: un nuovo lavoro, un cambiamento, un ostacolo che sembra più grande di te.',
     verses: ['JOS 1:9', 'ISA 41:10', 'PHP 4:13'],
     text: [
@@ -118,7 +128,7 @@ export const PRAYERS: Prayer[] = [
     id: 'decisione',
     title: 'Preghiera per una decisione importante',
     icon: 'signpost',
-    group: 'sfide',
+    group: 'difficolta',
     intro: 'Per discernere con calma, ascoltando Dio, la propria coscienza e il consiglio di persone sagge.',
     verses: ['JAS 1:5', 'PRO 3:5-6', 'PRO 15:22'],
     text: [
@@ -132,7 +142,7 @@ export const PRAYERS: Prayer[] = [
     id: 'strada',
     title: 'Preghiera per trovare la propria strada',
     icon: 'compass',
-    group: 'sfide',
+    group: 'lavoro',
     intro: 'Per chi si chiede che cosa fare della propria vita: studi, lavoro, vocazione, futuro.',
     verses: ['PSA 32:8', 'PSA 119:105', 'JER 29:11'],
     text: [
@@ -146,7 +156,7 @@ export const PRAYERS: Prayer[] = [
     id: 'forza-e-coraggio',
     title: 'Preghiera per avere forza e coraggio',
     icon: 'flame',
-    group: 'sfide',
+    group: 'coraggio',
     intro: 'Quando ti senti stanco, debole o senza energie per andare avanti.',
     verses: ['ISA 40:29-31', 'DEU 31:6', '2CO 12:9'],
     text: [
@@ -157,12 +167,11 @@ export const PRAYERS: Prayer[] = [
     ],
   },
 
-  // ——— CUORE ———
   {
     id: 'paura',
     title: 'Preghiera quando ho paura',
     icon: 'shield',
-    group: 'cuore',
+    group: 'paura',
     intro: 'Per dare un nome alla paura e consegnarla a Dio, un respiro alla volta.',
     verses: ['ISA 41:10', 'PSA 56:3', 'PSA 27:1'],
     text: [
@@ -176,7 +185,7 @@ export const PRAYERS: Prayer[] = [
     id: 'ansia',
     title: 'Preghiera contro l\'ansia',
     icon: 'wind',
-    group: 'cuore',
+    group: 'paura',
     intro: 'Per quando i pensieri corrono e il cuore non trova pace. Puoi pregarla lentamente, respirando con calma.',
     verses: ['PHP 4:6-7', '1PE 5:7', 'MAT 6:34'],
     text: [
@@ -190,7 +199,7 @@ export const PRAYERS: Prayer[] = [
     id: 'delusione',
     title: 'Preghiera per superare una delusione',
     icon: 'cloud-rain',
-    group: 'cuore',
+    group: 'difficolta',
     intro: 'Quando qualcosa in cui speravi non è andato come volevi, o qualcuno ti ha ferito.',
     verses: ['PSA 34:18', 'PSA 42:11', 'ISA 43:18-19'],
     text: [
@@ -204,7 +213,7 @@ export const PRAYERS: Prayer[] = [
     id: 'pace',
     title: 'Preghiera per la pace interiore',
     icon: 'dove',
-    group: 'cuore',
+    group: 'serenita',
     intro: 'Per ritrovare calma e unità interiore quando ti senti agitato, diviso o inquieto.',
     verses: ['JHN 14:27', 'ISA 26:3', 'PSA 131:2'],
     text: [
@@ -218,7 +227,7 @@ export const PRAYERS: Prayer[] = [
     id: 'salute',
     title: 'Preghiera per la salute e la serenità',
     icon: 'activity',
-    group: 'cuore',
+    group: 'salute',
     intro: 'Per te o per una persona malata. La preghiera accompagna le cure mediche, non le sostituisce.',
     verses: ['JER 17:14', '3JN 1:2', 'PSA 147:3'],
     text: [
@@ -229,12 +238,11 @@ export const PRAYERS: Prayer[] = [
     ],
   },
 
-  // ——— RELAZIONI ———
   {
     id: 'famiglia',
     title: 'Preghiera per la famiglia',
     icon: 'home',
-    group: 'relazioni',
+    group: 'famiglia',
     intro: 'Per la tua famiglia, così com\'è: con le sue gioie, le fatiche, le distanze e le speranze.',
     verses: ['JOS 24:15', 'COL 3:13', '1CO 13:4-7'],
     text: [
@@ -248,7 +256,7 @@ export const PRAYERS: Prayer[] = [
     id: 'persone-care',
     title: 'Preghiera per le persone care',
     icon: 'users',
-    group: 'relazioni',
+    group: 'famiglia',
     intro: 'Per gli amici e le persone che ami: pronuncia i loro nomi davanti a Dio.',
     verses: ['NUM 6:24-26', 'PHP 1:6', 'EPH 3:20'],
     text: [
@@ -262,7 +270,7 @@ export const PRAYERS: Prayer[] = [
     id: 'solitudine',
     title: 'Preghiera per quando ci si sente soli',
     icon: 'user',
-    group: 'relazioni',
+    group: 'difficolta',
     intro: 'Per i momenti in cui ti senti escluso, incompreso o lontano da tutti.',
     verses: ['HEB 13:5', 'ISA 49:15-16', 'PSA 68:6'],
     text: [
@@ -273,12 +281,11 @@ export const PRAYERS: Prayer[] = [
     ],
   },
 
-  // ——— FEDE ———
   {
     id: 'ritrovare-la-fede',
     title: 'Preghiera per ritrovare la fede',
     icon: 'candle',
-    group: 'fede',
+    group: 'ripartire',
     intro: 'Per chi si sente lontano da Dio, pieno di dubbi o spiritualmente spento. Anche un piccolo desiderio è già un inizio.',
     verses: ['MRK 9:24', 'JER 29:13', 'JAS 4:8'],
     text: [
@@ -292,7 +299,7 @@ export const PRAYERS: Prayer[] = [
     id: 'perdono',
     title: 'Preghiera per chiedere perdono',
     icon: 'undo',
-    group: 'fede',
+    group: 'perdono',
     intro: 'Per riconoscere con sincerità un errore e affidarsi alla misericordia di Dio, senza disperarsi.',
     verses: ['PSA 51:10', '1JN 1:9', 'PSA 103:12'],
     text: [
@@ -306,7 +313,7 @@ export const PRAYERS: Prayer[] = [
     id: 'ricominciare',
     title: 'Preghiera per ricominciare dopo un errore',
     icon: 'refresh',
-    group: 'fede',
+    group: 'ripartire',
     intro: 'Per rialzarsi dopo una caduta e guardare avanti con speranza.',
     verses: ['LAM 3:22-23', '2CO 5:17', 'PRO 24:16'],
     text: [
@@ -320,7 +327,7 @@ export const PRAYERS: Prayer[] = [
     id: 'ringraziamento',
     title: 'Preghiera di ringraziamento',
     icon: 'gift',
-    group: 'fede',
+    group: 'grazie',
     intro: 'Per dire grazie a Dio, nei giorni belli e anche in quelli normali.',
     verses: ['1TH 5:16-18', 'PSA 100:4-5', 'JAS 1:17'],
     text: [

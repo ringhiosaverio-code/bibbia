@@ -99,7 +99,7 @@ export function StoryDetail() {
                 <VerseCard key={k.ref} refId={k.ref} label={k.title}>
                   <div className="mt-4 border-t border-line pt-3">
                     <div className="mb-1.5">
-                      <SourceBadge kind="riflessione" />
+                      <SourceBadge kind="interpretazione" />
                     </div>
                     <p className="reading">{k.text}</p>
                   </div>

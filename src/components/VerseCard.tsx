@@ -104,7 +104,7 @@ export function ExplainedVerse({ refId, label, open: initialOpen = false, varian
       {entry && (
         <div className="mt-4 border-t border-line pt-4">
           <div className="mb-2">
-            <SourceBadge kind="riflessione" />
+            <SourceBadge kind="interpretazione" />
           </div>
           <p className="reading">{entry.explanation}</p>
           {open ? (

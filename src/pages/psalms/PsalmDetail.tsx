@@ -7,16 +7,17 @@ import { VerseCard } from '@/components/VerseCard';
 import { ListenButton, useActiveSegment } from '@/components/ListenButton';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { Bullets, Prose, Section, SourceBadge } from '@/components/ui/primitives';
-import { PSALMS, PSALM_BY_NUMBER, PSALM_GROUPS } from '@/content';
+import { PSALMS, PSALM_BY_NUMBER, PSALM_TOPICS } from '@/content';
 import { loadChapter, type ChapterData } from '@/lib/bible/loader';
 import { useTitle, useTrackView } from '@/lib/hooks';
 import { chapterSegments } from '@/lib/listen';
+import { psalmNumberingNote } from '@/lib/psalms';
 
 export function PsalmDetail() {
   const { number = '' } = useParams();
   const n = Number(number);
   const psalm = PSALM_BY_NUMBER.get(n);
-  const group = PSALM_GROUPS.find((g) => g.id === psalm?.group);
+  const topic = PSALM_TOPICS.find((t) => t.id === psalm?.topics[0]);
   useTitle(psalm ? `Salmo ${n}` : 'Salmi');
   useTrackView(psalm ? { key: `psalm:${n}`, type: 'psalm', title: `Salmo ${n}`, subtitle: psalm.title, href: `/salmi/${n}` } : null, 'read');
   const [text, setText] = useState<ChapterData | null>(null);
@@ -37,7 +38,7 @@ export function PsalmDetail() {
     };
   }, [n, psalm]);
 
-  if (!psalm || !group)
+  if (!psalm || !topic)
     return (
       <>
         <TopBar title="Salmi" back="/salmi" />
@@ -53,13 +54,21 @@ export function PsalmDetail() {
     );
 
   const fav = { key: `psalm:${n}`, type: 'psalm' as const, title: `Salmo ${n}`, subtitle: psalm.title, href: `/salmi/${n}` };
-  const others = PSALMS.filter((p) => p.group === psalm.group && p.number !== n);
+  const others = PSALMS.filter((p) => p.number !== n && p.topics[0] === psalm.topics[0]).slice(0, 14);
 
   return (
     <>
       <TopBar title={`Salmo ${n}`} back="/salmi" actions={<FavoriteButton fav={fav} />} />
       <Page>
-        <IconHeader icon={group.icon} eyebrow={`Salmo ${n} · ${group.title}`} title={psalm.title} subtitle={psalm.summary} />
+        <IconHeader icon={topic.icon} eyebrow={`Salmo ${n} · ${topic.title}`} title={psalm.title} subtitle={psalm.summary} />
+        <div className="mt-3 flex flex-wrap gap-2">
+          {psalm.topics.map((t) => (
+            <Link key={t} to={`/salmi?argomento=${t}`} className="chip">
+              {PSALM_TOPICS.find((x) => x.id === t)?.title}
+            </Link>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-muted">{psalmNumberingNote(n)}</p>
 
         {psalm.featured && (
           <Link to="/salmi/91/approfondimento" className="btn-gold mt-4">
@@ -104,23 +113,39 @@ export function PsalmDetail() {
           <VerseCard refId={psalm.keyVerse} variant="hero" />
         </Section>
 
-        <Section title="Spiegazione">
-          <Labeled title="Che cosa dice">
+        <Section title="In parole semplici">
+          <div className="card p-5">
+            <div className="mb-3">
+              <SourceBadge kind="interpretazione" />
+            </div>
+            <p className="reading">{psalm.summary}</p>
+          </div>
+        </Section>
+
+        <Section title="Approfondimento">
+          <Labeled title="Che cosa dice, letto con calma">
+            <div className="mb-3">
+              <SourceBadge kind="interpretazione" />
+            </div>
             <Prose paragraphs={psalm.explanation} />
           </Labeled>
         </Section>
 
-        <Section title="Contesto e significato">
-          <Labeled title="Contesto">
-            <p className="reading">{psalm.context}</p>
-          </Labeled>
-        </Section>
+        {psalm.context && (
+          <Section title="Contesto">
+            <Labeled title="Da dove viene">
+              <p className="reading">{psalm.context}</p>
+            </Labeled>
+          </Section>
+        )}
 
-        <Section title="Perché leggerlo">
-          <Labeled title="Il suo valore">
-            <p className="reading">{psalm.why}</p>
-          </Labeled>
-        </Section>
+        {psalm.why && (
+          <Section title="Perché leggerlo">
+            <Labeled title="Il suo valore">
+              <p className="reading">{psalm.why}</p>
+            </Labeled>
+          </Section>
+        )}
 
         <Section title="Quando può essere significativo">
           <Labeled title="Momenti della vita">
@@ -128,19 +153,21 @@ export function PsalmDetail() {
           </Labeled>
         </Section>
 
-        <Section title="Riflessione">
-          <div className="card flex gap-3 p-5">
-            <Lightbulb className="mt-1 size-5 shrink-0 text-gold" />
-            <Prose paragraphs={psalm.reflection} />
-          </div>
-        </Section>
+        {psalm.reflection && psalm.reflection.length > 0 && (
+          <Section title="Riflessione">
+            <div className="card flex gap-3 p-5">
+              <Lightbulb className="mt-1 size-5 shrink-0 text-gold" />
+              <Prose paragraphs={psalm.reflection} />
+            </div>
+          </Section>
+        )}
 
-        <Section title="Preghiera">
+        <Section title="Preghiera ispirata dal salmo">
           <PrayerBlock id={`psalm-${n}`} title={`Preghiera con il Salmo ${n}`} paragraphs={psalm.prayer} />
         </Section>
 
         {others.length > 0 && (
-          <Section title={`Altri salmi: ${group.title.toLowerCase()}`}>
+          <Section title={`Altri salmi: ${topic.title.toLowerCase()}`}>
             <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-2">
               {others.map((p) => (
                 <Link key={p.number} to={`/salmi/${p.number}`} className="card w-44 shrink-0 p-4 transition hover:border-gold-soft">

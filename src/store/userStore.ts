@@ -102,6 +102,8 @@ export const DEFAULT_SETTINGS: Settings = {
 export interface UserData {
   favorites: Favorite[];
   history: HistoryItem[];
+  /** contenuti già aperti (chiave → quando): serve al filtro «già letti», non ha il limite della cronologia */
+  seen: Record<string, number>;
   journal: JournalEntry[];
   notes: Record<string, { text: string; updatedAt: number }>;
   highlights: Record<string, HighlightColor>;
@@ -115,6 +117,7 @@ interface Actions {
   toggleFavorite: (f: Omit<Favorite, 'savedAt'>) => boolean;
   removeFavorite: (key: string) => void;
   addHistory: (h: Omit<HistoryItem, 'at'>) => void;
+  markSeen: (key: string) => void;
   clearHistory: () => void;
   saveJournal: (e: Omit<JournalEntry, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }) => string;
   deleteJournal: (id: string) => void;
@@ -132,6 +135,7 @@ interface Actions {
 const initial: UserData = {
   favorites: [],
   history: [],
+  seen: {},
   journal: [],
   notes: {},
   highlights: {},
@@ -160,6 +164,7 @@ export const useUser = create<UserData & Actions>()(
           const rest = s.history.filter((x) => x.key !== h.key);
           return { history: [{ ...h, at: Date.now() }, ...rest].slice(0, 150) };
         }),
+      markSeen: (key) => set((s) => (s.seen[key] ? s : { seen: { ...s.seen, [key]: Date.now() } })),
       clearHistory: () => set({ history: [] }),
       saveJournal: (e) => {
         const now = Date.now();
@@ -223,6 +228,7 @@ export const useUser = create<UserData & Actions>()(
         set((s) => ({
           favorites: data.favorites ?? s.favorites,
           history: data.history ?? s.history,
+          seen: data.seen ?? s.seen,
           journal: data.journal ?? s.journal,
           notes: data.notes ?? s.notes,
           highlights: data.highlights ?? s.highlights,
@@ -253,6 +259,7 @@ export function exportUserData(): string {
     exportedAt: new Date().toISOString(),
     favorites: s.favorites,
     history: s.history,
+    seen: s.seen,
     journal: s.journal,
     notes: s.notes,
     highlights: s.highlights,

@@ -14,11 +14,13 @@ export function useTitle(title?: string) {
 export function useTrackView(item: Omit<HistoryItem, 'at'> | null, activity?: 'read' | 'prayed') {
   const addHistory = useUser((s) => s.addHistory);
   const logActivity = useUser((s) => s.logActivity);
+  const markSeen = useUser((s) => s.markSeen);
   const key = item?.key;
   useEffect(() => {
     if (!item) return;
     const t = window.setTimeout(() => {
       addHistory(item);
+      markSeen(item.key);
       if (activity) logActivity(activity);
     }, 1500);
     return () => window.clearTimeout(t);

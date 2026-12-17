@@ -7,6 +7,9 @@ import { PATHS, PRAYERS, PRAYER_GROUPS } from '@/content';
 import { useTitle } from '@/lib/hooks';
 import { useUser } from '@/store/userStore';
 
+/** Solo le categorie che hanno almeno una preghiera: nessuna sezione vuota. */
+const GROUPS = PRAYER_GROUPS.filter((g) => PRAYERS.some((p) => p.group === g.id));
+
 export function PrayersList() {
   useTitle('Preghiere');
   const paths = useUser((s) => s.paths);
@@ -31,8 +34,18 @@ export function PrayersList() {
           <ChevronRight className="size-5 text-muted" />
         </Link>
 
-        {PRAYER_GROUPS.map((g) => (
-          <Section key={g.id} eyebrow="Preghiere" title={g.title}>
+        <nav className="no-scrollbar -mx-4 mt-5 flex gap-2 overflow-x-auto px-4" aria-label="Categorie di preghiere">
+          {GROUPS.map((g) => (
+            <a key={g.id} href={`#${g.id}`} onClick={(e) => (e.preventDefault(), document.getElementById(g.id)?.scrollIntoView({ behavior: 'smooth' }))} className="chip shrink-0">
+              <ContentIcon name={g.icon} className="size-3.5" />
+              {g.title}
+            </a>
+          ))}
+        </nav>
+
+        {GROUPS.map((g) => (
+          <Section key={g.id} eyebrow="Preghiere" title={g.title} className="scroll-mt-20">
+            <span id={g.id} className="block -translate-y-20" />
             <p className="mb-3 px-1 text-sm text-muted">{g.description}</p>
             <div className="card divide-y divide-line overflow-hidden">
               {PRAYERS.filter((p) => p.group === g.id).map((p) => (

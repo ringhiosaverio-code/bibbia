@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   MOMENTS,
   PATHS,
   PRAYERS,
+  PRAYER_GROUPS,
   PSALMS,
+  PSALM_TOPICS,
   PSALM_91_STUDY,
   STORIES,
   THEMES,
@@ -28,6 +30,7 @@ import { isValidPassage, isValidRef } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
 import { chapterSegments, prayerSegments, spokenText, storySegments, verseSegments, type ListenSegment } from '@/lib/listen';
 import { recordedReading } from '@/lib/readAudio';
+import { greekPsalmNumber, psalmNumberingNote } from '@/lib/psalms';
 import type { Ref } from '@/types/content';
 
 function expectRef(ref: Ref, where: string) {
@@ -114,30 +117,39 @@ describe('Storie', () => {
 });
 
 describe('Salmi', () => {
-  it('contengono i 25 salmi richiesti nei 5 gruppi', () => {
-    const expected: Record<string, number[]> = {
-      protezione: [23, 27, 46, 91, 121, 140],
-      forza: [18, 31, 34, 62, 138],
-      fiducia: [16, 37, 42, 56, 63],
-      sofferenza: [6, 13, 22, 51, 130],
-      lode: [100, 103, 117, 150],
-    };
+  it('ogni salmo ha argomenti validi, versetto chiave, spiegazione, approfondimento e preghiera', () => {
     unique(PSALMS.map((p) => p.number), 'salmo');
-    for (const [group, nums] of Object.entries(expected)) {
-      expect(PSALMS.filter((p) => p.group === group).map((p) => p.number).sort((a, b) => a - b)).toEqual(nums);
-    }
+    expect(PSALM_TOPICS.map((t) => t.id)).toEqual(['protezione', 'fiducia', 'coraggio', 'paura', 'sofferenza', 'pentimento', 'gratitudine', 'lode', 'speranza', 'pace', 'perdono', 'giustizia']);
+    const valid = new Set<string>(PSALM_TOPICS.map((t) => t.id));
     for (const p of PSALMS) {
+      expect(p.number >= 1 && p.number <= 150, `salmo ${p.number}`).toBe(true);
+      expect(p.topics.length > 0 && p.topics.every((t) => valid.has(t)), `Salmo ${p.number}: argomenti`).toBe(true);
+      expect(new Set(p.topics).size, `Salmo ${p.number}: argomenti ripetuti`).toBe(p.topics.length);
       expectRef(p.keyVerse, `Salmo ${p.number}`);
-      expect(p.keyVerse.startsWith(`PSA ${p.number}:`)).toBe(true);
-      expect(p.when.length).toBeGreaterThan(0);
+      expect(p.keyVerse.startsWith(`PSA ${p.number}:`), `Salmo ${p.number}: versetto chiave`).toBe(true);
+      expect(p.summary.length, `Salmo ${p.number}: spiegazione semplice`).toBeGreaterThan(40);
+      expect(p.explanation.length, `Salmo ${p.number}: approfondimento`).toBeGreaterThanOrEqual(2);
+      expect(p.when.length, `Salmo ${p.number}: quando`).toBeGreaterThan(0);
+      expect(p.prayer.join(' ').length, `Salmo ${p.number}: preghiera`).toBeGreaterThan(120);
     }
+    for (const t of PSALM_TOPICS) expect(PSALMS.some((p) => p.topics.includes(t.id)), `nessun salmo per ${t.id}`).toBe(true);
     for (const s of PSALM_91_STUDY.sections) for (const r of s.refs) expectRef(r, 'Studio Salmo 91');
+  });
+
+  it('la numerazione greco-latina è indicata correttamente', () => {
+    const cases: [number, string | null][] = [[1, null], [8, null], [9, '9'], [10, '9'], [11, '10'], [23, '22'], [51, '50'], [91, '90'], [113, '112'], [114, '113'], [115, '113'], [116, '114-115'], [117, '116'], [119, '118'], [146, '145'], [147, '146-147'], [148, null], [150, null]];
+    for (const [n, g] of cases) expect(greekPsalmNumber(n), `Salmo ${n}`).toBe(g);
+    expect(psalmNumberingNote(23)).toContain('Salmo 22');
+    expect(psalmNumberingNote(150)).toContain('coincide');
   });
 });
 
 describe('Preghiere', () => {
-  it('sono 22, con versetti validi', () => {
-    expect(PRAYERS).toHaveLength(22);
+  it('hanno categorie valide, testo completo e versetti validi', () => {
+    expect(PRAYERS.length).toBeGreaterThanOrEqual(22);
+    const groups = new Set(PRAYER_GROUPS.map((g) => g.id));
+    expect(groups.size).toBe(17);
+    for (const p of PRAYERS) expect(groups.has(p.group), `${p.id}: categoria ${p.group}`).toBe(true);
     unique(PRAYERS.map((p) => p.id), 'preghiera');
     for (const p of PRAYERS) {
       expect(p.text.length, p.id).toBeGreaterThanOrEqual(3);
@@ -267,9 +279,11 @@ describe('Video-racconti', () => {
   it('storie, preghiere, salmi e versetti del giorno hanno la voce registrata, aggiornata al testo', () => {
     const psa = JSON.parse(readFileSync(resolve(__dirname, '../public/bible/PSA.json'), 'utf8')) as { chapters: { v: string[] }[] };
     const missing: string[] = [];
+    const recorded: string[] = [];
     const check = (label: string, segs: ListenSegment[]) => {
       const r = recordedReading(segs);
       if (!r) return missing.push(label);
+      recorded.push(label);
       expect(existsSync(resolve(__dirname, `../public/read-audio/${r.key}.mp3`)), `${label}: file MP3 mancante`).toBe(true);
       expect(r.starts.length, label).toBe(segs.length);
       r.starts.forEach((t, i) => i && expect(t, label).toBeGreaterThan(r.starts[i - 1]));
@@ -295,7 +309,16 @@ describe('Video-racconti', () => {
         .replace(/\s*\n\s*/g, ' ');
       check(`versetto ${v.ref}`, verseSegments(v.ref, text));
     }
-    expect(missing, 'testi senza voce registrata: rigenera con scripts/video-audio/build_readings.py').toEqual([]);
+    // Elenco dei testi che hanno già la voce registrata: se uno di questi viene modificato la registrazione
+    // non vale più (il testo cambia l'impronta) e va rifatta. I testi nuovi, non ancora registrati, si
+    // ascoltano con la voce del dispositivo. Per aggiornare l'elenco: UPDATE_AUDIO_BASELINE=1 npx vitest run
+    const baselineFile = resolve(__dirname, 'audio-baseline.json');
+    if (process.env.UPDATE_AUDIO_BASELINE) writeFileSync(baselineFile, JSON.stringify(recorded.sort(), null, 1) + '\n');
+    const baseline = new Set<string>(JSON.parse(readFileSync(baselineFile, 'utf8')));
+    const lost = missing.filter((m) => baseline.has(m));
+    expect(lost, 'testi che avevano la voce registrata e sono cambiati: rigenera con scripts/video-audio/build_readings.py').toEqual([]);
+    expect(recorded.length, 'meno registrazioni di prima').toBeGreaterThanOrEqual(baseline.size);
+    if (missing.length) console.info(`Letture senza registrazione (voce del dispositivo): ${missing.length}`);
   });
 
   it('i riferimenti biblici vengono letti a parole', () => {

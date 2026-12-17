@@ -1,14 +1,14 @@
 import { VERSES } from './verses';
 import { MOMENTS } from './moments';
 import { STORIES } from './stories';
-import { PSALMS, PSALM_GROUPS, PSALM_91_STUDY } from './psalms';
+import { PSALMS, PSALM_TOPICS, PSALM_91_STUDY } from './psalms';
 import { PRAYERS, PRAYER_GROUPS } from './prayers';
 import { THEMES } from './themes';
 import { PATHS } from './paths';
 import { THOUGHTS } from './thoughts';
 import { VIDEOS, VIDEO_BY_ID, VIDEO_BY_STORY, VIDEO_THEMES } from './videos';
 
-export { VERSES, MOMENTS, STORIES, PSALMS, PSALM_GROUPS, PSALM_91_STUDY, PRAYERS, PRAYER_GROUPS, THEMES, PATHS, THOUGHTS, VIDEOS, VIDEO_BY_ID, VIDEO_BY_STORY, VIDEO_THEMES };
+export { VERSES, MOMENTS, STORIES, PSALMS, PSALM_TOPICS, PSALM_91_STUDY, PRAYERS, PRAYER_GROUPS, THEMES, PATHS, THOUGHTS, VIDEOS, VIDEO_BY_ID, VIDEO_BY_STORY, VIDEO_THEMES };
 
 export const VERSE_BY_REF = new Map(VERSES.map((v) => [v.ref, v]));
 export const MOMENT_BY_ID = new Map(MOMENTS.map((m) => [m.id, m]));
