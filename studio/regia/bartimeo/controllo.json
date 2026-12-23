@@ -1,0 +1,23 @@
+{
+ "id": "bartimeo",
+ "durata": 135.17,
+ "attesa": 135.17,
+ "inquadrature": 37,
+ "peso": 12.0,
+ "kb_video": 646,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 16.1,
+  "voce_su_ambiente": 25.5,
+  "durata": 135.19
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  42,
+  133
+ ],
+ "volti": 0.99,
+ "errori": []
+}
