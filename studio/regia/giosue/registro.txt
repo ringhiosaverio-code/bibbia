@@ -48,5 +48,5 @@ Traceback (most recent call last):
     ~~~~~~~~~~~~~~~~~^^^
 ValueError: list.remove(x): x not in list
 
-giosue: 11 scene in 50 s
+giosue: 11 scene in 67 s
 giosue: 4 scene da correggere
