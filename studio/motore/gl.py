@@ -132,13 +132,39 @@ class Mesh:
 class GL:
     def __init__(self, W=1280, H=720, ss=1.25, shadow=2048, still=3072):
         self.ctx = c = moderngl.create_standalone_context(backend='egl', require=430)
-        self.W, self.H = W, H
-        self.w, self.h = w, h = int(round(W * ss / 2)) * 2, int(round(H * ss / 2)) * 2
         self.common = (SH / 'comune.glsl').read_text()
         self.programs = {}
         self.ubo = c.buffer(reserve=16 * 64, dynamic=True)
         self.ubo.bind_to_uniform_block(0)
-        # --- piani di lavoro ---
+        self.formati = {}
+        self.formato('pieno', W, H, ss)
+        # --- ombre: una mappa per ciò che si muove, una (fatta una volta sola) per ciò che sta fermo ---
+        self.sm = []
+        for s in (shadow, still):
+            t = c.depth_texture((s, s))
+            t.compare_func = '<='
+            t.filter = (moderngl.LINEAR, moderngl.LINEAR)
+            t.repeat_x = t.repeat_y = False
+            self.sm.append((t, c.framebuffer(depth_attachment=t), s))
+        self.sm_still = False
+        self.noise = self._noise()
+        self.sky = c.texture((1024, 512), 4, dtype='f2')
+        self.sky.repeat_x, self.sky.repeat_y = True, False
+        self.skyf = c.framebuffer([self.sky])
+        q = np.array([-1, -1, 3, -1, -1, 3], np.float32)
+        self.tri = c.buffer(q.tobytes())
+        self.quads = {}
+        self.items = []
+
+    def formato(self, nome, W=None, H=None, ss=1.0):
+        """cambia le dimensioni del fotogramma: 'pieno' per il cartone, 'prova' per i controlli veloci"""
+        K = ('W', 'H', 'w', 'h', 'g0', 'g1', 'zt', 'gbuf', 'hdr', 'lit', 'litz', 'aow', 'aoh', 'ao0', 'ao1', 'aof', 'aof1', 'out', 'outf', 'b', 'bf', 'dof0', 'dof1', 'doff', 'doff1')
+        if nome in self.formati:
+            self.__dict__.update(self.formati[nome])
+            return self
+        c = self.ctx
+        self.W, self.H = W, H
+        self.w, self.h = w, h = int(round(W * ss / 2)) * 2, int(round(H * ss / 2)) * 2
         T = lambda s, k, d: c.texture(s, k, dtype=d)
         self.g0, self.g1 = T((w, h), 4, 'f1'), T((w, h), 4, 'f2')
         self.zt = c.depth_texture((w, h))
@@ -162,23 +188,21 @@ class GL:
         self.doff, self.doff1 = c.framebuffer([self.dof0]), c.framebuffer([self.dof1])
         for x in [*self.b, self.hdr, self.dof0, self.dof1]:
             x.repeat_x = x.repeat_y = False
-        # --- ombre: una mappa per ciò che si muove, una (fatta una volta sola) per ciò che sta fermo ---
-        self.sm = []
-        for s in (shadow, still):
-            t = c.depth_texture((s, s))
-            t.compare_func = '<='
-            t.filter = (moderngl.LINEAR, moderngl.LINEAR)
-            t.repeat_x = t.repeat_y = False
-            self.sm.append((t, c.framebuffer(depth_attachment=t), s))
-        self.sm_still = False
-        self.noise = self._noise()
-        self.sky = c.texture((1024, 512), 4, dtype='f2')
-        self.sky.repeat_x, self.sky.repeat_y = True, False
-        self.skyf = c.framebuffer([self.sky])
-        q = np.array([-1, -1, 3, -1, -1, 3], np.float32)
-        self.tri = c.buffer(q.tobytes())
-        self.quads = {}
-        self.items = []
+        self.formati[nome] = {k: self.__dict__[k] for k in K}
+        return self
+
+    def distanze(self):
+        """la distanza dalla macchina di ogni punto dell'ultimo fotogramma (per i controlli)"""
+        d = np.frombuffer(self.zt.read(alignment=1), np.float32).reshape(self.h, self.w)
+        n, f = self.cam.get('near', .08), self.cam.get('far', 4000.0)
+        return 2 * f * n / (f + n - (2 * d - 1) * (f - n))
+
+    def su_schermo(self, p):
+        """punti del mondo → colonna, riga (dal basso) in pixel interni, distanza"""
+        p = np.atleast_2d(np.asarray(p, float))
+        q = np.c_[p, np.ones(len(p))] @ self.VP.T
+        w = np.where(np.abs(q[:, 3]) < 1e-6, 1e-6, q[:, 3])
+        return (q[:, 0] / w * .5 + .5) * self.w, (q[:, 1] / w * .5 + .5) * self.h, q[:, 3]
 
     # --- programmi ---
     def program(self, frag, inst=False, vert='maglia', **defs):
@@ -399,7 +423,7 @@ class GL:
             c.disable(moderngl.BLEND)
         c.disable(moderngl.DEPTH_TEST)
         # 5. fuoco
-        lk = dict(exposure=0.0, sat=1.0, tint=(1, 1, 1), glow=.10, vignette=.22, contrast=1.0, lift=0.0)
+        lk = dict(exposure=0.0, sat=1.0, tint=(1, 1, 1), glow=.065, vignette=.22, contrast=1.0, lift=0.0)
         lk.update(look or {})
         use_dof = 0.0
         if dof and dof[1]:

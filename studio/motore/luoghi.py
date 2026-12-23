@@ -73,8 +73,9 @@ class Luogo:
         gl.full('cielo', gl.skyf, **self.cielo)
         gl.sky.build_mipmaps()
 
-    def luce(self, t, fuoco=(0, 0, .9), r=3.0, lampo=0.0):
-        """luce del fotogramma; fuoco = centro della scena recitata, r = raggio dell'ombra fitta"""
+    def luce(self, t, fuoco=(0, 0, .9), r=3.0, lampo=0.0, chiave=None, schiarita=None):
+        """luce del fotogramma; fuoco = centro della scena recitata, r = raggio dell'ombra fitta;
+        chiave = (azimut, altezza) da cui illuminare il volto nei piani stretti; schiarita = (punto, forza) luce morbida vicino alla macchina"""
         L = self.L
         c, k = L['col']
         a, d, h = L['aria']
@@ -85,9 +86,18 @@ class Luogo:
         R = L.get('R', 26.0)
         if self.interno:
             p, ap = L['faro']
+            if chiave is not None:                       # la lampada si sposta quanto basta per dare luce al volto
+                a, e = np.radians(chiave[0]), np.radians(chiave[1])
+                dd = np.clip(np.linalg.norm(V(*p) - V(*fuoco)), 1.9, 4.2)
+                p = V(*fuoco) + V(np.cos(a) * np.cos(e), np.sin(a) * np.cos(e), np.sin(e)) * dd
+                p = (float(np.clip(p[0], -3.4, 3.4)), float(p[1]), float(min(p[2], 3.0)))
             q.update(dir=norm(V(*p) - V(*fuoco)), spot=(V(*p), ap), spotk=1.0, bend=L['raggio'], focus=(V(0, .3, .3), V(0, .3, .3)))
         else:
-            q.update(dir=norm(V(*L['sole'])), focus=(V(*fuoco), V(*L.get('centro', (0, 3, 0)))), r=r, R=R)
+            so = norm(V(*L['sole']))
+            if chiave is not None:
+                a, e = np.radians(chiave[0]), np.radians(chiave[1])
+                so = V(np.cos(a) * np.cos(e), np.sin(a) * np.cos(e), np.sin(e))
+            q.update(dir=so, focus=(V(*fuoco), V(*L.get('centro', (0, 3, 0)))), r=r, R=R)
         pts = []
         for l in self.lampade:
             f = 1.0
@@ -96,7 +106,12 @@ class Luogo:
             k = l.get('k', 1.0) if not callable(l.get('k')) else l['k'](t)
             if k > .002:
                 pts.append(dict(at=V(*l['at']), color=lin(l['c']) * l['f'] * f * k, r=l.get('r', 6.0)))
-        q['points'] = sorted(pts, key=lambda p: np.linalg.norm(p['at'] - V(*fuoco)) - .25 * np.sum(p['color']))[:4]
+        n = 4
+        fill = []
+        if schiarita is not None:
+            fill = [dict(at=V(*schiarita[0]), color=(lin(c) * .7 + .3) * schiarita[1], r=5.0)]
+            n = 3
+        q['points'] = sorted(pts, key=lambda p: np.linalg.norm(p['at'] - V(*fuoco)) - .25 * np.sum(p['color']))[:n] + fill
         return q
 
     # --- costruzione ---
@@ -126,6 +141,11 @@ class Luogo:
 
     def terra(self, h, c0='#a67c48', c1='#8a6538', c2='#c6a26c', pth=(0, 0, 1.6, 0), pang=0.0, ripple=0.0, rough=.95, scale=1.0, near=9.0, far=240.0, n=130, y0=-34.0, mare=None):
         self.suolo = h
+        def smorza(c):                                    # la terra non deve brillare più dei volti
+            c = lin(c) * .74
+            l = float(c @ np.array([.2126, .7152, .0722]))
+            return l + (c - l) * .80
+        c0, c1, c2 = smorza(c0), smorza(c1), smorza(c2)
         f = N.terreno(h, near, far, n, y0)
         self.maglie.append(self.gl.mesh('terra', f.v, f.n, f.t, (1, 1, 1), uni=dict(c0=lin(c0), c1=lin(c1), c2=lin(c2), pth=pth, pang=pang, scale=scale, ripple=ripple, rough=rough), group='fermo', shadow=False, name='terra'))
         return self
@@ -267,7 +287,7 @@ class Luogo:
             f(t, dt)
 
     def particelle(self, t, extra=()):
-        out = [q for q in (f(t) for f in [*self.part, *extra]) if q is not None]
+        out = [q for q in ((f(t) if callable(f) else f) for f in [*self.part, *extra]) if q is not None]
         if out:
             self.gl.particelle(*(np.concatenate([np.asarray(o[i], float) for o in out]) for i in range(3)))
 
@@ -461,7 +481,7 @@ def _desert(L):
     L.tinta_luce(ora)
     dune = n == 'desert' and s % 2 == 0
     h0 = N.rilievo((8, 5), 7 if dune else 13, s, .034 if dune else .055, .20, 0 if dune else 4.0)
-    h = h0
+    h = h0 if n != 'rephidim' else (lambda x, y: h0(x, y) * .4 - 13 * np.clip((np.asarray(y, float) - 3.2) / 15, 0, 1) ** 1.15)
     c = dict(meriggio=('#d3a765', '#b98a4c', '#e2bf84'), tramonto=('#bf9468', '#a07a56', '#d2ae82'), giorno=('#cfa468', '#b3854c', '#dfbb82'), alba=('#cda473', '#b08454', '#e2c092'), coperto=('#a8977e', '#8c7c68', '#bfae94'))[ora]
     if n == 'ashes':
         c = ('#8f867c', '#6f675f', '#a39a8e')
@@ -932,9 +952,11 @@ def _walls(L):
     h = campagna(L, ora, '#cba870', '#b08f58', '#dfc490', 6, s, (0, 0, 2.0, .9), 0, 0, palme=9 if n == 'jericho' else 0, ulivi=5, erba=380, erbac='#a8a058', sassi=70, muretti=False, cespugli=12, piano=(14, 20))
     P = K.Pezzi()
     if n == 'jericho':
-        P += K.mura((-30, 11), (-2.4, 11), 6.2, torri=4)
-        P += K.mura((2.4, 11), (30, 11), 6.2, torri=4)
-        P += K.arco(2.8, 3.0, 2.0, 1.0, '#d3b68a', 2.0, 'conci', True).move((0, 11, 0))
+        P += K.mura((-44, 11), (-15.5, 11), 6.2, torri=3)
+        P += K.mura((15.5, 11), (44, 11), 6.2, torri=3)
+        n0 = len(L.maglie)
+        L.metti(K.mura((-15.5, 11), (-2.4, 11), 6.2, torri=2) + K.mura((2.4, 11), (15.5, 11), 6.2, torri=2) + K.arco(2.8, 3.0, 2.0, 1.0, '#d3b68a', 2.0, 'conci', True).move((0, 11, 0)))
+        L.muri = L.maglie[n0:]
     else:
         P += K.mura((-30, 7.5), (30, 7.5), 5.0, torri=7)
         P += K.gradini(6, 3.0).move((-6.2, 4.4, 0))

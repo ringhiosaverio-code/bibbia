@@ -55,6 +55,12 @@ class Pezzi:
             self.d.setdefault(k, []).extend(v)
         return self
 
+    def __add__(self, o):
+        q = Pezzi()
+        q += self
+        q += o
+        return q
+
     def move(self, d=(0, 0, 0), R=None, s=1.0):
         q = Pezzi()
         for k, v in self.d.items():

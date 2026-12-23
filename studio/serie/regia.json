@@ -1,0 +1,233 @@
+{
+ "elia": {
+  "chi": "elia",
+  "con": null
+ },
+ "rut": {
+  "chi": "rut",
+  "con": "naomi"
+ },
+ "giuseppe": {
+  "chi": "giuseppere",
+  "con": null
+ },
+ "samaritana": {
+  "chi": "samaritana",
+  "con": "gesu",
+  "luoghi": {
+   "6": "well"
+  }
+ },
+ "zaccheo": {
+  "chi": "zaccheo",
+  "con": "gesu"
+ },
+ "bartimeo": {
+  "chi": "bartimeo",
+  "con": "gesu"
+ },
+ "figliol-prodigo": {
+  "chi": "figlio",
+  "con": "padre"
+ },
+ "giobbe": {
+  "chi": "giobbe",
+  "con": null
+ },
+ "agar": {
+  "chi": "agar",
+  "con": null
+ },
+ "anna": {
+  "chi": "anna",
+  "con": null
+ },
+ "giacobbe-betel": {
+  "chi": "giacobbe",
+  "con": null
+ },
+ "getsemani": {
+  "chi": "gesu",
+  "con": null
+ },
+ "lebbroso": {
+  "chi": "lebbroso",
+  "con": "gesu"
+ },
+ "vedova-nain": {
+  "chi": "vedova",
+  "con": "giovane"
+ },
+ "maria-maddalena": {
+  "chi": "maddalena",
+  "con": "gesu"
+ },
+ "mefibosheth": {
+  "chi": "mefibosheth",
+  "con": null
+ },
+ "natale": {
+  "chi": "mariamadre",
+  "con": "giuseppesposo"
+ },
+ "cananea": {
+  "chi": "cananea",
+  "con": "gesu"
+ },
+ "pesca-miracolosa": {
+  "chi": "pietro",
+  "con": "gesu"
+ },
+ "emmaus": {
+  "chi": "cleopa",
+  "con": "discepolo"
+ },
+ "neemia": {
+  "chi": "neemia",
+  "con": null
+ },
+ "ossa-secche": {
+  "chi": "ezechiele",
+  "con": null
+ },
+ "betesda": {
+  "chi": "paralitico",
+  "con": "gesu"
+ },
+ "tsiklag": {
+  "chi": "davideuomo",
+  "con": null
+ },
+ "giona": {
+  "chi": "giona",
+  "con": null
+ },
+ "noe": {
+  "chi": "noe",
+  "con": "donna"
+ },
+ "risurrezione": {
+  "chi": "maddalena",
+  "con": "gesu"
+ },
+ "manna": {
+  "chi": "mose",
+  "con": "aaronne"
+ },
+ "braccia-alzate": {
+  "chi": "mose",
+  "con": "aaronne"
+ },
+ "gerico": {
+  "chi": "giosue",
+  "con": null
+ },
+ "daniele": {
+  "chi": "daniele",
+  "con": null
+ },
+ "fornace": {
+  "chi": "giovane",
+  "con": "giovane2"
+ },
+ "naufragio": {
+  "chi": "paolo",
+  "con": null
+ },
+ "lazzaro": {
+  "chi": "marta",
+  "con": "gesu"
+ },
+ "giosafat": {
+  "chi": "giosafat",
+  "con": null
+ },
+ "paolo-e-sila": {
+  "chi": "paolo",
+  "con": "sila"
+ },
+ "vedova-sarepta": {
+  "chi": "vedova",
+  "con": "ragazzo"
+ },
+ "iairo": {
+  "chi": "iairo",
+  "con": "ragazza"
+ },
+ "mar-rosso": {
+  "chi": "mose",
+  "con": null
+ },
+ "abramo-isacco": {
+  "chi": "abramo",
+  "con": "isaccogiovane"
+ },
+ "giacobbe-lotta": {
+  "chi": "giacobbezoppo",
+  "con": null
+ },
+ "paralitico": {
+  "chi": "paralitico",
+  "con": "gesu"
+ },
+ "pietro-carcere": {
+  "chi": "pietro",
+  "con": null
+ },
+ "mose": {
+  "chi": "mose",
+  "con": null
+ },
+ "gedeone": {
+  "chi": "gedeone",
+  "con": null
+ },
+ "giosue": {
+  "chi": "giosue",
+  "con": null
+ },
+ "davide-e-golia": {
+  "chi": "davide",
+  "con": null
+ },
+ "abramo": {
+  "chi": "abramo",
+  "con": "sara"
+ },
+ "ester": {
+  "chi": "ester",
+  "con": "mardocheo"
+ },
+ "tempesta-sedata": {
+  "chi": "pietro",
+  "con": "gesu"
+ },
+ "pietro-rinnegamento": {
+  "chi": "pietro",
+  "con": "gesu"
+ },
+ "eliseo": {
+  "chi": "eliseo",
+  "con": "servo"
+ },
+ "pietro-acque": {
+  "chi": "pietro",
+  "con": "gesu"
+ },
+ "cinque-pani": {
+  "chi": "ragazzo",
+  "con": "gesu"
+ },
+ "samuele": {
+  "chi": "samuelegiovane",
+  "con": "eli"
+ },
+ "centurione": {
+  "chi": "centurione",
+  "con": "servo"
+ },
+ "tommaso": {
+  "chi": "tommaso",
+  "con": "gesu"
+ }
+}

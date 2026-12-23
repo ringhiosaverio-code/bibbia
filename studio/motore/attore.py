@@ -90,8 +90,10 @@ class Attore:
             self.buf[k] = (np.zeros_like(like), np.zeros_like(like), np.zeros_like(like))
         return self.buf[k]
 
-    def apply(self, pose, face=None, gaze=(0, 0), t=0.0, wind=((1, 0, 0), 0.0), dt=1 / 24):
+    def apply(self, pose, face=None, gaze=(0, 0), t=0.0, wind=((1, 0, 0), 0.0), dt=1 / 24, scala=1.0, piano=0.0):
+        """scala = grandezza della persona (la posa è calcolata a grandezza naturale e poi ingrandita); piano = altezza del suolo già divisa per la scala"""
         h = self.h
+        self.sc, self.piano = float(scala), float(piano)
         face = dict(face or {})
         gx, gy = gaze
         for s in ('Left', 'Right'):
@@ -107,7 +109,7 @@ class Attore:
         K.viso(b['v'], b['fi'], b['U'], w, r)
         K.pelle(r, b['B'], b['W'], M, o)
         K.normali(o, b['tri'], n)
-        self.body.update(o, n)
+        self._su(self.body, o, n)
         self.skin_now = o
         # occhi, ciglia, denti
         p = self.m['parts']
@@ -117,14 +119,14 @@ class Attore:
         Hh = h.head_['head']
         o[:] = (r - Hh) @ Rh.T + Ph
         K.normali(o, p['tri'], n)
-        self.parts.update(o, n)
+        self._su(self.parts, o, n)
         vs, ns = [], []
         for c, sg in zip(self.m['eyes']['c'], (-1.2, 1.2)):
             Q = Rh @ rot((0, 0, 1), gx + sg) @ rot((1, 0, 0), -gy)
             q = self.ball @ Q.T.astype(np.float32)
             vs.append(q * self.R + ((c - Hh) @ Rh.T + Ph))
             ns.append(q)
-        self.eyes.update(np.concatenate(vs), np.concatenate(ns))
+        self._su(self.eyes, np.concatenate(vs), np.concatenate(ns))
         self.eye_at = [Ph + Rh @ (c - Hh) for c in self.m['eyes']['c']]
         # capelli
         act.H_Y[0] = self.head_y
@@ -142,14 +144,21 @@ class Attore:
                 e = np.repeat(l['n0'][:, None], P.shape[1], 1)
             Q = ((P - Hh) @ Rh.T + Ph).astype(np.float32)
             K.ciocche(Q, (e @ Rh.T).astype(np.float32), l['w'], .22 if l['kind'] == 'capelli' else .4, V, N)
-            g.update(V, N)
+            self._su(g, V, N)
         # abiti
         for c in self.cloth:
             c.apply(M, pose, t, wind, dt)
         for me, q in self.things:
             R, P0 = pose.R[q['bone']], pose.P[q['bone']]
-            me.update((q['v'] - h.head_[q['bone']]) @ R.T + P0, q['n'] @ R.T)
+            self._su(me, (q['v'] - h.head_[q['bone']]) @ R.T + P0, q['n'] @ R.T)
         self.t = t
+
+    def _su(self, mesh, v, n):
+        mesh.update(v if self.sc == 1.0 else v * self.sc, n)
+
+    def butta(self):
+        for x in [self.body, self.parts, self.eyes, *[l[1] for l in self.locks], *[c.mesh for c in self.cloth], *[t[0] for t in self.things]]:
+            self.gl.drop(x)
 
 
 CAPS = (('thigh', 'calf', .080, .060), ('calf', 'foot', .058, .046), ('upperarm', 'lowerarm', .050, .042), ('lowerarm', 'hand', .042, .032))
@@ -190,7 +199,7 @@ class Stoffa:
         K.pelle(g['v'], g['B'], g['W'], M, self.T)
         if self.a.lod >= 2 or g.get('rigid'):
             K.normali(self.T, g['tri'], self.N)
-            self.mesh.update(self.T, self.N)
+            self.a._su(self.mesh, self.T, self.N)
             return
         K.gira(g['out'], g['B'], g['W'], M, self.Tn)
         K.gira(self.giu, g['B'], g['W'], M, self.Tg)
@@ -201,6 +210,6 @@ class Stoffa:
         if first:
             self.x, self.xp = self.T.copy(), self.T.copy()
         for k in range(22 if first else 1):
-            K.stoffa(self.x, self.xp, self.T, self.Tn, self.Tg, g['rad'], g['back'], g['inv'], self.goal, g['E'], g['L'], g['ks'], cp, self.cr, self.a.spec.get('floor', .004), 6.5, wv, .93 if not first else .85, 5, dt, t)
+            K.stoffa(self.x, self.xp, self.T, self.Tn, self.Tg, g['rad'], g['back'], g['inv'], self.goal, g['E'], g['L'], g['ks'], cp, self.cr, self.a.piano + .004, 6.5, wv, .93 if not first else .85, 5, dt, t)
         K.normali(self.x, g['tri'], self.N)
-        self.mesh.update(self.x, self.N)
+        self.a._su(self.mesh, self.x, self.N)

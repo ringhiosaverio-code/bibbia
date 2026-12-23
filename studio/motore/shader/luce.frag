@@ -77,6 +77,7 @@ void main() {
     if (skin) key += sunC.rgb * vec3(.20, .040, .014) * exp(-nl * nl / .055) * (.35 + .65 * sh) * att * dnC.w;
     if (leaf) key += sunC.rgb * vec3(.55, .62, .22) * max(0.0, -nl) * sh * att;
     float a2 = A.a * ao;
+    a2 = (skin ? .34 : hairc ? .30 : clothc ? .16 : .06) + (skin ? .66 : hairc ? .70 : clothc ? .84 : .94) * a2;      // le ombre restano leggibili
     vec3 aoc = skin ? pow(vec3(a2), vec3(.72, 1.0, 1.08)) : vec3(a2);
     vec3 amb = mix(dnC.rgb, upC.rgb, N.z * .5 + .5) * aoc;
     amb += clip.w * vec3(.50, .62, .85) * (.4 + .6 * max(0.0, N.z)) * a2;
@@ -102,7 +103,7 @@ void main() {
       vec3 h2 = normalize(v + V);
       spec += lc[i].rgb * pow(max(0.0, dot(N, h2)), pw) * (pw + 6.0) * .06 * f0 * 3.0 * k * step(0.0, dot(N, v));
     }
-    col = alb * (key + amb + pts) + rim * (.35 * vec3(1.0) + alb) + spec * (hairc ? .25 : a2);
+    col = alb * (key + amb + pts) + rim * (.35 * vec3(1.0) + alb) + (hairc ? spec * .30 * sqrt(alb) : spec * a2);
     if (clothc) col += alb * (key + amb) * pow(1.0 - nv, 3.0) * .30;
     if (metal) { vec3 R = reflect(-V, N); col += alb * sky(R, 3.0 + rough * 3.0) * 1.1 * a2 + alb * sunC.rgb * pow(max(0.0, dot(R, L)), 24.0) * sh * 2.6; }
     if (misc.w > 0.0 && !eyeb) { vec3 R = reflect(-V, N); float fr = .03 + .40 * pow(1.0 - nv, 4.0); col += sky(R, 4.0) * fr * misc.w * a2 * .8; }

@@ -12,7 +12,11 @@ from .gl import lin
 
 
 def tinta(c, band=None, pat=(0, .1, .02, .55), s1=None, s2=None, s3=None):
-    g = lambda x: tuple(lin(x)) if x is not None else (0.0, 0.0, 0.0)
+    def g(x):
+        if x is None:
+            return (0.0, 0.0, 0.0)
+        q = lin(x)
+        return tuple(q * min(1.0, .60 / max(q.max(), 1e-6)))        # i panni bianchi non devono bruciare al sole
     return dict(base=g(c), band=g(band or c), pat=tuple(map(float, pat)), s1=g(s1), s2=g(s2), s3=g(s3))
 
 
