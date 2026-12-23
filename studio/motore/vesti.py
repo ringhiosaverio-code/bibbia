@@ -502,6 +502,16 @@ def nascondi(h, m):
     orlo = m['spec']['tunic'].get('hem', .1)
     via |= (v[:, 2] > orlo + .16) & (v[:, 2] < .85) & (np.abs(v[:, 0]) < .30) & (b['W'][:, 0] > 0) if orlo < .3 else False
     via &= ~((v[:, 2] < orlo + .16) & (v[:, 2] < .72))
+    # l'avambraccio resta: quando le mani si alzano la manica scivola e si vede; sotto la stoffa è un poco più magro, così non spunta
+    v = b['v'] = v.copy()
+    for k, s in enumerate('lr'):
+        nb = len(h.bones) + 3 * k
+        w = np.where(np.isin(b['B'], [h.bi[f'lowerarm_{s}'], nb, nb + 1, nb + 2]), b['W'], 0).sum(1)
+        a, c = h.head_[f'lowerarm_{s}'], h.head_[f'hand_{s}']
+        u = np.clip((v - a) @ (c - a) / ((c - a) @ (c - a)), 0, 1)
+        q = (w > .5) & via
+        v += ((a + u[:, None] * (c - a)) - v) * (.16 * np.clip((1 - u) / .4, 0, 1) * q)[:, None]
+        via &= ~q
     f = b['tri']
     b['tri'] = f[~via[f].all(1)]
 
@@ -529,7 +539,7 @@ def vesti(name, spec, gl=None, fresh=False):
     import pickle
 
     from . import corpo
-    sig = hashlib.sha1(json.dumps([spec, corpo.VER, VERV], sort_keys=True, default=str).encode()).hexdigest()[:12]
+    sig = hashlib.sha1(json.dumps([spec, corpo.VER, VERV, VERP], sort_keys=True, default=str).encode()).hexdigest()[:12]
     fn = corpo.CACHE / f'{name}-vestito-{sig}.pkl'
     if fn.exists() and not fresh:
         return pickle.loads(fn.read_bytes())
@@ -580,11 +590,21 @@ def vesti(name, spec, gl=None, fresh=False):
     copri(m)
     if gl is not None:
         ombreggia(gl, m)
-    fn.write_bytes(pickle.dumps(m, protocol=5))
+    _scrivi(fn, m)
     return m
 
 
-VERV = 'v4'
+VERV = 'v4'                                   # taglio degli abiti
+VERP = 'p5'                                   # vestizione (pelle nascosta, ombre)
+
+
+def _scrivi(fn, x):
+    """scrive in un colpo solo: altri processi non leggono mai un file a metà"""
+    import os
+    import pickle
+    t = fn.with_suffix(f'.{os.getpid()}')
+    t.write_bytes(pickle.dumps(x, protocol=5))
+    t.replace(fn)
 
 
 def misto_(c, k=.55):
@@ -605,5 +625,5 @@ def conserva(nome, par, fa):
     if fn.exists():
         return pickle.loads(fn.read_bytes())
     g = fa()
-    fn.write_bytes(pickle.dumps(g, protocol=5))
+    _scrivi(fn, g)
     return g

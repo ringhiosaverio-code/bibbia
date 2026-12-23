@@ -7,6 +7,7 @@ Timbri sintetici: miscele di voci Kokoro (Apache 2.0) usate come riferimento per
   python voci_serie.py battute <cartella-voce> [K/N] [storia,…]    genera le battute in studio/out/serie/voci
 """
 import json
+import os
 import re
 import sys
 import zlib
@@ -148,8 +149,13 @@ def battute(folder, part=None, only=None):
                     L.append(dict(l, id=l['id'] + '-' + w, who=w, kind='battuta', tries=2, storia=v))
             else:
                 L.append(dict(l, who=ruolo(l['who'])[0], kind='battuta', storia=v))
+    ordine = (HERE / 'ordine.txt').read_text().split()
+    if os.environ.get('QUOTA'):                             # su più computer: a ognuno una parte delle battute che mancano
+        k, n = map(int, os.environ['QUOTA'].split('/'))
+        fatte = {f.stem for f in (STUDIO / 'materiali' / 'voci').glob('*.json')}
+        L = sorted((l for l in L if l['id'] not in fatte), key=lambda l: (ordine.index(l['storia']), l['id']))[k - 1::n]
     fn = OUT / f"lavoro-{(part or '1/1').replace('/', '-')}.json"
-    fn.write_text(json.dumps(dict(ordine=(HERE / 'ordine.txt').read_text().split(), scenes=[dict(lines=L)]), ensure_ascii=False))
+    fn.write_text(json.dumps(dict(ordine=ordine, scenes=[dict(lines=L)]), ensure_ascii=False))
     pilota.MANNER['stanco'] = dict(exaggeration=.45, cfg=.42, temperature=.62, tempo=.90)
     pilota.lines(fn, folder, OUT / 'voci')
 

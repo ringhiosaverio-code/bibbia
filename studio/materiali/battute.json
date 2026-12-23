@@ -1,0 +1,1869 @@
+{
+ "elia": [
+  {
+   "id": "elia-3-0",
+   "scene": 3,
+   "who": "elia",
+   "manner": "stanco",
+   "a": 135,
+   "b": 218,
+   "text": "Basta! Prendi ora, o Eterno, l'anima mia, poiché io non valgo meglio de miei padri!"
+  },
+  {
+   "id": "elia-5-0",
+   "scene": 5,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 66,
+   "b": 123,
+   "text": "Alzati e mangia, poiché il cammino è troppo lungo per te."
+  }
+ ],
+ "rut": [
+  {
+   "id": "rut-4-0",
+   "scene": 4,
+   "who": "rut",
+   "manner": "vivo",
+   "a": 17,
+   "b": 210,
+   "text": "Non insistere perch'io ti lasci, e me ne torni lungi da te; perché dove andrai tu, andrò anch'io; e dove starai tu, io pure starò; il tuo popolo sarà il mio popolo, e il tuo Dio sarà il mio Dio"
+  },
+  {
+   "id": "rut-7-0",
+   "scene": 7,
+   "who": "boaz",
+   "manner": "calmo",
+   "a": 0,
+   "b": 165,
+   "text": "L'Eterno ti rimuneri di quel che hai fatto, e la tua ricompensa sia piena da parte dell'Eterno, dell'Iddio d'Israele, sotto le ali del quale sei venuta a rifugiarti!"
+  }
+ ],
+ "giuseppe": [
+  {
+   "id": "giuseppe-9-0",
+   "scene": 9,
+   "who": "giuseppere",
+   "manner": "calmo",
+   "a": 0,
+   "b": 164,
+   "text": "Voi avevate pensato del male contro a me; ma Dio ha pensato di convertirlo in bene, per compiere quello che oggi avviene: per conservare in vita un popolo numeroso."
+  }
+ ],
+ "samaritana": [
+  {
+   "id": "samaritana-3-0",
+   "scene": 3,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 15,
+   "b": 28,
+   "text": "Dammi da bere"
+  },
+  {
+   "id": "samaritana-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 25,
+   "b": 233,
+   "text": "Chiunque beve di quest'acqua avrà sete di nuovo; ma chi beve dell'acqua che io gli darò, non avrà mai più sete; anzi, l'acqua che io gli darò, diventerà in lui una fonte d'acqua che scaturisce in vita eterna."
+  },
+  {
+   "id": "samaritana-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 100,
+   "b": 126,
+   "text": "Io che ti parlo, son desso"
+  },
+  {
+   "id": "samaritana-8-0",
+   "scene": 8,
+   "who": "samaritana",
+   "manner": "vivo",
+   "a": 0,
+   "b": 92,
+   "text": "Venite a vedere un uomo che m'ha detto tutto quello che ho fatto; non sarebb'egli il Cristo?"
+  }
+ ],
+ "zaccheo": [
+  {
+   "id": "zaccheo-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "normale",
+   "a": 66,
+   "b": 130,
+   "text": "Zaccheo, scendi presto, perché oggi debbo albergare in casa tua."
+  },
+  {
+   "id": "zaccheo-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 18,
+   "b": 182,
+   "text": "Oggi la salvezza è entrata in questa casa, poiché anche questo è figliuolo d'Abramo: poiché il Figliuol dell'uomo è venuto per cercare e salvare ciò che era perito."
+  }
+ ],
+ "bartimeo": [
+  {
+   "id": "bartimeo-2-0",
+   "scene": 2,
+   "who": "bartimeo",
+   "manner": "grido",
+   "a": 78,
+   "b": 121,
+   "text": "Gesù, Figliuol di Davide, abbi pietà di me!"
+  },
+  {
+   "id": "bartimeo-3-0",
+   "scene": 3,
+   "who": "bartimeo",
+   "manner": "grido",
+   "a": 67,
+   "b": 104,
+   "text": "Figliuol di Davide, abbi pietà di me!"
+  },
+  {
+   "id": "bartimeo-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "normale",
+   "a": 53,
+   "b": 64,
+   "text": "Chiamatelo!"
+  },
+  {
+   "id": "bartimeo-4-1",
+   "scene": 4,
+   "who": "discepolo",
+   "manner": "vivo",
+   "a": 107,
+   "b": 148,
+   "text": "Sta di buon cuore! Alzati! Egli ti chiama"
+  },
+  {
+   "id": "bartimeo-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 36,
+   "b": 64,
+   "text": "Che vuoi tu ch'io ti faccia?"
+  },
+  {
+   "id": "bartimeo-6-1",
+   "scene": 6,
+   "who": "bartimeo",
+   "manner": "vivo",
+   "a": 89,
+   "b": 122,
+   "text": "Rabbuni, ch'io ricuperi la vista."
+  },
+  {
+   "id": "bartimeo-6-2",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 141,
+   "b": 171,
+   "text": "Va, la tua fede ti ha salvato."
+  }
+ ],
+ "figliol-prodigo": [
+  {
+   "id": "figliol-prodigo-8-0",
+   "scene": 8,
+   "who": "padre",
+   "manner": "vivo",
+   "a": 0,
+   "b": 94,
+   "text": "Perché questo mio figliuolo era morto, ed è tornato a vita; era perduto, ed è stato ritrovato."
+  },
+  {
+   "id": "figliol-prodigo-9-0",
+   "scene": 9,
+   "who": "padre",
+   "manner": "calmo",
+   "a": 173,
+   "b": 191,
+   "text": "Tu sei sempre meco"
+  }
+ ],
+ "giobbe": [
+  {
+   "id": "giobbe-3-0",
+   "scene": 3,
+   "who": "giobbe",
+   "manner": "piano",
+   "a": 104,
+   "b": 251,
+   "text": "Nudo sono uscito dal seno di mia madre, e nudo tornerò in seno della terra; l'Eterno ha dato, l'Eterno ha tolto; sia benedetto il nome dell'Eterno."
+  },
+  {
+   "id": "giobbe-7-0",
+   "scene": 7,
+   "who": "giobbemalato",
+   "manner": "piano",
+   "a": 0,
+   "b": 165,
+   "text": "Egli ha allontanato da me i miei fratelli, i miei conoscenti si son del tutto alienati da me. M'hanno abbandonato i miei parenti, gl'intimi miei m'hanno dimenticato."
+  },
+  {
+   "id": "giobbe-9-0",
+   "scene": 9,
+   "who": "giobbemalato",
+   "manner": "vivo",
+   "a": 0,
+   "b": 74,
+   "text": "Ma io so che il mio Vindice vive, e che alla fine si leverà sulla polvere."
+  },
+  {
+   "id": "giobbe-11-0",
+   "scene": 11,
+   "who": "giobbe",
+   "manner": "calmo",
+   "a": 0,
+   "b": 74,
+   "text": "Il mio orecchio avea sentito parlar di te ma ora l'occhio mio t'ha veduto."
+  }
+ ],
+ "agar": [
+  {
+   "id": "agar-3-0",
+   "scene": 3,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 40,
+   "b": 169,
+   "text": "Ecco, tu sei incinta e partorirai un figliuolo, al quale porrai nome Ismaele, perché l'Eterno t'ha ascoltata nella tua afflizione"
+  },
+  {
+   "id": "agar-5-0",
+   "scene": 5,
+   "who": "agar",
+   "manner": "piano",
+   "a": 87,
+   "b": 145,
+   "text": "Ho io, proprio qui, veduto andarsene colui che m'ha vista?"
+  },
+  {
+   "id": "agar-8-0",
+   "scene": 8,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 84,
+   "b": 254,
+   "text": "Che hai, Agar? non temere, poiché Iddio ha udito la voce del fanciullo là dov'è. Lèvati, prendi il ragazzo e tienlo per la mano; perché io farò di lui una grande nazione."
+  }
+ ],
+ "anna": [
+  {
+   "id": "anna-2-0",
+   "scene": 2,
+   "who": "elkana",
+   "manner": "calmo",
+   "a": 31,
+   "b": 138,
+   "text": "Anna, perché piangi? Perché non mangi? Perché è triste il cuor tuo? Non ti valgo io più di dieci figliuoli?"
+  },
+  {
+   "id": "anna-5-0",
+   "scene": 5,
+   "who": "anna",
+   "manner": "piano",
+   "a": 29,
+   "b": 184,
+   "text": "No, signor mio, io sono una donna tribolata nello spirito, e non ho bevuto né vino né bevanda alcoolica, ma stavo spandendo l'anima mia dinanzi all'Eterno."
+  },
+  {
+   "id": "anna-7-0",
+   "scene": 7,
+   "who": "anna",
+   "manner": "calmo",
+   "a": 14,
+   "b": 63,
+   "text": "Possa la tua serva trovar grazia agli occhi tuoi!"
+  }
+ ],
+ "giacobbe-betel": [
+  {
+   "id": "giacobbe-betel-5-0",
+   "scene": 5,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 0,
+   "b": 159,
+   "text": "Ed ecco, io son teco, e ti guarderò dovunque tu andrai, e ti ricondurrò in questo paese; poiché io non ti abbandonerò prima d'aver fatto quello che t'ho detto."
+  },
+  {
+   "id": "giacobbe-betel-6-0",
+   "scene": 6,
+   "who": "giacobbe",
+   "manner": "vivo",
+   "a": 54,
+   "b": 108,
+   "text": "Certo, l'Eterno è in questo luogo ed io non lo sapevo!"
+  }
+ ],
+ "getsemani": [
+  {
+   "id": "getsemani-2-0",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 19,
+   "b": 93,
+   "text": "L'anima mia è oppressa da tristezza mortale; rimanete qui e vegliate meco."
+  },
+  {
+   "id": "getsemani-3-0",
+   "scene": 3,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 159,
+   "b": 171,
+   "text": "Abba, Padre!"
+  },
+  {
+   "id": "getsemani-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 10,
+   "b": 137,
+   "text": "Abba, Padre! ogni cosa ti è possibile; allontana da me questo calice! Ma pure, non quello che io voglio, ma quello che tu vuoi."
+  },
+  {
+   "id": "getsemani-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 53,
+   "b": 116,
+   "text": "Simone, dormi tu? non sei stato capace di vegliare un'ora sola?"
+  }
+ ],
+ "lebbroso": [
+  {
+   "id": "lebbroso-2-0",
+   "scene": 2,
+   "who": "lebbroso",
+   "manner": "grido",
+   "a": 124,
+   "b": 139,
+   "text": "Impuro! impuro!"
+  },
+  {
+   "id": "lebbroso-4-0",
+   "scene": 4,
+   "who": "lebbroso",
+   "manner": "piano",
+   "a": 70,
+   "b": 99,
+   "text": "Se tu vuoi, tu puoi mondarmi!"
+  },
+  {
+   "id": "lebbroso-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 60,
+   "b": 83,
+   "text": "Lo voglio; sii mondato!"
+  }
+ ],
+ "vedova-nain": [
+  {
+   "id": "vedova-nain-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 54,
+   "b": 67,
+   "text": "Non piangere!"
+  },
+  {
+   "id": "vedova-nain-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "comando",
+   "a": 71,
+   "b": 103,
+   "text": "Giovinetto, io tel dico, lèvati!"
+  },
+  {
+   "id": "vedova-nain-9-0",
+   "scene": 9,
+   "who": "persona",
+   "manner": "vivo",
+   "a": 96,
+   "b": 125,
+   "text": "Dio ha visitato il suo popolo"
+  }
+ ],
+ "maria-maddalena": [
+  {
+   "id": "maria-maddalena-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 15,
+   "b": 48,
+   "text": "Donna, perché piangi? Chi cerchi?"
+  },
+  {
+   "id": "maria-maddalena-5-1",
+   "scene": 5,
+   "who": "maddalena",
+   "manner": "piano",
+   "a": 97,
+   "b": 172,
+   "text": "Signore, se tu l'hai portato via, dimmi dove l'hai posto, e io lo prenderò."
+  },
+  {
+   "id": "maria-maddalena-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 15,
+   "b": 21,
+   "text": "Maria!"
+  },
+  {
+   "id": "maria-maddalena-7-1",
+   "scene": 7,
+   "who": "maddalena",
+   "manner": "vivo",
+   "a": 61,
+   "b": 69,
+   "text": "Rabbunì!"
+  }
+ ],
+ "mefibosheth": [
+  {
+   "id": "mefibosheth-3-0",
+   "scene": 3,
+   "who": "davidere",
+   "manner": "normale",
+   "a": 16,
+   "b": 112,
+   "text": "Evvi egli rimasto alcuno della casa di Saul, a cui io possa far del bene per amore di Gionathan?"
+  },
+  {
+   "id": "mefibosheth-5-0",
+   "scene": 5,
+   "who": "davidere",
+   "manner": "vivo",
+   "a": 147,
+   "b": 159,
+   "text": "Mefibosheth!"
+  },
+  {
+   "id": "mefibosheth-5-1",
+   "scene": 5,
+   "who": "mefibosheth",
+   "manner": "piano",
+   "a": 177,
+   "b": 195,
+   "text": "Ecco il tuo servo!"
+  },
+  {
+   "id": "mefibosheth-5-2",
+   "scene": 5,
+   "who": "davidere",
+   "manner": "calmo",
+   "a": 214,
+   "b": 388,
+   "text": "Non temere, perché io non mancherò di trattarti con bontà per amor di Gionathan tuo padre, e ti renderò tutte le terre di Saul tuo avolo, e tu mangerai sempre alla mia mensa."
+  },
+  {
+   "id": "mefibosheth-6-0",
+   "scene": 6,
+   "who": "mefibosheth",
+   "manner": "piano",
+   "a": 46,
+   "b": 120,
+   "text": "Che cos'è il tuo servo, che tu ti degni guardare un can morto come son io?"
+  }
+ ],
+ "natale": [
+  {
+   "id": "natale-5-0",
+   "scene": 5,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 145,
+   "b": 323,
+   "text": "Non temete, perché ecco, vi reco il buon annunzio di una grande allegrezza che tutto il popolo avrà: Oggi, nella città di Davide, v'è nato un salvatore, che è Cristo, il Signore."
+  },
+  {
+   "id": "natale-6-0",
+   "scene": 6,
+   "who": "angelo",
+   "manner": "vivo",
+   "a": 100,
+   "b": 180,
+   "text": "Gloria a Dio ne luoghi altissimi, pace in terra fra gli uomini ch'Egli gradisce!"
+  }
+ ],
+ "cananea": [
+  {
+   "id": "cananea-2-0",
+   "scene": 2,
+   "who": "cananea",
+   "manner": "grido",
+   "a": 76,
+   "b": 178,
+   "text": "Abbi pietà di me, Signore, figliuol di Davide; la mia figliuola è gravemente tormentata da un demonio."
+  },
+  {
+   "id": "cananea-2-1",
+   "scene": 2,
+   "who": "discepolo",
+   "manner": "normale",
+   "a": 265,
+   "b": 300,
+   "text": "Licenziala, perché ci grida dietro."
+  },
+  {
+   "id": "cananea-3-0",
+   "scene": 3,
+   "who": "cananea",
+   "manner": "piano",
+   "a": 155,
+   "b": 172,
+   "text": "Signore, aiutami!"
+  },
+  {
+   "id": "cananea-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 17,
+   "b": 84,
+   "text": "Non è bene prendere il pan dei figliuoli per buttarlo ai cagnolini."
+  },
+  {
+   "id": "cananea-4-1",
+   "scene": 4,
+   "who": "cananea",
+   "manner": "piano",
+   "a": 100,
+   "b": 208,
+   "text": "Dici bene, Signore; eppure anche i cagnolini mangiano dei minuzzoli che cadono dalla tavola dei lor padroni."
+  },
+  {
+   "id": "cananea-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 22,
+   "b": 76,
+   "text": "O donna, grande è la tua fede; ti sia fatto come vuoi."
+  }
+ ],
+ "pesca-miracolosa": [
+  {
+   "id": "pesca-miracolosa-3-0",
+   "scene": 3,
+   "who": "pietro",
+   "manner": "stanco",
+   "a": 30,
+   "b": 139,
+   "text": "Maestro, tutta la notte ci siamo affaticati, e non abbiam preso nulla; però, alla tua parola, calerò le reti."
+  },
+  {
+   "id": "pesca-miracolosa-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 101,
+   "b": 152,
+   "text": "Non temere: da ora innanzi sarai pescator d'uomini."
+  }
+ ],
+ "emmaus": [
+  {
+   "id": "emmaus-4-0",
+   "scene": 4,
+   "who": "cleopa",
+   "manner": "stanco",
+   "a": 0,
+   "b": 140,
+   "text": "Or noi speravamo che fosse lui che avrebbe riscattato Israele; invece, con tutto ciò, ecco il terzo giorno da che queste cose sono avvenute."
+  },
+  {
+   "id": "emmaus-6-0",
+   "scene": 6,
+   "who": "cleopa",
+   "manner": "vivo",
+   "a": 99,
+   "b": 132,
+   "text": "Rimani con noi, perché si fa sera"
+  },
+  {
+   "id": "emmaus-8-0",
+   "scene": 8,
+   "who": "cleopa",
+   "manner": "vivo",
+   "a": 33,
+   "b": 132,
+   "text": "Non ardeva il cuor nostro in noi mentr'egli ci parlava per la via, mentre ci spiegava le Scritture?"
+  }
+ ],
+ "neemia": [
+  {
+   "id": "neemia-2-0",
+   "scene": 2,
+   "who": "neemia",
+   "manner": "stanco",
+   "a": 0,
+   "b": 143,
+   "text": "Com'ebbi udite queste parole, io mi posi a sedere, piansi, feci cordoglio per parecchi giorni, e digiunai e pregai dinanzi all'Iddio del cielo."
+  },
+  {
+   "id": "neemia-5-0",
+   "scene": 5,
+   "who": "operaio",
+   "manner": "stanco",
+   "a": 23,
+   "b": 124,
+   "text": "Le forze de portatori di pesi vengon meno, e le macerie sono molte; noi non potremo costruir le mura!"
+  },
+  {
+   "id": "neemia-6-0",
+   "scene": 6,
+   "who": "neemia",
+   "manner": "comando",
+   "a": 102,
+   "b": 274,
+   "text": "Non li temete! Ricordatevi del Signore, grande e tremendo; e combattete per i vostri fratelli, per i vostri figliuoli e figliuole, per le vostre mogli e per le vostre case!"
+  },
+  {
+   "id": "neemia-8-0",
+   "scene": 8,
+   "who": "nemico",
+   "manner": "normale",
+   "a": 56,
+   "b": 113,
+   "text": "Le loro mani si rilasseranno e il lavoro non si farà più."
+  },
+  {
+   "id": "neemia-8-1",
+   "scene": 8,
+   "who": "neemia",
+   "manner": "vivo",
+   "a": 114,
+   "b": 154,
+   "text": "Ma tu, o Dio, fortifica ora le mie mani!"
+  },
+  {
+   "id": "neemia-11-0",
+   "scene": 11,
+   "who": "neemia",
+   "manner": "vivo",
+   "a": 24,
+   "b": 267,
+   "text": "Andate, mangiate vivande grasse e bevete vini dolci, e mandate delle porzioni a quelli che nulla hanno di preparato per loro; perché questo giorno è consacrato al Signor nostro; non v'attristate; perché il gaudio dell'Eterno è la vostra forza."
+  }
+ ],
+ "ossa-secche": [
+  {
+   "id": "ossa-secche-2-0",
+   "scene": 2,
+   "who": "ezechiele",
+   "manner": "calmo",
+   "a": 0,
+   "b": 259,
+   "text": "La mano dell'Eterno fu sopra di me, e l'Eterno mi trasportò in ispirito, e mi depose in mezzo a una valle ch'era piena d'ossa. E mi fece passare presso d'esse, tutt'attorno; ed ecco erano numerosissime sulla superficie della valle ed erano anche molto secche."
+  },
+  {
+   "id": "ossa-secche-3-0",
+   "scene": 3,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 12,
+   "b": 66,
+   "text": "Figliuol d'uomo, queste ossa potrebbero esse rivivere?"
+  },
+  {
+   "id": "ossa-secche-3-1",
+   "scene": 3,
+   "who": "ezechiele",
+   "manner": "piano",
+   "a": 81,
+   "b": 112,
+   "text": "O Signore, o Eterno, tu il sai."
+  },
+  {
+   "id": "ossa-secche-6-0",
+   "scene": 6,
+   "who": "ezechiele",
+   "manner": "vivo",
+   "a": 0,
+   "b": 160,
+   "text": "E io profetizzai, com'egli m'aveva comandato; e lo spirito entrò in essi, e tornarono alla vita, e si rizzarono in piedi: erano un esercito grande, grandissimo."
+  },
+  {
+   "id": "ossa-secche-7-0",
+   "scene": 7,
+   "who": "persona",
+   "manner": "stanco",
+   "a": 72,
+   "b": 99,
+   "text": "La nostra speranza è perita"
+  },
+  {
+   "id": "ossa-secche-8-0",
+   "scene": 8,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 0,
+   "b": 160,
+   "text": "E metterò in voi il mio spirito, e voi tornerete alla vita; vi porrò sul vostro suolo, e conoscerete che io, l'Eterno, ho parlato e ho messo la cosa ad effetto"
+  }
+ ],
+ "betesda": [
+  {
+   "id": "betesda-2-0",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 137,
+   "b": 157,
+   "text": "Vuoi esser risanato?"
+  },
+  {
+   "id": "betesda-3-0",
+   "scene": 3,
+   "who": "paralitico",
+   "manner": "stanco",
+   "a": 23,
+   "b": 153,
+   "text": "Signore, io non ho alcuno che, quando l'acqua è mossa, mi metta nella vasca, e mentre ci vengo io, un altro vi scende prima di me."
+  },
+  {
+   "id": "betesda-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "comando",
+   "a": 16,
+   "b": 59,
+   "text": "Lèvati, prendi il tuo lettuccio, e cammina."
+  }
+ ],
+ "tsiklag": [
+  {
+   "id": "tsiklag-6-0",
+   "scene": 6,
+   "who": "davideuomo",
+   "manner": "piano",
+   "a": 37,
+   "b": 102,
+   "text": "Debbo io dar dietro a questa banda di predoni? la raggiungerò io?"
+  },
+  {
+   "id": "tsiklag-6-1",
+   "scene": 6,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 121,
+   "b": 200,
+   "text": "Dàlle dietro, poiché certamente la raggiungerai, e potrai ricuperare ogni cosa."
+  }
+ ],
+ "giona": [
+  {
+   "id": "giona-1-0",
+   "scene": 1,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 83,
+   "b": 195,
+   "text": "Lèvati, va a Ninive, la gran città, e predica contro di lei; perché la loro malvagità è salita nel mio cospetto."
+  },
+  {
+   "id": "giona-6-0",
+   "scene": 6,
+   "who": "giona",
+   "manner": "piano",
+   "a": 0,
+   "b": 156,
+   "text": "Io ho gridato all'Eterno dal fondo della mia distretta, ed egli m'ha risposto; dalle viscere del soggiorno dei morti ho gridato, e tu hai udito la mia voce."
+  },
+  {
+   "id": "giona-7-0",
+   "scene": 7,
+   "who": "giona",
+   "manner": "piano",
+   "a": 0,
+   "b": 131,
+   "text": "Quando l'anima mia veniva meno in me, io mi son ricordato dell'Eterno, e la mia preghiera è giunta fino a te, nel tuo tempio santo."
+  },
+  {
+   "id": "giona-9-0",
+   "scene": 9,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 84,
+   "b": 158,
+   "text": "Lèvati, va a Ninive, la gran città, e proclamale quello che io ti comando."
+  }
+ ],
+ "noe": [
+  {
+   "id": "noe-10-0",
+   "scene": 10,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 0,
+   "b": 82,
+   "text": "Io pongo il mio arco nella nuvola, e servirà di segno del patto fra me e la terra."
+  }
+ ],
+ "risurrezione": [
+  {
+   "id": "risurrezione-5-0",
+   "scene": 5,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 37,
+   "b": 201,
+   "text": "Voi, non temete; perché io so che cercate Gesù, che è stato crocifisso. Egli non è qui, poiché è risuscitato come avea detto; venite a vedere il luogo dove giaceva."
+  },
+  {
+   "id": "risurrezione-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 24,
+   "b": 111,
+   "text": "Non temete; andate ad annunziare a miei fratelli che vadano in Galilea; là mi vedranno."
+  }
+ ],
+ "manna": [
+  {
+   "id": "manna-2-0",
+   "scene": 2,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 25,
+   "b": 244,
+   "text": "Ecco, io vi farò piovere del pane dal cielo; e il popolo uscirà e ne raccoglierà giorno per giorno quanto gliene abbisognerà per la giornata, ond'io lo metta alla prova per vedere se camminerà o no secondo la mia legge."
+  },
+  {
+   "id": "manna-4-0",
+   "scene": 4,
+   "who": "folla",
+   "manner": "normale",
+   "a": 71,
+   "b": 81,
+   "text": "Che cos'è?"
+  },
+  {
+   "id": "manna-4-1",
+   "scene": 4,
+   "who": "mose",
+   "manner": "calmo",
+   "a": 136,
+   "b": 183,
+   "text": "Questo è il pane che l'Eterno vi dà a mangiare."
+  }
+ ],
+ "gerico": [
+  {
+   "id": "gerico-2-0",
+   "scene": 2,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 27,
+   "b": 203,
+   "text": "Vedi, io do in tua mano Gerico, il suo re, i suoi prodi guerrieri. Voi tutti dunque, uomini di guerra, circuite la città, facendone il giro una volta. Così farai per sei giorni"
+  },
+  {
+   "id": "gerico-5-0",
+   "scene": 5,
+   "who": "giosue",
+   "manner": "grido",
+   "a": 265,
+   "b": 309,
+   "text": "Gridate! perché l'Eterno v'ha dato la città."
+  }
+ ],
+ "daniele": [
+  {
+   "id": "daniele-6-0",
+   "scene": 6,
+   "who": "dario",
+   "manner": "piano",
+   "a": 119,
+   "b": 187,
+   "text": "L'Iddio tuo, che tu servi del continuo, sarà quegli che ti libererà."
+  },
+  {
+   "id": "daniele-8-0",
+   "scene": 8,
+   "who": "daniele",
+   "manner": "vivo",
+   "a": 0,
+   "b": 210,
+   "text": "Il mio Dio ha mandato il suo angelo, e ha chiuso la bocca de leoni che non m'hanno fatto alcun male, perché io sono stato trovato innocente nel suo cospetto; e anche davanti a te, o re, non ho fatto alcun male."
+  }
+ ],
+ "fornace": [
+  {
+   "id": "fornace-3-0",
+   "scene": 3,
+   "who": "giovane",
+   "manner": "vivo",
+   "a": 0,
+   "b": 235,
+   "text": "Ecco, il nostro Dio che noi serviamo, è potente da liberarci, e ci libererà dalla fornace del fuoco ardente, e dalla tua mano, o re. Se no, sappi o re, che noi non serviremo i tuoi dèi e non adoreremo la statua d'oro che tu hai eretto."
+  },
+  {
+   "id": "fornace-5-0",
+   "scene": 5,
+   "who": "nebucadnetsar",
+   "manner": "vivo",
+   "a": 102,
+   "b": 161,
+   "text": "Non abbiam noi gettato in mezzo al fuoco tre uomini legati?"
+  },
+  {
+   "id": "fornace-5-1",
+   "scene": 5,
+   "who": "persona",
+   "manner": "normale",
+   "a": 196,
+   "b": 207,
+   "text": "Certo o re!"
+  },
+  {
+   "id": "fornace-5-2",
+   "scene": 5,
+   "who": "nebucadnetsar",
+   "manner": "vivo",
+   "a": 232,
+   "b": 396,
+   "text": "Ecco, io vedo quattro uomini, sciolti, che camminano in mezzo al fuoco, senz'aver sofferto danno alcuno; e l'aspetto del quarto è come quello d'un figlio degli dèi."
+  }
+ ],
+ "naufragio": [
+  {
+   "id": "naufragio-5-0",
+   "scene": 5,
+   "who": "paolo",
+   "manner": "vivo",
+   "a": 0,
+   "b": 113,
+   "text": "Ora però vi esorto a star di buon cuore, perché non vi sarà perdita della vita d'alcun di voi ma solo della nave."
+  },
+  {
+   "id": "naufragio-7-0",
+   "scene": 7,
+   "who": "paolo",
+   "manner": "vivo",
+   "a": 0,
+   "b": 95,
+   "text": "Perciò, o uomini, state di buon cuore, perché ho fede in Dio che avverrà come mi è stato detto."
+  }
+ ],
+ "lazzaro": [
+  {
+   "id": "lazzaro-1-0",
+   "scene": 1,
+   "who": "servo",
+   "manner": "normale",
+   "a": 43,
+   "b": 84,
+   "text": "Signore, ecco, colui che tu ami è malato."
+  },
+  {
+   "id": "lazzaro-3-0",
+   "scene": 3,
+   "who": "marta",
+   "manner": "piano",
+   "a": 27,
+   "b": 160,
+   "text": "Signore, se tu fossi stato qui, mio fratello non sarebbe morto; e anche adesso so che tutto quel che chiederai a Dio, Dio te lo darà."
+  },
+  {
+   "id": "lazzaro-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 15,
+   "b": 151,
+   "text": "Io son la risurrezione e la vita; chi crede in me, anche se muoia, vivrà; e chiunque vive e crede in me, non morrà mai. Credi tu questo?"
+  },
+  {
+   "id": "lazzaro-5-0",
+   "scene": 5,
+   "who": "maria",
+   "manner": "piano",
+   "a": 74,
+   "b": 136,
+   "text": "Signore, se tu fossi stato qui, mio fratello non sarebbe morto"
+  },
+  {
+   "id": "lazzaro-6-0",
+   "scene": 6,
+   "who": "folla",
+   "manner": "normale",
+   "a": 37,
+   "b": 57,
+   "text": "Guarda come l'amava!"
+  },
+  {
+   "id": "lazzaro-8-0",
+   "scene": 8,
+   "who": "gesu",
+   "manner": "comando",
+   "a": 37,
+   "b": 57,
+   "text": "Lazzaro vieni fuori!"
+  },
+  {
+   "id": "lazzaro-8-1",
+   "scene": 8,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 170,
+   "b": 204,
+   "text": "Scioglietelo, e lasciatelo andare."
+  }
+ ],
+ "giosafat": [
+  {
+   "id": "giosafat-3-0",
+   "scene": 3,
+   "who": "giosafat",
+   "manner": "piano",
+   "a": 0,
+   "b": 198,
+   "text": "O Dio nostro, non farai tu giudizio di costoro? Poiché noi siamo senza forza, di fronte a questa gran moltitudine che s'avanza contro di noi; e non sappiamo che fare, ma gli occhi nostri sono su te!"
+  },
+  {
+   "id": "giosafat-5-0",
+   "scene": 5,
+   "who": "jahaziel",
+   "manner": "vivo",
+   "a": 18,
+   "b": 249,
+   "text": "Porgete orecchio, voi tutti di Giuda, e voi abitanti di Gerusalemme, e tu, o re Giosafat! Così vi dice l'Eterno: - Non temete e non vi sgomentate a motivo di questa gran moltitudine; poiché questa non è battaglia vostra, ma di Dio."
+  },
+  {
+   "id": "giosafat-6-0",
+   "scene": 6,
+   "who": "cantore",
+   "manner": "vivo",
+   "a": 154,
+   "b": 215,
+   "text": "Celebrate l'Eterno, perché la sua benignità dura in perpetuo!"
+  }
+ ],
+ "paolo-e-sila": [
+  {
+   "id": "paolo-e-sila-7-0",
+   "scene": 7,
+   "who": "paolo",
+   "manner": "grido",
+   "a": 29,
+   "b": 75,
+   "text": "Non ti far male alcuno, perché siam tutti qui."
+  },
+  {
+   "id": "paolo-e-sila-9-0",
+   "scene": 9,
+   "who": "paolo",
+   "manner": "calmo",
+   "a": 19,
+   "b": 75,
+   "text": "Credi nel Signor Gesù, e sarai salvato tu e la casa tua."
+  }
+ ],
+ "vedova-sarepta": [
+  {
+   "id": "vedova-sarepta-2-0",
+   "scene": 2,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 63,
+   "b": 184,
+   "text": "Lèvati, va a Sarepta de Sidonî, e fa quivi la tua dimora; ecco, io ho ordinato colà ad una vedova che ti dia da mangiare."
+  },
+  {
+   "id": "vedova-sarepta-4-0",
+   "scene": 4,
+   "who": "vedova",
+   "manner": "stanco",
+   "a": 14,
+   "b": 273,
+   "text": "Com'è vero che vive l'Eterno, il tuo Dio, del pane non ne ho, ma ho solo una manata di farina in un vaso, e un po d'olio in un orciuolo; ed ecco, sto raccogliendo due stecchi, per andare a cuocerla per me e per il mio figliuolo; e la mangeremo, e poi morremo."
+  },
+  {
+   "id": "vedova-sarepta-6-0",
+   "scene": 6,
+   "who": "elia",
+   "manner": "calmo",
+   "a": 15,
+   "b": 156,
+   "text": "Non temere; va e fa come tu hai detto; ma fanne prima una piccola stiacciata per me, e pòrtamela; poi ne farai per te e per il tuo figliuolo."
+  }
+ ],
+ "iairo": [
+  {
+   "id": "iairo-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 18,
+   "b": 102,
+   "text": "Figliuola, la tua fede t'ha salvata; vattene in pace e sii guarita del tuo flagello."
+  },
+  {
+   "id": "iairo-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 66,
+   "b": 93,
+   "text": "Non temere; solo abbi fede!"
+  },
+  {
+   "id": "iairo-9-0",
+   "scene": 9,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 31,
+   "b": 44,
+   "text": "Talithà cumì!"
+  },
+  {
+   "id": "iairo-9-1",
+   "scene": 9,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 73,
+   "b": 105,
+   "text": "Giovinetta, io tel dico, lèvati!"
+  }
+ ],
+ "mar-rosso": [
+  {
+   "id": "mar-rosso-4-0",
+   "scene": 4,
+   "who": "mose",
+   "manner": "vivo",
+   "a": 24,
+   "b": 248,
+   "text": "Non temete, state fermi, e mirate la liberazione che l'Eterno compirà oggi per voi; poiché gli Egiziani che avete veduti quest'oggi, non li vedrete mai più in perpetuo. L'Eterno combatterà per voi, e voi ve ne starete queti."
+  }
+ ],
+ "abramo-isacco": [
+  {
+   "id": "abramo-isacco-3-0",
+   "scene": 3,
+   "who": "isaccogiovane",
+   "manner": "normale",
+   "a": 46,
+   "b": 56,
+   "text": "Padre mio!"
+  },
+  {
+   "id": "abramo-isacco-3-1",
+   "scene": 3,
+   "who": "abramo",
+   "manner": "calmo",
+   "a": 75,
+   "b": 98,
+   "text": "Eccomi qui, figlio mio."
+  },
+  {
+   "id": "abramo-isacco-3-2",
+   "scene": 3,
+   "who": "isaccogiovane",
+   "manner": "normale",
+   "a": 109,
+   "b": 170,
+   "text": "Ecco il fuoco e le legna; ma dov'è l'agnello per l'olocausto?"
+  },
+  {
+   "id": "abramo-isacco-3-3",
+   "scene": 3,
+   "who": "abramo",
+   "manner": "piano",
+   "a": 189,
+   "b": 252,
+   "text": "Figliuol mio, Iddio se lo provvederà l'agnello per l'olocausto."
+  },
+  {
+   "id": "abramo-isacco-5-0",
+   "scene": 5,
+   "who": "angelo",
+   "manner": "vivo",
+   "a": 53,
+   "b": 72,
+   "text": "Abrahamo, Abrahamo."
+  },
+  {
+   "id": "abramo-isacco-5-1",
+   "scene": 5,
+   "who": "abramo",
+   "manner": "vivo",
+   "a": 91,
+   "b": 98,
+   "text": "Eccomi."
+  },
+  {
+   "id": "abramo-isacco-5-2",
+   "scene": 5,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 111,
+   "b": 268,
+   "text": "Non metter la mano addosso al ragazzo, e non gli fare alcun male; poiché ora so che tu temi Iddio, giacché non m'hai rifiutato il tuo figliuolo, l'unico tuo."
+  }
+ ],
+ "giacobbe-lotta": [
+  {
+   "id": "giacobbe-lotta-2-0",
+   "scene": 2,
+   "who": "giacobbe",
+   "manner": "piano",
+   "a": 0,
+   "b": 377,
+   "text": "Io son troppo piccolo per esser degno di tutte le benignità che hai usate e di tutta la fedeltà che hai dimostrata al tuo servo; poiché io passai questo Giordano col mio bastone, e ora son divenuto due schiere. Liberami, ti prego, dalle mani di mio fratello, dalle mani di Esaù; perché io ho paura di lui e temo che venga e mi dia addosso, non risparmiando né madre né bambini."
+  },
+  {
+   "id": "giacobbe-lotta-5-0",
+   "scene": 5,
+   "who": "lottatore",
+   "manner": "normale",
+   "a": 16,
+   "b": 51,
+   "text": "Lasciami andare, ché spunta l'alba."
+  },
+  {
+   "id": "giacobbe-lotta-5-1",
+   "scene": 5,
+   "who": "giacobbe",
+   "manner": "vivo",
+   "a": 64,
+   "b": 117,
+   "text": "Non ti lascerò andare prima che tu m'abbia benedetto!"
+  },
+  {
+   "id": "giacobbe-lotta-6-0",
+   "scene": 6,
+   "who": "lottatore",
+   "manner": "calmo",
+   "a": 16,
+   "b": 124,
+   "text": "Il tuo nome non sarà più Giacobbe, ma Israele, poiché tu hai lottato con Dio e con gli uomini, ed hai vinto."
+  }
+ ],
+ "paralitico": [
+  {
+   "id": "paralitico-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 50,
+   "b": 92,
+   "text": "Figliuolo, i tuoi peccati ti sono rimessi."
+  },
+  {
+   "id": "paralitico-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "comando",
+   "a": 0,
+   "b": 11,
+   "text": "Io tel dico"
+  },
+  {
+   "id": "paralitico-6-1",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "comando",
+   "a": 35,
+   "b": 88,
+   "text": "Lèvati, togli il tuo lettuccio, e vattene a casa tua."
+  },
+  {
+   "id": "paralitico-6-2",
+   "scene": 6,
+   "who": "folla",
+   "manner": "vivo",
+   "a": 230,
+   "b": 263,
+   "text": "Una cosa così non la vedemmo mai."
+  }
+ ],
+ "pietro-carcere": [
+  {
+   "id": "pietro-carcere-4-0",
+   "scene": 4,
+   "who": "angelo",
+   "manner": "vivo",
+   "a": 140,
+   "b": 159,
+   "text": "Lèvati prestamente."
+  },
+  {
+   "id": "pietro-carcere-6-0",
+   "scene": 6,
+   "who": "pietro",
+   "manner": "vivo",
+   "a": 34,
+   "b": 181,
+   "text": "Ora conosco per certo che il Signore ha mandato il suo angelo e mi ha liberato dalla mano di Erode e da tutta l'aspettazione del popolo dei Giudei."
+  }
+ ],
+ "mose": [
+  {
+   "id": "mose-3-0",
+   "scene": 3,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 33,
+   "b": 44,
+   "text": "Mosè! Mosè!"
+  },
+  {
+   "id": "mose-3-1",
+   "scene": 3,
+   "who": "mose",
+   "manner": "normale",
+   "a": 62,
+   "b": 68,
+   "text": "Eccomi"
+  },
+  {
+   "id": "mose-4-0",
+   "scene": 4,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 0,
+   "b": 117,
+   "text": "Or dunque vieni, e io ti manderò a Faraone perché tu faccia uscire il mio popolo, i figliuoli d'Israele, dall'Egitto."
+  },
+  {
+   "id": "mose-5-0",
+   "scene": 5,
+   "who": "mose",
+   "manner": "piano",
+   "a": 20,
+   "b": 100,
+   "text": "Chi son io per andare da Faraone e per trarre i figliuoli d'Israele dall'Egitto?"
+  },
+  {
+   "id": "mose-5-1",
+   "scene": 5,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 114,
+   "b": 277,
+   "text": "Va, perché io sarò teco; e questo sarà per te il segno che son io che t'ho mandato: quando avrai tratto il popolo dall'Egitto, voi servirete Iddio su questo monte."
+  },
+  {
+   "id": "mose-6-0",
+   "scene": 6,
+   "who": "mose",
+   "manner": "piano",
+   "a": 87,
+   "b": 111,
+   "text": "Io non sono un parlatore"
+  },
+  {
+   "id": "mose-7-0",
+   "scene": 7,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 22,
+   "b": 201,
+   "text": "Chi ha fatto la bocca dell'uomo? o chi rende muto o sordo o veggente o cieco? non son io, l'Eterno? Or dunque va, e io sarò con la tua bocca, e t'insegnerò quello che dovrai dire."
+  }
+ ],
+ "gedeone": [
+  {
+   "id": "gedeone-3-0",
+   "scene": 3,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 46,
+   "b": 87,
+   "text": "L'Eterno è teco, o uomo forte e valoroso!"
+  },
+  {
+   "id": "gedeone-5-0",
+   "scene": 5,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 45,
+   "b": 133,
+   "text": "Va con cotesta tua forza, e salva Israele dalla mano di Madian; non son io che ti mando?"
+  },
+  {
+   "id": "gedeone-7-0",
+   "scene": 7,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 20,
+   "b": 98,
+   "text": "Perché io sarò teco, tu sconfiggerai i Madianiti come se fossero un uomo solo."
+  }
+ ],
+ "giosue": [
+  {
+   "id": "giosue-3-0",
+   "scene": 3,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 0,
+   "b": 144,
+   "text": "Nessuno ti potrà stare a fronte tutti i giorni della tua vita; come sono stato con Mosè, così sarò teco; io non ti lascerò e non ti abbandonerò."
+  },
+  {
+   "id": "giosue-5-0",
+   "scene": 5,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 0,
+   "b": 145,
+   "text": "Non te l'ho io comandato? Sii forte e fatti animo; non ti spaventare e non ti sgomentare, perché l'Eterno, il tuo Dio, sarà teco dovunque andrai."
+  }
+ ],
+ "davide-e-golia": [
+  {
+   "id": "davide-e-golia-2-0",
+   "scene": 2,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 29,
+   "b": 233,
+   "text": "Non badare al suo aspetto né all'altezza della sua statura, perché io l'ho scartato; giacché l'Eterno non guarda a quello a cui guarda l'uomo: l'uomo riguarda all'apparenza, ma l'Eterno riguarda al cuore."
+  },
+  {
+   "id": "davide-e-golia-6-0",
+   "scene": 6,
+   "who": "davide",
+   "manner": "vivo",
+   "a": 20,
+   "b": 138,
+   "text": "L'Eterno che mi liberò dalla zampa del leone e dalla zampa dell'orso, mi libererà anche dalla mano di questo Filisteo."
+  },
+  {
+   "id": "davide-e-golia-6-1",
+   "scene": 6,
+   "who": "saul",
+   "manner": "calmo",
+   "a": 162,
+   "b": 186,
+   "text": "Va, e l'Eterno sia teco."
+  },
+  {
+   "id": "davide-e-golia-8-0",
+   "scene": 8,
+   "who": "davide",
+   "manner": "vivo",
+   "a": 35,
+   "b": 206,
+   "text": "Tu vieni a me con la spada, con la lancia e col giavellotto; ma io vengo a te nel nome dell'Eterno degli eserciti, dell'Iddio delle schiere d'Israele che tu hai insultato."
+  }
+ ],
+ "abramo": [
+  {
+   "id": "abramo-1-0",
+   "scene": 1,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 29,
+   "b": 237,
+   "text": "Vattene dal tuo paese e dal tuo parentado e dalla casa di tuo padre, nel paese che io ti mostrerò: e io farò di te una grande nazione e ti benedirò e renderò grande il tuo nome e tu sarai fonte di benedizione"
+  },
+  {
+   "id": "abramo-5-0",
+   "scene": 5,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 82,
+   "b": 163,
+   "text": "Non temere, o Abramo, io sono il tuo scudo, e la tua ricompensa sarà grandissima."
+  },
+  {
+   "id": "abramo-7-0",
+   "scene": 7,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 30,
+   "b": 83,
+   "text": "Mira il cielo, e conta le stelle, se le puoi contare."
+  },
+  {
+   "id": "abramo-7-1",
+   "scene": 7,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 97,
+   "b": 123,
+   "text": "Così sarà la tua progenie."
+  },
+  {
+   "id": "abramo-10-0",
+   "scene": 10,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 0,
+   "b": 119,
+   "text": "V'ha egli cosa che sia troppo difficile per l'Eterno? Al tempo fissato, fra un anno, tornerò, e Sara avrà un figliuolo."
+  }
+ ],
+ "ester": [
+  {
+   "id": "ester-5-0",
+   "scene": 5,
+   "who": "mardocheo",
+   "manner": "calmo",
+   "a": 0,
+   "b": 216,
+   "text": "Poiché se oggi tu ti taci, soccorso e liberazione sorgeranno per i Giudei da qualche altra parte; ma tu e la casa di tuo padre perirete; e chi sa se non sei pervenuta ad esser regina appunto per un tempo come questo?"
+  },
+  {
+   "id": "ester-6-0",
+   "scene": 6,
+   "who": "ester",
+   "manner": "vivo",
+   "a": 223,
+   "b": 255,
+   "text": "S'io debbo perire ch'io perisca!"
+  }
+ ],
+ "tempesta-sedata": [
+  {
+   "id": "tempesta-sedata-1-0",
+   "scene": 1,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 128,
+   "b": 151,
+   "text": "Passiamo all'altra riva"
+  },
+  {
+   "id": "tempesta-sedata-2-0",
+   "scene": 2,
+   "who": "pietro",
+   "manner": "grido",
+   "a": 188,
+   "b": 228,
+   "text": "Maestro, non ti curi tu che noi periamo?"
+  },
+  {
+   "id": "tempesta-sedata-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "comando",
+   "a": 53,
+   "b": 67,
+   "text": "Taci, calmati!"
+  },
+  {
+   "id": "tempesta-sedata-4-1",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 131,
+   "b": 186,
+   "text": "Perché siete così paurosi? Come mai non avete voi fede?"
+  }
+ ],
+ "pietro-rinnegamento": [
+  {
+   "id": "pietro-rinnegamento-2-0",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 117,
+   "text": "Ma io ho pregato per te affinché la tua fede non venga meno; e tu, quando sarai convertito, conferma i tuoi fratelli."
+  },
+  {
+   "id": "pietro-rinnegamento-5-0",
+   "scene": 5,
+   "who": "pietro",
+   "manner": "vivo",
+   "a": 98,
+   "b": 122,
+   "text": "Donna, io non lo conosco"
+  },
+  {
+   "id": "pietro-rinnegamento-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 110,
+   "b": 169,
+   "text": "Prima che il gallo canti oggi, tu mi rinnegherai tre volte."
+  },
+  {
+   "id": "pietro-rinnegamento-8-0",
+   "scene": 8,
+   "who": "giovanni",
+   "manner": "vivo",
+   "a": 198,
+   "b": 211,
+   "text": "È il Signore!"
+  },
+  {
+   "id": "pietro-rinnegamento-10-0",
+   "scene": 10,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 30,
+   "b": 59,
+   "text": "Simon di Giovanni, mi ami tu?"
+  },
+  {
+   "id": "pietro-rinnegamento-10-1",
+   "scene": 10,
+   "who": "pietro",
+   "manner": "piano",
+   "a": 150,
+   "b": 201,
+   "text": "Signore, tu sai ogni cosa; tu conosci che io t'amo."
+  },
+  {
+   "id": "pietro-rinnegamento-10-2",
+   "scene": 10,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 218,
+   "b": 238,
+   "text": "Pasci le mie pecore."
+  }
+ ],
+ "eliseo": [
+  {
+   "id": "eliseo-3-0",
+   "scene": 3,
+   "who": "servo",
+   "manner": "vivo",
+   "a": 183,
+   "b": 211,
+   "text": "Ah, signor mio, come faremo?"
+  },
+  {
+   "id": "eliseo-4-0",
+   "scene": 4,
+   "who": "eliseo",
+   "manner": "calmo",
+   "a": 16,
+   "b": 102,
+   "text": "Non temere, perché quelli che son con noi son più numerosi di quelli che son con loro."
+  },
+  {
+   "id": "eliseo-6-0",
+   "scene": 6,
+   "who": "eliseo",
+   "manner": "calmo",
+   "a": 25,
+   "b": 79,
+   "text": "O Eterno, ti prego, aprigli gli occhi, affinché vegga!"
+  }
+ ],
+ "pietro-acque": [
+  {
+   "id": "pietro-acque-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "vivo",
+   "a": 35,
+   "b": 75,
+   "text": "State di buon animo, son io; non temete!"
+  },
+  {
+   "id": "pietro-acque-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 108,
+   "b": 114,
+   "text": "Vieni!"
+  },
+  {
+   "id": "pietro-acque-6-0",
+   "scene": 6,
+   "who": "pietro",
+   "manner": "grido",
+   "a": 69,
+   "b": 86,
+   "text": "Signore, salvami!"
+  },
+  {
+   "id": "pietro-acque-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 54,
+   "b": 95,
+   "text": "O uomo di poca fede, perché hai dubitato?"
+  }
+ ],
+ "cinque-pani": [
+  {
+   "id": "cinque-pani-2-0",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "normale",
+   "a": 90,
+   "b": 156,
+   "text": "Dove comprerem noi del pane perché questa gente abbia da mangiare?"
+  },
+  {
+   "id": "cinque-pani-4-0",
+   "scene": 4,
+   "who": "andrea",
+   "manner": "normale",
+   "a": 68,
+   "b": 159,
+   "text": "V'è qui un ragazzo che ha cinque pani d'orzo e due pesci; ma che cosa sono per tanta gente?"
+  }
+ ],
+ "samuele": [
+  {
+   "id": "samuele-2-0",
+   "scene": 2,
+   "who": "samuelegiovane",
+   "manner": "normale",
+   "a": 163,
+   "b": 170,
+   "text": "Eccomi!"
+  },
+  {
+   "id": "samuele-4-0",
+   "scene": 4,
+   "who": "eli",
+   "manner": "calmo",
+   "a": 24,
+   "b": 121,
+   "text": "Va a coricarti; e, se sarai chiamato ancora, dirai: Parla, o Eterno, poiché il tuo servo ascolta."
+  },
+  {
+   "id": "samuele-5-0",
+   "scene": 5,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 68,
+   "b": 85,
+   "text": "Samuele, Samuele!"
+  },
+  {
+   "id": "samuele-5-1",
+   "scene": 5,
+   "who": "samuelegiovane",
+   "manner": "calmo",
+   "a": 103,
+   "b": 138,
+   "text": "Parla, poiché il tuo servo ascolta."
+  }
+ ],
+ "centurione": [
+  {
+   "id": "centurione-3-0",
+   "scene": 3,
+   "who": "centurione",
+   "manner": "calmo",
+   "a": 0,
+   "b": 117,
+   "text": "Signore, io non son degno che tu entri sotto al mio tetto; ma di soltanto una parola e il mio servitore sarà guarito."
+  },
+  {
+   "id": "centurione-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 80,
+   "b": 153,
+   "text": "Io vi dico in verità che in nessuno, in Israele, ho trovato cotanta fede."
+  },
+  {
+   "id": "centurione-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 28,
+   "b": 64,
+   "text": "Va; e come hai creduto, siati fatto."
+  }
+ ],
+ "tommaso": [
+  {
+   "id": "tommaso-1-0",
+   "scene": 1,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 122,
+   "b": 133,
+   "text": "Pace a voi!"
+  },
+  {
+   "id": "tommaso-3-0",
+   "scene": 3,
+   "who": "pietro",
+   "manner": "vivo",
+   "a": 40,
+   "b": 65,
+   "text": "Abbiam veduto il Signore!"
+  },
+  {
+   "id": "tommaso-3-1",
+   "scene": 3,
+   "who": "tommaso",
+   "manner": "vivo",
+   "a": 86,
+   "b": 243,
+   "text": "Se io non vedo nelle sue mani il segno de chiodi, e se non metto il mio dito nel segno de chiodi, e se non metto la mia mano nel suo costato, io non crederò."
+  },
+  {
+   "id": "tommaso-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 150,
+   "b": 161,
+   "text": "Pace a voi!"
+  },
+  {
+   "id": "tommaso-5-1",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 180,
+   "b": 298,
+   "text": "Porgi qua il dito, e vedi le mie mani; e porgi la mano e mettila nel mio costato; e non essere incredulo, ma credente."
+  },
+  {
+   "id": "tommaso-6-0",
+   "scene": 6,
+   "who": "tommaso",
+   "manner": "piano",
+   "a": 26,
+   "b": 47,
+   "text": "Signor mio e Dio mio!"
+  },
+  {
+   "id": "tommaso-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 16,
+   "b": 102,
+   "text": "Perché m'hai veduto, tu hai creduto; beati quelli che non han veduto, e hanno creduto!"
+  }
+ ]
+}

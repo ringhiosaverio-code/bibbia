@@ -34,13 +34,26 @@ LUCI = {
 }
 
 
+class Lampade(list):
+    """le luci accese: si riconoscono per identità (dentro hanno vettori, che non si confrontano)"""
+
+    def __contains__(self, x):
+        return any(y is x for y in self)
+
+    def remove(self, x):
+        for i, y in enumerate(self):
+            if y is x:
+                del self[i]
+                return
+
+
 class Luogo:
     """un ambiente costruito nel disegnatore: maglie ferme, cose che si muovono, luci, fuochi"""
 
     def __init__(self, gl, nome, seme=0, stile='israele'):
         self.gl, self.nome, self.seme, self.stile = gl, nome, seme, stile
         self.r = np.random.default_rng(1000 + seme)
-        self.maglie, self.moto, self.part, self.lampade = [], [], [], []
+        self.maglie, self.moto, self.part, self.lampade = [], [], [], Lampade()
         self.suolo = lambda x, y: np.zeros_like(np.asarray(x, float))
         self.interno = False
         self.limiti = (-9, 9, -14, 7)       # dove può stare la macchina

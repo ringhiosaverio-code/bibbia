@@ -18,7 +18,7 @@ from . import calcolo as K
 from .gl import lin
 
 CACHE = Path(__file__).resolve().parents[1] / 'out' / 'attori'
-VER = 'a3'
+VER = 'a3b'
 MANO = ('hand', 'index', 'middle', 'ring', 'pinky', 'thumb')
 
 
@@ -155,7 +155,7 @@ def costruisci(name, spec, fresh=False):
         hand = sum(W[:, h.bi[b]] for b in h.bones if b.endswith(f'_{s}') and b.split('_')[0] in MANO)
         bare = spec.get('bare', (spec.get('tunic') or {}).get('sleeve', .80) - .12)
         up = (W[:, h.bi[f'upperarm_{s}']] > .3) & (bare < 0)
-        arm = np.maximum(arm, np.maximum(hand > .02, np.maximum((W[:, h.bi[f'lowerarm_{s}']] > .3) & (f > bare), up)))
+        arm = np.maximum(arm, np.maximum(hand > .02, np.maximum((W[:, h.bi[f'lowerarm_{s}']] > .3) & (f > min(bare, .04)), up)))
     legs = v[:, 2] < spec.get('legs', .42)
     neck = v[:, 2] > h.head_['neck_01'][2] - .19
     torso = np.abs(v[:, 0]) < .21
@@ -235,7 +235,10 @@ def costruisci(name, spec, fresh=False):
     s.v = s.W = s.G = s.unit_scale = None
     m['h'] = s
     m['garments'] = {}
-    fn.write_bytes(pickle.dumps(m, protocol=5))
+    import os
+    t = fn.with_suffix(f'.{os.getpid()}')                  # in un colpo solo: altri processi non leggono mai un file a metà
+    t.write_bytes(pickle.dumps(m, protocol=5))
+    t.replace(fn)
     return m
 
 

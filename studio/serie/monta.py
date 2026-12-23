@@ -18,7 +18,7 @@ sys.path.insert(0, str(HERE))
 OUT = HERE.parent / 'out' / 'serie'
 REPO = HERE.parents[1]
 FPS, W, H = 24, 1280, 720
-MB = 11.5                               # peso massimo di un cartone
+MB = 13.0                               # peso massimo di un cartone
 ORO, CREMA = (232, 200, 132), (250, 244, 232)
 
 
@@ -42,14 +42,15 @@ def carattere(nome, corpo):
 
 def riga(dr, testo, y, car, colore, spazio=0.0, x=None, ombra=None):
     """testo centrato (o da x) con spaziatura fra le lettere"""
-    ws = [dr.textlength(c, font=car) for c in testo]
+    num = ['lnum']                                          # cifre allineate: l'1 antico sembra una I
+    ws = [dr.textlength(c, font=car, features=num) for c in testo]
     tot = sum(ws) + spazio * (len(testo) - 1)
     p = (W - tot) / 2 if x is None else x
     if spazio == 0:
-        dr.text((p, y), testo, font=car, fill=colore)
+        dr.text(((W - dr.textlength(testo, font=car, features=num)) / 2 if x is None else p, y), testo, font=car, fill=colore, features=num)
     else:
         for c, w in zip(testo, ws):
-            dr.text((p, y), c, font=car, fill=colore)
+            dr.text((p, y), c, font=car, fill=colore, features=num)
             p += w + spazio
     return tot
 
@@ -81,8 +82,11 @@ def in_righe(dr, testo, car, largo):
 
 
 def scritte(L):
-    """[(da, a, entra, esce, colore, copertura)] in secondi"""
+    """[(da, a, entra, esce, colore, copertura, buio)] in secondi; buio = quanto si scurisce l'immagine sotto la scritta"""
     out = []
+    u, v = np.meshgrid(np.linspace(-1, 1, W, dtype=np.float32), np.linspace(-1, 1, H, dtype=np.float32))
+    centro = (.62 * np.exp(-((u / .85) ** 2 + ((v + .12) / .78) ** 2)) + .16)[..., None]
+    angolo = (.60 * np.exp(-(((u + 1) / .62) ** 2 + ((v - 1) / .42) ** 2)))[..., None]
 
     def titolo(d):
         c = carattere('titolo', 92)
@@ -99,7 +103,7 @@ def scritte(L):
         riga(d, L['riferimento'], y + 42, carattere('testo', 25), ORO, 2.5)
     a = L['scene'][0]['eventi'][0]['t0'] if L['scene'][0]['eventi'] else 3.4
     c = L['scene'][0]['cues']
-    out.append((.5, max(a + 1.5, c[1] if len(c) > 1 and c[1] < a + 3.2 else a + 1.5), .7, .7, *velo(titolo, 16, .9)))
+    out.append((.5, max(a + 1.5, c[1] if len(c) > 1 and c[1] < a + 3.2 else a + 1.5), .7, .7, *velo(titolo, 16, .9), centro))
     from adatta import rif
     for s in L['scene']:
         if s['tipo'] == 'word' and s.get('rif'):
@@ -110,14 +114,14 @@ def scritte(L):
                 d.line([(64, 641), (64, 673)], fill=ORO, width=3)
                 riga(d, t, 635, c, CREMA, .6, 80)
             e = s['eventi']
-            out.append((e[0]['t0'] - .1, e[-1]['t1'] + .35, .45, .45, *velo(verso, 7, .8)))
+            out.append((e[0]['t0'] - .1, e[-1]['t1'] + .35, .45, .45, *velo(verso, 7, .8), angolo))
 
     def fine(d):
         riga(d, 'LA PAROLA', 262, carattere('titolo', 74), CREMA, 7)
         riga(d, 'Ogni giorno con Dio', 350, carattere('corsivo', 38), ORO)
         d.line([(W / 2 - 34, 416), (W / 2 + 34, 416)], fill=ORO, width=2)
         riga(d, f"{L['riferimento']}  ·  Versione Riveduta (1927)", 432, carattere('testo', 25), CREMA, .8)
-    out.append((L['durata'] - 3.0, L['durata'] + 1, .8, 0, *velo(fine, 14, .8)))
+    out.append((L['durata'] - 3.0, L['durata'] + 1, .8, 0, *velo(fine, 14, .8), np.float32(.62)))
     return out
 
 
@@ -220,8 +224,14 @@ def monta(sid, solo_audio=False):
     SC = scritte(L)
     fine = P['fine']
     grezzo = d / 'video.mp4'
-    en = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '11', '-pix_fmt', 'yuv420p',
-                           '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', str(grezzo)], stdin=subprocess.PIPE)
+    # una sola passata: il cartone finito e, insieme, una copia quasi senza perdite che serve solo se il peso è troppo
+    dur = fine / FPS
+    kb = MB * 8192 / dur - 84
+    col = ['-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']
+    x264 = ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-profile:v', 'high', '-level', '4.0', '-g', '120', *col]
+    fine_ = ['-c:a', 'aac', '-b:a', '80k', '-ar', '48000', '-movflags', '+faststart', '-metadata', f"title={L['titolo']}", '-metadata', 'artist=LA PAROLA – Ogni giorno con Dio', str(d / f'{sid}.mp4')]
+    en = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(d / 'suono.wav'), '-filter_complex', '[0:v]scale=out_color_matrix=bt709,format=yuv420p,split[u][g];[u]hqdn3d=1.5:1.5:4:4[v]',
+                           '-map', '[v]', '-map', '1:a', *x264, '-crf', '27', '-maxrate', f'{kb * 2.6:.0f}k', '-bufsize', f'{kb * 6:.0f}k', *fine_, '-map', '[g]', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '10', *col, str(grezzo)], stdin=subprocess.PIPE)
     coda, n = [], 0
     prec, fermi, neri, lung_ferma = None, 0, 0, 0
     lum = []
@@ -237,13 +247,11 @@ def monta(sid, solo_audio=False):
                 w = w * w * (3 - 2 * w)
                 x = im.astype(np.float32) * w + coda[f].astype(np.float32) * (1 - w)
             t = n / FPS
-            for a, b, e, u, col, cop in SC:
+            for a, b, e, u, col, cop, buio in SC:
                 if a <= t < b:
                     k = min(1, (t - a) / e if e else 1, (b - t) / u if u else 1)
                     k = k * k * (3 - 2 * k)
-                    if b > L['durata']:                  # sulla chiusura l'immagine si spegne
-                        x = x.astype(np.float32) * (1 - .62 * k)
-                    x = poggia(x.astype(np.float32), col, cop, k)
+                    x = poggia(x.astype(np.float32) * (1 - buio * k), col, cop, k)
             g = min(1, (n + 1) / 16, (fine - n) / 20)
             if g < 1:
                 x = x.astype(np.float32) * g
@@ -266,17 +274,13 @@ def monta(sid, solo_audio=False):
     if en.wait():
         raise RuntimeError('ffmpeg')
     t2 = time.time()
-    # peso giusto: qualità costante, ma mai oltre il massimo
     dur = n / FPS
-    kb = MB * 8192 / dur - 84
-    base = ['ffmpeg', '-v', 'error', '-y', '-i', str(grezzo), '-i', str(d / 'suono.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-profile:v', 'high', '-level', '4.0', '-pix_fmt', 'yuv420p', '-g', '96']
-    end = ['-c:a', 'aac', '-b:a', '80k', '-ar', '48000', '-movflags', '+faststart', '-metadata', f"title={L['titolo']}", '-metadata', 'artist=LA PAROLA – Ogni giorno con Dio', str(d / f'{sid}.mp4')]
-    subprocess.run([*base, '-crf', '24', '-maxrate', f'{kb * 2.2:.0f}k', '-bufsize', f'{kb * 6:.0f}k', *end], check=True)
     peso = (d / f'{sid}.mp4').stat().st_size / 1048576
     if peso > MB:                                       # troppo grande: due passate con il peso esatto
         lg = str(d / 'passata')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(grezzo), '-an', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-g', '96', '-b:v', f'{kb:.0f}k', '-pass', '1', '-passlogfile', lg, '-f', 'null', '-'], check=True)
-        subprocess.run([*base, '-b:v', f'{kb:.0f}k', '-maxrate', f'{kb * 2.6:.0f}k', '-bufsize', f'{kb * 6:.0f}k', '-pass', '2', '-passlogfile', lg, *end], check=True)
+        base = ['ffmpeg', '-v', 'error', '-y', '-i', str(grezzo), '-i', str(d / 'suono.wav'), '-map', '0:v', '-map', '1:a', '-vf', 'hqdn3d=1.5:1.5:4:4', *x264, '-b:v', f'{kb:.0f}k', '-passlogfile', lg]
+        subprocess.run([*base, '-an', '-pass', '1', '-f', 'null', '-'], check=True)
+        subprocess.run([*base, '-maxrate', f'{kb * 2.6:.0f}k', '-bufsize', f'{kb * 6:.0f}k', '-pass', '2', *fine_], check=True)
         for f in d.glob('passata*'):
             f.unlink()
         peso = (d / f'{sid}.mp4').stat().st_size / 1048576
@@ -310,9 +314,9 @@ if __name__ == '__main__':
     elif sys.argv[1] == 'titoli':
         import cv2
         L = json.loads((OUT / sys.argv[2] / 'linea.json').read_text())
-        for k, (a, b, e, u, col, cop) in enumerate(scritte(L)):
+        for k, (a, b, e, u, col, cop, buio) in enumerate(scritte(L)):
             if k in (0, 1) or b > L['durata']:
-                cv2.imwrite(sys.argv[3].replace('.png', f'-{k}.png'), np.clip(poggia(np.full((H, W, 3), (150, 170, 120), np.float32), col, cop, 1.0), 0, 255).astype(np.uint8)[..., ::-1])
+                cv2.imwrite(sys.argv[3].replace('.png', f'-{k}.png'), np.clip(poggia(np.full((H, W, 3), (190, 190, 130), np.float32) * (1 - buio), col, cop, 1.0), 0, 255).astype(np.uint8)[..., ::-1])
         print(sottotitoli(L)[:1500])
     else:
         monta(sys.argv[1])

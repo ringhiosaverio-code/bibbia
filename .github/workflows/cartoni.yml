@@ -1,0 +1,121 @@
+# Fabbrica dei cartoni: voci, provini e riprese su molti computer di GitHub insieme (gratuiti per i repository pubblici).
+# Parte quando cambia l'ordine di lavoro studio/fabbrica.json:
+#   voci      in quante parti dividere le battute ancora da registrare (0 = nessuna)
+#   provini   storie di cui preparare tempi, inquadrature e provino → studio/regia/<storia>/
+#   riprese   storie col provino approvato da girare e montare → public/cartoni/<storia>.mp4
+# I risultati tornano sullo stesso ramo; l'app mostra un cartone solo quando viene aggiunto a src/content/cartoons.json
+# (studio/serie/pubblica.py), dopo il controllo.
+name: Fabbrica dei cartoni
+
+on:
+  push:
+    paths: [studio/fabbrica.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ordine:
+    if: github.event_name == 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    outputs:
+      voci: ${{ steps.o.outputs.voci }}
+      provini: ${{ steps.o.outputs.provini }}
+      riprese: ${{ steps.o.outputs.riprese }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: studio/fabbrica.json
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - id: o
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          d = json.load(open('studio/fabbrica.json'))
+          n, p, r = d.get('voci', 0), d.get('provini', []), d.get('riprese', [])
+          g = min(max(1, -(-len(p) // 3)), 16)
+          print('voci=' + json.dumps([f'{k}/{n}' for k in range(1, n + 1)]))
+          print('provini=' + json.dumps([' '.join(p[i::g]) for i in range(g)] if p else []))
+          print('riprese=' + json.dumps(r))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  voci:
+    needs: ordine
+    if: needs.ordine.outputs.voci != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJson(needs.ordine.outputs.voci) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            studio
+            scripts/video-audio
+            src/content
+            src/data
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: ~/modelli
+          key: modelli-voce-1
+      - run: studio/remoto/voci.sh "${{ matrix.parte }}"
+
+  provini:
+    needs: ordine
+    if: needs.ordine.outputs.provini != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        storie: ${{ fromJson(needs.ordine.outputs.provini) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            studio
+            scripts/video-audio
+            src/content
+            src/data
+            public/video-audio
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: studio/remoto/prepara.sh nessuna
+      - run: studio/remoto/provini.sh ${{ matrix.storie }}
+
+  riprese:
+    needs: ordine
+    if: needs.ordine.outputs.riprese != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 17
+      matrix:
+        storia: ${{ fromJson(needs.ordine.outputs.riprese) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            studio
+            scripts/video-audio
+            src/content
+            src/data
+            public/video-audio
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: studio/remoto/prepara.sh "${{ matrix.storia }}"
+      - run: studio/remoto/ripresa.sh "${{ matrix.storia }}"
