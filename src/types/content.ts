@@ -242,15 +242,20 @@ export interface CatalogCategory {
 
 /** Personaggio del catalogo: la stessa figura (aspetto, abiti) compare in tutte le scene e in tutti gli stili. */
 export interface Character {
-  /** nome come compare nelle storie (campo `characters`) */
+  /** identificativo nell'indirizzo della pagina (/personaggi/<id>) */
+  id: string;
+  /** nome con cui si presenta il personaggio */
   name: string;
-  /** altri modi in cui compare nelle storie («Simon Pietro», «Pietro») */
+  /** altri modi in cui compare nel campo `characters` delle storie («Simon Pietro», «Pietro»): servono ad associare le storie */
   aliases?: string[];
-  /** chi è, in una riga */
+  /** chi è, in una riga, secondo il testo biblico (ciò che è tradizione o ipotesi è detto) */
   role: string;
-  /** aspetto nelle animazioni (chiave di LOOKS in components/Figures.tsx) */
+  /** aspetto nelle animazioni (chiave di LOOKS in components/Figures.tsx); senza chiave si mostra l'iniziale */
   look?: string;
-  testament: 'AT' | 'NT';
+  /** dove compare (alcune figure, come l'angelo del Signore, stanno in entrambi) */
+  testament: 'AT' | 'NT' | 'AT+NT';
+  /** persona (default), gruppo di persone o figura di una parabola (racconto di Gesù, non un fatto di cronaca) */
+  kind?: 'persona' | 'gruppo' | 'parabola';
 }
 
 /** Argomenti per cui si cercano i salmi (un salmo ne ha uno o più). */
