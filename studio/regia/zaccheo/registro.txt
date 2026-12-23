@@ -1,0 +1,123 @@
+zaccheo SCENA ROTTA 0 (sycamore, intro): folla walk 40>140 n4; zaccheo sit 302 y124
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 1 (city, story): gesu walk 30>170; folla walk 70>230 n4; zaccheo praise 305 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 2 (sycamore, word): folla walk 20>140 n4; zaccheo stand 150 h.538; zaccheo run/stand.677 150>288 t.538 h.677; zaccheo sit 302 y124 t.677
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 3 (sycamore, story): folla walk 0>170 n4; gesu walk/call.744 60>250; zaccheo sit 302 y124
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 4 (sycamore, word): folla stand 140 n4; gesu call 250; zaccheo sit 302 y124
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 5 (city, story): gesu stand 160; zaccheo praise 210 f; folla talk 310 f n4
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 6 (house, story): gesu stand 130; zaccheo give 205 +monete; vedova stand/kneelraise.431 265 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 7 (house, word): gesu bless 150; zaccheo kneelraise 220 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 8 (dawn, message): zaccheo walk 105>280; gesu walk 45>222
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 9 (dawn, message): zaccheo stand 178; gesu stand 236 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo SCENA ROTTA 10 (lamp, prayer): zaccheo pray 200; luce pray 200 y40
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+zaccheo: 11 scene in 6 s
+zaccheo: 11 scene da correggere

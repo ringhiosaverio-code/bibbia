@@ -1,0 +1,145 @@
+elia SCENA ROTTA 0 (night, intro): elia sad 200
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 1 (fire, story): altare fire 200 t.380; fuococielo stand 200 t.293; elia raise 110; folla stand/bow.591 310 n4 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 2 (desert, story): servo stand 360 f h.687; elia walk 320>60
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 3 (broom, word): elia sitweep 175
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 4 (broom, story): elia sleep 172 f; zzz stand 190 y176 h.376; angelo stand/touch.376 232 f t.335
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 5 (broom, word): elia sleep/siteat.526 168 f; angelo touch 232 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 6 (cave, story): elia walk/talk.631 30>150
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 7 (mountain, story): vento stand 260 y150; elia fear 120
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 8 (cave, word): elia pray 150; luce stand 150 s.6 t.732
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 9 (path, story): luce stand 150 h.649; elia stand/walk.724 150>270; eliseo stand/walk.724 70>230 t.649
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 10 (dawn, message): elia walk 105>280
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 11 (dawn, message): elia walk 140>250; eliseo walk 100>210
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia SCENA ROTTA 12 (lamp, prayer): elia pray 200; luce pray 200 y40
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+elia: 13 scene in 5 s
+elia: 13 scene da correggere
