@@ -40,6 +40,25 @@ void main() {
   ao = mix(1.0, ao / wa, upC.w);
   if (cls > 3.5 && cls < 4.5) {
     col = alb * A.a * 16.0;
+  } else if (cls > 7.5) {
+    // acqua: riflette il cielo di striscio, lascia vedere il suo colore dall'alto, brilla verso la luce
+    vec3 L = sunD.xyz, R = reflect(-V, N);
+    R.z = abs(R.z) + .02;
+    vec4 q0 = SH0 * vec4(P + vec3(0, 0, .02), 1.0), q1 = SH1 * vec4(P + vec3(0, 0, .02), 1.0);
+    q0.xyz = q0.xyz / q0.w * .5 + .5; q1.xyz = q1.xyz / q1.w * .5 + .5;
+    float sh = shadeC.w > .5 ? 1.0 : min(pcf(T_sh0, q0.xyz, 2.5 / 2048.0), pcf(T_sh1, q1.xyz, 2.0 / 3072.0));
+    float nv = max(0.0, dot(N, V)), fr = .025 + .80 * pow(1.0 - nv, 4.5);
+    float foam = 1.0 - A.a;
+    vec3 body = alb * (upC.rgb * 1.15 + sunC.rgb * sh * (.30 + .55 * max(0.0, dot(N, L))));
+    body += alb * sunC.rgb * .55 * pow(max(0.0, dot(normalize(vec3(-L.xy, .15)), V)), 3.0) * sat1(1.0 - N.z) * 3.0;
+    col = mix(body, sky(normalize(R), 1.5), fr * (1.0 - foam * .8));
+    vec3 H = normalize(L + V);
+    col += sunC.rgb * pow(max(0.0, dot(N, H)), 380.0) * 5.0 * sh * (1.0 - foam);
+    for (int i = 0; i < int(glowC.w); i++) {
+      vec3 v = lp[i].xyz - P; float l = length(v); v /= l;
+      col += lc[i].rgb * (pow(max(0.0, dot(N, normalize(v + V))), 90.0) * 2.2 + alb * max(0.0, v.z) * .8) / (.3 + l * l) * smoothstep(lp[i].w, lp[i].w * .25, l);
+    }
+    col += clip.w * vec3(.4, .5, .7) * fr;
   } else {
     vec3 L = sunD.xyz;
     float att = 1.0;
@@ -50,7 +69,7 @@ void main() {
     q0.xyz = q0.xyz / q0.w * .5 + .5; q1.xyz = q1.xyz / q1.w * .5 + .5;
     float sh = nl > -.35 ? min(q0.w > 0.0 ? pcf(T_sh0, q0.xyz, 1.3 / 2048.0) : 1.0, q1.w > 0.0 ? pcf(T_sh1, q1.xyz, 1.0 / 3072.0) : 1.0) : 1.0;
     sh = mix(1.0, sh, sunD.w);
-    bool skin = cls > .5 && cls < 1.5, eyeb = cls > 1.5 && cls < 2.5, hairc = cls > 2.5 && cls < 3.5, clothc = cls > 4.5 && cls < 5.5, leaf = cls > 5.5 && cls < 6.5, metal = cls > 6.5;
+    bool skin = cls > .5 && cls < 1.5, eyeb = cls > 1.5 && cls < 2.5, hairc = cls > 2.5 && cls < 3.5, clothc = cls > 4.5 && cls < 5.5, leaf = cls > 5.5 && cls < 6.5, metal = cls > 6.5 && cls < 7.5;
     float wrap = skin ? .34 : hairc ? .30 : leaf ? .40 : .10;
     float d = sat1((nl + wrap) / (1.0 + wrap));
     float lit = toon(d, eyeb ? .2 : sunC.w) * sh * att;
@@ -65,7 +84,11 @@ void main() {
     float nv = max(0.0, dot(N, V));
     // controluce
     float rm = pow(1.0 - nv, rimC.w) * sat1(dot(N, rimD.xyz) * .8 + .45);
-    vec3 rim = rimC.rgb * rm * a2 * (hairc ? 1.25 : 1.0);
+    vec3 Ns = mat3(VW) * N;
+    float d00 = zlin(z);
+    ivec2 of = ivec2(normalize(Ns.xy + 1e-5) * size.y * clamp(.030 / d00, .004, .016));
+    float edge = smoothstep(.05, .30, zlin(texelFetch(T_z, clamp(ip + of, ivec2(0), ivec2(size.xy) - 1), 0).r) - d00);
+    vec3 rim = rimC.rgb * rm * a2 * mix(.12, 1.0, edge) * (hairc ? 1.25 : 1.0);
     vec3 pts = vec3(0.0);
     vec3 H = normalize(L + V);
     float pw = exp2(10.0 * (1.0 - rough) + 1.0), f0 = skin ? .028 : metal ? .0 : .040;
@@ -80,7 +103,7 @@ void main() {
       spec += lc[i].rgb * pow(max(0.0, dot(N, h2)), pw) * (pw + 6.0) * .06 * f0 * 3.0 * k * step(0.0, dot(N, v));
     }
     col = alb * (key + amb + pts) + rim * (.35 * vec3(1.0) + alb) + spec * (hairc ? .25 : a2);
-    if (clothc) col += alb * (key + amb) * pow(1.0 - nv, 3.0) * .55;
+    if (clothc) col += alb * (key + amb) * pow(1.0 - nv, 3.0) * .30;
     if (metal) { vec3 R = reflect(-V, N); col += alb * sky(R, 3.0 + rough * 3.0) * 1.1 * a2 + alb * sunC.rgb * pow(max(0.0, dot(R, L)), 24.0) * sh * 2.6; }
     if (misc.w > 0.0 && !eyeb) { vec3 R = reflect(-V, N); float fr = .03 + .40 * pow(1.0 - nv, 4.0); col += sky(R, 4.0) * fr * misc.w * a2 * .8; }
     if (eyeb) {
@@ -94,7 +117,7 @@ void main() {
     }
   }
   // contorni a inchiostro: dove cambia la profondità o la piega della forma
-  if (rimD.w > 0.0) {
+  if (rimD.w > 0.0 && cls < 7.5) {
     float d0 = zlin(z);
     float r1 = zlin(texelFetch(T_z, ip + ivec2(1, 0), 0).r), l1 = zlin(texelFetch(T_z, ip - ivec2(1, 0), 0).r);
     float u1 = zlin(texelFetch(T_z, ip + ivec2(0, 1), 0).r), b1 = zlin(texelFetch(T_z, ip - ivec2(0, 1), 0).r);

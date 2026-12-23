@@ -104,11 +104,26 @@ def ciocche(P, nrm, w, bulge, V, N):
 
 
 @njit(**J)
-def stoffa(x, xp, T, Tn, rad, back, inv, anc, lung, E, L, ks, caps, floor, g, wind, damp, it, dt, ph):
+def distanze(v, caps, r_max, out):
+    """per ogni punto a riposo: quanto è già lontano da ogni parte del corpo (mai più del raggio)"""
+    for i in range(v.shape[0]):
+        for c in range(caps.shape[0]):
+            ax, ay, az, bx, by, bz, r0, r1 = caps[c]
+            ux, uy, uz = bx - ax, by - ay, bz - az
+            px, py, pz = v[i, 0] - ax, v[i, 1] - ay, v[i, 2] - az
+            t = min(1.0, max(0.0, (px * ux + py * uy + pz * uz) / (ux * ux + uy * uy + uz * uz + 1e-9)))
+            qx, qy, qz = px - ux * t, py - uy * t, pz - uz * t
+            r = r0 + (r1 - r0) * t
+            out[i, c] = max(min(r, np.sqrt(qx * qx + qy * qy + qz * qz) * .97), r * .86)
+
+
+@njit(**J)
+def stoffa(x, xp, T, Tn, Tg, rad, back, inv, goal, E, L, ks, caps, cr, floor, g, wind, damp, it, dt, ph):
     """
     Un passo della stoffa. x, xp = posizioni attuali e precedenti; T, Tn = dove la vorrebbe lo scheletro e verso l'esterno;
-    rad = quanto può allontanarsi; back = quanto può rientrare; inv = 1 libera, 0 ferma; E, L = fili e lunghezze;
-    caps = (n, 8): due estremi, due raggi delle parti del corpo.
+    Tg = dove punta il "basso" della forma già drappeggiata (se il corpo è dritto il peso è già nelle pieghe);
+    rad = quanto può allontanarsi; back = quanto può rientrare; inv = 1 libera, 0 ferma; goal = quanto tiene la forma;
+    E, L = fili e lunghezze; caps = (n, 8): due estremi, due raggi; cr = raggio per punto e parte del corpo.
     """
     n = x.shape[0]
     for i in range(n):
@@ -122,13 +137,14 @@ def stoffa(x, xp, T, Tn, rad, back, inv, anc, lung, E, L, ks, caps, floor, g, wi
         if m > .16:
             vx, vy, vz = vx * .16 / m, vy * .16 / m, vz * .16 / m
         xp[i, 0], xp[i, 1], xp[i, 2] = x[i, 0], x[i, 1], x[i, 2]
-        # vento: spinge di più dove la stoffa gli sta di traverso, con raffiche che corrono
         a = Tn[i, 0] * wind[0] + Tn[i, 1] * wind[1] + Tn[i, 2] * wind[2]
         q = .55 + .45 * np.sin(ph * 5.3 + T[i, 0] * 3.1 + T[i, 2] * 4.7) + .30 * np.sin(ph * 9.1 + T[i, 1] * 6.3 - T[i, 2] * 7.9)
         f = (abs(a) * .8 + .35) * q * dt * dt * inv[i]
-        x[i, 0] += vx + wind[0] * f
-        x[i, 1] += vy + wind[1] * f
-        x[i, 2] += vz + (wind[2] * f - g * dt * dt * inv[i])
+        w = g * dt * dt * inv[i]
+        k = goal[i]
+        x[i, 0] += vx + wind[0] * f - Tg[i, 0] * w + (T[i, 0] - x[i, 0]) * k
+        x[i, 1] += vy + wind[1] * f - Tg[i, 1] * w + (T[i, 1] - x[i, 1]) * k
+        x[i, 2] += vz + wind[2] * f - (1 + Tg[i, 2]) * w + (T[i, 2] - x[i, 2]) * k
     for s in range(it):
         for e in range(E.shape[0]):
             i, j = E[e, 0], E[e, 1]
@@ -139,7 +155,7 @@ def stoffa(x, xp, T, Tn, rad, back, inv, anc, lung, E, L, ks, caps, floor, g, wi
             dx, dy, dz = x[j, 0] - x[i, 0], x[j, 1] - x[i, 1], x[j, 2] - x[i, 2]
             d = np.sqrt(dx * dx + dy * dy + dz * dz) + 1e-9
             c = (d - L[e]) / d
-            c *= ks[e] if c > 0 else ks[e] * .35        # si tende poco, si piega volentieri
+            c *= ks[e] if c > 0 else ks[e] * .5
             c /= w
             x[i, 0] += dx * c * wi
             x[i, 1] += dy * c * wi
@@ -151,13 +167,13 @@ def stoffa(x, xp, T, Tn, rad, back, inv, anc, lung, E, L, ks, caps, floor, g, wi
             if inv[i] <= 0:
                 continue
             for c in range(caps.shape[0]):
-                ax, ay, az, bx, by, bz, r0, r1 = caps[c]
+                r = cr[i, c]
+                ax, ay, az, bx, by, bz = caps[c, 0], caps[c, 1], caps[c, 2], caps[c, 3], caps[c, 4], caps[c, 5]
                 ux, uy, uz = bx - ax, by - ay, bz - az
                 px, py, pz = x[i, 0] - ax, x[i, 1] - ay, x[i, 2] - az
                 t = (px * ux + py * uy + pz * uz) / (ux * ux + uy * uy + uz * uz + 1e-9)
                 t = min(1.0, max(0.0, t))
                 qx, qy, qz = px - ux * t, py - uy * t, pz - uz * t
-                r = r0 + (r1 - r0) * t
                 d2 = qx * qx + qy * qy + qz * qz
                 if d2 < r * r:
                     d = np.sqrt(d2) + 1e-9
@@ -165,14 +181,6 @@ def stoffa(x, xp, T, Tn, rad, back, inv, anc, lung, E, L, ks, caps, floor, g, wi
                     x[i, 0] += qx * k
                     x[i, 1] += qy * k
                     x[i, 2] += qz * k
-            # non più lontano dal suo punto fermo di quanto è lunga la stoffa
-            a = anc[i]
-            dx, dy, dz = x[i, 0] - x[a, 0], x[i, 1] - x[a, 1], x[i, 2] - x[a, 2]
-            d = np.sqrt(dx * dx + dy * dy + dz * dz)
-            if d > lung[i] * 1.015:
-                k = lung[i] * 1.015 / d
-                x[i, 0], x[i, 1], x[i, 2] = x[a, 0] + dx * k, x[a, 1] + dy * k, x[a, 2] + dz * k
-            # vicino allo scheletro: non si allontana troppo e non entra nel corpo
             dx, dy, dz = x[i, 0] - T[i, 0], x[i, 1] - T[i, 1], x[i, 2] - T[i, 2]
             d = np.sqrt(dx * dx + dy * dy + dz * dz)
             if d > rad[i]:

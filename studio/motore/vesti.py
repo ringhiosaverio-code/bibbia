@@ -496,7 +496,8 @@ def nascondi(h, m):
         fuori = (q * n[:, None]).sum(2) > -.004
         via |= ((d < .075) & fuori & (g['hem'][i] > .030)).sum(1) >= 3
     orlo = m['spec']['tunic'].get('hem', .1)
-    via &= ~((v[:, 2] < orlo + .24) & (v[:, 2] < .72))
+    via |= (v[:, 2] > orlo + .16) & (v[:, 2] < .85) & (np.abs(v[:, 0]) < .30) & (b['W'][:, 0] > 0) if orlo < .3 else False
+    via &= ~((v[:, 2] < orlo + .16) & (v[:, 2] < .72))
     f = b['tri']
     b['tri'] = f[~via[f].all(1)]
 
@@ -579,7 +580,7 @@ def vesti(name, spec, gl=None, fresh=False):
     return m
 
 
-VERV = 'v3'
+VERV = 'v4'
 
 
 def misto_(c, k=.55):

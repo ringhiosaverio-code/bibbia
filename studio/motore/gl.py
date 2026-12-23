@@ -68,7 +68,8 @@ FIX = [('in_col', '4f1'), ('in_tex', '3f'), ('in_par', '4f1')]
 class Mesh:
     """una maglia nella memoria del disegnatore; dinamica = posizioni e normali aggiornate a ogni fotogramma"""
 
-    def __init__(self, gl, prog, v, n, tri, col, tex=None, par=None, inst=None, uni=None, shadow=True, group='mobile', cull=None, name=''):
+    def __init__(self, gl, prog, v, n, tri, col, tex=None, par=None, inst=None, uni=None, shadow=True, group='mobile', cull=None, name='', una=False, vert='maglia'):
+        self.una, self.vert = una, vert
         self.gl, self.name, self.uni, self.shadow, self.group = gl, name, dict(uni or {}), shadow, group
         c = gl.ctx
         v, n = np.asarray(v, np.float32), np.asarray(n, np.float32)
@@ -268,6 +269,8 @@ class GL:
                 c, r = m.sphere
                 if (planes[:, :3] @ c + planes[:, 3] < -r).any():
                     continue
+            if m.una and not shadow:             # superfici che si vedono da una parte sola (la quarta parete)
+                self.ctx.enable(moderngl.CULL_FACE)
             key = 'svao' if shadow else 'vao'
             if getattr(m, key) is None:
                 setattr(m, key, m._vao(prog_of(m), shadow))
@@ -277,6 +280,23 @@ class GL:
                     if k in p:
                         p[k].value = x if np.isscalar(x) else tuple(np.asarray(x, float).ravel().tolist())
             getattr(m, key).render(moderngl.TRIANGLES, vertices=getattr(m, 'show', None) or -1, instances=m.n)
+            if m.una and not shadow:
+                self.ctx.disable(moderngl.CULL_FACE)
+
+    def particelle(self, c, s, k):
+        """c: centro + tipo; s: larghezza, altezza, rotazione, fase; k: colore + forza. Da chiamare dentro extra"""
+        a = np.concatenate([np.asarray(x, np.float32).reshape(-1, 4) for x in (c, s, k)], 1)
+        if not len(a):
+            return
+        p = self.program('particelle', vert='particelle')
+        if not hasattr(self, 'pq'):
+            self.pq = self.ctx.buffer(np.array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1], np.float32).tobytes())
+            self.pb = self.ctx.buffer(reserve=48 * 6000, dynamic=True)
+            self.pv = self.ctx.vertex_array(p, [(self.pq, '2f', 'in_q'), (self.pb, '4f 4f 4f/i', 'in_c', 'in_s', 'in_k')], skip_errors=True)
+        a = a[:6000]
+        self.pb.write(a.astype(np.float32).tobytes())
+        self.zt.use(3)
+        self.pv.render(moderngl.TRIANGLES, instances=len(a))
 
     def shadows(self, d, focus, r_mob, r_still, depth=60.0, spot=None):
         """matrici delle due mappe d'ombra e loro disegno. spot = (posizione, apertura) per una lampada"""
@@ -351,7 +371,7 @@ class GL:
         vis = [m for m in self.items if m.visible and m.prog[0] is not None]
         eye = np.asarray(cam['at'], float)
         vis.sort(key=lambda m: 0 if m.group == 'mobile' else (np.linalg.norm(m.sphere[0] - eye) - m.sphere[1]) if m.sphere is not None else 40)
-        self._draw(vis, lambda m: self.program(m.prog[0], inst=m.prog[1]), planes=F)
+        self._draw(vis, lambda m: self.program(m.prog[0], inst=m.prog[1], vert=m.vert), planes=F)
         # 2. ombra di contatto
         c.disable(moderngl.DEPTH_TEST)
         for i, x in enumerate((self.g0, self.g1, self.zt)):

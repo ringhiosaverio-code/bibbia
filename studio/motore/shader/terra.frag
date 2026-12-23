@@ -1,7 +1,7 @@
 #include materia
 uniform vec3 c0, c1, c2;   // fondo, chiazze, sentiero
 uniform vec4 pth;          // sentiero: x0, inclinazione, larghezza, forza
-uniform float scale, ripple, rough;
+uniform float scale, ripple, rough, pang;
 void main() {
   vec3 N = normalize(vN);
   float dist = length(eye.xyz - vP);
@@ -9,7 +9,8 @@ void main() {
   float k = smoothstep(.40, .62, a.g * .55 + b.g * .30 + d.g * .15);
   vec3 c = mix(c0, c1, k);
   if (pth.w > 0.0) {
-    float x = vP.x - pth.x - pth.y * vP.y - .8 * (a.r - .5) * 2.0 - sin(vP.y * .22) * .7;
+    vec2 w = vec2(vP.x * cos(pang) + vP.y * sin(pang), vP.y * cos(pang) - vP.x * sin(pang));
+    float x = w.x - pth.x - pth.y * w.y - .8 * (a.r - .5) * 2.0 - sin(w.y * .22) * .7;
     float p = 1.0 - smoothstep(pth.z * .6, pth.z, abs(x) + (b.g - .5) * 1.1);
     c = mix(c, c2 * (.88 + .3 * d.g), p * pth.w);
   }

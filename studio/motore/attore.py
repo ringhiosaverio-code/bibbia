@@ -73,7 +73,8 @@ class Attore:
             self.locks.append((l, g, np.zeros((nv, 3), np.float32), np.zeros((nv, 3), np.float32)))
         self.cloth = []
         for g in m['garments'].values():
-            self.cloth.append(Stoffa(gl, self, g))
+            if len(g.get('vista', g['tri'])):
+                self.cloth.append(Stoffa(gl, self, g))
         self.things = []          # oggetti rigidi agganciati a un osso: (maglia, osso, punti, normali)
         for q in m.get('rigid', ()):
             me = gl.mesh(q['mat'], q['v'], q['n'], q['tri'], q['col'], uni=q.get('uni'), cull=False)
@@ -154,6 +155,15 @@ class Attore:
 CAPS = (('thigh', 'calf', .080, .060), ('calf', 'foot', .058, .046), ('upperarm', 'lowerarm', .050, .042), ('lowerarm', 'hand', .042, .032))
 
 
+def capsule(P, k=1.0):
+    out = []
+    for a, b, r0, r1 in CAPS:
+        for s in 'lr':
+            out.append([*P[f'{a}_{s}'], *P[f'{b}_{s}'], r0 * k, r1 * k])
+    out.append([*P['thigh_l'], *P['thigh_r'], .098 * k, .098 * k])
+    return np.array(out, np.float32)
+
+
 class Stoffa:
     def __init__(self, gl, a, g):
         self.a, self.g = a, g
@@ -165,19 +175,15 @@ class Stoffa:
         z = g['v'][:, 2]
         par[:, 1] = np.clip((.42 - z) / .42, 0, 1) ** 2 * g.get('dust', .5)
         self.mesh = gl.mesh(g.get('mat', 'stoffa'), g['v'], np.ones((n, 3)), g.get('vista', g['tri']), col, tex=g.get('tex', g['v']), par=par, uni=g['uni'], cull=False)
-        self.T, self.Tn, self.N = (np.zeros((n, 3), np.float32) for _ in range(3))
+        self.T, self.Tn, self.N, self.Tg = (np.zeros((n, 3), np.float32) for _ in range(4))
+        self.giu = np.tile(np.array([0, 0, -1], np.float32), (n, 1))
         self.x = None
-
-    def caps(self, pose):
-        out = []
-        P = pose.P
-        k = self.a.spec.get('bulk', 1.0)
-        for a, b, r0, r1 in CAPS:
-            for s in 'lr':
-                out.append([*P[f'{a}_{s}'], *P[f'{b}_{s}'], r0 * k, r1 * k])
-        l, r = P['thigh_l'], P['thigh_r']
-        out.append([*l, *r, .098 * k, .098 * k])
-        return np.array(out, np.float32)
+        self.k = a.spec.get('bulk', 1.0)
+        c = capsule(a.h.head_, self.k)
+        self.cr = np.zeros((n, len(c)), np.float32)
+        K.distanze(g['v'], c, 0.0, self.cr)
+        r = g['rad']
+        self.goal = np.clip(.22 - .62 * r, .045, .22).astype(np.float32)
 
     def apply(self, M, pose, t, wind, dt):
         g = self.g
@@ -187,13 +193,14 @@ class Stoffa:
             self.mesh.update(self.T, self.N)
             return
         K.gira(g['out'], g['B'], g['W'], M, self.Tn)
+        K.gira(self.giu, g['B'], g['W'], M, self.Tg)
         d, f = wind
         wv = np.asarray(d, np.float32) * f * 16
-        cp = self.caps(pose)
+        cp = capsule(pose.P, self.k)
         first = self.x is None or self.a.t is None or abs(t - self.a.t) > .4
         if first:
             self.x, self.xp = self.T.copy(), self.T.copy()
-        for k in range(34 if first else 1):
-            K.stoffa(self.x, self.xp, self.T, self.Tn, g['rad'], g['back'], g['inv'], g['anc'], g['lung'], g['E'], g['L'], g['ks'], cp, self.a.spec.get('floor', .004), 6.5, wv, .93 if not first else .85, 7, dt, t)
+        for k in range(22 if first else 1):
+            K.stoffa(self.x, self.xp, self.T, self.Tn, self.Tg, g['rad'], g['back'], g['inv'], self.goal, g['E'], g['L'], g['ks'], cp, self.cr, self.a.spec.get('floor', .004), 6.5, wv, .93 if not first else .85, 5, dt, t)
         K.normali(self.x, g['tri'], self.N)
         self.mesh.update(self.x, self.N)

@@ -256,18 +256,5 @@ def abito(h, v, faces, W, pin, rad, back, name, hem=None, stiff=1.0):
     K.normali(v.astype(np.float32), tri, o)
     K.liscia(o, e, deg, .9, 40)
     o = norm(o).astype(np.float32)
-    # ogni punto è legato al punto fermo più vicino lungo la stoffa: il peso non la allunga come un elastico
-    from scipy.sparse import coo_matrix
-    from scipy.sparse.csgraph import dijkstra
-    inv = 1 - np.clip(pin, 0, 1)
-    fermi = np.where(inv <= 0)[0]
-    if len(fermi):
-        l = np.linalg.norm(v[E[:, 0]] - v[E[:, 1]], axis=1)
-        G = coo_matrix((l, (E[:, 0], E[:, 1])), shape=(len(v), len(v)))
-        dist, _, src = dijkstra(G, directed=False, indices=fermi, min_only=True, return_predecessors=True)
-        src = np.where(src < 0, 0, src)
-        dist = np.where(np.isfinite(dist), dist, 9)
-    else:
-        src, dist = np.zeros(len(v), int), np.full(len(v), 9.0)
-    return dict(anc=src.astype(np.int32), lung=dist.astype(np.float32), out=o, name=name, v=v.astype(np.float32), tri=tri, B=B4, W=W4, E=E[r], L=L[r], ks=ks[r], inv=(1 - np.clip(pin, 0, 1)).astype(np.float32), rad=np.asarray(rad, np.float32), back=np.asarray(back, np.float32),
+    return dict(out=o, name=name, v=v.astype(np.float32), tri=tri, B=B4, W=W4, E=E[r], L=L[r], ks=ks[r], inv=(1 - np.clip(pin, 0, 1)).astype(np.float32), rad=np.asarray(rad, np.float32), back=np.asarray(back, np.float32),
                 hem=(hem_distance(v, faces) if hem is None else hem).astype(np.float32), deg=deg, edge=e)
