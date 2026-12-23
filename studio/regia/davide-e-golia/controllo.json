@@ -1,0 +1,23 @@
+{
+ "id": "davide-e-golia",
+ "durata": 174.29,
+ "attesa": 174.29,
+ "inquadrature": 45,
+ "peso": 12.8,
+ "kb_video": 521,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.2,
+  "voce_su_ambiente": 18.6,
+  "durata": 174.31
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  42,
+  136
+ ],
+ "volti": 0.97,
+ "errori": []
+}
