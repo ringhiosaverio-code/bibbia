@@ -3,6 +3,7 @@ I materiali della produzione dentro il repository, in forma leggera: voci dei pe
 ripresa. Così ogni computer della fabbrica (.github/workflows/cartoni.yml) può girare un cartone partendo da zero.
 
   python materiali.py salva                da studio/out a studio/materiali (solo ciò che manca o è cambiato)
+  python materiali.py voci                 conserva solo le battute nuove
   python materiali.py stendi [storia …]    da studio/materiali a studio/out, più i piani già approvati in studio/regia
   python materiali.py piano <storia …>     conserva in studio/regia tempi, inquadrature e provino di una storia
 """
@@ -31,17 +32,23 @@ def nuovo(a, b):
     return not b.exists() or b.stat().st_mtime < a.stat().st_mtime
 
 
+def voci():
+    """le battute registrate che non sono ancora nei materiali"""
+    (MAT / 'voci').mkdir(parents=True, exist_ok=True)
+    n = 0
+    for f in sorted((OUT / 'serie' / 'voci').glob('*.json')):
+        a = MAT / 'voci' / f'{f.stem}.flac'
+        if not a.exists() or not (MAT / 'voci' / f.name).exists() or (MAT / 'voci' / f.name).read_bytes() != f.read_bytes():
+            ff(f.with_suffix('.wav'), a, '-c:a', 'flac', '-compression_level', '12')
+            shutil.copyfile(f, MAT / 'voci' / f.name)
+            n += 1
+    print(n, 'battute nuove,', len(list((MAT / 'voci').glob('*.flac'))), 'in tutto')
+
+
 def salva():
     MAT.mkdir(exist_ok=True)
+    voci()
     L = []
-    for f in sorted((OUT / 'serie' / 'voci').glob('*.json')):
-        w, a = f.with_suffix('.wav'), MAT / 'voci' / f'{f.stem}.flac'
-        if nuovo(w, a):
-            L.append((w, a, '-c:a', 'flac', '-compression_level', '12'))
-        j = MAT / 'voci' / f.name
-        if nuovo(f, j):
-            j.parent.mkdir(exist_ok=True)
-            shutil.copyfile(f, j)
     for f in sorted((OUT / 'serie' / 'musica').glob('*.flac')):
         a = MAT / 'musica' / f'{f.stem}.opus'
         if nuovo(f, a):
@@ -109,4 +116,4 @@ def piano(storie):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    {'salva': lambda: salva(), 'stendi': lambda: stendi(a[1:]), 'piano': lambda: piano(a[1:])}[a[0]]()
+    {'salva': lambda: salva(), 'voci': lambda: voci(), 'stendi': lambda: stendi(a[1:]), 'piano': lambda: piano(a[1:])}[a[0]]()

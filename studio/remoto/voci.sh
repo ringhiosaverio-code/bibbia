@@ -36,5 +36,5 @@ done
 wait
 cat voci-?.log
 rm -f out/serie/voci/*.presa
-python serie/materiali.py salva
+python serie/materiali.py voci
 remoto/consegna.sh "Voci dei personaggi, parte $1" studio/materiali/voci
