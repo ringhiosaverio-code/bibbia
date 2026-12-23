@@ -31,7 +31,7 @@ CHARACTERS = {
         hair=dict(kind='long', count=9500, points=22, length=.275, clumps=280, wave=.0105, turns=9, pull=.80, front=.066, recede=.004, part=.004, volume=.017, back=.62),
         beard=dict(count=5200, length=.030, short=.012, clumps=420, pull=.55, wave=.0022, neck=.022, high=-.002),
         brows=dict(thick=1.15, arch=.0035, low=.0045, count=850),
-        clothes=dict(tunic='#e6dbc4', mantle='#8f3a2c', belt='#6a4a30'),
+        clothes=dict(tunic='#e2d6bd', mantle='#7a2f25', belt='#6a4a30'),
         mantle={},
     ),
     'pietro': dict(
@@ -48,8 +48,9 @@ CHARACTERS = {
         colors=dict(skin='#a9744f', blush='#a55a42', lips='#8f5245', shade='#7c4d38', eyes='#5a4630', hair=('#2b2019', '#6a5341'), grey=.28),
         hair=dict(kind='curly', count=5200, points=20, length=.060, clumps=420, pull=.70, lift=.9, gravity=.35, messy=.35, curl=.0050, pitch=.017, front=.068, recede=.014, volume=.012, radius=.00021, frizz=.0008),
         beard=dict(count=6200, points=14, length=.052, short=.020, clumps=420, pull=.6, curl=.0032, pitch=.012, neck=.028, high=.004, frizz=.0006),
-        brows=dict(thick=1.5, arch=.0025, low=.0045, count=1000, length=.0100),
-        clothes=dict(tunic='#546a84', mantle='#8f6a40', belt='#3f3024'),
+        brows=dict(thick=1.35, arch=.0032, low=.0015, count=950, length=.0092),
+        clothes=dict(tunic='#516073', mantle='#86602f', belt='#3f3024'),
+        tunic=dict(sleeve=.55, sleeve_w=.080, hem=.24),
     ),
     'giovanni': dict(
         label='Giovanni', seed=31,
@@ -63,7 +64,8 @@ CHARACTERS = {
         colors=dict(skin='#ba855e', blush='#b76a50', lips='#a65f50', shade='#8f5d45', eyes='#5b7050', hair=('#2a180e', '#6b4226')),
         hair=dict(kind='short', count=8200, points=16, length=.080, clumps=300, pull=.80, lift=.75, gravity=.85, messy=.25, wave=.0075, turns=8, front=.063, volume=.018),
         brows=dict(thick=.95, arch=.0042, low=.0030, count=650),
-        clothes=dict(tunic='#a9552f', mantle='#c9b48c', belt='#54402c'),
+        clothes=dict(tunic='#95583c', mantle='#c9b48c', belt='#54402c'),
+        tunic=dict(sleeve=.72, sleeve_w=.080, hem=.20),
     ),
     'andrea': dict(
         label='Andrea', seed=47,
@@ -78,7 +80,8 @@ CHARACTERS = {
         hair=dict(kind='long', count=8600, points=18, length=.165, clumps=300, pull=.80, wave=.0095, turns=8, front=.066, recede=.008, part=-.018, back=1.15, volume=.016),
         beard=dict(count=4600, length=.020, short=.010, clumps=420, pull=.5, wave=.0015, neck=.020),
         brows=dict(thick=1.2, arch=.003, low=.0045, count=850),
-        clothes=dict(tunic='#6f7f50', mantle='#b79a68', belt='#46331f'),
+        clothes=dict(tunic='#6b7253', mantle='#b79a68', belt='#46331f'),
+        tunic=dict(sleeve=.48, sleeve_w=.075, hem=.30),
     ),
     'giacomo': dict(
         label='Giacomo', seed=59,
@@ -93,6 +96,7 @@ CHARACTERS = {
         hair=dict(kind='curly', count=5600, points=20, length=.050, clumps=460, pull=.72, lift=.9, gravity=.3, messy=.3, curl=.0042, pitch=.014, front=.064, volume=.012, radius=.00021, frizz=.0007),
         beard=dict(count=6000, length=.024, short=.013, clumps=480, pull=.5, wave=.0015, neck=.024, high=.002),
         brows=dict(thick=1.6, arch=.0020, low=.0055, count=1000, tilt=.004),
-        clothes=dict(tunic='#5d6a3a', mantle='#7a4a34', belt='#2f241b'),
+        clothes=dict(tunic='#8a7350', mantle='#7a4a34', belt='#2f241b'),
+        tunic=dict(sleeve=.36, sleeve_w=.072, hem=.34),
     ),
 }

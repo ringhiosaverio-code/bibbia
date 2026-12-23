@@ -1,0 +1,105 @@
+{
+  "id": "tempesta-sedata",
+  "title": "La tempesta sul lago",
+  "passage": "MRK 4:35-41",
+  "parallels": [
+    "MAT 8:23-27",
+    "LUK 8:22-25"
+  ],
+  "note": "tipo: bibbia = parole della Riveduta 1927 con riferimento; ricostruzione = battute immaginate per il racconto, che non sono nella Bibbia; narrazione = voce narrante. Gesù dice soltanto parole del Vangelo.",
+  "scenes": [
+    {
+      "id": 1,
+      "title": "Fattosi sera",
+      "part": "Introduzione",
+      "lines": [
+        { "id": "n1", "who": "narratrice", "kind": "narrazione", "text": "Galilea. Il sole scende dietro le colline, e il lago diventa d'oro." },
+        { "id": "n2", "who": "narratrice", "kind": "narrazione", "text": "Per tutto il giorno Gesù ha insegnato alla folla, seduto in questa barca, con parole semplici: un seme, una lampada, un campo. Ora la gente torna a casa, e si fa sera." },
+        { "id": "g1", "who": "gesu", "kind": "bibbia", "ref": "MRK 4:35", "text": "Passiamo all'altra riva.", "manner": "calmo" },
+        { "id": "p1", "who": "pietro", "kind": "ricostruzione", "text": "Adesso? Con la notte che scende?", "manner": "vivo" },
+        { "id": "a1", "who": "andrea", "kind": "ricostruzione", "text": "Fratello, l'hai sentito anche tu.", "manner": "normale" },
+        { "id": "p2", "who": "pietro", "kind": "ricostruzione", "text": "L'ho sentito, l'ho sentito. E va bene! Su la vela!", "manner": "vivo" },
+        { "id": "n3", "who": "narratrice", "kind": "bibbia", "ref": "MRK 4:36", "text": "E i discepoli, licenziata la moltitudine, lo presero, così com'era, nella barca." }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Un cuscino a poppa",
+      "part": "Contesto",
+      "lines": [
+        { "id": "n4", "who": "narratrice", "kind": "narrazione", "text": "Pietro e Andrea, Giacomo e Giovanni: erano pescatori, e quelle acque le conoscevano da sempre. Se c'era un posto al mondo dove si sentivano sicuri, era questo." },
+        { "id": "v1", "who": "giovanni", "kind": "ricostruzione", "text": "Maestro, sei stanco. Riposa un poco. Qui a poppa c'è un cuscino.", "manner": "calmo" },
+        { "id": "a2", "who": "andrea", "kind": "ricostruzione", "text": "Dorme già.", "manner": "piano" },
+        { "id": "p3", "who": "pietro", "kind": "ricostruzione", "text": "Ha parlato tutto il giorno. Lasciatelo dormire. Alla barca pensiamo noi.", "manner": "calmo" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Il silenzio prima del vento",
+      "part": "Sviluppo",
+      "lines": [
+        { "id": "c1", "who": "giacomo", "kind": "ricostruzione", "text": "Pietro, lo senti?", "manner": "piano" },
+        { "id": "p4", "who": "pietro", "kind": "ricostruzione", "text": "Che cosa?", "manner": "normale" },
+        { "id": "c2", "who": "giacomo", "kind": "ricostruzione", "text": "Niente. Non si sente più niente.", "manner": "piano" },
+        { "id": "a3", "who": "andrea", "kind": "ricostruzione", "text": "Il vento! Viene giù dalle colline!", "manner": "grido" },
+        { "id": "p5", "who": "pietro", "kind": "ricostruzione", "text": "Giù la vela! Presto, prima che ci rovesci!", "manner": "grido" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Il turbine",
+      "part": "Conflitto",
+      "lines": [
+        { "id": "n5", "who": "narratrice", "kind": "bibbia", "ref": "MRK 4:37", "text": "Ed ecco levarsi un gran turbine di vento che cacciava le onde nella barca, talché ella già si riempiva." },
+        { "id": "c3", "who": "giacomo", "kind": "ricostruzione", "text": "La prua non tiene! Non riesco a tenerla!", "manner": "grido" },
+        { "id": "p6", "who": "pietro", "kind": "ricostruzione", "text": "Remate! Non fermatevi!", "manner": "grido" },
+        { "id": "v2", "who": "giovanni", "kind": "ricostruzione", "text": "Entra più acqua di quanta riesco a buttarne fuori!", "manner": "grido" },
+        { "id": "v3", "who": "giovanni", "kind": "ricostruzione", "text": "Pietro! E adesso, che cosa facciamo?", "manner": "grido" },
+        { "id": "p7", "who": "pietro", "kind": "ricostruzione", "text": "Non lo so.", "manner": "piano" },
+        { "id": "p8", "who": "pietro", "kind": "ricostruzione", "text": "Ho passato la vita su questo lago, e non lo so.", "manner": "normale" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Il Maestro dormiva",
+      "part": "Svolta",
+      "lines": [
+        { "id": "n6", "who": "narratrice", "kind": "bibbia", "ref": "MRK 4:38", "text": "Or egli stava a poppa, dormendo sul guanciale." },
+        { "id": "v4", "who": "giovanni", "kind": "ricostruzione", "text": "Come fa a dormire?", "manner": "normale" },
+        { "id": "p9", "who": "pietro", "kind": "bibbia", "ref": "MRK 4:38", "text": "Maestro, non ti curi tu che noi periamo?", "manner": "grido" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Taci, calmati!",
+      "part": "Climax",
+      "lines": [
+        { "id": "g2", "who": "gesu", "kind": "bibbia", "ref": "MRK 4:39", "text": "Taci, calmati!", "manner": "comando" },
+        { "id": "n7", "who": "narratrice", "kind": "bibbia", "ref": "MRK 4:39", "text": "E il vento cessò, e si fece gran bonaccia." }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Chi è dunque costui?",
+      "part": "Conclusione",
+      "lines": [
+        { "id": "g3", "who": "gesu", "kind": "bibbia", "ref": "MRK 4:40", "text": "Perché siete così paurosi? Come mai non avete voi fede?", "manner": "calmo" },
+        { "id": "c4", "who": "giacomo", "kind": "bibbia", "ref": "MRK 4:41", "text": "Chi è dunque costui, che anche il vento ed il mare gli ubbidiscano?", "manner": "piano" },
+        { "id": "p10", "who": "pietro", "kind": "ricostruzione", "text": "Credevo che non gli importasse di noi.", "manner": "piano" },
+        { "id": "v5", "who": "giovanni", "kind": "ricostruzione", "text": "Era qui, Pietro. Era nella barca con noi.", "manner": "calmo" }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "L'altra riva",
+      "part": "Insegnamento",
+      "lines": [
+        { "id": "n8", "who": "narratrice", "kind": "narrazione", "text": "Gesù non aveva promesso un lago senza vento. Aveva detto: passiamo all'altra riva. E quando il vento è arrivato, lui era già lì, nella stessa barca." },
+        { "id": "n9", "who": "narratrice", "kind": "narrazione", "text": "Quella notte dei pescatori esperti arrivarono alla fine delle loro forze. Non era una vergogna. Era il momento di chiamare lui." },
+        { "id": "n10", "who": "narratrice", "kind": "narrazione", "text": "Può capitare anche a te: prima di una prova, nel cuore della notte, quando tutti ti credono forte. Non devi fingere. Puoi dirgli la tua paura così com'è, come hanno fatto loro." },
+        { "id": "n11", "who": "narratrice", "kind": "narrazione", "text": "Non sempre la tempesta finisce subito. Ma nella barca c'è lui, con te." },
+        { "id": "n12", "who": "narratrice", "kind": "bibbia", "ref": "PSA 56:3", "text": "Nel giorno in cui temerò, io confiderò in te." }
+      ]
+    }
+  ]
+}

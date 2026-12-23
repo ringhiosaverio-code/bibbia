@@ -118,13 +118,13 @@ class Shape:
         f = _smin(torso, bd, .03)
         for s in 'lr':
             a, e, w, w0, sl, sw = self.sl[s]
-            for (q0, q1, r0, r1) in ((a, e, .070, .066 + sw * .12), (e, w, .066 + sw * .12, sw)):
+            for (q0, q1, r0, r1) in ((a, e, .060, .056 + sw * .12), (e, w, .056 + sw * .12, sw)):
                 ax = q1 - q0
                 l = np.linalg.norm(ax)
                 u = ax / l
                 t = np.clip((p - q0) @ u / l, 0, 1)
                 rr = r0 + (r1 - r0) * t
-                ce = q0 + ax * t[:, None] - np.array([0, 0, 1.0]) * np.maximum(0, rr - .062)[:, None]
+                ce = q0 + ax * t[:, None] - np.array([0, 0, 1.0]) * np.maximum(0, rr - .054)[:, None]
                 f = _smin(f, np.linalg.norm(p - ce, axis=1) - rr, .030)
         return f
 
@@ -226,6 +226,50 @@ def _cut(v, faces, planes):
     bm.free()
     bpy.data.meshes.remove(me)
     return out
+
+
+def _largest(v, faces):
+    """tiene solo il pezzo più grande e toglie i vertici non usati"""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    F = [list(map(int, f)) for f in faces]
+    a = np.concatenate([f for f in F])
+    b = np.concatenate([np.roll(f, -1) for f in F])
+    _, lab = connected_components(coo_matrix((np.ones(len(a)), (a, b)), shape=(len(v), len(v))), directed=False)
+    top = np.bincount(lab[a]).argmax()
+    F = [f for f in F if lab[f[0]] == top]
+    used = np.unique(np.concatenate([np.array(f) for f in F]))
+    inv = -np.ones(len(v), int)
+    inv[used] = np.arange(len(used))
+    return v[used], [[int(inv[i]) for i in f] for f in F]
+
+
+def _border(faces, n):
+    """vertici sul bordo libero"""
+    e = np.concatenate([np.stack([np.array(f), np.roll(f, -1)], 1) for f in faces])
+    e = np.sort(e, 1)
+    u, c = np.unique(e, axis=0, return_counts=True)
+    b = np.zeros(n, bool)
+    b[u[c == 1].ravel()] = True
+    return b, u[c == 1]
+
+
+def _even_border(v, faces, where, fit, rounds=6):
+    """rende regolare il bordo scelto: lo porta sulla curva voluta e lo liscia"""
+    b, e = _border(faces, len(v))
+    b &= where
+    e = e[b[e[:, 0]] & b[e[:, 1]]]
+    v = v.copy()
+    v[b] = fit(v[b])
+    for _ in range(rounds):
+        S, n = np.zeros_like(v), np.zeros(len(v))
+        for x, y in ((0, 1), (1, 0)):
+            np.add.at(S, e[:, x], v[e[:, y]])
+            np.add.at(n, e[:, x], 1)
+        k = n > 1
+        v[k] = v[k] * .5 + .5 * S[k] / n[k][:, None]
+    v[b] = fit(v[b])
+    return v
 
 
 def _relax(v, faces, rounds=4):
@@ -340,9 +384,9 @@ def _body_low(h, v):
 def make_tunic(h: Human, spec, shape_key, step=.0175):
     """tunica a riposo, già caduta: (vertici, facce, pesi, bordo del collo)"""
     CACHE.mkdir(parents=True, exist_ok=True)
-    par = dict(ease=.022, hem=.12, sleeve=.80, sleeve_w=.085, flare=.16, neck=.012, vee=.035)
+    par = dict(ease=.018, hem=.12, sleeve=.80, sleeve_w=.085, flare=.16, neck=.012, vee=.035)
     par.update(spec)
-    fn = CACHE / f"tunica-{_key(shape_key, par, step, 'v8')}.npz"
+    fn = CACHE / f"tunica-{_key(shape_key, par, step, 'v9')}.npz"
     if fn.exists():
         z = np.load(fn, allow_pickle=True)
         return z['v'], [list(f) for f in z['f']], z['w'], z['base']
@@ -370,11 +414,15 @@ def make_tunic(h: Human, spec, shape_key, step=.0175):
     rad = rn + par['neck'] + par['vee'] * np.exp(-(th / .55) ** 2)
     inside = (np.hypot(d[:, 0], d[:, 1]) < rad) & (v[:, 2] > n[2] - .20)
     keep = ~inside
-    f = [q for q in f if all(keep[i] for i in q)]
-    used = np.unique(np.concatenate([np.array(q) for q in f]))
-    inv = -np.ones(len(v), int)
-    inv[used] = np.arange(len(used))
-    v, f = v[used], [[int(inv[i]) for i in q] for q in f]
+    v, f = _largest(v, [q for q in f if all(keep[i] for i in q)])
+
+    def ring_fit(p):
+        d = p[:, :2] - nc[:2]
+        th = np.arctan2(d[:, 0], -d[:, 1])
+        q = p.copy()
+        q[:, :2] = nc[:2] + np.stack([np.sin(th), -np.cos(th)], 1) * (rn + par['neck'] + par['vee'] * np.exp(-(th / .55) ** 2))[:, None]
+        return q
+    v = _even_border(v, f, (np.hypot(*(v[:, :2] - nc[:2]).T) < rn + .11) & (v[:, 2] > n[2] - .22), ring_fit)
     # cintura: la stoffa è raccolta in vita
     base_v = v.copy()
     r = np.exp(-((v[:, 2] - S.waist) / .016) ** 2)
@@ -400,7 +448,7 @@ def make_mantle(h: Human, spec, tunic, shape_key, step=.0175):
     CACHE.mkdir(parents=True, exist_ok=True)
     par = dict(hem=.42, sleeve=.98, top=(.050, 1.0), side=-.215, low=.03, off=.020)
     par.update(spec)
-    fn = CACHE / f"mantello-{_key(shape_key, par, step, tunic[0].sum().round(4), 'm4')}.npz"
+    fn = CACHE / f"mantello-{_key(shape_key, par, step, tunic[0].sum().round(4), 'm5')}.npz"
     if fn.exists():
         z = np.load(fn, allow_pickle=True)
         return z['v'], [list(f) for f in z['f']], z['w'], z['pin']
@@ -418,7 +466,7 @@ def make_mantle(h: Human, spec, tunic, shape_key, step=.0175):
         # pieghe oblique lungo il drappeggio, più ampie in basso
         s = (p - A) @ -out
         d = (p - A) @ along
-        w = .0085 * np.sin(s * 74 + 2.2 * np.sin(d * 5.5)) + .0045 * np.sin(s * 131 + d * 9 + 1.1)
+        w = .0120 * np.sin(s * 62 + 2.6 * np.sin(d * 4.2)) + .0060 * np.sin(s * 118 + d * 7 + 1.1)
         f = S.field(p) - w * smooth(np.abs(p[:, 0]), -.05, .10) * 1.0
         # la manica destra non fa parte del mantello
         a, e, w1, w0, _, _ = S.sl['r']
@@ -437,16 +485,19 @@ def make_mantle(h: Human, spec, tunic, shape_key, step=.0175):
     ring = ring[np.abs(ring[:, 2] - (n[2] + .02)) < .012]
     rn = np.hypot(ring[:, 0], ring[:, 1] - nc[1]).mean()
     keep = ~((np.hypot(v[:, 0] - nc[0], v[:, 1] - nc[1]) < rn + .026) & (v[:, 2] > n[2] - .16))
-    f = [q for q in f if all(keep[i] for i in q)]
-    used = np.unique(np.concatenate([np.array(q) for q in f]))
-    inv = -np.ones(len(v), int)
-    inv[used] = np.arange(len(used))
-    v, f = v[used], [[int(inv[i]) for i in q] for q in f]
+    v, f = _largest(v, [q for q in f if all(keep[i] for i in q)])
+
+    def ring_fit(p):
+        d = p[:, :2] - nc
+        q = p.copy()
+        q[:, :2] = nc + d / np.linalg.norm(d, axis=1)[:, None] * (rn + .030)
+        return q
+    v = _even_border(v, f, (np.hypot(*(v[:, :2] - nc).T) < rn + .055) & (v[:, 2] > n[2] - .16) & (np.abs((v - A) @ out) > .012), ring_fit)
     # resta fermo sulla spalla e dove è infilato nella cintura
     sh = smooth(v[:, 2], n[2] - .13, n[2] - .06) * (v[:, 0] > -.02)
     edge = np.exp(-(((v - A) @ out) / .03) ** 2) * (v[:, 2] < waist + .10) * .7
     pin = np.clip(np.maximum(sh * .95, edge), 0, 1)
-    out_v = simulate(v, f, h.v[:13380], body_mesh(), pin=pin, frames=40, colliders=[(tunic[0], tunic[1])], stiff=(14, 6, .6), thick=.007)
+    out_v = simulate(v, f, h.v[:13380], body_mesh(), pin=pin, frames=40, colliders=[(tunic[0], tunic[1])], stiff=(14, 6, .25), thick=.007)
     W = _weights(h, v, f)
     np.savez(fn, v=out_v, f=np.array(f, dtype=object), w=W, pin=pin)
     return out_v, f, W, pin

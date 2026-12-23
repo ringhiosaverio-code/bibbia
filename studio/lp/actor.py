@@ -149,6 +149,9 @@ class Actor:
         self.strands.append((hairlib.grow_brows(H, spec.get('brows', {}), rng), .00016, 'sopracciglia'))
         self.curves = [curves_object(f'{name}-{n}', s['pts'], r, hm, self.coll) for s, r, n in self.strands]
 
+        sc_ = v[h.G['body']]
+        sc_ = sc_[sc_[:, 2] > H.ze + .02]
+        self.head_y = float((sc_[:, 1].min() + sc_[:, 1].max()) / 2)
         self.units = h.units(FACE_UNITS)
         self.garments = []
         if clothes:
@@ -184,7 +187,7 @@ class Actor:
                 v += self.units[k] * w
         return v
 
-    def apply(self, pose: Pose, face=None, gaze=(0, 0), wind=None):
+    def apply(self, pose: Pose, face=None, gaze=(0, 0), wind=None, cloth=None):
         """gaze: gradi (destra-sinistra, su-giù) rispetto alla testa"""
         h = self.h
         face = dict(face or {})
@@ -209,11 +212,13 @@ class Actor:
             R = Rh @ rot((0, 0, 1), gx + vergence) @ rot((1, 0, 0), -gy)
             o.rotation_quaternion = mathutils.Matrix(R.tolist()).to_quaternion()
         S = self.H.S
+        from . import act
+        act.H_Y[0] = self.head_y
         for (s, _, n), ob in zip(self.strands, self.curves):
             off = S.at(s['tri'], s['bary'], v - h.v)
             p = s['pts'] + off[:, None]
             if wind is not None and n != 'sopracciglia':
-                p = p + wind(p, n)
+                p = wind(p, n)
             set_curves(ob, to(p.reshape(-1, 3)).reshape(p.shape))
         for g in self.garments:
-            g.apply(pose)
+            g.apply(pose, cloth)
