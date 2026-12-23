@@ -392,14 +392,6 @@
    "bytes": 3722300,
    "duration": 163.5
   },
-  "samaritana": {
-   "engine": 2,
-   "hash": "1a343cab4cb441",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "828478e1fd7f",
-   "bytes": 3344341,
-   "duration": 149.9
-  },
   "samuele": {
    "engine": 2,
    "hash": "d139a35f02a7",

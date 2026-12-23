@@ -26,6 +26,10 @@ import { sceneCues, sceneNarration, sceneText, tidyQuote, videoMinutes } from '@
 import { audioEntry, narrationHash, videoAudio } from '@/lib/videoAudio';
 import { VIDEO_ENGINE, videoFile } from '@/lib/videoFiles';
 import videoFiles from '@/content/videoFiles.json';
+import cartoons from '@/content/cartoons.json';
+import { CARTOON_CATEGORIES, CARTOON_INFO, CARTOON_ONLY_NAMES } from '@/content/cartoonInfo';
+import { CARTOON_STATUS_LABEL, cartoonOf, cartoonStatus, cartoonsIn, relatedVideos } from '@/lib/cartoons';
+import { CHARACTER_BY_ID } from '@/content/characters';
 import { isValidPassage, isValidRef } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
 import { DEFAULT_PROFILE, FEELINGS, TRAITS } from '@/content/prayerTags';
@@ -361,6 +365,7 @@ describe('Video-racconti', () => {
       expect(statSync(file).size, `${id}: il file MP4 non corrisponde al manifesto`).toBe(f.bytes);
       const mp3 = readFileSync(resolve(__dirname, `../public/video-audio/${id}.mp3`));
       expect(f.audio, `${id}: la narrazione è stata registrata di nuovo, rifai l'MP4 (scripts/video-render/render-mp4.mjs)`).toBe(createHash('sha1').update(mp3).digest('hex').slice(0, 12));
+      expect(cartoonOf(v!), `${id}: il cartone sostituisce il vecchio MP4 (studio/serie/pubblica.py lo toglie)`).toBeNull();
       const offered = videoFile(v!);
       expect(offered, `${id}: MP4 non aggiornato al copione o alla voce (vedi scripts/video-render/render-mp4.mjs)`).not.toBeNull();
       expect(Math.abs(offered!.duration - audioEntry(id)!.duration), `${id}: durata dell'MP4`).toBeLessThan(5);
@@ -368,6 +373,61 @@ describe('Video-racconti', () => {
     // lo script che registra i file e l'app usano la stessa versione del motore (regia, musica, 24 fps)
     const script = readFileSync(resolve(__dirname, '../scripts/video-render/render-mp4.mjs'), 'utf8');
     expect(Number(script.match(/const ENGINE = (\d+);/)?.[1]), 'ENGINE in render-mp4.mjs').toBe(VIDEO_ENGINE);
+  });
+
+  it('i cartoni animati pubblicati hanno video, locandina e sottotitoli, e corrispondono al copione attuale', () => {
+    const { episodes, status } = cartoons as unknown as { episodes: Record<string, { bytes: number; duration: number }>; status: Record<string, string> };
+    for (const [id, e] of Object.entries(episodes)) {
+      const v = VIDEO_BY_ID.get(id);
+      expect(v, `${id}: cartone di un video inesistente`).toBeDefined();
+      const c = cartoonOf(v!);
+      expect(c, `${id}: il copione è cambiato, il cartone va rifatto (studio/serie)`).not.toBeNull();
+      expect(cartoonStatus(v!)).toBe('pubblicato');
+      const f = (ext: string) => resolve(__dirname, `../public/cartoni/${id}.${ext}`);
+      expect(existsSync(f('mp4')) && statSync(f('mp4')).size, `${id}: il file non corrisponde al manifesto`).toBe(e.bytes);
+      expect(e.bytes, `${id}: troppo pesante per un telefono`).toBeLessThan(13 * 1048576);
+      expect(readFileSync(f('mp4')).subarray(4, 8).toString(), `${id}: non è un MP4`).toBe('ftyp');
+      expect([...readFileSync(f('jpg')).subarray(0, 2)], `${id}: locandina`).toEqual([0xff, 0xd8]);
+      expect(e.duration, id).toBeGreaterThan(60);
+      expect(e.duration, id).toBeLessThan(360);
+      // sottotitoli in ordine, dentro la durata, con tutte le frasi del racconto
+      const vtt = readFileSync(f('vtt'), 'utf8');
+      expect(vtt.startsWith('WEBVTT'), `${id}: sottotitoli`).toBe(true);
+      const sec = (t: string) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0);
+      const times = [...vtt.matchAll(/^([\d:.]+) --> ([\d:.]+)/gm)].map((m) => [sec(m[1]), sec(m[2])]);
+      expect(times.length, `${id}: sottotitoli`).toBeGreaterThan(10);
+      times.forEach(([a, b], i) => {
+        expect(b, `${id}: sottotitolo ${i + 1}`).toBeGreaterThan(a);
+        if (i) expect(a, `${id}: sottotitolo ${i + 1} in ordine`).toBeGreaterThanOrEqual(times[i - 1][0]);
+        expect(b, `${id}: sottotitolo ${i + 1} oltre la fine`).toBeLessThanOrEqual(e.duration + 0.5);
+      });
+    }
+    for (const [id, st] of Object.entries(status)) {
+      expect(VIDEO_BY_ID.has(id), `stato di un video inesistente: ${id}`).toBe(true);
+      expect(Object.keys(CARTOON_STATUS_LABEL), `${id}: stato`).toContain(st);
+      expect(episodes[id] && st !== 'pubblicato', `${id}: pubblicato ma con un altro stato`).toBeFalsy();
+    }
+  });
+
+  it('ogni cartone ha la sua scheda: descrizione, insegnamento, personaggi con un nome, categorie', () => {
+    expect(Object.keys(CARTOON_INFO).sort()).toEqual(VIDEOS.map((v) => v.id).sort());
+    const about = new Set<string>();
+    for (const v of VIDEOS) {
+      const i = CARTOON_INFO[v.id];
+      expect(i.about.length, v.id).toBeGreaterThan(80);
+      expect(i.about.length, `${v.id}: descrizione troppo lunga`).toBeLessThan(260);
+      expect(i.teaching.length, v.id).toBeGreaterThan(40);
+      about.add(i.about);
+      expect(i.characters.length, v.id).toBeGreaterThan(0);
+      for (const c of i.characters) expect(CHARACTER_BY_ID.has(c) !== c in CARTOON_ONLY_NAMES, `${v.id}: personaggio «${c}»`).toBe(true);
+      expect(i.categories.length, v.id).toBeGreaterThan(0);
+      const rel = relatedVideos(v);
+      expect(rel.length, v.id).toBe(4);
+      expect(rel.some((r) => r.id === v.id), v.id).toBe(false);
+    }
+    expect(about.size).toBe(VIDEOS.length);
+    // nessuna categoria vuota
+    for (const c of CARTOON_CATEGORIES) expect(cartoonsIn(c.id, VIDEOS).length, c.title).toBeGreaterThan(0);
   });
 
   it('storie, preghiere, salmi e versetti del giorno hanno la voce registrata, aggiornata al testo', () => {

@@ -612,16 +612,35 @@ def misto_(c, k=.55):
     return misto(c, '#3a2418', k)
 
 
-def conserva(nome, par, fa):
-    """gli abiti si tagliano una volta per ogni corporatura"""
+def capi(name, spec):
+    """gli abiti tagliati di un personaggio: nome e misure, come li chiede vesti()"""
+    b, c = spec['body'], spec['clothes']
+    L = [(f"{b}-tunica-{c['tunica']}", spec['tunic'])]
+    if c['mantle']:
+        if c['kind'] == 'manto' or c['armor']:
+            L.append((f"{b}-manto-{c['tunica']}", 0))
+        elif not (c['head'] == 'veil' and c['mantle'] == c['headc']) and (c['tunica'] == 'lunga' or b in ('uomo', 'robusto', 'giovane', 'vecchio')):
+            L.append((f"{b}-mantello-{c['tunica']}", 0))
+    if c['head'] == 'veil':
+        L.append((f"{b}-velo-{int(c['mantle'] == c['headc'] or name == 'mariamadre')}", 0))
+    elif c['head'] == 'cloth':
+        L.append((f'{b}-telo', 0))
+    return L
+
+
+def scaffale(nome, par):
     import hashlib
     import json
-    import pickle
 
     from . import corpo
-    d = corpo.CACHE.parent / 'guardaroba'
-    d.mkdir(parents=True, exist_ok=True)
-    fn = d / f"{nome}-{hashlib.sha1(json.dumps([par, VERV], sort_keys=True, default=str).encode()).hexdigest()[:8]}.pkl"
+    return corpo.CACHE.parent / 'guardaroba' / f"{nome}-{hashlib.sha1(json.dumps([par, VERV], sort_keys=True, default=str).encode()).hexdigest()[:8]}.pkl"
+
+
+def conserva(nome, par, fa):
+    """gli abiti si tagliano una volta per ogni corporatura"""
+    import pickle
+    fn = scaffale(nome, par)
+    fn.parent.mkdir(parents=True, exist_ok=True)
     if fn.exists():
         return pickle.loads(fn.read_bytes())
     g = fa()

@@ -2,21 +2,33 @@ import { Link } from 'react-router';
 import { ChevronRight, MonitorPlay, Play } from 'lucide-react';
 import { SceneArt } from './SceneArt';
 import { videoLength } from '@/lib/videoAudio';
+import { PUBLISHED_CARTOONS, cartoonOf, clock } from '@/lib/cartoons';
 import { VIDEOS, VIDEO_THEMES } from '@/content';
 import { Section, SeeAll } from '@/components/ui/primitives';
 import type { SceneName, VideoStory, VideoTheme } from '@/types/content';
+
+/** Immagine di copertina: la locandina del cartone, oppure l'illustrazione della prima scena. */
+function Cover({ video, className = '' }: { video: VideoStory; className?: string }) {
+  const c = cartoonOf(video);
+  return c ? (
+    <img src={c.poster} alt="" loading="lazy" decoding="async" width={960} height={540} className={`absolute inset-0 h-full w-full bg-night object-cover ${className}`} />
+  ) : (
+    <SceneArt scene={video.scenes[0].scene} className={`absolute inset-0 h-full w-full ${className}`} />
+  );
+}
 
 /**
  * Anteprima di un video-racconto: illustrazione, pulsante play, durata e titolo.
  * `compact`: riga orizzontale; `tile`: scheda piccola per le griglie a due colonne su telefono.
  */
 export function VideoCard({ video, compact = false, tile = false }: { video: VideoStory; compact?: boolean; tile?: boolean }) {
-  const minutes = videoLength(video);
+  const cartoon = cartoonOf(video);
+  const length = cartoon ? clock(cartoon.duration) : `circa ${videoLength(video)} min`;
   if (compact)
     return (
       <Link to={`/video/${video.id}`} className="card flex items-center gap-3 overflow-hidden p-2 pr-3 transition hover:border-gold-soft">
         <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-xl">
-          <SceneArt scene={video.scenes[0].scene} className="absolute inset-0 h-full w-full" />
+          <Cover video={video} />
           <span className="absolute inset-0 grid place-items-center">
             <span className="grid size-8 place-items-center rounded-full bg-white/90 text-night shadow">
               <Play className="ml-0.5 size-4 fill-current" />
@@ -24,7 +36,9 @@ export function VideoCard({ video, compact = false, tile = false }: { video: Vid
           </span>
         </div>
         <div className="min-w-0">
-          <p className="text-[0.68rem] font-semibold tracking-wide text-gold uppercase">Video · circa {minutes} min</p>
+          <p className="text-[0.68rem] font-semibold tracking-wide text-gold uppercase">
+            {cartoon ? 'Cartone' : 'Video'} · {length}
+          </p>
           <p className="font-medium leading-snug">{video.title}</p>
           <p className="truncate text-sm text-muted">{video.tagline}</p>
         </div>
@@ -33,14 +47,15 @@ export function VideoCard({ video, compact = false, tile = false }: { video: Vid
   return (
     <Link to={`/video/${video.id}`} className="card group block overflow-hidden transition hover:border-gold-soft">
       <div className="relative aspect-video overflow-hidden">
-        <SceneArt scene={video.scenes[0].scene} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105" />
+        <Cover video={video} className="transition duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
         <span
           className={`absolute top-1/2 left-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-night shadow-soft transition group-hover:scale-105 ${tile ? 'size-10 sm:size-14' : 'size-14'}`}
         >
           <Play className={`fill-current ${tile ? 'ml-0.5 size-4 sm:ml-1 sm:size-6' : 'ml-1 size-6'}`} />
         </span>
-        <span className="absolute right-2 bottom-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[0.72rem] font-medium text-white">circa {minutes} min</span>
+        <span className="absolute right-2 bottom-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[0.72rem] font-medium text-white">{length}</span>
+        {cartoon && <span className="absolute top-2 left-2 rounded-md bg-gold px-1.5 py-0.5 text-[0.68rem] font-semibold tracking-wide text-night uppercase">Cartone</span>}
       </div>
       {tile ? (
         <div className="p-3 sm:p-4">
@@ -62,7 +77,7 @@ export function VideosPromo({ className = '' }: { className?: string }) {
   return (
     <Link to="/video" className={`card flex items-center gap-3 overflow-hidden p-2 pr-3 transition hover:border-gold-soft ${className}`}>
       <div className="relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-2xl">
-        <SceneArt scene="cave" className="absolute inset-0 h-full w-full" />
+        {PUBLISHED_CARTOONS[0] ? <Cover video={PUBLISHED_CARTOONS[0]} /> : <SceneArt scene="cave" className="absolute inset-0 h-full w-full" />}
         <span className="absolute inset-0 grid place-items-center">
           <span className="grid size-9 place-items-center rounded-full bg-white/90 text-night shadow">
             <Play className="ml-0.5 size-4 fill-current" />
@@ -70,7 +85,7 @@ export function VideosPromo({ className = '' }: { className?: string }) {
         </span>
       </div>
       <div className="min-w-0 flex-1">
-        <p className="eyebrow">Video-racconti</p>
+        <p className="eyebrow">Cartoni e video-racconti</p>
         <p className="font-display text-lg leading-tight font-semibold">Quando ti senti solo, senza forze o in difficoltà</p>
         <p className="text-sm text-muted">{VIDEOS.length} storie bibliche spiegate in modo semplice</p>
       </div>

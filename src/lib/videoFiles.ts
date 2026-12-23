@@ -1,4 +1,5 @@
 import manifest from '@/content/videoFiles.json';
+import { cartoonOf } from '@/lib/cartoons';
 import { audioEntry, audioVoice, narrationHash } from '@/lib/videoAudio';
 import type { VideoStory } from '@/types/content';
 
@@ -41,8 +42,10 @@ export interface VideoFile {
   duration: number;
 }
 
-/** Il file MP4 del video, solo se corrisponde al copione e alla voce attuali. */
+/** Il file MP4 del video, solo se corrisponde al copione e alla voce attuali: il cartone animato, quando c'è. */
 export function videoFile(video: VideoStory): VideoFile | null {
+  const c = cartoonOf(video);
+  if (c) return { src: c.src, filename: c.filename, bytes: c.bytes, duration: c.duration };
   const f = FILES[video.id];
   const audio = audioEntry(video.id);
   if (!f || !audio) return null;

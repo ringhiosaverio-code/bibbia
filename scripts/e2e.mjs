@@ -3,7 +3,7 @@
  *
  *   npm run build && npm run e2e
  *
- * - avvia `vite preview`;
+ * - avvia `vite preview` e quattro gruppi di controlli in parallelo (uno solo: node scripts/e2e.mjs --parte 3);
  * - percorre tutte le pagine (anche ogni momento, storia, salmo, preghiera, tema e percorso)
  *   e fallisce se compaiono errori JavaScript o pagine vuote;
  * - prova le funzioni principali: lettore, evidenziazione, note, preferiti, assistente,
@@ -11,6 +11,7 @@
  * - salva alcuni screenshot in test-results/screens.
  */
 import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium, devices } from './playwright.mjs';
@@ -32,9 +33,16 @@ const themeIds = ids('src/content/themes.ts', /^    id: '([a-z-]+)'/gm);
 const videoIds = [...ids('src/content/videos.ts', /^    id: '([a-z-]+)'/gm), ...ids('src/content/videosNew.ts', /^      id: '([a-z-]+)'/gm)];
 const pathIds = [...ids('src/content/paths/short.ts', /^    id: '([a-z0-9-]+)'/gm), ...ids('src/content/paths/long.ts', /^    id: '([a-z0-9-]+)'/gm)];
 
+const cartoons = JSON.parse(readFileSync(new URL('../src/content/cartoons.json', import.meta.url), 'utf8')).episodes;
+
+const PARTI = 4;
+const parte = Number(process.argv[process.argv.indexOf('--parte') + 1 || Infinity]) || 0;
+const figlio = process.argv.includes('--figlio');
+
 // gruppo di processi separato: alla fine si chiude anche il processo figlio di npx
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+const server = figlio ? null : spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 const stopServer = () => {
+  if (!server) return;
   try {
     process.kill(-server.pid, 'SIGTERM');
   } catch {
@@ -62,7 +70,6 @@ async function waitForServer() {
 }
 
 async function main() {
-  await waitForServer();
   const browser = await chromium.launch();
   const context = await browser.newContext({ ...devices['iPhone 13'], locale: 'it-IT', serviceWorkers: 'block' });
   const errors = [];
@@ -84,6 +91,7 @@ async function main() {
   const go = (path) => open(page, path);
   const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png` });
 
+  if (parte === 1) {
   // 1. Tutte le pagine si aprono senza errori e con contenuto
   const routes = [
     '/', '/giorno/2026-12-25', '/bibbia', '/bibbia/GEN', '/bibbia/PSA/23', '/storie', '/salmi', '/salmi/91/approfondimento', '/momenti', '/motivazione', '/preghiere',
@@ -114,6 +122,9 @@ async function main() {
   if (videoIds.length !== 57) fail(`video-racconti attesi: 57, trovati ${videoIds.length}`);
   ok(`${routes.length} pagine aperte (${videoIds.length} video, ${momentIds.length} momenti, ${storyIds.length} storie, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
 
+  }
+
+  if (parte === 2) {
   // 2. Home
   await go('/');
   await page.waitForSelector('blockquote');
@@ -229,6 +240,35 @@ async function main() {
   await page.waitForSelector('text=Chi dimora nel ritiro dell');
   ok('Salmo 91: testo integrale caricato');
 
+  // 10c. Ascolto con la voce registrata (storia): il mini-lettore avanza da solo di paragrafo in paragrafo
+  await go('/storie/elia');
+  await page.getByRole('button', { name: 'Ascolta il racconto' }).click();
+  await page.getByText(/Parte 1 di \d+ · voce registrata/).waitFor({ timeout: 5000 });
+  await page.getByText(/Parte [2-9] di \d+ · voce registrata/).waitFor({ timeout: 12000 });
+  if (!(await page.locator('.tts-active').count())) fail('Ascolto: il paragrafo in lettura non è evidenziato');
+  await page.getByRole('button', { name: 'Paragrafo successivo' }).click();
+  await page.getByRole('button', { name: 'Interrompi ascolto' }).click();
+  await page.waitForTimeout(300);
+  if (await page.getByRole('button', { name: 'Interrompi ascolto' }).count()) fail('Ascolto: «Interrompi» non chiude il mini-lettore');
+  ok('Ascolto delle storie con la voce registrata');
+
+  // 11. Tema scuro
+  await go('/profilo/impostazioni');
+  await page.getByRole('button', { name: 'Scuro' }).click();
+  if (!(await page.evaluate(() => document.documentElement.classList.contains('dark')))) fail('tema scuro non applicato');
+  await go('/');
+  await shot('08-home-scuro');
+  ok('Tema scuro');
+
+  // 12. I messaggi temporanei (toast) scompaiono da soli
+  await page.waitForTimeout(3000);
+  const leftover = await page.locator('[aria-live="polite"] > div').count();
+  if (leftover) fail(`${leftover} messaggi temporanei ancora visibili dopo 3 secondi`);
+  else ok('I messaggi temporanei scompaiono da soli');
+
+  }
+
+  if (parte === 3) {
   // 10b. Video-racconti: elenco, collegamenti e lettore (audio MP3 registrato, scene animate)
   await go('/video');
   for (const t of ['Quando ti senti solo', 'Quando ti senti insicuro', 'Elia sotto la ginestra', 'Davide e il gigante']) if (!(await page.getByText(t).count())) fail(`Video: manca «${t}»`);
@@ -255,7 +295,12 @@ async function main() {
   if (themeTop < 0 || themeTop > 200) fail(`Home → «Nei momenti difficili»: la pagina non scorre al gruppo (top ${themeTop})`);
   if ((await navVideo.getAttribute('aria-current')) !== 'page') fail('Barra in basso: la scheda «Video» non risulta attiva');
 
-  await go('/video/elia');
+  // il lettore illustrato: da solo, oppure sotto al cartone animato quando la storia ne ha uno
+  const goIllustrated = async (id) => {
+    await go(`/video/${id}`);
+    if (cartoons[id]) await page.getByTestId('versione-illustrata').locator('summary').click();
+  };
+  await goIllustrated('elia');
   const caption = () => page.getByTestId('video-caption').textContent();
   const audio = page.locator('audio');
   const audioSrc = await audio.getAttribute('src');
@@ -307,7 +352,7 @@ async function main() {
   await page.getByRole('button', { name: 'Pausa' }).last().click();
   ok('Video-racconti: elenco, collegamenti, lettore animato con audio registrato, capitoli, citazioni e fine');
   // 10b-ter. Regia di camera, musica e suoni d'ambiente, scene avanti/indietro, volumi separati e tre modalità
-  await go('/video/davide-e-golia');
+  await goIllustrated('davide-e-golia');
   const dg = JSON.parse(readFileSync(new URL('../src/content/videoAudio.json', import.meta.url), 'utf8')).videos['davide-e-golia'];
   const box = page.locator('[data-mode]');
   if ((await box.getAttribute('data-mode')) !== 'cinema') fail('Video: la modalità iniziale non è «Video»');
@@ -366,21 +411,24 @@ async function main() {
   await page.getByRole('radio', { name: /^Video/ }).click();
   for (const [n, v] of [['Volume: voce', '100'], ['Volume: musica', '70'], ["Volume: suoni d'ambiente", '70']]) await mixer.getByRole('slider', { name: n }).fill(v);
   ok('Video-racconti: regia di camera, musica e suoni d\'ambiente, scene avanti/indietro, volumi separati, modalità Illustrato e Solo audio');
+  }
+
+  if (parte === 4) {
   // 10b-bis. Scarica e condividi: file MP4 aggiornato e link per WhatsApp (un video del primo gruppo e uno nuovo,
   // tra quelli che hanno il file), e un video senza file che offre solo il link
   // solo i file registrati con il motore attuale (regia, musica e suoni) vengono offerti dall'app
   const engine = Number(readFileSync(new URL('../src/lib/videoFiles.ts', import.meta.url), 'utf8').match(/VIDEO_ENGINE = (\d+)/)[1]);
   const fileEntries = JSON.parse(readFileSync(new URL('../src/content/videoFiles.json', import.meta.url), 'utf8')).videos;
-  const withFile = Object.keys(fileEntries).filter((id) => fileEntries[id].engine === engine);
+  const withFile = [...Object.keys(cartoons), ...Object.keys(fileEntries).filter((id) => fileEntries[id].engine === engine && !cartoons[id])];
   const newIds = ids('src/content/videosNew.ts', /^      id: '([a-z-]+)'/gm);
-  const picks = [withFile.find((id) => !newIds.includes(id)), withFile.find((id) => newIds.includes(id))].filter(Boolean);
+  const picks = [...new Set([withFile.find((id) => cartoons[id]), withFile.find((id) => !cartoons[id] && !newIds.includes(id)), withFile.find((id) => !cartoons[id] && newIds.includes(id))])].filter(Boolean);
   if (!picks.length) fail('Video-racconti: nessun video ha il file MP4');
   for (const id of picks) {
     await go(`/video/${id}`);
     const card = page.locator('section', { hasText: 'Scarica e condividi' });
     await card.waitFor({ timeout: 8000 });
     const href = await card.locator('a[download]').getAttribute('href');
-    if (!href?.endsWith(`video-files/${id}.mp4`)) fail(`Video ${id}: manca il file MP4 da scaricare (${href})`);
+    if (!(cartoons[id] ? href?.includes(`cartoni/${id}.mp4`) : href?.endsWith(`video-files/${id}.mp4`))) fail(`Video ${id}: manca il file MP4 da scaricare (${href})`);
     else {
       const mp4 = await page.request.get(new URL(href, BASE).href);
       const body = await mp4.body();
@@ -388,6 +436,32 @@ async function main() {
     }
     const link = await card.getByRole('link', { name: 'Invia il link su WhatsApp' }).getAttribute('href');
     if (!link?.startsWith('https://wa.me/?text=') || !decodeURIComponent(link).includes(`/video/${id}`)) fail(`Video ${id}: link WhatsApp inatteso (${link})`);
+  }
+  // 10b-quater. Cartoni animati: il file si vede davvero, con locandina, sottotitoli, scheda e categorie
+  const cartoonIds = Object.keys(cartoons);
+  for (const id of [...new Set([cartoonIds[0], cartoonIds.at(-1)])].filter(Boolean)) {
+    await go(`/video/${id}`);
+    const box = page.locator('[data-cartoon]');
+    await box.waitFor({ timeout: 8000 });
+    const el = box.locator('video');
+    for (const [what, url] of Object.entries(await el.evaluate((v) => ({ locandina: v.poster, sottotitoli: v.querySelector('track').src })))) {
+      const r = await page.request.get(url);
+      if (r.status() !== 200 || (await r.body()).length < 500) fail(`Cartone ${id}: ${what} non disponibile (${r.status()})`);
+    }
+    await page.getByRole('button', { name: 'Guarda episodio', exact: true }).click();
+    if (!(await page.waitForFunction(() => document.querySelector('[data-cartoon] video').currentTime > 1.5, null, { timeout: 15000 }).catch(() => null))) fail(`Cartone ${id}: il video non parte`);
+    const v = await el.evaluate((x) => ({ w: x.videoWidth, d: x.duration, paused: x.paused, muted: x.muted, cues: x.textTracks[0]?.cues?.length ?? 0, mode: x.textTracks[0]?.mode }));
+    if (v.w !== 1280 || Math.abs(v.d - cartoons[id].duration) > 1 || v.paused || v.muted) fail(`Cartone ${id}: riproduzione inattesa (${JSON.stringify(v)})`);
+    if (v.cues < 10 || v.mode !== 'showing') fail(`Cartone ${id}: sottotitoli mancanti (${JSON.stringify(v)})`);
+    await page.screenshot({ path: `${OUT}/12e-cartone-${id}.png` });
+    await el.evaluate((x) => { x.currentTime = x.duration - 0.6; });
+    await page.getByText("Fine dell'episodio").waitFor({ timeout: 8000 });
+    for (const t of ['Personaggi', 'Che cosa ci insegna', 'Episodi collegati']) if (!(await page.getByRole('heading', { name: t }).count())) fail(`Cartone ${id}: manca la sezione «${t}»`);
+  }
+  if (cartoonIds.length) {
+    await go('/video');
+    if (!(await page.locator(`#cartoni a[href="#/video/${cartoonIds[0]}"]`).count())) fail('Video: il cartone pubblicato non è nella sezione dei cartoni');
+    ok(`Cartoni animati: ${cartoonIds.length} pubblicati, riproduzione, locandina, sottotitoli, scheda e sezione dedicata`);
   }
   const noFile = videoIds.find((id) => !withFile.includes(id));
   if (noFile) {
@@ -400,18 +474,6 @@ async function main() {
     if (!decodeURIComponent(link ?? '').includes(`/video/${noFile}`)) fail(`Video ${noFile}: link WhatsApp inatteso (${link})`);
   }
   ok(`Video-racconti: MP4 da scaricare e condividere (${picks.join(', ')}), link per WhatsApp${noFile ? ` (senza file: ${noFile})` : ''}`);
-  // 10c. Ascolto con la voce registrata (storia): il mini-lettore avanza da solo di paragrafo in paragrafo
-  await go('/storie/elia');
-  await page.getByRole('button', { name: 'Ascolta il racconto' }).click();
-  await page.getByText(/Parte 1 di \d+ · voce registrata/).waitFor({ timeout: 5000 });
-  await page.getByText(/Parte [2-9] di \d+ · voce registrata/).waitFor({ timeout: 12000 });
-  if (!(await page.locator('.tts-active').count())) fail('Ascolto: il paragrafo in lettura non è evidenziato');
-  await page.getByRole('button', { name: 'Paragrafo successivo' }).click();
-  await page.getByRole('button', { name: 'Interrompi ascolto' }).click();
-  await page.waitForTimeout(300);
-  if (await page.getByRole('button', { name: 'Interrompi ascolto' }).count()) fail('Ascolto: «Interrompi» non chiude il mini-lettore');
-  ok('Ascolto delle storie con la voce registrata');
-
   // 10d. Santa Messa: dalla Home alla celebrazione guidata, fino alla fine
   await go('/');
   await page.getByRole('link', { name: /^Segui la/ }).click();
@@ -448,6 +510,12 @@ async function main() {
   // 10e. Ascolto continuo della Messa, con una voce di prova che "legge" subito (nel browser dei test non ci sono voci)
   const voiced = await browser.newContext({ ...devices['iPhone 13'], locale: 'it-IT', serviceWorkers: 'block' });
   await voiced.addInitScript(() => {
+    // le parti fisse della Messa hanno la voce registrata: nel test scorre otto volte più in fretta
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      this.defaultPlaybackRate = this.playbackRate = 8;
+      return play.call(this);
+    };
     let timer = 0;
     const synth = {
       speaking: false,
@@ -483,19 +551,7 @@ async function main() {
   await voiced.close();
   ok('Santa Messa: ascolto continuo da un passo al successivo');
 
-  // 11. Tema scuro
-  await go('/profilo/impostazioni');
-  await page.getByRole('button', { name: 'Scuro' }).click();
-  if (!(await page.evaluate(() => document.documentElement.classList.contains('dark')))) fail('tema scuro non applicato');
-  await go('/');
-  await shot('08-home-scuro');
-  ok('Tema scuro');
-
-  // 12. I messaggi temporanei (toast) scompaiono da soli
-  await page.waitForTimeout(3000);
-  const leftover = await page.locator('[aria-live="polite"] > div').count();
-  if (leftover) fail(`${leftover} messaggi temporanei ancora visibili dopo 3 secondi`);
-  else ok('I messaggi temporanei scompaiono da soli');
+  }
 
   if (errors.length) {
     for (const e of errors) fail(e);
@@ -504,10 +560,27 @@ async function main() {
   await browser.close();
 }
 
-main()
+/** i quattro gruppi insieme: ognuno è un altro processo di questo stesso file, sullo stesso server */
+async function tutte() {
+  await waitForServer();
+  const run = (n) =>
+    new Promise((done) => {
+      const p = spawn(process.execPath, [fileURLToPath(import.meta.url), '--figlio', '--parte', String(n)], { stdio: ['ignore', 'pipe', 'pipe'] });
+      let out = '';
+      for (const f of [p.stdout, p.stderr]) f.on('data', (d) => (out += d));
+      p.on('close', (code) => {
+        process.stdout.write(out);
+        failures += code ? Math.max(1, (out.match(/^✗/gm) ?? []).length) : 0;
+        done();
+      });
+    });
+  await Promise.all((parte ? [parte] : Array.from({ length: PARTI }, (_, k) => k + 1)).map(run));
+}
+
+(figlio ? main() : tutte())
   .catch((e) => fail(e.stack ?? String(e)))
   .finally(() => {
     stopServer();
-    console.log(failures ? `\n${failures} problemi` : '\nTutti i controlli superati');
+    if (!figlio) console.log(failures ? `\n${failures} problemi` : '\nTutti i controlli superati');
     process.exit(failures ? 1 : 0);
   });

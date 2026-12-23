@@ -4,6 +4,7 @@ import { Section } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/toast';
 import { whatsappUrl } from '@/lib/share';
 import { lowerFirst } from '@/lib/text';
+import { cartoonOf } from '@/lib/cartoons';
 import { formatMB, videoFile, type VideoFile } from '@/lib/videoFiles';
 import type { VideoStory } from '@/types/content';
 
@@ -31,7 +32,8 @@ function fmtDuration(sec: number) {
 export function VideoShare({ video }: { video: VideoStory }) {
   const file = videoFile(video);
   const pageUrl = window.location.href;
-  const message = `${video.title}: ${lowerFirst(video.tagline)}.\nUn video-racconto da «La Parola»\n${pageUrl}`;
+  const cartoon = !!cartoonOf(video);
+  const message = `${video.title}: ${lowerFirst(video.tagline)}.\nUn ${cartoon ? 'cartone animato' : 'video-racconto'} da «La Parola»\n${pageUrl}`;
 
   return (
     <Section title="Scarica e condividi">
@@ -39,7 +41,7 @@ export function VideoShare({ video }: { video: VideoStory }) {
         {file ? (
           <>
             <p className="text-sm text-ink-soft">
-              Il video completo, con la voce narrante e i sottotitoli, come file MP4 ({formatMB(file.bytes)} · {fmtDuration(file.duration)}). Puoi salvarlo sul telefono o inviarlo su WhatsApp a chi
+              {cartoon ? 'Il cartone completo, con le voci e la musica,' : 'Il video completo, con la voce narrante e i sottotitoli,'} come file MP4 ({formatMB(file.bytes)} · {fmtDuration(file.duration)}). Puoi salvarlo sul telefono o inviarlo su WhatsApp a chi
               ne ha bisogno.
             </p>
             <FileActions video={video} file={file} />

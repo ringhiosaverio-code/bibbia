@@ -10,8 +10,11 @@ import hashlib
 import json
 from pathlib import Path
 
-import bpy
-import bmesh  # noqa: I001  (esiste solo dopo bpy)
+try:
+    import bpy
+    import bmesh  # noqa: I001  (esiste solo dopo bpy)
+except ImportError:                                 # serve solo per tagliare abiti nuovi: quelli pronti sono in studio/materiali/guardaroba
+    bpy = bmesh = None
 import numpy as np
 from scipy.spatial import cKDTree
 

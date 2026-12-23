@@ -7,6 +7,7 @@ ripresa. Così ogni computer della fabbrica (.github/workflows/cartoni.yml) può
   python materiali.py piano <storia …>     conserva in studio/regia tempi, inquadrature e provino di una storia
 """
 import gzip
+import lzma
 import shutil
 import subprocess
 import sys
@@ -53,6 +54,16 @@ def salva():
         list(ex.map(lambda x: ff(*x), L))
     for f in ('battute.json', 'tagli.json'):
         shutil.copyfile(OUT / 'serie' / f, MAT / f)
+    sys.path[:0] = [str(HERE), str(STUDIO)]
+    import guardaroba
+    G = MAT / 'guardaroba'                                  # gli abiti già tagliati: le altre macchine non hanno bisogno di Blender
+    G.mkdir(exist_ok=True)
+    servono = {f.name + '.xz': f for f in guardaroba.capi()}
+    for f in G.iterdir():
+        if f.name not in servono:
+            f.unlink()
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lambda x: (G / x[0]).write_bytes(lzma.compress(x[1].read_bytes(), preset=9)), [x for x in servono.items() if not (G / x[0]).exists()]))
     (MAT / 'caratteri').mkdir(exist_ok=True)
     for f in (OUT / 'caratteri').glob('*.ttf'):             # Cormorant Garamond (licenza OFL), convertito dal pacchetto dell'app
         shutil.copyfile(f, MAT / 'caratteri' / f.name)
@@ -71,6 +82,11 @@ def stendi(storie=()):
         shutil.copyfile(f, OUT / 'serie' / 'voci' / f.name)
     for f in ('battute.json', 'tagli.json'):
         shutil.copyfile(MAT / f, OUT / 'serie' / f)
+    for f in (MAT / 'guardaroba').glob('*.xz'):
+        g = OUT / 'guardaroba' / f.stem
+        g.parent.mkdir(exist_ok=True)
+        if not g.exists():
+            g.write_bytes(lzma.decompress(f.read_bytes()))
     (OUT / 'caratteri').mkdir(parents=True, exist_ok=True)
     for f in (MAT / 'caratteri').glob('*.ttf'):
         shutil.copyfile(f, OUT / 'caratteri' / f.name)
