@@ -144,9 +144,9 @@ const EASE: Record<Ease, (k: number) => number> = {
 /* ------------------------------------------------------------- personaggi */
 
 type Base = 'up' | 'kneel' | 'sit' | 'chair' | 'lie' | 'face' | 'bow';
-const BASE_H: Record<Base, number> = { up: 64, kneel: 54, sit: 47, chair: 52, lie: 16, face: 14, bow: 36 };
-const BASE_W: Record<Base, number> = { up: 24, kneel: 30, sit: 34, chair: 32, lie: 62, face: 62, bow: 40 };
-const HEAD: Record<Base, number> = { up: 54, kneel: 47, sit: 40, chair: 46, lie: 8, face: 6, bow: 22 };
+const BASE_H: Record<Base, number> = { up: 74, kneel: 62, sit: 55, chair: 60, lie: 18, face: 16, bow: 42 };
+const BASE_W: Record<Base, number> = { up: 28, kneel: 32, sit: 36, chair: 34, lie: 64, face: 64, bow: 42 };
+const HEAD: Record<Base, number> = { up: 58, kneel: 51, sit: 44, chair: 50, lie: 8, face: 6, bow: 24 };
 const ARMS_UP = /^(raise|praise|dance|kneelraise|sitraise|swim|sink|fear|bless|call)$/;
 const MOVING = /^(walk|run|limp|carrywalk|holdwalk|march|swim)$/;
 /** oggetti grandi che contano nell'inquadratura (gli altri oggetti sono dettagli) */

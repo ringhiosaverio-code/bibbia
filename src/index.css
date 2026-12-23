@@ -480,6 +480,7 @@
 @keyframes f-rowbody { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
 @keyframes f-sleep { from { transform: translateY(0); } to { transform: translateY(-0.8px); } }
 @keyframes f-sink { from { transform: translateY(0); } to { transform: translateY(5px); } }
+@keyframes f-sway { from { transform: skewX(-2.4deg); } to { transform: skewX(3.2deg); } }
 @keyframes f-wings { from { transform: rotate(-5deg); } to { transform: rotate(7deg); } }
 @keyframes f-flame { from { transform: scale(1, 1); } to { transform: scale(0.84, 1.14); } }
 @keyframes f-glow { from { opacity: 0.55; } to { opacity: 1; } }
@@ -536,6 +537,7 @@
 .scene-anim .f-sleep { animation: f-sleep 2.6s ease-in-out infinite alternate; }
 .scene-anim .f-sink { animation: f-sink 2.4s ease-in-out infinite alternate; }
 .scene-anim .f-wings { animation: f-wings 1.3s ease-in-out infinite alternate; }
+.scene-anim .f-sway { animation: f-sway 2.8s ease-in-out infinite alternate; }
 .scene-anim .f-flame { animation: f-flame 0.5s ease-in-out infinite alternate; }
 .scene-anim .f-glow { animation: f-glow 2.4s ease-in-out infinite alternate; }
 .scene-anim .f-graze { animation: f-graze 4s ease-in-out infinite alternate; }
@@ -601,6 +603,7 @@
   transform-origin: 50% 100%;
 }
 .scene-anim .fa.f-wings { transform-box: fill-box; transform-origin: 100% 50%; }
+.scene-anim .fa.f-sway { transform-box: fill-box; transform-origin: 50% 0%; }
 .scene-anim .fa.f-blink,
 .scene-anim .fa.f-mouth { transform-box: fill-box; transform-origin: 50% 50%; }
 .scene-anim .fa.e-door { transform-box: fill-box; transform-origin: 0% 50%; }
