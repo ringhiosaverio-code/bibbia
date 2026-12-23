@@ -11,6 +11,7 @@ import re
 from pathlib import Path
 
 import numpy as np
+import onnxruntime as ort
 from kokoro_onnx import Kokoro
 
 VOICE = 'kokoro-if_sara'
@@ -24,9 +25,13 @@ _SPLIT = re.compile(r'(?<=[.!?…;:])\s+')
 
 
 class Voice:
-    def __init__(self, folder):
+    def __init__(self, folder, threads=0):
+        """threads=0: tutti i processori; con più processi in parallelo conviene 1."""
         d = Path(folder)
-        self.k = Kokoro(str(d / 'kokoro-v1.0.int8.onnx'), str(d / 'voices-v1.0.bin'))
+        opts = ort.SessionOptions()
+        opts.intra_op_num_threads = threads
+        session = ort.InferenceSession(str(d / 'kokoro-v1.0.int8.onnx'), opts, providers=['CPUExecutionProvider'])
+        self.k = Kokoro.from_session(session, str(d / 'voices-v1.0.bin'))
         self.sr = SAMPLE_RATE
 
     def _clean(self, text):
