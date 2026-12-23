@@ -250,6 +250,8 @@ class Operatore:
             a0 = ruota(d, verso_noi, 34)
             for az, el, h in ((a0, 3, 1.9), (ruota(d, verso_noi, 58), 4, 2.1), (ruota(d, verso_noi, 20), 5, 1.8), (verso_noi, 5, 2.4), (ruota(d, verso_noi, 75), 12, 2.4)):
                 add(tipo, h * fatt, 42, az, el)
+            for az, el in ((-72, 8), (-108, 8)):
+                add('gruppo', 0, 38, az, el)
             return out
         if tipo == 'dietro':
             for dz in (18, -18, 32, -32, 45, -45):
@@ -476,6 +478,37 @@ class Operatore:
         out['viso'] = float(np.mean(visi)) if visi else None
         return out
 
+    def fuori(self, S, q):
+        """teste tagliate o corpi addosso all'obiettivo in qualche momento dell'inquadratura: chi cammina può uscire dal quadro"""
+        self.ancora(S, q)
+        tipo = q['cam']['tipo']
+        if tipo in ('totale', 'gruppo', 'vista', 'evento', 'dettaglio') or not q['ci']:
+            return 0.0
+        orlo = 1.16 if tipo in ('primo', 'primissimo', 'spalla') else 1.0
+        colpa = {}
+        for t in np.linspace(q['a'] + .05, q['b'] - .05, 6):
+            cam = self.camera(S, q, float(t))[0]
+            D = cam['to'] - cam['at']
+            D = D / np.linalg.norm(D)
+            R = V(D[1], -D[0], 0) / (np.hypot(D[0], D[1]) + 1e-9)
+            U = np.cross(R, D)
+            k = cam['lens'] / 18
+            for j, p in enumerate(S.persone):
+                if not p.a <= t <= p.b or tipo == 'spalla' and j != q['ci'][0]:
+                    continue
+                a = p.misura(float(t))['viso'] - cam['at']
+                z = float(a @ D)
+                if z < .15:
+                    continue
+                x, y = float(a @ R) / z * k, float((a + V(0, 0, .17 * p.scala)) @ U) / z * k * 16 / 9
+                petto = float((a - V(0, 0, .5 * p.scala)) @ U) / z * k * 16 / 9
+                if j == q['ci'][0]:
+                    c = .5 * (y > orlo) + .5 * (abs(x) > .94) + .3 * (z < .8)
+                else:
+                    c = (.35 if z < 3.5 else .15) * (y > 1.06 and abs(x) < .92 and petto > -1)
+                colpa[j] = max(colpa.get(j, 0), c)
+        return min(1.0, sum(colpa.values()))
+
     def scegli(self, S, q):
         """prova le posizioni proposte finché una funziona"""
         q['ci'] = [S.persone.index(p) for p in q['chi']]
@@ -503,6 +536,7 @@ class Operatore:
             v = m['visto'] - 2.5 * max(0, m['davanti'] - (.22 if c['tipo'] == 'spalla' else .04)) - .035 * n
             if c['tipo'] in ('dietro', 'dettaglio'):
                 v = 1 - 2.5 * m['davanti'] - .035 * n
+            v -= self.fuori(S, q)
             if v > voto:
                 m['im'] = m['im'].copy()
                 migliore, voto, mis = dict(cam=c, mossa=q['mossa'], chiave=q['chiave']), v, m

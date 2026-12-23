@@ -167,6 +167,40 @@ def piano(sid):
     unisci(sid, R.linea, out, suoni)
 
 
+def ripara(sid, quali=()):
+    """un piano già pronto: si scelgono di nuovo solo le inquadrature con teste tagliate (o quelle indicate), il resto non cambia"""
+    import cv2
+    from motore.camera import leggero
+    d = cartella(sid)
+    P = json.loads((d / 'piano.json').read_text())
+    gl, R, O = apri(sid, True)
+    foglio = cv2.imread(str(d / 'provino.jpg'))
+    S, ora, fatte = None, None, []
+    for k, q in enumerate(P['q']):
+        if ora != q['scena']:
+            S, ora = R.metti(q['scena']), q['scena']
+        x = dict(q, chi=[S.persone[i] for i in q['ci']])
+        if O.fuori(S, x) <= .3 and k not in quali:
+            continue
+        prima = q['tipo']
+        for c in [c for c in x if c[0] == '_']:
+            del x[c]
+        O.scegli(S, x)
+        im = x.pop('_im')
+        P['q'][k] = dict(leggero(x), luce=(x['luce'] + q['luce']) / 2)
+        fatte.append(f"{k} {prima}→{x['tipo']}")
+        t = cv2.resize(im[..., ::-1], (240, 135), interpolation=cv2.INTER_AREA)
+        cv2.rectangle(t, (0, 0), (239, 134), (60, 220, 120), 1)
+        foglio[k // 8 * 135: k // 8 * 135 + 135, k % 8 * 240: k % 8 * 240 + 240] = t
+        for f in (d / 'q').glob(f'{k:03d}.*'):
+            f.unlink()
+    if fatte:
+        (d / 'piano.json').write_text(json.dumps(P, ensure_ascii=False, default=float))
+        cv2.imwrite(str(d / 'provino.jpg'), foglio, [cv2.IMWRITE_JPEG_QUALITY, 88])
+    print(f"{sid}: inquadrature rifatte {fatte or 'nessuna'}", flush=True)
+    return fatte
+
+
 def unisci(sid, L, Q, suoni):
     """le inquadrature in fila: numeri dei fotogrammi, dissolvenze, provino"""
     import cv2
@@ -359,6 +393,8 @@ if __name__ == '__main__':
         linea(a[1])
     elif a[0] == 'piano':
         piano(a[1])
+    elif a[0] == 'ripara':
+        ripara(a[1], [int(x) for x in a[2].split(',')] if len(a) > 2 else ())
     elif a[0] == 'gira':
         gira(a[1])
     elif a[0] == 'monta':
