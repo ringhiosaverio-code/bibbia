@@ -1,182 +1,20 @@
-noe SCENA ROTTA 1 (city, story): luce stand 115 s.8; noe pray 115; soldato fight 290; persona fear 335 f
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
-    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
-                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
-    from lp import cloth as C
-  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
-    import bpy
-ModuleNotFoundError: No module named 'bpy'
-
-noe SCENA ROTTA 2 (ark, word): noe build 150 y150 s.7; giovane build 262 y150 s.7 f
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe SCENA ROTTA 3 (storm, story): arcanoe storm 200 y172
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe SCENA ROTTA 4 (ark, word): noe pray 205 y150 s.55
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe SCENA ROTTA 5 (ark, story): noe sad 205 y150 s.55
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe SCENA ROTTA 6 (ark, word): vento stand 200 y120
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe SCENA ROTTA 7 (dove, story): noe stretch 70
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe SCENA ROTTA 8 (olive, word): colomba fly 30>300 y150 +olivo
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe SCENA ROTTA 9 (dawn, story): leone walk 10>110; pecora walk 40>140; donna walk 90>170; noe walk 120>205
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe SCENA ROTTA 10 (rainbow, word): noe raise 180; donna raise 220
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
 noe SCENA ROTTA 11 (dawn, message): noe walk 105>280; donna walk 45>222
 Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
+  File "/home/runner/work/bibbia/bibbia/studio/serie/gira.py", line 150, in piano
+    q = piano_scena(R, O, i)
+  File "/home/runner/work/bibbia/bibbia/studio/serie/gira.py", line 114, in piano_scena
+    x = noti[(g + i) % len(noti)]
+             ~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: integer modulo by zero
 
 noe SCENA ROTTA 12 (dawn, message): noe stand 178; donna stand 236 f
 Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
+  File "/home/runner/work/bibbia/bibbia/studio/serie/gira.py", line 150, in piano
+    q = piano_scena(R, O, i)
+  File "/home/runner/work/bibbia/bibbia/studio/serie/gira.py", line 114, in piano_scena
+    x = noti[(g + i) % len(noti)]
+             ~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: integer modulo by zero
 
-noe SCENA ROTTA 13 (dawn, word): noe raise 200; donna stand 262 f
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe SCENA ROTTA 14 (lamp, prayer): noe pray 200; luce pray 200 y40
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1163, in butta
-    c.butta()
-    ~~~~~~~^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/cose.py", line 56, in butta
-    self.L.gl.drop(m)
-    ~~~~~~~~~~~~~~^^^
-  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
-    self.items.remove(m)
-    ~~~~~~~~~~~~~~~~~^^^
-ValueError: list.remove(x): x not in list
-
-noe: 15 scene in 3 s
-noe: 14 scene da correggere
+noe: 15 scene in 63 s
+noe: 2 scene da correggere
