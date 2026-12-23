@@ -39,7 +39,8 @@ class Operatore:
     def __init__(self, regia):
         self.R, self.gl = regia, regia.gl
         self.r = np.random.default_rng(regia.seme + 11)
-        self.ultimi = []
+        self.ultimi = []                 # (scena, tipo, soggetto) delle ultime inquadrature del cartone
+        self.giri = {}                   # quante volte è già stato ripreso ognuno: ogni volta si cambia lato e altezza
 
     # --- le inquadrature --------------------------------------------------------------------------------------------
     def tratti(self, S):
@@ -169,6 +170,10 @@ class Operatore:
                     else:
                         z = sin(P) or P
                         x = z[(k + giro) % len(z)]
+                    ub = [u[2] for u in self.ultimi[-2:]]
+                    if len(ub) == 2 and ub[0] == ub[1] == x.nome:                 # da troppo sulla stessa persona: vediamo chi ascolta
+                        z = [p for p in sin(P) if p is not x and p.nome != x.nome]
+                        x = min(z, key=lambda p: np.linalg.norm(p.casa[:2] - x.casa[:2])) if z else x
                     v = x.misura(m)
                     if x in cam and v['v'] > .25:
                         t = ['carrellata', 'dietro', 'mezza', 'carrellata'][(k + giro) % 4]
@@ -188,10 +193,18 @@ class Operatore:
                         q['chi'] = [x] + [p for p in P if p is not x]
                     if t == 'spalla' and len(q['chi']) < 2:
                         q['tipo'] = 'mezza'
+                    if t == 'dietro' and len(P) > 1 and x not in cam:             # di spalle solo se davanti c'è qualcuno da vedere
+                        w = V(np.cos(np.radians(v['rot'])), np.sin(np.radians(v['rot'])))
+                        if not any(p is not x and np.dot(p.casa[:2] - x.casa[:2], w) > .4 for p in P):
+                            q['tipo'] = 'gruppo'
+                            q['chi'] = [x] + [p for p in P if p is not x]
             # mai due volte di seguito la stessa inquadratura
-            if out and out[-1]['tipo'] == q['tipo'] and out[-1]['chi'][:1] == q['chi'][:1] and q['tipo'] not in ('evento',):
+            u = self.ultimi[-1] if self.ultimi else None
+            me = q['chi'][0].nome if q['chi'] else ''
+            if u and u[1] == q['tipo'] and (u[2] == me or q['tipo'] in ('gruppo', 'totale')) and q['tipo'] not in ('evento',) and not (k == 0 and nuovo):
                 q['tipo'] = {'primo': 'mezza', 'mezza': 'primo', 'gruppo': 'mezza', 'totale': 'gruppo', 'carrellata': 'mezza', 'dietro': 'mezza', 'spalla': 'primo', 'alto': 'primo', 'basso': 'primo', 'primissimo': 'mezza'}[q['tipo']]
             out.append(q)
+            self.ultimi.append((S.i, q['tipo'], me))
         return out
 
     # --- dove sta la macchina ------------------------------------------------------------------------------------------
@@ -207,6 +220,7 @@ class Operatore:
 
         def add(tipo, h, lens, az, el, **k):
             out.append(dict(tipo=tipo, h=h, lens=lens, az=float(az), el=float(el), **k))
+        c0 = self.giri.get(P[0].nome, 0) if P else 0
         if tipo == 'evento' and q.get('cosa') is not None:
             c = S.cose[q['cosa']]
             for lens in (32, 26):
@@ -227,7 +241,7 @@ class Operatore:
             fatt = 1.0
         fatt *= x.scala
         if tipo in ('totale', 'gruppo'):
-            base = [(-90 + r.uniform(-16, 16), r.uniform(5, 10)), (-72, 8), (-108, 8), (-90, 14), (-60, 12), (-120, 12), (-90, 24)]
+            base = [[(-90 + r.uniform(-12, 12), r.uniform(5, 9)), (-66, 8), (-114, 8), (-78, 15)][(i + c0) % 4] for i in range(4)] + [(-60, 12), (-120, 12), (-90, 24)]
             for az, el in base:
                 add(tipo, 0, 27 if tipo == 'totale' else 38, az, el)
             return out
@@ -261,9 +275,10 @@ class Operatore:
         giu = m['posa'] in ('kneel', 'pray', 'weep', 'kneelweep', 'sitweep', 'sad', 'sitpray')
         if giu:
             el -= 9 if m['posa'] not in ('pray',) else 5
-        for dz in (30, 42, 18, 58, 5, 74, 90, -20):
+        lati = (30, 56, 14, 40, -16)
+        for i, dz in enumerate([lati[(j + c0) % 5] for j in range(5)] + [74, 90, 24]):
             az = ruota(phi, verso_noi, dz) if dz > 0 else phi + dz
-            add(tipo, h * fatt, lens, az, el + (0 if dz != 42 else 2))
+            add(tipo, h * fatt * (1.0, .92, 1.10)[c0 % 3], lens, az, el + (0, 4, -3, 7)[(i + c0) % 4])
         add('gruppo', 0, 40, -90, 9)
         return out
 
@@ -464,6 +479,8 @@ class Operatore:
     def scegli(self, S, q):
         """prova le posizioni proposte finché una funziona"""
         q['ci'] = [S.persone.index(p) for p in q['chi']]
+        if q['chi']:
+            self.giri[q['chi'][0].nome] = self.giri.get(q['chi'][0].nome, -1) + 1
         L = S.L
         r = self.r
         dur = q['b'] - q['a']
@@ -484,9 +501,10 @@ class Operatore:
             q['chiave'] = self._chiave(S, q, t)
             m = self.prova(S, q, t, ripeti=n > 0)
             v = m['visto'] - 2.5 * max(0, m['davanti'] - (.22 if c['tipo'] == 'spalla' else .04)) - .035 * n
-            if c['tipo'] in ('dietro',):
+            if c['tipo'] in ('dietro', 'dettaglio'):
                 v = 1 - 2.5 * m['davanti'] - .035 * n
             if v > voto:
+                m['im'] = m['im'].copy()
                 migliore, voto, mis = dict(cam=c, mossa=q['mossa'], chiave=q['chiave']), v, m
             if v > .80 - .035 * n:
                 break
@@ -501,9 +519,10 @@ class Operatore:
         w = 0.0
         if mis['viso'] is not None and q['tipo'] not in ('totale', 'vista', 'evento', 'dietro'):
             w = np.log2(lv / max(mis['viso'], 12)) * .55
-        w2 = np.log2(lm / max(mis['media'], 12)) * .45
-        w = w * .65 + w2 * .35 if w else w2
+        w2 = np.log2(lm / max(mis['media'], 12)) * .62
+        w = w * .62 + w2 * .38 if w else w2
         q['luce'] = float(np.clip(w - 2.2 * max(0, mis['bianco'] - .06), -.75, .75))
+        q['_im'] = mis['im']
         q['voto'] = [round(mis['visto'], 2), round(mis['media']), None if mis['viso'] is None else round(mis['viso']), round(mis['bianco'], 3)]
         return q
 

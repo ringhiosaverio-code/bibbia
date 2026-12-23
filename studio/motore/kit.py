@@ -574,7 +574,7 @@ def tenda_beduina(w=5.2, d=3.6, h=2.35, c='#4a3830', strisce='#8a6a4a', apertura
     return P
 
 
-def stanza(w=7.0, d=5.5, h=3.0, c='#d9bd92', pav='#b99a70', finestre=(), porte=(), soffitto=True, mat='intonaco', pavmat='lastre', travi_=True, zoccolo=None, avanti=2.6):
+def stanza(w=7.0, d=5.5, h=3.0, c='#d9bd92', pav='#b99a70', finestre=(), porte=(), soffitto=True, mat='intonaco', pavmat='lastre', travi_=True, zoccolo=None, avanti=2.6, lungo=8.0):
     """interno visto da ogni lato: le pareti si vedono solo da dentro. finestre/porte = (parete 'n'|'e'|'o'|'s', posizione, larghezza, da z, a z, arco)
     restituisce (pareti a una faccia, resto)"""
     A, B = Pezzi(), Pezzi()
@@ -608,13 +608,21 @@ def stanza(w=7.0, d=5.5, h=3.0, c='#d9bd92', pav='#b99a70', finestre=(), porte=(
                 B.add(mat, G.telo(P, c * .9).move(o, R))
             else:
                 B.add(mat, G.scatola(ww, s, .02, c * .85).move((u, s / 2, top)).move(o, R))
-    fl = G.scatola(w + .6, d + .6, .3, pav).move((0, (y0 + y1) / 2, -.3))
+    # verso la macchina da presa le pareti, il pavimento e il soffitto continuano: l'inquadratura non esce mai dalla stanza
+    for a, b in (((x1, y0), (x1, y0 - lungo)), ((x0, y0 - lungo), (x0, y0))):
+        q = muro((0, 0), (lungo, 0), h, .001, c, (), mat)
+        g = np.degrees(np.arctan2(b[1] - a[1], b[0] - a[0]))
+        for m, fs in q.d.items():
+            for f in fs:
+                f.t = f.t[f.n[f.t].mean(1)[:, 1] < -.5]
+                A.add(m, f.move((a[0], a[1], 0), G.giro(g)))
+    fl = G.scatola(w + .6, d + lungo + .6, .3, pav).move((0, (y0 - lungo + y1) / 2, -.3))
     B.add(pavmat, fl)
     if soffitto:
-        f = G.Forma([[x0, y0, h], [x1, y0, h], [x1, y1, h], [x0, y1, h]], [[0, 2, 1], [0, 3, 2]], np.tile([0, 0, -1.0], (4, 1)), c * .75)
+        f = G.Forma([[x0, y0 - lungo, h], [x1, y0 - lungo, h], [x1, y1, h], [x0, y1, h]], [[0, 2, 1], [0, 3, 2]], np.tile([0, 0, -1.0], (4, 1)), c * .75)
         A.add('intonaco', f)
         if travi_:
-            for y in np.linspace(y0 + .4, y1 - .4, max(3, int(d / .95))):
+            for y in np.arange(y1 - .4, y0 - lungo * .6, -1.0):
                 t = G.scatola(w, .17, .20, lin('#5f422c') * rng(int(y * 10) % 97).uniform(.85, 1.15), .02).move((0, y, h - .20))
                 B.add('legno', t)
     if zoccolo:

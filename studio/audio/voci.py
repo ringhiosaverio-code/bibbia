@@ -101,7 +101,15 @@ def lines(script, folder, out, part=None, only=None):
         return
     v = V.Voice(folder)
     now = None
-    for l in sorted(todo, key=lambda l: l['who']):
+    ordine = data.get('ordine')
+    for l in sorted(todo, key=lambda l: (ordine.index(l['storia']), l['who']) if ordine else l['who']):
+        if ordine:                                          # più processi sulla stessa lista: ognuno prende la prossima battuta libera
+            if (out / f"{l['id']}.json").exists():
+                continue
+            try:
+                open(out / f"{l['id']}.presa", 'x').close()
+            except FileExistsError:
+                continue
         if l['who'] != now:
             now = l['who']
             ref = V.REFERENCE if now == 'narratrice' else HERE / 'riferimenti' / f'{now}.wav'

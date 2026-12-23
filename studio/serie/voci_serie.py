@@ -135,7 +135,7 @@ def riferimenti(folder, part=None):
 
 
 def battute(folder, part=None, only=None):
-    """una battuta alla volta; la folla è detta da più voci insieme"""
+    """una battuta alla volta, nell'ordine delle storie; la folla è detta da più voci insieme. part = nome del processo (1/3, 2/3…)"""
     import voci as pilota
     data = json.loads((OUT / 'battute.json').read_text())
     L = []
@@ -145,13 +145,13 @@ def battute(folder, part=None, only=None):
         for l in ls:
             if l['who'] == 'folla':
                 for w in ('persona', 'servo', 'operaio'):
-                    L.append(dict(l, id=l['id'] + '-' + w, who=w, kind='battuta', tries=2))
+                    L.append(dict(l, id=l['id'] + '-' + w, who=w, kind='battuta', tries=2, storia=v))
             else:
-                L.append(dict(l, who=ruolo(l['who'])[0], kind='battuta'))
+                L.append(dict(l, who=ruolo(l['who'])[0], kind='battuta', storia=v))
     fn = OUT / f"lavoro-{(part or '1/1').replace('/', '-')}.json"
-    fn.write_text(json.dumps(dict(scenes=[dict(lines=L)]), ensure_ascii=False))
+    fn.write_text(json.dumps(dict(ordine=(HERE / 'ordine.txt').read_text().split(), scenes=[dict(lines=L)]), ensure_ascii=False))
     pilota.MANNER['stanco'] = dict(exaggeration=.45, cfg=.42, temperature=.62, tempo=.90)
-    pilota.lines(fn, folder, OUT / 'voci', part)
+    pilota.lines(fn, folder, OUT / 'voci')
 
 
 if __name__ == '__main__':

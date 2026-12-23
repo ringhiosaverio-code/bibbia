@@ -4,6 +4,7 @@ Tutto è funzione del tempo: ogni pezzo del cartone può essere disegnato da un 
 
 Copione:  chi posa[/posa2.frazione] x[>x2] [f = verso sinistra] [s scala] [y altezza nel disegno] [t compare] [h scompare] [n quanti] [+oggetto]
 """
+import json
 import re
 import sys
 import zlib
@@ -14,6 +15,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'serie'))
 import tempi  # noqa: E402
+from adatta import adatta  # noqa: E402
 from lp import lips  # noqa: E402
 from lp.act import ease, noise, saccade  # noqa: E402
 
@@ -178,8 +180,11 @@ class Persona:
             if esce:
                 A = S.dove(q, q.x, self.k)
                 dr = V(.22 * d, .975) if strada else V(d, .10)
-                L = min(L, 11 if strada else 30)
-                self.path = Percorso(A, A + dr * L, ta, ta + L / v, parte=ta > S.t0 + .3, arriva=False)
+                parte = ta > S.t0 + .3
+                L = min(L, 11 if strada else 16)
+                if not strada and not parte:                         # chi se ne va attraversa la scena: non è già lontano a metà
+                    A[:2] = A[:2] - dr * max(0, L - abs(S.X(q.x1) - S.X(q.x)) - 1.2) * .62
+                self.path = Percorso(A, A[:2] + dr * L, ta, ta + L / v, parte=parte, arriva=False)
             else:
                 B = np.asarray(at, float)[:2]
                 if strada:
@@ -376,6 +381,13 @@ class Persona:
                     x += r.uniform(1.6, 3.4)
         for c in S.cose:                                       # quando succede qualcosa tutti si voltano
             if c.q.t is not None and (c.q.t_proprio or c.q.chi in ('stella', 'montone', 'nuvola', 'pesci', 'gloria')):
+                if c.q.chi == 'luce':                          # la luce su una persona: si guarda la persona, e lei non guarda in alto
+                    v = [p for p in S.persone if np.linalg.norm(p.casa[:2] - np.asarray(c.at)[:2]) < .9]
+                    if self in v:
+                        continue
+                    if v:
+                        g.append((c.q.t + r.uniform(.15, .5), v[0]))
+                        continue
                 g.append((c.q.t + r.uniform(.15, .5), c))
                 if c.q.chi in ('luce', 'porta', 'catene', 'pietratomba'):
                     g.append((c.q.t + r.uniform(3.0, 4.2), self.bersaglio()))
@@ -556,7 +568,7 @@ class Persona:
             h = J['head'] * k
             m = self.stati[i][1]
             del m
-            if h[2] < self.at[2] + self.alta * .80:
+            if h[2] < me[2] + self.alta * .80:
                 return {'r': (h + V(0, 0, .215) - d * .07, .95 * w, (P.norm(d + V(0, 0, -.25)), V(0, 0, -1)))}
             s = J['upperarm_l' if np.dot(J['upperarm_l'] - J['upperarm_r'], side) < 0 else 'upperarm_r'] * k
             return {'r': (s + V(0, 0, .085) - d * .05, .92 * w, (P.norm(d + V(0, 0, -.2)), V(0, 0, -1)))}
@@ -688,7 +700,7 @@ class Scena:
         self.regia, self.sc = regia, sc
         self.i, self.t0, self.t1 = sc['i'], sc['t0'], sc['t1']
         self.eventi = [dict(e) for e in sc['eventi']]
-        self.L = regia.luogo(sc['luogo'])
+        self.L = regia.luogo(sc['luogo'], sc.get('luce'))
         self.area = AREE.get(self.L.nome, APERTO)
         self.lampo, self.maglie_n = 0.0, len(self.L.maglie)
         self.moto_n, self.part_n, self.lamp_n = len(self.L.moto), len(self.L.part), len(self.L.lampade)
@@ -710,6 +722,8 @@ class Scena:
             if q.chi not in C.COSE:
                 raise KeyError(f'oggetto sconosciuto: {q.chi}')
             self.cose.append(C.COSE[q.chi](self, q))
+        if self.L.nome == 'prison' and not any(isinstance(c, C.Porta) for c in self.cose):          # in prigione la porta è chiusa
+            self.cose.append(C.Porta(self, Voce(self, 'porta closed 330', len(self.voci))))
         for q in gente:
             for k in range(q.n):
                 nome = q.chi if q.chi != 'folla' else f'folla{(q.i * 3 + k + regia.seme) % len(FOLLA)}'
@@ -970,6 +984,29 @@ class Scena:
                             x.casa[:2] = x.casa[:2] + u * (m - l) * sg
                             if x.path is not None:
                                 x.path.B, x.path.A = x.path.B + u * (m - l) * sg, x.path.A + u * (m - l) * sg
+        W = [p for p in T if p.path is not None]
+        for _ in range(6):
+            for i, a in enumerate(W):
+                for b in T:
+                    if b is a or b.path is not None and T.index(b) < T.index(a) or a.b <= b.a or b.b <= a.a:
+                        continue
+                    t0, t1 = max(a.path.ta, a.a, self.t0), min(a.path.tb, a.b, self.t1)
+                    if t1 <= t0:
+                        continue
+                    tt = np.linspace(t0, t1, 24)
+                    d = np.array([a.path(t)[0][:2] - (b.path(t)[0][:2] if b.path is not None else b.casa[:2]) for t in tt])
+                    l = np.linalg.norm(d, axis=1)
+                    k = int(l.argmin())
+                    vicini = b.path is None and np.linalg.norm(a.path.B - b.casa[:2]) < 1.0          # va proprio da lui: si ferma prima, non lo schiva
+                    m = .78
+                    if l[k] < m - .02 and not vicini:
+                        n_ = V(-a.path.dir[1], a.path.dir[0])
+                        sg = np.sign(d[k] @ n_) or (1.0 if a.casa[1] >= b.casa[1] else -1.0)
+                        u = n_ * sg * (m - l[k]) * (.5 if b.path is not None else 1.0)
+                        for x, w in ((a, u), (b, -u if b.path is not None else None)):
+                            if w is not None:
+                                x.path.A, x.path.B = x.path.A + w, x.path.B + w
+                                x.casa[:2] = x.casa[:2] + w
         for p in self.persone:
             if p.barca is not None or getattr(p, 'fisso', False) or getattr(p, 'ramo', False):
                 if p.barca is not None:
@@ -1158,15 +1195,18 @@ class Regia:
         self.costruisci = luoghi.costruisci
         self.stile = STILE.get(sid, 'israele')
         self.seme = zlib.crc32(sid.encode()) % 97
-        self.linea = tempi.linea(sid)
+        f = tempi.OUT / sid / 'linea.json'                    # i tempi fissati quando comincia la lavorazione
+        self.linea = json.loads(f.read_text()) if f.exists() else adatta(sid, tempi.linea(sid))
         self.compagnia, self.luoghi = [], {}
         self.ora = None
         self.scena = None
 
-    def luogo(self, nome):
-        k = (nome, self.seme, self.stile)
+    def luogo(self, nome, luce=None):
+        k = (nome, self.seme, self.stile, luce)
         if k not in self.luoghi:
             L = self.costruisci(self.gl, nome, self.seme, self.stile)
+            if luce:
+                L.tinta_luce(luce)
             self.luoghi[k] = L
         L = self.luoghi[k]
         if self.ora is not L:
@@ -1197,8 +1237,6 @@ class Regia:
 
     def tracce(self, e):
         """i movimenti delle labbra della battuta"""
-        import json
-
         import soundfile as sf
         out = {}
         pow_ = dict(grido=1.35, comando=.80, piano=.85).get(e['modo'], 1.0)

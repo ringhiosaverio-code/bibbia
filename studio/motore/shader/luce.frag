@@ -55,7 +55,7 @@ void main() {
     vec3 H = normalize(L + V);
     col += sunC.rgb * pow(max(0.0, dot(N, H)), 380.0) * 5.0 * sh * (1.0 - foam);
     for (int i = 0; i < int(glowC.w); i++) {
-      vec3 v = lp[i].xyz - P; float l = length(v); v /= l;
+      vec3 v = lp[i].xyz - P; float l = max(length(v), .02); v /= l;
       col += lc[i].rgb * (pow(max(0.0, dot(N, normalize(v + V))), 90.0) * 2.2 + alb * max(0.0, v.z) * .8) / (.3 + l * l) * smoothstep(lp[i].w, lp[i].w * .25, l);
     }
     col += clip.w * vec3(.4, .5, .7) * fr;
@@ -96,8 +96,8 @@ void main() {
     float sp = pow(max(0.0, dot(N, H)), pw) * (pw + 6.0) * .06 * f0 * 4.0;
     vec3 spec = sunC.rgb * sp * sh * att * max(0.0, nl * 1.2 + .2);
     for (int i = 0; i < int(glowC.w); i++) {
-      vec3 v = lp[i].xyz - P; float l = length(v); v /= l;
-      float k = 1.0 / (.12 + l * l) * smoothstep(lp[i].w, lp[i].w * .25, l);
+      vec3 v = lp[i].xyz - P; float l = max(length(v), .02); v /= l;
+      float k = 1.0 / (.12 + max(l * l, .20)) * smoothstep(lp[i].w, lp[i].w * .25, l);
       float n2 = sat1((dot(N, v) + wrap + .06) / (1.06 + wrap));
       pts += lc[i].rgb * toon(n2, sunC.w) * k * mix(1.0, a2, .7);
       vec3 h2 = normalize(v + V);
@@ -136,5 +136,6 @@ void main() {
     float f = 1.0 - exp(-fogC.w * dist * hz);
     col = mix(col, (fogC.rgb + glowC.rgb * glow) * (1.0 + clip.w * 1.6), f);
   }
+  if (!(dot(col, vec3(1.0)) < 400.0)) col = min(max(alb, 0.0), 1.0) * .5;      // mai un punto impazzito
   o = vec4(col, 1.0);
 }

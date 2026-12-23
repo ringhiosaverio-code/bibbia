@@ -17,8 +17,8 @@ LUCI = {
                  sole=(-.74, -.36, .44), col=('#ffd0a0', 2.9), su=('#8fa6d8', .58), giu=('#c98f6a', .34), aria=('#f6d2ab', .0050, 26), alone=('#ffc98a', .42), orlo=('#ffc68a', 1.5, (.30, .85, .35)), look=dict(sat=1.10, contrast=1.13, exposure=-.14)),
     'giorno': dict(cielo=dict(top='#2b6fc0', mid='#7fb5e6', low='#dcecf2', glo='#fff0cc', cl='#ffffff', cd='#aebfd8', nad='#b7a58a', cover=.42), astro=(-.55, .60, .60),
                    sole=(-.52, -.56, .70), col=('#fff0d6', 2.9), su=('#7fa8e0', .66), giu=('#c9a070', .36), aria=('#cfe0ec', .0032, 40), alone=('#fff0d0', .15), orlo=('#fff2d8', .9, (.45, .75, .45)), look=dict(sat=1.10, contrast=1.13, exposure=-.16)),
-    'meriggio': dict(cielo=dict(top='#3379c4', mid='#8dbde4', low='#f0e6c8', glo='#fff4d0', cl='#fffaf0', cd='#cdc6c4', nad='#c9a878', cover=.24), astro=(-.40, .55, .72),
-                     sole=(-.42, -.50, .86), col=('#fff0cc', 3.15), su=('#8fb0da', .60), giu=('#d9a868', .46), aria=('#efdfba', .0060, 30), alone=('#fff0c8', .15), orlo=('#fff0cc', .9, (.4, .75, .45)), look=dict(sat=1.10, contrast=1.14, exposure=-.24)),
+    'meriggio': dict(cielo=dict(top='#2a6fc2', mid='#79b2e6', low='#dfe9ea', glo='#fff2d2', cl='#ffffff', cd='#b9c4d4', nad='#b7a484', cover=.34), astro=(-.40, .55, .72),
+                     sole=(-.42, -.50, .86), col=('#fff1d8', 2.85), su=('#86b0ea', .66), giu=('#c89c68', .32), aria=('#dbe4e6', .0040, 34), alone=('#fff0d0', .12), orlo=('#fff2d8', .9, (.4, .75, .45)), look=dict(sat=1.14, contrast=1.16, exposure=-.42)),
     'tramonto': dict(cielo=dict(top='#36508e', mid='#c08a9c', low='#ffb066', glo='#ff9a4a', cl='#ffcf9e', cd='#8f6a8c', nad='#8a6250', cover=.50, disk=.8), astro=(.40, .90, .07),
                      sole=(.76, -.30, .36), col=('#ffbe88', 2.7), su=('#8f90cc', .62), giu=('#a8705a', .34), aria=('#dca48c', .0060, 24), alone=('#ff9c50', .42), orlo=('#ffa860', 1.7, (-.35, .85, .32)), look=dict(sat=1.03, contrast=1.10, exposure=-.10)),
     'notte': dict(cielo=dict(top='#060d24', mid='#122250', low='#35518a', glo='#7f9ad0', cl='#4a6296', cd='#121c3e', nad='#16203a', cover=.26, stars=1.0, band=1.2), astro=(.45, .70, .50),
@@ -613,7 +613,7 @@ def battaglia_lontana(L, h, s):
         A[:, 7] += np.cos(t * .7 + ph) * .4
         A[:, 11] += np.abs(np.sin(t * 5 + ph)) * .12
         for m in ms:
-            m.inst.write(A.astype(np.float32).tobytes())
+            m.sposta(A)
     L.moto.append(mv)
     for k in range(5):
         L.part.append(fumo((r.uniform(-8, 8), r.uniform(18, 30), h(np.array(0.), np.array(24.)) + .2), 2.6, (.75, .62, .46), .20, k, 3.0))
@@ -697,7 +697,7 @@ def scala_di_luce(L, base=(1.6, 7.0, 0), cima=(5.5, 26, 19), n=34):
 @luogo('well')
 def _well(L):
     s = L.seme
-    h = campagna(L, 'meriggio', '#c2a263', '#a08a4c', '#dcc394', 10, s, (.6, .10, 2.0, .9), 12, 7, erba=560, erbac='#a8a052', sassi=90, valle=3.0, monti=('#a3a08c', 150, 520), palme=0, muretti=True)
+    h = campagna(L, 'meriggio', '#a99c58', '#7e8c45', '#d6bf94', 10, s, (.6, .10, 2.0, .9), 16, 8, erba=1100, erbac='#90a04a', sassi=80, valle=3.0, monti=('#8e9cb4', 150, 520), palme=0, muretti=True, fiori=46)
     L.metti(K.pozzo(.95, .78, s).move((0, 1.15, 0)))
     r = np.random.default_rng(s)
     # lastre consumate intorno al pozzo
@@ -1090,14 +1090,90 @@ def _house(L):
     L.suoni = ['casa']
 
 
+_FONDALI = {}
+
+
 def fondale(L, luce='giorno'):
-    """quello che si vede fuori da porte e finestre"""
-    P = K.Pezzi()
-    P.add('luce', G.scatola(60, 60, .02, lin({'giorno': '#e0c898', 'notte': '#232c48', 'sera': '#8a5f48'}[luce]) * .42).move((0, 0, -.335)))
-    c = {'giorno': ('#cfe2ee', '#e6d3a8', '#a8a868'), 'notte': ('#1c2c5a', '#2a3350', '#26304a'), 'sera': ('#e8a878', '#b0785a', '#6a5a4a')}[luce]
-    for (x, y, a) in ((0, 8.5, 0), (-9, 1, 90), (9, 1, -90)):
-        P.add('luce', G.scatola(16, .05, 6, lin(c[0]) * .55).move((x, y, .9), G.giro(a)), G.scatola(16, .05, 1.1, lin(c[1]) * .5).move((x, y - .05, 0), G.giro(a)), *[G.sfera(1, lin(c[2]) * .45, 6, 10).move((x + (u if a == 0 else np.sign(-x) * .3), y + (-.3 if a == 0 else u), 1.0), None, (1.3, .1 if a == 0 else 1.3, .9)) for u in (-5, -2.2, 1.0, 4.4)])
-    L.metti(P, ombra=False, power=2.0 if luce != 'notte' else 1.2)
+    """quello che si vede fuori da porte e finestre: un paese fra le colline, con la luce già dipinta nei colori"""
+    if luce not in _FONDALI:
+        _FONDALI[luce] = _dipingi(luce)
+    P = K.Pezzi().add('luce', _FONDALI[luce].copy())
+    L.metti(P, ombra=False, power={'giorno': 1.9, 'notte': 1.05, 'sera': 1.6}[luce])
+
+
+def _dipingi(luce):
+    sole, cielo, aria, alto, basso, k = dict(
+        giorno=((1.0, .84, .58), (.34, .42, .54), '#d9dccb', '#5f96cf', '#dfe3d8', norm(V(-.55, -.45, .62))),
+        notte=((.20, .28, .50), (.07, .10, .22), '#33426e', '#0f1a40', '#3a4a7c', norm(V(.5, -.35, .7))),
+        sera=((1.0, .56, .30), (.30, .26, .38), '#d89a70', '#6a6aa0', '#f0a870', norm(V(-.8, -.4, .32))))[luce]
+    sole, cielo, aria = np.array(sole), np.array(cielo), lin(aria)
+
+    def h(x, y):
+        d = np.maximum(np.hypot(x, y) - 7, 0)
+        return -.32 + .030 * d + 2.6 * (d / 40) ** 1.3 * (G.rumore2(x, y, 4, 3, .045) - .28)
+
+    def dip(f, foglia=False, su=0.0):
+        f = f.copy()
+        n = f.n
+        q = np.clip(n @ k, 0, 1)[:, None]
+        if foglia:
+            q = .30 + .70 * q
+        d = np.maximum(np.hypot(f.v[:, 0], f.v[:, 1])[:, None] - 9, 0)
+        w = 1 - np.exp(-d / 85)
+        ao = getattr(f, 'ao', np.ones(len(f.v)))[:, None]
+        c = f.c * (sole * q + cielo * (.62 + .38 * n[:, 2:3])) * (.45 + .55 * ao) + su
+        f.c = np.clip(c * (1 - w) + aria * w * (1.0 if luce != 'notte' else .55), 0, 1)
+        return f
+    X = []
+    # il cielo: più chiaro all'orizzonte, qualche nuvola
+    u, v = np.meshgrid(np.linspace(0, 2 * np.pi, 97), np.linspace(-.04, 1.25, 34))
+    p = np.stack([np.cos(u) * np.cos(v), np.sin(u) * np.cos(v), np.sin(v)], -1) * 95
+    f = G.telo(p[::-1])
+    e = np.clip(f.v[:, 2] / 95, 0, 1)[:, None]
+    nu = np.clip(G.rumore2(f.v[:, 0] * .5 + 9, f.v[:, 1] * .5 + f.v[:, 2] * 1.6, 8, 4, .030) * 2.4 - 1.05, 0, 1)[:, None] * np.clip(1 - e * 1.5, 0, 1)
+    c = lin(basso) * (1 - e ** .55) + lin(alto) * e ** .55
+    f.c = np.clip(c * (1 - .6 * nu) + lin('#f6efe2' if luce == 'giorno' else '#ffc79a' if luce == 'sera' else '#4c5c92') * .6 * nu, 0, 1)
+    f.n = -norm(f.v)
+    X.append(f)
+    # il suolo: prati, terra chiara, un sentiero che si allontana
+    r_ = np.concatenate([np.linspace(2.6, 24, 34), np.linspace(26, 94, 22)])
+    a_ = np.linspace(0, 2 * np.pi, 121)
+    R_, A_ = np.meshgrid(r_, a_)
+    x, y = R_ * np.cos(A_), R_ * np.sin(A_)
+    f = G.telo(np.stack([x, y, h(x, y)], -1))
+    if f.n[:, 2].mean() < 0:
+        f.n, f.t = -f.n, f.t[:, ::-1]
+    m = np.clip(G.rumore2(f.v[:, 0], f.v[:, 1], 6, 4, .16) * 1.8 - .4, 0, 1)[:, None]
+    z = np.clip(1.3 - np.abs(f.v[:, 0] - 1.55 - 1.6 * np.sin(f.v[:, 1] * .16)) / 1.1, 0, 1)[:, None] * (f.v[:, 1:2] > 0)
+    c = lin('#8f9a52') * (1 - m) + lin('#c2a670') * m
+    f.c = c * (1 - z) + lin('#dcc698') * z
+    X.append(dip(f))
+    # case, cipressi, ulivi, muretti
+    r = np.random.default_rng(12)
+    posti = [(-5.6, 13.5, 8), (5.4, 15.5, -12), (-1.6, 24, 4), (9.5, 22, -20), (-12, 21, 16), (-14.5, 5.5, 82), (-17, -3, 96), (14.5, 4.5, -84), (17, -5, -98), (3.5, 33, 0), (-8, 34, 10)]
+    for i, (x, y, g) in enumerate(posti):
+        w = r.uniform(3.6, 5.2)
+        for mat, f in K.casa(w, r.uniform(3.4, 4.4), r.uniform(2.7, 3.4), i + 3, luci=.8 if luce != 'giorno' else None, piano=i % 3 == 1, dettagli=i < 7).uniti().items():
+            f = f.move((x, y, float(h(np.array(x), np.array(y))) - .15), G.giro(g))
+            X.append(dip(f) if mat != 'luce' else f.paint('#ffc070', 1.0))
+    def pianta(forma, x, y, s, g):
+        z = float(h(np.array(x), np.array(y))) - .05
+        for q, fo in zip(forma, (False, True)):
+            f = q.move((x, y, z), G.giro(g), s)
+            f.ao = q.ao
+            X.append(dip(f, fo))
+    U, C = N.ulivo(3, 420, 3.6, 6), N.cipresso(2, 6.5, 420)
+    for i, (x, y) in enumerate([(-3.0, 10.4), (3.8, 11.5), (-8.8, 17), (1.0, 19.5), (12, 14.5), (-13, 11), (13.5, 9.5), (-11.5, 1.0), (11.8, -.5), (-13.5, -7), (-20, 16), (7, 27)]):
+        pianta(U, x, y, r.uniform(.8, 1.2), r.uniform(0, 360))
+    for x, y in ((-7.6, 16.4), (7.6, 18.5), (8.7, 19.0), (-3.6, 26), (-15.5, 9.5), (15.8, 1.2)):
+        pianta(C, x, y, r.uniform(.8, 1.15), 0)
+    for x, y, l, g in ((-5.3, 9.5, 7.4, 4), (8.3, 9.0, 7.4, -9), (-10.4, .5, 11, 88), (10.5, 0, 12, 91)):          # muretti a secco
+        X.append(dip(G.scatola(l, .42, .55, lin('#bfae90'), .06, 14, .05, 5).move((x, y, float(h(np.array(x), np.array(y))) - .08), G.giro(g))))
+    for q in X:
+        q.ao = np.ones(len(q.v))
+    f = G.unisci(*X)
+    f.ao = np.ones(len(f.v))
+    return f
 
 
 @luogo('lamp', 'upperroom', 'table', 'roof')

@@ -16,6 +16,13 @@
   "con": "gesu",
   "luoghi": {
    "6": "well"
+  },
+  "musica": {
+   "0": "notte",
+   "2": "cammino",
+   "4": "pace",
+   "6": "meraviglia",
+   "7": "gioia"
   }
  },
  "zaccheo": {
@@ -47,8 +54,8 @@
   "con": null
  },
  "getsemani": {
-  "chi": "gesu",
-  "con": null
+  "chi": "pietro",
+  "con": "gesu"
  },
  "lebbroso": {
   "chi": "lebbroso",

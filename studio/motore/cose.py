@@ -85,7 +85,9 @@ class Luce(Cosa):
     """la presenza di Dio: un fascio caldo dall'alto e un pulviscolo d'oro"""
 
     def fai(self):
-        self.lamp = dict(at=self.at + V(.1, -.55, 2.6), c='#ffe2ac', f=9.0 * self.q.s ** .5, r=8.0, trema=.03, fase=0.0, k=lambda t: self.rampa(t))
+        chiaro = self.L.ora in ('giorno', 'meriggio', 'alba', 'coperto', 'tramonto')       # di giorno basta un accenno
+        self.forza = .55 if chiaro else 1.0
+        self.lamp = dict(at=self.at + V(.1, -.55, 2.6), c='#ffe2ac', f=(3.2 if chiaro else 9.0) * self.q.s ** .5, r=8.0, trema=.03, fase=0.0, k=lambda t: self.rampa(t))
         self.L.lampade.append(self.lamp)
         self.z = np.random.default_rng(3).uniform(0, 1, (56, 5))
         self.alto = 2.6 if self.L.interno else 4.2
@@ -103,6 +105,7 @@ class Luce(Cosa):
         z = np.concatenate([[[1.7 * s, self.alto * 1.5, .06, .3], [.8 * s, self.alto * 1.5, -.05, .7], [2.6 * s, 2.0 * s, 0, 0], [3.4 * s, 3.8 * s, 0, 0]], np.c_[np.full((56, 2), .028), np.zeros((56, 2))]])
         g = np.concatenate([np.array([[1.0, .84, .52, 1.0], [1.0, .88, .62, 1.0], [1.0, .86, .56, .8], [1.0, .80, .46, .6]]) * [[.42], [.38], [.50], [.13]] * k, np.c_[np.outer(w, [3.0, 2.3, 1.2]), np.ones(56)]])
         g[:4, 3] = (0, 0, .2 * k, 0)
+        g[:4, :3] *= self.forza
         return c, z, g
 
     def butta(self):
@@ -328,7 +331,7 @@ class Mura(Cosa):
         M[:, 8], M[:, 9], M[:, 10] = -sb, cb * sa, cb * ca
         M[:, 3], M[:, 7], M[:, 11] = p.T
         for m in self.ms:
-            m.inst.write(M.astype(np.float32).tobytes())
+            m.sposta(M)
 
     def butta(self):
         super().butta()
@@ -430,8 +433,12 @@ class Porta(Cosa):
         self.p = V(x - .54, y, 0)
 
     def muovi(self, t, dt):
-        ev = self.q.t if self.q.t is not None else self.S.t0
-        self.m.muovi(self.p, G.giro(-105 * float(ease((t - ev) / 1.5, 'io'))))
+        S, ev = self.S, self.q.t if self.q.t is not None else self.S.t0
+        if self.q.posa == 'closed':
+            ev = 1e9
+        elif ev < S.t0 + .06 * (S.t1 - S.t0):                 # già aperta dalla scena prima
+            ev = -1e9
+        self.m.muovi(self.p, G.giro(-105 * float(ease(np.clip((t - ev) / 1.5, 0, 1), 'io'))))
 
 
 class Catene(Cosa):
@@ -540,7 +547,7 @@ class Volo(Cosa):
         self.b.muovi(t, self.p, -31, 1.0, 6)
 
     def testa(self):
-        return self.p
+        return getattr(self, "p", self.at + V(0, 0, 1.5))
 
 
 class Cuore(Cosa):
@@ -593,7 +600,7 @@ class Pesci(Cosa):
         M[:, 4], M[:, 5], M[:, 6], M[:, 7] = 0, 1, 0, y
         M[:, 8], M[:, 9], M[:, 10], M[:, 11] = -s, 0, c, z
         for m in self.ms:
-            m.inst.write(M.astype(np.float32).tobytes())
+            m.sposta(M)
 
 
 class SassoVolo(Cosa):
@@ -621,7 +628,7 @@ class SassoVolo(Cosa):
         return self.q.t is not None and self.q.t <= t <= self.q.t + .9
 
     def testa(self):
-        return self.p
+        return getattr(self, 'p', V(self.S.X(self.q.x1), 0, 2.0))
 
 
 class Lettere(Cosa):

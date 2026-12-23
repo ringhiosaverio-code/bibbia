@@ -1,0 +1,369 @@
+"""
+Dal copione al cartone finito.
+
+  python gira.py linea <storia>           fissa i tempi (le voci devono essere pronte) → linea.json
+  python gira.py piano <storia>           inquadrature di ogni scena, dissolvenze, provino → piano.json, provino.jpg
+  python gira.py gira <storia>            disegna le inquadrature; quanti processi si vogliono: ognuno prende la prossima libera
+  python gira.py monta <storia>           titoli, dissolvenze, suono → <storia>.mp4, <storia>.vtt, poster, controllo.json
+  python gira.py tutto <storia> [N]       tutto di seguito con N processi
+
+I file stanno in studio/out/serie/<storia>/.
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+os.environ.setdefault('LP_NUM_THREADS', '1')
+os.environ.setdefault('NUMBA_NUM_THREADS', '1')
+os.environ.setdefault('OMP_NUM_THREADS', '1')
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')
+import numpy as np  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
+OUT = HERE.parent / 'out' / 'serie'
+FPS, W, H = 24, 1280, 720
+SS = float(os.environ.get('SS', '1.25'))
+SFUMA = 12
+PASSO = int(os.environ.get('PASSO', '2'))      # 1 = tutti i fotogrammi disegnati per intero
+LENTO, FERMO = 9.0, 4.0                        # pixel in due fotogrammi: sotto, se ne disegna uno ogni tre; quasi fermi, uno ogni quattro
+PUNTI = ('head', 'hand_l', 'hand_r', 'foot_l', 'foot_r', 'lowerarm_l', 'lowerarm_r', 'pelvis')
+
+
+def cartella(sid):
+    d = OUT / sid
+    (d / 'q').mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def apri(sid, piccolo=False):
+    from motore.camera import Operatore
+    from motore.gl import GL
+    from motore.scena import Regia
+    gl = GL(W, H, SS, 2048, 3072) if not piccolo else GL(640, 360, 1.0, 1536, 2048)
+    R = Regia(gl, sid)
+    return gl, R, Operatore(R)
+
+
+# --- il piano delle inquadrature ----------------------------------------------------------------------------------------
+def momento(S, dur, k=0):
+    """un buon momento da ricordare: chi c'è è già in posa, possibilmente nessuno parla"""
+    a, b = S.t0 + .2, S.t1 - .1
+    ultimi = [t for q in S.voci for _, t in q.pose if t is not None] + [q.t for q in S.voci if q.t is not None and not q.t_proprio]
+    ultimi = [t for t in ultimi if t < b - dur * .6]
+    ideale = (max(ultimi) + 1.4) if ultimi else a + (b - a) * (.30 + .2 * (k % 3))
+    migliore, voto = a, -1e9
+    for t in np.linspace(a, max(a, b - dur), 25):
+        parla = sum(max(0, min(e['t1'], t + dur) - max(e['t0'], t)) for e in S.eventi if e['tipo'] == 'dice') / dur
+        v = -abs(t - ideale) / 4 - 1.3 * parla
+        if v > voto:
+            migliore, voto = float(t), v
+    return migliore
+
+
+def piano_scena(R, O, i):
+    from motore.camera import leggero
+    L = R.linea['scene']
+    sc = L[i]
+    ultima = i == len(L) - 1
+    prec = L[i - 1] if i else None
+    nuovo = prec is None or prec['luogo'] != sc['luogo'] or bool(sc.get('vuota')) or bool(prec.get('vuota'))
+    S = R.metti(i)
+    if not sc.get('vuota') or sc['tipo'] in ('story', 'intro', 'word') and len(S.eventi) and sc['t1'] - sc['t0'] < 6:
+        Q = O.pianifica(S, nuovo)
+        for q in Q:
+            q['m'] = q['a']
+        return [dict(leggero(q), film=i, _im=q['_im']) for q in Q]
+    T = O.tratti(S)
+    if ultima and T[-1]['b'] - T[-1]['a'] > 4.4:
+        z = T[-1]
+        T = T[:-1] + [dict(z, b=S.t1 - 3.5), dict(z, a=S.t1 - 3.5)]
+    n = len(T)
+    P = S.persone
+    out = []
+    if sc['tipo'] == 'prayer':
+        tipi = (['totale'] + ['mezza', 'dettaglio', 'primo', 'alto', 'mezza', 'primo'] * 3)[:n - 1] + ['totale']
+        memoria = []
+    else:
+        num = sum(1 for s in L[:i] if s.get('vuota') and s['tipo'] == sc['tipo'])
+        tipi = [['totale', 'carrellata', 'primo', 'dietro', 'gruppo'], ['gruppo', 'primo', 'mezza', 'dietro', 'totale'], ['mezza', 'primo', 'gruppo']][num % 3] * 3
+        memoria = [k for k in range(n) if k % 2 == 1 and (k < n - 1 or n == 2)] if sc.get('ricordi') else []
+    k2 = 0
+    for k, s in enumerate(T):
+        if k in memoria:
+            continue
+        q = dict(scena=i, a=s['a'], b=s['b'], tipo=tipi[k2], chi=P[:1] if tipi[k2] in ('primo', 'mezza', 'dettaglio', 'alto', 'dietro', 'carrellata') else list(P))
+        k2 += 1
+        if q['tipo'] == 'carrellata' and (P[0].path is None or P[0].path.tb < s['b'] - .4):
+            q['tipo'] = 'mezza'
+        O.scegli(S, q)
+        out.append(dict(leggero(q), m=s['a'], film=i, _im=q['_im']))
+    for g, (k, j) in enumerate(zip(memoria, (sc.get('ricordi') or []) * 3)):
+        s = T[k]
+        S = R.metti(j)
+        d = s['b'] - s['a']
+        ta = momento(S, d + .5, g + i)
+        P = [p for p in S.persone if p.a < ta + d and p.b > ta] or S.persone
+        noti = [p for p in P if not p.folla] or P
+        x = noti[(g + i) % len(noti)]
+        t = (['spalla', 'primo', 'gruppo'] if len(noti) > 1 else ['mezza', 'primo', 'totale'])[(g + i) % 3]
+        d_ = x.compagno()
+        q = dict(scena=j, a=ta, b=ta + d, tipo=t, chi=[x] + [p for p in ([d_] if d_ in P else []) + P if p is not x])
+        O.scegli(S, q)
+        out.append(dict(leggero(q), m=s['a'], film=i, ricordo=True, _im=q['_im']))
+    return sorted(out, key=lambda q: q['m'])
+
+
+def linea(sid):
+    """i tempi definitivi: servono tutte le voci"""
+    import tempi
+    from adatta import adatta
+    L = adatta(sid, tempi.linea(sid))
+    m = [e['id'] for s in L['scene'] for e in s['eventi'] if e['tipo'] == 'dice' and not e['vera']]
+    if m:
+        raise SystemExit(f'{sid}: mancano le voci {m}')
+    f = cartella(sid) / 'linea.json'
+    f.write_text(json.dumps(L, ensure_ascii=False, default=float))
+    return L
+
+
+def piano(sid):
+    import cv2
+    t0 = time.time()
+    d = cartella(sid)
+    if not (d / 'linea.json').exists():
+        linea(sid)
+    for f in (d / 'q').glob('*'):
+        f.unlink()
+    gl, R, O = apri(sid, True)
+    L = R.linea['scene']
+    out, suoni, rotte = [], {}, 0
+    for s in L:
+        i = s['i']
+        try:
+            q = piano_scena(R, O, i)
+        except Exception:                                      # una scena rotta non nasconde gli errori delle altre
+            rotte += 1
+            print(f"{sid} SCENA ROTTA {i} ({s['luogo']}, {s['tipo']}): {s['cast']}\n{traceback.format_exc(limit=-3)}", flush=True)
+            continue
+        for x in q:
+            im = x.pop('_im')
+            x['prova'] = f"{i:02d}-{x['m']:07.2f}.jpg"
+            cv2.imwrite(str(d / 'q' / x['prova']), im[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 88])
+        out += q
+        S = R.scena if R.scena.i == i else R.metti(i)
+        suoni[i] = dict(suoni=S.L.suoni, interno=bool(S.L.interno), ora=S.L.ora, luogo=S.L.nome, vento=float(S.L.vento),
+                        fatti=[[c.q.chi, c.q.t, c.q.h, c.q.posa] for c in S.cose], passi=[[p.nome, p.path.ta, p.path.tb, p.path.v] for p in S.persone if p.path is not None and p.path.v > .2][:6],
+                        lampi=[float(x) for x in S.L.lampi] if isinstance(getattr(S.L, 'lampi', None), (list, tuple, np.ndarray)) else [])
+    print(f'{sid}: {len(L)} scene in {time.time() - t0:.0f} s', flush=True)
+    if rotte:
+        sys.exit(f'{sid}: {rotte} scene da correggere')
+    unisci(sid, R.linea, out, suoni)
+
+
+def unisci(sid, L, Q, suoni):
+    """le inquadrature in fila: numeri dei fotogrammi, dissolvenze, provino"""
+    import cv2
+    d = cartella(sid)
+    Q.sort(key=lambda q: q['m'])
+    S = L['scene']
+    for k, q in enumerate(Q):
+        p = Q[k - 1] if k else None
+        q['f0'] = math.ceil(q['m'] * FPS - 1e-6)
+        q['sfuma'] = 0
+        if p is not None:
+            a, b = S[p['film']], S[q['film']]
+            if bool(p.get('ricordo')) != bool(q.get('ricordo')) or p.get('ricordo') and p['scena'] != q['scena']:
+                q['sfuma'] = SFUMA
+            elif a is not b and (a['luogo'] != b['luogo'] or a.get('vuota') or b.get('vuota') or a['cast'].split(';')[0].split()[0] != b['cast'].split(';')[0].split()[0]):
+                q['sfuma'] = SFUMA
+    fine = round(L['durata'] * FPS)
+    for k, q in enumerate(Q):
+        q['n'] = (Q[k + 1]['f0'] if k + 1 < len(Q) else fine) - q['f0']
+        q['coda'] = Q[k + 1]['sfuma'] if k + 1 < len(Q) else 0
+        q['k'] = k
+    (d / 'piano.json').write_text(json.dumps(dict(linea=L, q=Q, suoni=suoni, fine=fine), ensure_ascii=False, default=float))
+    # provino: tutte le inquadrature in fila
+    col = 8
+    rig = math.ceil(len(Q) / col)
+    w, h = 240, 135
+    im = np.zeros((rig * h, col * w, 3), np.uint8)
+    for k, q in enumerate(Q):
+        x = cv2.resize(cv2.imread(str(d / 'q' / q['prova'])), (w, h), interpolation=cv2.INTER_AREA)
+        t = f"{q['film']}{'r' if q.get('ricordo') else ''} {q['tipo'][:5]} {q['voto'][0]:.2f}"
+        cv2.rectangle(x, (0, 0), (7 * len(t) + 2, 13), (0, 0, 0), -1)
+        cv2.putText(x, t, (2, 10), cv2.FONT_HERSHEY_SIMPLEX, .34, (255, 255, 255), 1, cv2.LINE_AA)
+        im[k // col * h: k // col * h + h, k % col * w: k % col * w + w] = x
+    cv2.imwrite(str(d / 'provino.jpg'), im, [cv2.IMWRITE_JPEG_QUALITY, 88])
+    male = [q['k'] for q in Q if q['voto'][0] < .5 and q['tipo'] not in ('totale', 'vista', 'evento', 'dietro', 'dettaglio')]
+    print(f"{sid}: {len(Q)} inquadrature, {fine / FPS:.0f} s, dissolvenze {sum(q['sfuma'] > 0 for q in Q)}, volti poco visibili {male}", flush=True)
+    return Q
+
+
+# --- i fotogrammi --------------------------------------------------------------------------------------------------------
+def vivo(pid):
+    return Path(f'/proc/{pid}').exists()
+
+
+def prossima(d, Q, scena):
+    """la prossima inquadratura libera, meglio se della scena già montata; il file .presa tiene il posto"""
+    fatte = {q['k'] for q in Q if (d / 'q' / f"{q['k']:03d}.mp4").exists()}
+    libere = []
+    prese = {}
+    for q in Q:
+        if q['k'] in fatte:
+            continue
+        f = d / 'q' / f"{q['k']:03d}.presa"
+        if f.exists():
+            try:
+                pid = int(f.read_text() or 0)
+            except (ValueError, FileNotFoundError):
+                pid = 0
+            if pid and vivo(pid):
+                prese[q['scena']] = prese.get(q['scena'], 0) + 1
+                continue
+            f.unlink(missing_ok=True)
+        libere.append(q)
+    if not libere:
+        return None
+    peso = {}
+    for q in libere:
+        peso[q['scena']] = peso.get(q['scena'], 0) + q['n']
+    libere.sort(key=lambda q: (q['scena'] != scena, prese.get(q['scena'], 0), -peso[q['scena']], q['k']))
+    for q in libere:
+        try:
+            with open(d / 'q' / f"{q['k']:03d}.presa", 'x') as f:
+                f.write(str(os.getpid()))
+            return q
+        except FileExistsError:
+            continue
+    return None
+
+
+def punti(S, VP):
+    """le articolazioni di chi è in scena, in pixel: servono a capire quanto si muove l'immagine"""
+    X = [p.pose.P[k] * p.scala for p in S.persone if getattr(p, 'vivo', False) and p.pose is not None for k in PUNTI if k in p.pose.P]
+    if not X:
+        return np.zeros((0, 2)), np.zeros(0)
+    q = np.c_[np.array(X), np.ones(len(X))] @ VP.T
+    w = np.maximum(q[:, 3], .2)
+    return q[:, :2] / w[:, None] * (W / 2, H / 2), q[:, 3]
+
+
+def disegna(gl, S, O, q, file, passo=PASSO):
+    """
+    Tutti i fotogrammi di un'inquadratura. Come nei cartoni disegnati a mano, si disegna per intero un fotogramma ogni due
+    (ogni tre dove il movimento è lento); in quelli in mezzo le forme sono esatte e i colori vengono dai due vicini.
+    """
+    n = q['n'] + q['coda']
+    k0 = {**(S.L.L.get('look') or {})}
+    k0['exposure'] = k0.get('exposure', 0) + q.get('luce', 0.0)
+    if q.get('ricordo'):                               # i ricordi hanno i colori un poco più tenui
+        k0['sat'] = k0.get('sat', 1.0) * .80
+        k0['vignette'] = .46
+        k0['glow'] = k0.get('glow', .065) + .06
+    en = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-threads', '1', '-pix_fmt', 'yuv420p',
+                           '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709', str(file)], stdin=subprocess.PIPE)
+    scrivi = lambda im: en.stdin.write(np.ascontiguousarray(im).tobytes())
+    A, f, veri, buio = None, 0, 0, 0.0
+    while f < n:
+        J, largo = [], 1 if A is None else passo
+        while len(J) < largo and f + len(J) < n:
+            t = q['a'] + (q['f0'] + f + len(J)) / FPS - q['m']
+            S.aggiorna(t, 1 / FPS)
+            cam, dist, stop, cen = O.camera(S, q, t)
+            J.append(gl.istante(cam, t, J[-1] if J else A))
+            J[-1]['p'] = punti(S, J[-1]['VP'])
+            lampo = getattr(S, 'lampo', 0.0)
+            if max(lampo, buio) > .01:                 # un lampo cambia la luce di colpo: si disegna davvero
+                largo = len(J)
+            buio = lampo
+            if len(J) == largo == 2 and A is not None:
+                (a, za), (b, zb) = A['p'], J[-1]['p']
+                if len(a) == len(b):
+                    mosso = np.abs(a - b)[(za > .3) & (zb > .3)].max(initial=0)
+                    largo = 4 if mosso < FERMO else 3 if mosso < LENTO else 2
+        B = J[-1]
+        im = gl.frame(cam, O.luce(S, q, t, cam, cen), t, dof=(dist, stop), look=k0, extra=lambda g: S.particelle(t)).copy()
+        veri += 1
+        if passo > 1:
+            gl.ricorda(B)
+        for j in J[:-1]:
+            scrivi(gl.mezzo(A, B, j))
+        scrivi(im)
+        A, f = B, f + len(J)
+    en.stdin.close()
+    if en.wait():
+        raise RuntimeError('ffmpeg')
+    return n, veri
+
+
+def gira(sid):
+    d = cartella(sid)
+    Q = json.loads((d / 'piano.json').read_text())['q']
+    q = prossima(d, Q, None)
+    if q is None:
+        return
+    gl, R, O = apri(sid)
+    gl.formato('pieno')
+    ora, S, tot, t0 = None, None, 0, time.time()
+    while q is not None:
+        if ora != q['scena']:
+            S = R.metti(q['scena'])
+            ora = q['scena']
+        t1 = time.time()
+        q = dict(q, chi=[S.persone[i] for i in q['ci']])
+        f = d / 'q' / f"{q['k']:03d}.mp4"
+        n, veri = disegna(gl, S, O, q, f.with_suffix('.tmp.mp4'))
+        os.replace(f.with_suffix('.tmp.mp4'), f)
+        f.with_suffix('.presa').unlink(missing_ok=True)
+        tot += n
+        print(f"{q['k']:03d} scena {q['scena']} {q['tipo']}: {n} fotogrammi ({veri} disegnati), {(time.time() - t1) / n:.2f} s l'uno", flush=True)
+        q = prossima(d, Q, ora)
+    print(f'{sid}: {tot} fotogrammi in {time.time() - t0:.0f} s', flush=True)
+
+
+# --- tutto di seguito -----------------------------------------------------------------------------------------------------
+def insieme(cmds, log):
+    """più processi insieme; se uno fallisce si ferma tutto e si vede perché"""
+    ps = [(subprocess.Popen(c, stdout=open(f'{log}-{k}.log', 'w'), stderr=subprocess.STDOUT), f'{log}-{k}.log') for k, c in enumerate(cmds, 1)]
+    ok = [p.wait() for p, _ in ps]
+    if any(ok):
+        k = next(i for i, x in enumerate(ok) if x)
+        raise SystemExit(f'errore in {ps[k][1]}:\n' + '\n'.join(Path(ps[k][1]).read_text().splitlines()[-12:]))
+
+
+def tutto(sid, n=3):
+    d = cartella(sid)
+    me = [sys.executable, str(HERE / 'gira.py')]
+    t0 = time.time()
+    if not (d / 'piano.json').exists():
+        insieme([[*me, 'piano', sid]], d / 'piano')
+    t1 = time.time()
+    insieme([[*me, 'gira', sid]] * n, d / 'gira')
+    t2 = time.time()
+    from monta import monta
+    monta(sid)
+    print(f'{sid}: piano {t1 - t0:.0f} s, fotogrammi {t2 - t1:.0f} s, montaggio {time.time() - t2:.0f} s', flush=True)
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[0] == 'linea':
+        linea(a[1])
+    elif a[0] == 'piano':
+        piano(a[1])
+    elif a[0] == 'gira':
+        gira(a[1])
+    elif a[0] == 'monta':
+        from monta import monta
+        monta(a[1])
+    elif a[0] == 'tutto':
+        for s in a[1].split(','):
+            tutto(s, int(a[2]) if len(a) > 2 else 3)

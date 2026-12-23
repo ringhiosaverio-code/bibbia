@@ -253,6 +253,8 @@ def posa(nome, b, t, seme=0, **o):
     if nome == 'call':
         v = metti(dritto(avanti=.10), lean=(5, 0, 0), head=(0, 6, 0))
         v = mani(v, 'bocca' if o.get('bocca', 1) else 'giu', 'saluta')
+        if o.get('bocca', 1):
+            v[D['handl']] += (.125, -.02, -.02)              # accanto alla bocca, non davanti
         v[D['handr']] += (.10 * OND(t, 1.25), 0, .02 * OND(t, 2.5))
         return v
     if nome == 'shout':

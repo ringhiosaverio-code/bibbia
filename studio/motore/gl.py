@@ -97,11 +97,17 @@ class Mesh:
             self.n = len(inst)
             self.inst = c.buffer(inst.tobytes())
         self.vao, self.svao = None, None
-        p = c0 = None
+        self.giro, self.M, self.mz = 0, None, None         # quante volte si è mossa; copie; memoria per i fotogrammi in mezzo
+        c0 = self.copie = None
         if cull is None:
             c0 = v.mean(0)
             r = float(np.linalg.norm(v - c0, axis=1).max())
             cull = (c0, r) if inst is None else None
+            if inst is not None and self.n > 3:       # copie: a ogni fotogramma si disegnano solo quelle inquadrate, dalla più vicina
+                A = inst[:, :12].reshape(-1, 3, 4)
+                self.copie = (inst, A[:, :, :3] @ c0 + A[:, :, 3], np.linalg.norm(A[:, :, :3], axis=1).max(1) * r * 1.08 + .02)
+                self.viste = c.buffer(reserve=inst.nbytes, dynamic=True)
+        self.c0 = c0
         self.sphere = cull or None
         self.moving = cull is False
         self.visible = True
@@ -113,10 +119,31 @@ class Mesh:
             names = [m for m in ('in_col', 'in_tex', 'in_par')]
             L.append((self.fbo, '4f1 3f 4f1', *names))
         if self.inst is not None:
-            L.append((self.inst, '4f 4f 4f 4f/i', 'in_m0', 'in_m1', 'in_m2', 'in_tint') if not shadow else (self.inst, '4f 4f 4f 4x4/i', 'in_m0', 'in_m1', 'in_m2'))
+            L.append((self.inst if self.copie is None else self.viste, '4f 4f 4f 4f/i', 'in_m0', 'in_m1', 'in_m2', 'in_tint') if not shadow else (self.inst, '4f 4f 4f 4x4/i', 'in_m0', 'in_m1', 'in_m2'))
         return c.vertex_array(prog, L, self.ibo, index_element_size=4, skip_errors=True)
 
+    def inquadrate(self, planes, eye, px):
+        """mette in memoria le copie visibili, in ordine di distanza; px = pixel di un metro visto da un metro"""
+        inst, C, r = self.copie
+        d = np.linalg.norm(C - eye, axis=1)
+        ok = (C @ planes[:, :3].T + planes[:, 3] > -r[:, None]).all(1) & (r * px > .9 * np.maximum(d - r, .01))
+        i = np.flatnonzero(ok)
+        if len(i):
+            i = i[np.argsort(d[i] - r[i])]
+            self.viste.write(inst[i].tobytes())
+        return len(i)
+
+    def sposta(self, M):
+        """nuove posizioni delle copie"""
+        M = np.array(M, np.float32).reshape(-1, 16)
+        self.inst.write(M.tobytes())
+        self.M, self.giro = M, self.giro + 1
+        if self.copie is not None:
+            A = M[:, :12].reshape(-1, 3, 4)
+            self.copie = (M, A[:, :, :3] @ self.c0 + A[:, :, 3], self.copie[2])
+
     def update(self, v, n):
+        self.giro += 1
         self.dyn[:, :3], self.dyn[:, 3:] = v, n
         self.vbo.write(self.dyn)
         if self.moving:
@@ -124,7 +151,7 @@ class Mesh:
             self.sphere = ((a + b) / 2, float(np.linalg.norm(b - a)) / 2)
 
     def release(self):
-        for b in (self.vao, self.svao, self.vbo, self.fbo, self.ibo, self.inst):
+        for b in (self.vao, self.svao, self.vbo, self.fbo, self.ibo, self.inst, getattr(self, 'viste', None), *(self.mz or {}).get('buf', ()), (self.mz or {}).get('vao')):
             if b is not None:
                 b.release()
 
@@ -287,11 +314,16 @@ class GL:
         self.items = []
         self.sm_still = False
 
-    def _draw(self, items, prog_of, shadow=False, planes=None):
+    def _draw(self, items, prog_of, shadow=False, planes=None, eye=None, px=1000.0):
         for m in items:
+            copie = m.n
             if planes is not None and m.sphere is not None:
                 c, r = m.sphere
                 if (planes[:, :3] @ c + planes[:, 3] < -r).any():
+                    continue
+            elif planes is not None and m.copie is not None:
+                copie = m.inquadrate(planes, eye, px)
+                if not copie:
                     continue
             if m.una and not shadow:             # superfici che si vedono da una parte sola (la quarta parete)
                 self.ctx.enable(moderngl.CULL_FACE)
@@ -306,7 +338,7 @@ class GL:
                             p[k].write(np.asarray(x, np.float32).tobytes())
                         else:
                             p[k].value = x if np.isscalar(x) else tuple(np.asarray(x, float).ravel().tolist())
-            getattr(m, key).render(moderngl.TRIANGLES, vertices=getattr(m, 'show', None) or -1, instances=m.n)
+            getattr(m, key).render(moderngl.TRIANGLES, vertices=getattr(m, 'show', None) or -1, instances=copie)
             if m.una and not shadow:
                 self.ctx.disable(moderngl.CULL_FACE)
 
@@ -398,7 +430,7 @@ class GL:
         vis = [m for m in self.items if m.visible and m.prog[0] is not None]
         eye = np.asarray(cam['at'], float)
         vis.sort(key=lambda m: 0 if m.group == 'mobile' else (np.linalg.norm(m.sphere[0] - eye) - m.sphere[1]) if m.sphere is not None else 40)
-        self._draw(vis, lambda m: self.program(m.prog[0], inst=m.prog[1], vert=m.vert), planes=F)
+        self._draw(vis, lambda m: self.program(m.prog[0], inst=m.prog[1], vert=m.vert), planes=F, eye=eye, px=self.w * cam.get('lens', 45) / 36.0)
         # 2. ombra di contatto
         c.disable(moderngl.DEPTH_TEST)
         for i, x in enumerate((self.g0, self.g1, self.zt)):
@@ -450,4 +482,121 @@ class GL:
             c.finish()
             return None
         a = np.frombuffer(self.outf.read(components=3, alignment=1), np.uint8).reshape(self.H, self.W, 3)
+        return a[::-1]
+
+    # --- fotogrammi in mezzo ---------------------------------------------------------------------------------------------
+    def istante(self, cam, t, prima=None):
+        """ricorda dov'è ogni cosa adesso (le posizioni si copiano solo se qualcosa si è mosso)"""
+        V = view(cam['at'], cam['to'], cam.get('up', (0, 0, 1.0)), cam.get('roll', 0))
+        VP = persp(cam.get('lens', 45), self.w / self.h, cam.get('near', .08), cam.get('far', 4000.0)) @ V
+        pr = prima['forme'] if prima else {}
+        F = {}
+        for m in self.items:
+            if m.visible and m.prog[0] is not None:
+                e = pr.get(m)
+                F[m] = e if e is not None and e[0] == m.giro else (m.giro, None if not m.giro else m.dyn.copy() if m.inst is None else m.M)
+        return dict(VP=VP, t=t, forme=F, eye=np.asarray(cam['at'], float), lens=cam.get('lens', 45))
+
+    def ricorda(self, q):
+        """tiene da parte l'ultimo fotogramma disegnato (colori e distanze) insieme al suo istante"""
+        c = self.ctx
+        if not hasattr(self, 'memo'):
+            self.memo = []
+            for _ in range(2):
+                a, d = c.texture((self.W, self.H), 3, dtype='f1'), c.texture((self.W, self.H), 2, dtype='f2')
+                d.filter = (moderngl.NEAREST, moderngl.NEAREST)
+                for x in (a, d):
+                    x.repeat_x = x.repeat_y = False
+                self.memo.append((a, d, c.framebuffer([a]), c.framebuffer([d])))
+            x = c.texture((self.W, self.H), 3, dtype='f1')
+            self.mezf = c.framebuffer([x], c.depth_renderbuffer((self.W, self.H)))
+        k = self.quale = 1 - getattr(self, 'quale', 0)
+        a, d, af, df = self.memo[k]
+        c.copy_framebuffer(af, self.outf)
+        c.disable(moderngl.DEPTH_TEST)
+        self.zt.use(3)
+        self.full('distanza', df)
+        q['memo'] = (a, d)
+        return q
+
+    def mezzo(self, A, B, J):
+        """il fotogramma dell'istante J, fra i due disegnati A e B: forme esatte, colori presi dai vicini"""
+        c = self.ctx
+        W = lambda M: M.T.astype(np.float32).tobytes()
+        for i, x in enumerate((*A['memo'], *B['memo'])):
+            x.use(20 + i)
+        VP = J['VP']
+        F = np.stack([VP[3] + VP[0], VP[3] - VP[0], VP[3] + VP[1], VP[3] - VP[1], VP[3] + VP[2]])
+        F /= np.linalg.norm(F[:, :3], axis=1, keepdims=True)
+        pronti = set()
+
+        def prog(**k):
+            p = self.program('moto', inst='COPIE' in k, vert='moto', **{a: b for a, b in k.items() if a != 'COPIE'})
+            if p not in pronti:
+                pronti.add(p)
+                for n, v in (('V0', A['VP']), ('V1', VP), ('V2', B['VP']), ('I1', np.linalg.inv(VP))):
+                    if n in p:
+                        p[n].write(W(v))
+                for n, v in (('T_c0', 20), ('T_d0', 21), ('T_c2', 22), ('T_d2', 23), ('quando', (J['t'] - A['t']) / max(B['t'] - A['t'], 1e-6)), ('T', (A['t'], J['t'], B['t']))):
+                    if n in p:
+                        p[n].value = v
+            return p
+        self.mezf.use()
+        self.mezf.clear(0, 0, 0, 0, depth=1.0)
+        c.enable_only(moderngl.DEPTH_TEST)
+        eye, px = J['eye'], self.W * J['lens'] / 36.0
+        L = sorted(J['forme'], key=lambda m: 0 if m.group == 'mobile' else (np.linalg.norm(m.sphere[0] - eye) - m.sphere[1]) if m.sphere is not None else 40)
+        for m in L:
+            e = J['forme'][m]
+            n = m.n
+            if m.sphere is not None and (F[:, :3] @ m.sphere[0] + F[:, 3] < -(m.sphere[1] * 1.15 + .15)).any():
+                continue
+            onde, mosse = m.vert == 'onde', m.inst is not None and m.M is not None
+            if m.copie is not None and not mosse:
+                n = m.inquadrate(F, eye, px)
+                if not n:
+                    continue
+            if m.una:
+                c.enable(moderngl.CULL_FACE)
+            z = m.mz
+            p = prog(ONDE=1) if onde else prog(MOSSE=1) if mosse else prog(COPIE=1) if m.inst is not None else prog()
+            mossa = not onde and (m.inst is None and m.giro > 0 or mosse)
+            if z is None or z['mossa'] != mossa:
+                if z is not None:
+                    z['vao'].release()
+                z = m.mz = dict(mossa=mossa, buf=[], ora=[None] * 3)
+                if onde:
+                    a = [(m.vbo, '3f 3x4', 'in_pos'), (m.fbo, '4f1 3x4 4x1', 'in_col')]
+                elif mosse:
+                    z['buf'] = [c.buffer(reserve=m.inst.size, dynamic=True) for _ in range(3)]
+                    a = [(m.vbo, '3f 3x4', 'in_pos'), *[(b, '4f 4f 4f 4x4/i', f'{x}0', f'{x}1', f'{x}2') for b, x in zip(z['buf'], 'abd')]]
+                elif m.inst is not None:
+                    a = [(m.vbo, '3f 3x4', 'in_pos'), (m.inst if m.copie is None else m.viste, '4f 4f 4f 4f/i', 'in_m0', 'in_m1', 'in_m2', 'in_tint')]
+                else:
+                    if mossa:
+                        z['buf'] = [c.buffer(reserve=m.vbo.size, dynamic=True) for _ in range(3)]
+                    a = [(b, '3f 3x4', f'p{i}') for i, b in enumerate(z['buf'] or [m.vbo] * 3)]
+                z['vao'] = c.vertex_array(p, a, m.ibo, index_element_size=4, skip_errors=True)
+            if mossa:
+                for i, q in enumerate((A['forme'].get(m, e), e, B['forme'].get(m, e))):
+                    if z['ora'][i] != q[0]:
+                        z['buf'][i].write(q[1] if q[1] is not None else m.dyn if m.inst is None else m.M)
+                        z['ora'][i] = q[0]
+            if onde:
+                for k in ('onda', 'mare'):
+                    x = m.uni[k]
+                    if np.ndim(x) == 2:
+                        p[k].write(np.asarray(x, np.float32).tobytes())
+                    else:
+                        p[k].value = float(x)
+            z['vao'].render(moderngl.TRIANGLES, instances=n)
+            if m.una:
+                c.disable(moderngl.CULL_FACE)
+        p = prog(CIELO=1)
+        if not hasattr(self, 'cieloq'):
+            self.cieloq = c.vertex_array(p, [(self.tri, '2f', 'in_q')])
+        c.depth_func = '<='
+        self.cieloq.render(moderngl.TRIANGLES)
+        c.depth_func = '<'
+        a = np.frombuffer(self.mezf.read(components=3, alignment=1), np.uint8).reshape(self.H, self.W, 3)
         return a[::-1]
