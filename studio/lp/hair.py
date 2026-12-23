@@ -154,6 +154,8 @@ def grow_hair(H: Head, spec, rng):
         # calvizie in alto: restano i lati e la nuca
         top = smooth(v[:, 2] - H.ze, .055, .085) * smooth(v[:, 1] - H.ye, .01, .05) + smooth(v[:, 2] - H.ze, .05, .07) * (v[:, 1] < H.ye + .06)
         w = w * (1 - np.clip(top, 0, 1) * spec['bald'])
+        if spec['bald'] >= 1:                    # niente ciuffi isolati sulla testa calva
+            w = w * (top < .4)
     part = spec.get('part', .006)
     if kind == 'long':
         near = np.exp(-((v[:, 0] - part) / .012) ** 2) * (v[:, 2] > H.ze + .05)

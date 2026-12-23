@@ -532,6 +532,26 @@ def copri(m):
         a['vista'] = f[~via[f].all(1)]
 
 
+def sotto_velo(m):
+    """le ciocche che bucherebbero il velo si tolgono: restano quelle che incorniciano il viso"""
+    from scipy.spatial import cKDTree
+    g = m['garments'].get('velo')
+    if g is None:
+        return
+    T = cKDTree(g['v'])
+    for l in m['locks']:
+        if l['kind'] != 'capelli':
+            continue
+        P = l['P']
+        d, i = T.query(P.reshape(-1, 3), k=3)
+        sopra = ((P.reshape(-1, 1, 3) - g['v'][i]) * g['out'][i]).sum(2) > -.0045
+        fora = ((d < .035) & sopra & (g['hem'][i] > .018)).sum(1) >= 2
+        ok = ~fora.reshape(P.shape[:2])[:, 1:].any(1)
+        for k in ('P', 'tri', 'bary', 'w', 'id', 'n0'):
+            l[k] = l[k][ok]
+        l['U'] = l['U'][:, ok]
+
+
 def vesti(name, spec, gl=None, fresh=False):
     """personaggio completo, conservato già vestito"""
     import hashlib
@@ -587,6 +607,7 @@ def vesti(name, spec, gl=None, fresh=False):
     if c['wings']:
         m['rigid'] += ali(h, H)
     nascondi(h, m)
+    sotto_velo(m)
     copri(m)
     if gl is not None:
         ombreggia(gl, m)
@@ -595,7 +616,7 @@ def vesti(name, spec, gl=None, fresh=False):
 
 
 VERV = 'v4'                                   # taglio degli abiti
-VERP = 'p5'                                   # vestizione (pelle nascosta, ombre)
+VERP = 'p6'                                   # vestizione (pelle nascosta, ombre)
 
 
 def _scrivi(fn, x):

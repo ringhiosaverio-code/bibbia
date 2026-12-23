@@ -168,7 +168,8 @@ def piano(sid):
 
 
 def ripara(sid, quali=()):
-    """un piano già pronto: si scelgono di nuovo solo le inquadrature con teste tagliate (o quelle indicate), il resto non cambia"""
+    """un piano già pronto: si scelgono di nuovo solo le inquadrature con teste tagliate, il resto non cambia; le altre si
+    indicano a mano: numero[:tipo[:personaggio[:scena:secondi dall'inizio della scena]]] (scena e secondi: un altro ricordo)"""
     import cv2
     from motore.camera import leggero
     d = cartella(sid)
@@ -176,13 +177,24 @@ def ripara(sid, quali=()):
     gl, R, O = apri(sid, True)
     foglio = cv2.imread(str(d / 'provino.jpg'))
     S, ora, fatte = None, None, []
+    mano = {int(x.split(':')[0]): x.split(':')[1:] for x in quali}
     for k, q in enumerate(P['q']):
+        m = mano.get(k)
+        prima = q['tipo']
+        if m and len(m) > 3:
+            q = dict(q, scena=int(m[2]))
         if ora != q['scena']:
             S, ora = R.metti(q['scena']), q['scena']
+        if m and len(m) > 3:
+            q.update(a=S.t0 + float(m[3]), b=S.t0 + float(m[3]) + q['b'] - q['a'], ci=[0])
         x = dict(q, chi=[S.persone[i] for i in q['ci']])
-        if O.fuori(S, x) <= .3 and k not in quali:
+        if m is None and O.fuori(S, x) <= .3:
             continue
-        prima = q['tipo']
+        if m and m[0]:
+            x['tipo'] = m[0]
+        if m and len(m) > 1 and m[1]:
+            capo = next(p for p in S.persone if p.nome == m[1])
+            x['chi'] = [capo] + [p for p in S.persone if p is not capo and p.b > x['a'] and p.a < x['b']][:3]
         for c in [c for c in x if c[0] == '_']:
             del x[c]
         O.scegli(S, x)
@@ -394,7 +406,7 @@ if __name__ == '__main__':
     elif a[0] == 'piano':
         piano(a[1])
     elif a[0] == 'ripara':
-        ripara(a[1], [int(x) for x in a[2].split(',')] if len(a) > 2 else ())
+        ripara(a[1], a[2].split(',') if len(a) > 2 else ())
     elif a[0] == 'gira':
         gira(a[1])
     elif a[0] == 'monta':

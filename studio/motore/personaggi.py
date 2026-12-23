@@ -161,7 +161,7 @@ def scheda(name):
     elif head == 'curly' or (head in ('crown',) and r.random() < .5):
         hs = dict(kind='curly', length=float(r.uniform(.045, .062)), curl=float(r.uniform(.0042, .0052)), pitch=.016, lift=.9, gravity=.35, messy=.35, volume=.012, front=.066, recede=.006)
     elif head == 'bald':
-        hs = dict(kind='short', length=.045, volume=.008, bald=.96, lift=.5, gravity=.8, front=.066, locks=700)
+        hs = dict(kind='short', length=.040, volume=.008, bald=1.0, lift=.35, gravity=.9, front=.066, locks=900)
     else:
         l = float(r.uniform(.055, .085)) if not coperto else .055
         hs = dict(kind='short', length=l, lift=.70 if not coperto else .15, gravity=.85, messy=float(r.uniform(.18, .34)), wave=.006, turns=8, volume=.015 if not coperto else .002, front=float(r.uniform(.060, .070)), recede=0 if body != 'vecchio' else .016, locks=1300 if not coperto else 800)

@@ -242,14 +242,14 @@ class Imbarcazione(Cosa):
         """spruzzi contro la prua quando il mare è mosso"""
         if self.a_riva or self.k < 1.2:
             return None
-        n = 26
+        n = 40
         r = np.random.default_rng(4)
         q = r.uniform(0, 1, (n, 4))
         a = (t * .55 + q[:, 0]) % 1
         e = np.maximum(0, np.sin(2 * np.pi * (t * .27) + 1)) ** 2
         l = 6.4 if self.nave else 2.7
         p = np.array([self.b.punto(l * (.85 + .2 * q[i, 1]), (q[i, 2] - .5) * 1.8, .3 + 3.2 * a[i] * (1 - a[i]) * (.5 + q[i, 3]) * (1.6 if self.nave else 1.0)) for i in range(n)])
-        return np.c_[p, np.full(n, 2.0)], np.c_[.25 + .9 * a, .25 + .9 * a, q[:, 1] * 6, q[:, 2]], np.c_[np.tile([.72, .82, .88], (n, 1)), .55 * e * np.sin(np.pi * a)]
+        return np.c_[p, np.full(n, 2.0)], np.c_[.10 + .42 * a, .10 + .42 * a, q[:, 1] * 6, q[:, 2]], np.c_[np.tile([.74, .84, .90], (n, 1)), .30 * e * np.sin(np.pi * a)]
 
 
 class Nave(Imbarcazione):

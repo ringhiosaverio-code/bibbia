@@ -71,7 +71,8 @@ MANI = {
     'bastone': ((.22, .52, -.22), (-.25, 1, .1), (-1, -.25, 0), 1.0),
     'porta': ((.02, .52, -.50), (-.15, .95, -.1), (-.9, 0, -.35), .80),
     'ginocchio': ((-.02, .62, -.68), (-.15, .85, -.45), (0, -.45, -1), .22),
-    'coscia': ((-.06, .48, -.76), (-.35, .9, -.2), (0, -.2, -1), .24),
+    'coscia': ((-.06, .50, -.695), (-.35, .9, -.12), (0, -.2, -1), .24),
+    'grembo': ((-.20, .66, -.545), (-.35, .80, -.42), (-.75, -.1, -.6), .30),
     'appesa': ((-.22, .74, -.62), (-.25, .55, -.8), (-1, -.2, 0), .30),
     'abbraccia': ((-.16, .66, -.10), (-.95, .25, .05), (0, -1, 0), .14),
     'tocca': ((.02, .86, -.30), (0, .9, -.35), (0, -.1, -1), .10),
@@ -450,7 +451,7 @@ def posa(nome, b, t, seme=0, **o):
         return v
     if nome == 'sad':
         v = metti(gs(), lean=(27, 0, 0), head=(0, -20, 5), segue=.15)
-        return singhiozzo(mani(v, 'appesa', 'appesa'), t, seme, .18)
+        return singhiozzo(mani(v, 'grembo', 'grembo'), t, seme, .18)
     if nome == 'sitweep':
         return singhiozzo(mani(metti(gs(), lean=(29, 0, 0), head=(0, -18, 0), segue=.1), 'viso', 'viso'), t, seme)
     if nome == 'sitraise':

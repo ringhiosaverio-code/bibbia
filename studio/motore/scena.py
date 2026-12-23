@@ -916,9 +916,9 @@ class Scena:
         if n == 'sycamore' and q.y is not None and q.y < 150:
             x, y, z = L.posti['ramo']
             at, verso = V(x, y, z), 205.0
-            p.appoggio = .0
+            p.appoggio = .46                              # seduto sul ramo, con le gambe giù
             p.ramo = True
-            p.casa, p.rot, p.path = V(x, y, z - .0), verso, None
+            p.casa, p.rot, p.path = V(x, y, z - .46), verso, None
             return
         if q.y is not None and q.y < 140 and n in ('star', 'ladder', 'shepherds', 'dawn', 'night'):          # in cielo
             u = (196 - q.y) / 160
@@ -1068,7 +1068,7 @@ class Scena:
                 del L.maglie[n0:]
                 p.appoggio = h
         if getattr(p, 'ramo', False):
-            p.appoggio = 1e-3
+            p.appoggio = .46
         for c in self.cose:
             if c.q.chi in ('stuoia', 'lettuccio') and any(x in ('lie', 'sleep', 'sit', 'sad', 'sitweep', 'sitbeg') for x in n) and abs(c.q.x - q.x) < 30:
                 p.letto = .36 if c.q.chi == 'stuoia' else .075
