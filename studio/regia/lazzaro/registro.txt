@@ -1,0 +1,14 @@
+lazzaro SCENA ROTTA 1 (house, word): stuoia stand 200; lazzaro lie 200; marta talk 140; maria kneel 262 f; servo run 300>440 t.264
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/serie/gira.py", line 79, in piano_scena
+    Q = O.pianifica(S, nuovo)
+  File "/home/runner/work/bibbia/bibbia/studio/motore/camera.py", line 566, in pianifica
+    self.scegli(S, q)
+    ~~~~~~~~~~~^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/camera.py", line 545, in scegli
+    q.update(migliore)
+    ~~~~~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not iterable
+
+lazzaro: 12 scene in 205 s
+lazzaro: 1 scene da correggere
