@@ -60,7 +60,7 @@ FACE = {
     'tenerezza': {**both('mouthSmile', .30), 'browInnerUp': .42, **both('cheekSquint', .22), **both('eyeSquint', .16)},
     'stanco': {**both('eyeBlink', .34), 'browInnerUp': .16, **both('mouthFrown', .08)},
     'serio': {**both('browDown', .28), **both('mouthPress', .18)},
-    'autorevole': {**both('browDown', .46), **both('eyeWide', .16), **both('noseSneer', .08)},
+    'autorevole': {**both('browDown', .62), **both('browOuterUp', .10), **both('eyeSquint', .16), **both('mouthPress', .10)},
     'preoccupato': {'browInnerUp': .72, **both('mouthFrown', .30), **both('eyeWide', .18), **both('browDown', .14)},
     'paura': {'browInnerUp': 1.0, **both('eyeWide', .85), **both('mouthStretch', .42), **both('mouthFrown', .26), 'jawOpen': .16, **both('browOuterUp', .35)},
     'sforzo': {**both('browDown', .85), **both('eyeSquint', .62), **both('noseSneer', .55), **both('mouthStretch', .38), **both('mouthUpperUp', .28), 'jawOpen': .06},
@@ -252,7 +252,7 @@ class Body:
             for s in ('Left', 'Right'):
                 f[f'eyeBlink{s}'] = max(f.get(f'eyeBlink{s}', 0), b)
         # sopracciglia mai del tutto ferme
-        f['browInnerUp'] = f.get('browInnerUp', 0) + .05 * noise(t, self.seed + 21, .3)
+        f['browInnerUp'] = f.get('browInnerUp', 0) * (1 - .85 * (st.get('mood') or {}).get('autorevole', 0)) + .05 * noise(t, self.seed + 21, .3)
         return {k: float(np.clip(v, 0, 1.15)) for k, v in f.items() if k != 'x'}
 
 
@@ -292,8 +292,10 @@ def hair_dyn(t, direction, force, R_head, seed=0, floor=None, gust=.5):
         n, k = p.shape[:2]
         s = np.linspace(0, 1, k)[None, :]
         root = p[:, :1]
-        ln = np.linalg.norm(np.diff(p, axis=1), axis=2).sum(1)[:, None]
-        free = np.clip(ln / .22, .05, 1.0) * (.30 if name == 'barba' else 1.0)
+        seg = np.linalg.norm(np.diff(p, axis=1), axis=2)
+        ln = seg.sum(1)[:, None]
+        chord = np.minimum(ln, 1.35 * np.linalg.norm(p[:, -1] - p[:, 0], axis=1)[:, None])      # un riccio è lungo ma corto da radice a punta
+        free = np.clip(chord / .22, .05, 1.0) * (.30 if name == 'barba' else 1.0)
         # 1. peso: ogni ciocca ruota verso il basso vero, poco alla radice e del tutto in punta
         th = (ang * free * (1 - (1 - s) ** 1.6))[..., None]
         v = p - root
@@ -306,6 +308,9 @@ def hair_dyn(t, direction, force, R_head, seed=0, floor=None, gust=.5):
         o = d[None, None] * (w * g * force * .17)[..., None] + side[None, None] * (w * force * .035 * np.sin(t * 11 + ph - s * 4))[..., None]
         o[..., 2] += w * force * .030 * np.sin(t * 7.7 + ph * 1.3 - s * 3)
         q = root + v + o
+        dq = np.diff(q, axis=1)                    # il vento piega i capelli, non li allunga
+        dq = dq * np.minimum(1.0, 1.03 * seg / np.maximum(np.linalg.norm(dq, axis=2), 1e-9))[..., None]
+        q = np.concatenate([root, root + np.cumsum(dq, axis=1)], axis=1)
         # 3. fuori dal cranio (ellissoide attorno alla testa)
         zc = root[..., 2].max() - .115
         c = np.array([0, root[..., 1].mean() * .0 + H_Y[0], zc])

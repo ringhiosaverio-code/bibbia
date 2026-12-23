@@ -41,6 +41,7 @@ def flashes(*ts):
             if 0 <= d < .9:
                 v = max(v, p * (np.exp(-d * 9) + .7 * np.exp(-abs(d - .22) * 16) * (d > .12) + .25 * np.exp(-d * 3.5)))
         return float(v)
+    f.times = ts
     return f
 
 
@@ -114,7 +115,7 @@ def fleet(places):
     return lambda st: Fleet(st, places)
 
 
-shot('1a', 'tramonto', cam((17.5, -15, 5.6), (0, 0, 1.5), 52, (13.2, -12.2, 3.6), (-.2, 0, 1.6), space='segue', hand=.1), dur=6.6, vo=[('n1', 1.7)], sail=0.0, sun=SUN1, t0=4,
+shot('1a', 'tramonto', cam((17.5, -15, 5.6), (0, 0, 1.5), 52, (13.2, -12.2, 3.6), (-.2, 0, 1.6), space='segue', hand=.1), dur=10.0, vo=[('n1', 5.3)], sail=0.0, sun=SUN1, t0=4,
      cast={'gesu': dict(act=lambda t, s: g_sit(t, s), detail=.35, drape=False), 'pietro': dict(act=lambda t, s: dict(kind='stand', at=(-.45, -.25), face=150, look=FAR), detail=.35, drape=False),
            'giovanni': dict(act=lambda t, s: dict(kind='stand', at=(.15, .42), face=100, look=FAR, hands=dict(r=dict(rel=(.35, .35, .75 + .02 * np.sin(6 * t)), aim=((.2 + .3 * np.sin(6 * t), .1, 1), (0, 1, .1)), curl=.1))), detail=.35, drape=False),
            'andrea': dict(act=lambda t, s: dict(kind='sit', at=(1.55, -.3), seat=BENCH, face=170, look=V(0, 0, 1)), detail=.35, drape=False)},
@@ -193,13 +194,13 @@ def hoist(phase, at, face):
     return f
 
 
-shot('1g', 'tramonto', cam((-2.35, -.62, 1.05), (.45, .0, 2.75), 24, (-2.05, -.55, .98), (.5, .05, 3.25), 23, hand=.35, tied=.7), dur=6.2, vo=[('n3', .9)], sail=1.0, sun=SUN1, t0=70,
+shot('1g', 'tramonto', cam((-2.35, -.62, 1.05), (.45, .0, 2.75), 24, (-2.05, -.55, .98), (.5, .05, 3.25), 23, hand=.35, tied=.7), dur=6.6, vo=[('n3', .9)], sail=1.0, sun=SUN1, t0=70, post=dict(dissolve=.9),
      sail_fn=lambda t: (key(t, (.2, .10), (3.9, 1.0)), t + 70, key(t, (2.8, .04), (5.2, .62)), .22, key(t, (1.0, .35), (4.6, .9), (5.6, .12))),
      cast={'andrea': dict(act=hoist(0, (.02, .34), -32), ref=1.0), 'giacomo': dict(act=hoist(.06, (-.02, -.31), 44), ref=1.0)}, lights=[light((-2.0, .2, 2.2), (.2, 0, 2.0), 26, WARM, 1.4)], note='la vela sale e prende il vento')
 
 # --- 2. UN CUSCINO A POPPA --------------------------------------------------------------------------------------------
 SUN2 = (-.80, .58, .10)
-shot('2a', 'crepuscolo', cam((10.5, -10.5, 2.3), (-.6, 0, 1.9), 42, (8.6, -12.2, 2.6), (.2, 0, 1.9), 42, space='segue', hand=.12), dur=5.6, vo=[('n4', .4)], lamp=16, sun=SUN2, speed=1.3, t0=10,
+shot('2a', 'crepuscolo', cam((10.5, -10.5, 2.3), (-.6, 0, 1.9), 42, (8.6, -12.2, 2.6), (.2, 0, 1.9), 42, space='segue', hand=.12), dur=6.4, vo=[('n4', 1.2)], lamp=16, sun=SUN2, speed=1.3, t0=10,
      cast={'pietro': dict(act=lambda t, s: helm(t, s), detail=.35, drape=False), 'andrea': dict(act=lambda t, s: dict(kind='sit', at=(-1.35, .45), seat=BENCH, face=10, look=V(9, 2, 2)), detail=.35, drape=False),
            'gesu': dict(act=lambda t, s: g_sit(t, s, look=V(9, -1, 1.5)), detail=.35, drape=False), 'giacomo': dict(act=lambda t, s: dict(kind='stand', at=(2.2, .1), face=10, look=V(14, 1, 2)), detail=.35, drape=False)},
      props=fleet([(-24, 22, 8), (-38, -6, -6)]), note='la barca naviga nel crepuscolo, altre barche con lei (Marco 4:36)')
@@ -253,7 +254,7 @@ def a_2e(t, s):
                 hands=dict(l=dict(rel=(.12, .20, -.90)), r=dict(rel=(.10, .34, -.52), aim=((-.55, .75, .1), (-.2, -1, 0)), curl=.4)))
 
 
-shot('2e', 'crepuscolo', cam((-1.12, .62, 1.98), (-2.92, -.36, 1.92), 36, (-1.26, .54, 1.98), (-2.96, -.34, 1.95), 38, hand=.35, fstop=3.2), lines=[('a2', .6), ('p3', .7)], tail=1.0, lamp=17, sun=SUN2, speed=1.2, t0=55,
+shot('2e', 'crepuscolo', cam((-1.12, .62, 1.98), (-2.92, -.36, 1.92), 36, (-1.26, .54, 1.98), (-2.96, -.34, 1.95), 38, hand=.35, fstop=3.2), lines=[('a2', .6), ('p3', .7)], tail=1.5, post=dict(dissolve=1.0), lamp=17, sun=SUN2, speed=1.2, t0=55,
      cast={'pietro': dict(act=p_2e), 'andrea': dict(act=a_2e), 'gesu': dict(act=asleep, on=['poppa', 'pagliolo'], frames=40)}, lights=[light((-1.4, 1.2, 2.7), (-2.9, -.35, 2.0), 27, WARM, 1.0), light((-1.6, -2.0, 2.4), (-2.7, -.3, 1.9), 16, SKYB, 1.2)], note='«Alla barca pensiamo noi»')
 
 # --- 3. IL SILENZIO PRIMA DEL VENTO ----------------------------------------------------------------------------------
@@ -491,7 +492,7 @@ HUD = {'andrea': dict(act=huddle((-1.33, .38), 180, V(-2.6, 0, 2.2)), detail=.4,
 shot('6a', 'tempesta', cam((6.4, 6.4, 2.6), (-1.7, .0, 2.3), 60, (5.6, 5.7, 2.5), (-1.9, .0, 2.35), 64, space='segue', hand=.6), dur=4.0, lamp=24, sail_fn=DOWN, speed=.4, t0=102, flash=flashes((.6, 1.0), (2.8, .8)),
      cast={'gesu': dict(act=lambda t, s: g_stand(t, s), detail=.6), **HUD}, lights=[light((2, 5, 5), (-1.5, 0, 1.6), 340, COLD, 2.5)], moment=dict(sea=dict(height=3.3, longest=20, shortest=.5, chop=3.3, spread=.5, seed=11, speed=1.05)), note='in piedi davanti alla tempesta')
 
-shot('6b', 'tempesta', cam((-1.00, .52, 2.06), (-2.60, -.06, 2.18), 36, (-1.16, .42, 2.08), (-2.60, -.05, 2.22), 40, hand=.6, tied=.85, fstop=2.6), lines=[('g2', 1.9)], tail=1.5, lead=.1, lamp=22, sail_fn=DOWN, speed=.4, t0=108,
+shot('6b', 'tempesta', cam((-1.00, .52, 2.06), (-2.60, -.06, 2.20), 36, (-1.16, .42, 2.08), (-2.60, -.05, 2.30), 38, hand=.6, tied=.85, fstop=2.6), lines=[('g2', 1.9)], tail=1.5, lead=.1, lamp=22, sail_fn=DOWN, speed=.4, t0=108,
      flash=flashes((.8, .8),), calm=lambda t: key(t, (3.7, 1.0), (6.5, .7)), wind=lambda t: key(t, (3.4, 1.15), (4.8, .1)),
      cast={'gesu': dict(act=lambda t, s: g_stand(t, s, up=key(t, (.7, 0), (1.9, 1, 'back')), look=V(9, 3.0, 2.6)) | dict(noblink=t > .5), ref=2.6)}, lights=[light((-.5, 1.6, 3.2), (-2.6, .05, 2.2), 54, COLD, 1.3), light((-3.5, 1.4, 2.6), (-2.7, .05, 2.2), 16, LAMP, .4)], note='«Taci, calmati!»')
 
@@ -565,17 +566,17 @@ def v_7e(t, s):
                 hands=dict(l=dict(to=V(-1.78, -.42, .84), aim=((.1, .8, -.4), (0, -.4, -1)), curl=.3), r=dict(to=V(-1.78, -.22, .84), aim=((.1, .8, -.4), (0, -.4, -1)), curl=.3)))
 
 
-shot('7e', 'quiete', cam((-2.78, .14, 1.56), (-1.36, -.02, 1.36), 40, (-2.66, .10, 1.53), (-1.36, -.02, 1.37), 42, hand=.25, fstop=2.8), lines=[('p10', .8), ('v5', .7)], tail=1.4, lead=.1, lamp=20, sail_fn=CALM_SAIL, t0=54,
+shot('7e', 'quiete', cam((-2.78, .14, 1.56), (-1.36, -.02, 1.36), 40, (-2.66, .10, 1.53), (-1.36, -.02, 1.37), 42, hand=.25, fstop=2.8), lines=[('p10', .8), ('v5', .7)], tail=2.2, lead=.1, post=dict(dissolve=1.6), lamp=20, sail_fn=CALM_SAIL, t0=54,
      cast={'pietro': dict(act=p_7e, on=['banco0', 'pagliolo']), 'giovanni': dict(act=v_7e, on=['banco0', 'pagliolo'])}, lights=[light((-2.6, 1.5, 2.8), (-1.35, 0, 1.3), 24, MOON, 1.0), light((-3.3, -.9, 2.0), (-1.35, 0, 1.3), 17, LAMP, .5)], note='«Era nella barca con noi»')
 
 # --- 8. L'ALTRA RIVA ------------------------------------------------------------------------------------------------
 SUN8 = (.92, .20, .17)
 SAIL8 = lambda t: (1.0, t + 3, .55, .18, .05)
-shot('8a', 'alba', cam((-14, -9.5, 3.4), (1.5, 0, 2.0), 40, (-11.2, -10.8, 2.5), (1.8, 0, 2.0), 40, space='segue', hand=.08), dur=9.6, vo=[('n8', 1.0)], sail_fn=SAIL8, sun=SUN8, speed=1.2, t0=5,
+shot('8a', 'alba', cam((-14, -9.5, 3.4), (1.5, 0, 2.0), 40, (-11.2, -10.8, 2.5), (1.8, 0, 2.0), 40, space='segue', hand=.08), dur=10.7, vo=[('n8', 2.0)], sail_fn=SAIL8, sun=SUN8, speed=1.2, t0=5,
      cast={'pietro': dict(act=lambda t, s: helm(t, s), detail=.35, drape=False), 'gesu': dict(act=lambda t, s: dict(kind='stand', at=(2.2, .05), face=0, look=V(20, 3, 3)), detail=.35, drape=False), 'andrea': dict(act=lambda t, s: dict(kind='sit', at=(-1.35, .45), seat=BENCH, face=10, look=V(9, 2, 2)), detail=.35, drape=False)},
      props=fleet([(-18, 20, 5), (16, 34, -4)]), note='l\'alba sull\'altra riva')
 
-shot('8b', 'alba', cam((-1.66, .74, 2.00), (-3.24, -.22, 1.98), 40, (-1.92, .56, 2.04), (-3.28, -.20, 2.08), 46, hand=.3, fstop=2.8), dur=7.4, sail_fn=SAIL8, sun=SUN8, speed=1.2, t0=18, vo=[('n9', 1.0)],
+shot('8b', 'alba', cam((-1.66, .74, 2.00), (-3.24, -.22, 1.98), 40, (-1.92, .56, 2.04), (-3.28, -.20, 2.08), 46, hand=.3, fstop=2.8), dur=8.4, sail_fn=SAIL8, sun=SUN8, speed=1.2, t0=18, vo=[('n9', 1.0)],
      cast={'pietro': dict(act=lambda t, s: helm(t, s, look=key(t, (1.4, V(-2.5, -.4, 1.2)), (3.0, V(2.2, .1, 2.0)), (6, V(2.4, .1, 2.0))), mood={'calmo': 1, 'tenerezza': key(t, (2.4, .1), (4, .7)), 'sorriso': key(t, (4, 0), (6, .5))}))}, lights=[light((-1.6, 1.1, 2.6), (-3.3, -.2, 2.0), 21, WARM, 1.0)], note='Pietro guarda verso prua')
 
 
@@ -586,7 +587,7 @@ def nap(at, face, side, head):
     return f
 
 
-shot('8c', 'alba', cam((-2.55, .10, 1.86), (-1.30, .10, 1.20), 36, (-2.45, .0, 1.84), (-1.30, .10, 1.22), 38, hand=.25, fstop=3.2), dur=6.0, sail_fn=SAIL8, sun=SUN8, speed=1.2, t0=28, vo=[('n10', .6)],
+shot('8c', 'alba', cam((-2.55, .10, 1.86), (-1.30, .10, 1.20), 36, (-2.45, .0, 1.84), (-1.30, .10, 1.22), 38, hand=.25, fstop=3.2), dur=6.4, sail_fn=SAIL8, sun=SUN8, speed=1.2, t0=28, vo=[('n10', .8)],
      cast={'giovanni': dict(act=nap((-1.33, .28), 176, 1, (6, -14, 10)), on=['banco0', 'pagliolo']), 'giacomo': dict(act=nap((-1.33, -.38), 184, -1, (-4, -16, -9)), on=['banco0', 'pagliolo'])}, lights=[light((-2.7, 1.0, 2.6), (-1.3, .05, 1.2), 34, WARM, 1.1), light((-2.4, -1.6, 2.6), (-1.3, .05, 1.2), 22, SKYB, 1.2)], note='ora dormono loro')
 
 

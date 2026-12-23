@@ -120,8 +120,8 @@ class Voices:
         if k not in self.cache:
             import soundfile as sf
             w, sr = sf.read(str(self.dir / f'{k}.wav'))
-            loud = self.lines[k].get('manner') in ('grido', 'comando')
-            self.cache[k] = track(w, sr, self.info[k]['words'], 1.35 if loud else 1.0)
+            power = dict(grido=1.35, comando=.80, piano=.85).get(self.lines[k].get('manner'), 1.0)      # chi comanda con calma non spalanca la bocca
+            self.cache[k] = track(w, sr, self.info[k]['words'], power)
         X = self.cache[k]
         i = np.clip(t * RATE, 0, len(X) - 1.001)
         a = int(i)
