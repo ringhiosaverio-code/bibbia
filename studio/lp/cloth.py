@@ -10,8 +10,8 @@ import hashlib
 import json
 from pathlib import Path
 
-import bmesh
 import bpy
+import bmesh  # noqa: I001  (esiste solo dopo bpy)
 import numpy as np
 from scipy.spatial import cKDTree
 
