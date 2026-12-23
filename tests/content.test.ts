@@ -28,6 +28,8 @@ import { VIDEO_ENGINE, videoFile } from '@/lib/videoFiles';
 import videoFiles from '@/content/videoFiles.json';
 import { isValidPassage, isValidRef } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
+import { DEFAULT_PROFILE, FEELINGS, TRAITS } from '@/content/prayerTags';
+import { MOMENTS_OF_DAY, composePrayer, matchPrayers, momentNow } from '@/lib/prayerMatch';
 import { chapterSegments, prayerSegments, spokenText, storySegments, verseSegments, type ListenSegment } from '@/lib/listen';
 import { recordedReading } from '@/lib/readAudio';
 import { greekPsalmNumber, psalmNumberingNote } from '@/lib/psalms';
@@ -146,15 +148,92 @@ describe('Salmi', () => {
 
 describe('Preghiere', () => {
   it('hanno categorie valide, testo completo e versetti validi', () => {
-    expect(PRAYERS.length).toBeGreaterThanOrEqual(22);
+    expect(PRAYERS.length).toBeGreaterThanOrEqual(150);
     const groups = new Set(PRAYER_GROUPS.map((g) => g.id));
-    expect(groups.size).toBe(17);
+    expect(groups.size).toBe(18);
+    for (const g of groups) expect(PRAYERS.some((p) => p.group === g), `categoria vuota: ${g}`).toBe(true);
     for (const p of PRAYERS) expect(groups.has(p.group), `${p.id}: categoria ${p.group}`).toBe(true);
     unique(PRAYERS.map((p) => p.id), 'preghiera');
+    unique(PRAYERS.map((p) => p.title), 'titolo di preghiera');
     for (const p of PRAYERS) {
       expect(p.text.length, p.id).toBeGreaterThanOrEqual(3);
+      expect(p.text.at(-1), p.id).toMatch(/Amen\.$/);
+      expect(p.verses.length, p.id).toBeGreaterThan(0);
       for (const r of p.verses) expectRef(r, p.id);
     }
+  });
+
+  it('mattina, sera, ansia e partita hanno abbastanza preghiere, senza paragrafi copiati', () => {
+    const count = (...g: string[]) => PRAYERS.filter((p) => g.includes(p.group)).length;
+    expect(count('mattino')).toBeGreaterThanOrEqual(28);
+    expect(count('sera', 'notte')).toBeGreaterThanOrEqual(28);
+    expect(count('ansia')).toBeGreaterThanOrEqual(30);
+    expect(count('partita')).toBeGreaterThanOrEqual(32);
+    const seen = new Map<string, string>();
+    for (const p of PRAYERS)
+      for (const t of p.text) {
+        expect(seen.get(t), `paragrafo ripetuto in ${p.id}`).toBeUndefined();
+        seen.set(t, p.id);
+      }
+  });
+
+  it('ogni preghiera ha gli stati d\'animo per la scelta su misura e nessuna promette la vittoria', () => {
+    const feelings = new Set(FEELINGS.map((f) => f.id));
+    const traits = new Set(TRAITS.map((t) => t.id));
+    for (const p of PRAYERS) {
+      expect(p.feelings?.length, p.id).toBeGreaterThan(0);
+      expect(p.traits?.length, p.id).toBeGreaterThan(0);
+      for (const f of p.feelings ?? []) expect(feelings.has(f), `${p.id}: ${f}`).toBe(true);
+      for (const t of p.traits ?? []) expect(traits.has(t), `${p.id}: ${t}`).toBe(true);
+      expect(p.text.join(' '), p.id).not.toMatch(/\b(fammi|facci) vincere\b|\bvinceremo di sicuro\b/i);
+    }
+    // ogni stato d'animo trova almeno qualche preghiera
+    for (const f of feelings) expect(PRAYERS.filter((p) => p.feelings?.includes(f)).length, f).toBeGreaterThanOrEqual(5);
+  });
+
+  it('la preghiera su misura si compone per ogni momento e ogni scelta, con versetti veri', () => {
+    for (const m of MOMENTS_OF_DAY)
+      for (const f of FEELINGS)
+        for (const t of TRAITS) {
+          const c = composePrayer({ feelings: [f.id], traits: [t.id] }, m.id, 'Nome', 1, new Date(2027, 0, 10));
+          expect(c.paragraphs.length, `${m.id}/${f.id}/${t.id}`).toBe(4);
+          expect(c.paragraphs[0]).toContain('Nome');
+          expect(c.paragraphs.at(-1)).toMatch(/Amen\.$/);
+          for (const r of c.verses) expectRef(r, `su misura ${f.id}`);
+        }
+    // senza scelte resta comunque una preghiera completa
+    expect(composePrayer({ feelings: [], traits: [] }, 'sempre').paragraphs.length).toBe(2);
+    // «Componine un'altra» cambia davvero il testo
+    const turns = [0, 1, 2, 3].map((n) => composePrayer(DEFAULT_PROFILE, 'partita', '', n, new Date(2027, 0, 10)).paragraphs.join('|'));
+    expect(new Set(turns).size).toBe(4);
+  });
+
+  it('la scelta segue gli stati d\'animo e fa scendere le preghiere appena aperte', () => {
+    const day = new Date(2027, 0, 10, 9);
+    for (const f of FEELINGS) {
+      const first = matchPrayers({ feelings: [f.id], traits: [] }, 'sempre', {}, day)[0];
+      expect(first.prayer.feelings, f.id).toContain(f.id);
+    }
+    for (const m of MOMENTS_OF_DAY) {
+      const before = matchPrayers(DEFAULT_PROFILE, m.id, {}, day);
+      expect(before.length, m.id).toBeGreaterThanOrEqual(20);
+      const top = before[0].prayer.id;
+      const after = matchPrayers(DEFAULT_PROFILE, m.id, { [`prayer:${top}`]: day.getTime() - 1000 }, day);
+      expect(after[0].prayer.id, m.id).not.toBe(top);
+    }
+    // le preghiere della domenica solo di domenica; quelle legate a un fatto mai per prime
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(2027, 0, 10 + i, 9);
+      for (const m of MOMENTS_OF_DAY) {
+        const { prayer } = matchPrayers(DEFAULT_PROFILE, m.id, {}, d)[0];
+        expect(prayer.weekday ?? d.getDay(), `${m.id} ${prayer.id}`).toBe(d.getDay());
+        expect(prayer.occasion ?? false, `${m.id} ${prayer.id}`).toBe(false);
+      }
+    }
+    expect(momentNow(new Date(2027, 0, 10, 8))).toBe('mattino');
+    expect(momentNow(new Date(2027, 0, 10, 15))).toBe('sempre');
+    expect(momentNow(new Date(2027, 0, 10, 22))).toBe('sera');
+    expect(momentNow(new Date(2027, 0, 10, 2))).toBe('sera');
   });
 });
 

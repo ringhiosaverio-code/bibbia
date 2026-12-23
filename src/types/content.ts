@@ -295,6 +295,7 @@ export type PrayerCategory =
   | 'mattino'
   | 'sera'
   | 'notte'
+  | 'ansia'
   | 'protezione'
   | 'famiglia'
   | 'figli'
@@ -310,6 +311,29 @@ export type PrayerCategory =
   | 'coraggio'
   | 'ripartire';
 
+/** Come si sente chi prega: serve a proporre la preghiera più vicina a quel momento. */
+export type FeelingId =
+  | 'nervoso'
+  | 'pensieri'
+  | 'fallire'
+  | 'altezza'
+  | 'deludere'
+  | 'pressione'
+  | 'insicurezza'
+  | 'confronto'
+  | 'solitudine'
+  | 'vuoto'
+  | 'tristezza'
+  | 'stanchezza'
+  | 'colpa'
+  | 'delusione'
+  | 'rabbia'
+  | 'gratitudine'
+  | 'speranza';
+
+/** Tratti del carattere scelti da chi usa l'app (restano sul dispositivo). */
+export type TraitId = 'sensibile' | 'esigente' | 'tenace' | 'riservato' | 'generoso' | 'impulsivo' | 'pensieroso' | 'responsabile';
+
 export interface Prayer {
   id: string;
   title: string;
@@ -318,6 +342,16 @@ export interface Prayer {
   intro: string;
   verses: Ref[];
   text: string[];
+  /** per chi si sente così */
+  feelings?: FeelingId[];
+  /** per chi è fatto così */
+  traits?: TraitId[];
+  /** preghiera brevissima, da dire in pochi secondi */
+  short?: boolean;
+  /** giorno della settimana a cui è legata (0 = domenica): negli altri giorni non viene proposta */
+  weekday?: number;
+  /** presuppone un fatto preciso (una sconfitta, un infortunio…): si trova nell'elenco, ma non viene proposta per prima */
+  occasion?: boolean;
 }
 
 export interface Theme {

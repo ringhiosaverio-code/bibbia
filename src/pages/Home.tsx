@@ -7,6 +7,7 @@ import { SceneArt } from '@/components/SceneArt';
 import { ShareButton } from '@/components/ShareSheet';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { VideosSection } from '@/components/VideoCard';
+import { ForYouCard } from '@/components/ForYouCard';
 import { Section, SeeAll, SourceBadge } from '@/components/ui/primitives';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { dailyFor, type Daily } from '@/lib/daily';
@@ -209,6 +210,8 @@ export function HomePage() {
           <QuickLink to="/percorsi" icon={<Compass className="size-5" />} title="Percorsi spirituali" />
           <QuickLink to="/motivazione" icon={<Sparkles className="size-5" />} title="Motivazione e fede" />
         </div>
+
+        <ForYouCard />
 
         <VideosSection />
 

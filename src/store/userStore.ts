@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { dayKey } from '@/lib/date';
+import { DEFAULT_PROFILE, type PrayerProfile } from '@/content/prayerTags';
 
 /**
  * Dati personali dell'utente, salvati solo sul dispositivo (localStorage).
@@ -110,6 +111,8 @@ export interface UserData {
   bookmark?: Bookmark;
   paths: Record<string, PathProgress>;
   activity: Record<string, DayActivity>;
+  /** stati d'animo e carattere scelti per le preghiere su misura */
+  prayerProfile: PrayerProfile;
   settings: Settings;
 }
 
@@ -127,6 +130,7 @@ interface Actions {
   togglePathDay: (pathId: string, day: number) => void;
   resetPath: (pathId: string) => void;
   logActivity: (kind: keyof DayActivity) => void;
+  setPrayerProfile: (p: Partial<PrayerProfile>) => void;
   updateSettings: (s: Partial<Settings>) => void;
   importData: (data: Partial<UserData>) => void;
   resetAll: () => void;
@@ -142,6 +146,7 @@ const initial: UserData = {
   bookmark: undefined,
   paths: {},
   activity: {},
+  prayerProfile: DEFAULT_PROFILE,
   settings: DEFAULT_SETTINGS,
 };
 
@@ -223,6 +228,7 @@ export const useUser = create<UserData & Actions>()(
           day[kind] = (day[kind] ?? 0) + 1;
           return { activity: { ...s.activity, [k]: day } };
         }),
+      setPrayerProfile: (patch) => set((s) => ({ prayerProfile: { ...s.prayerProfile, ...patch } })),
       updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
       importData: (data) =>
         set((s) => ({
@@ -235,6 +241,7 @@ export const useUser = create<UserData & Actions>()(
           bookmark: data.bookmark ?? s.bookmark,
           paths: data.paths ?? s.paths,
           activity: data.activity ?? s.activity,
+          prayerProfile: { ...DEFAULT_PROFILE, ...(data.prayerProfile ?? s.prayerProfile) },
           settings: { ...DEFAULT_SETTINGS, ...(data.settings ?? s.settings) },
         })),
       resetAll: () => set({ ...initial, settings: { ...DEFAULT_SETTINGS } }),
@@ -245,7 +252,7 @@ export const useUser = create<UserData & Actions>()(
       storage: createJSONStorage(() => localStorage),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<UserData>;
-        return { ...current, ...p, settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) } };
+        return { ...current, ...p, prayerProfile: { ...DEFAULT_PROFILE, ...(p.prayerProfile ?? {}) }, settings: { ...DEFAULT_SETTINGS, ...(p.settings ?? {}) } };
       },
     },
   ),
@@ -266,6 +273,7 @@ export function exportUserData(): string {
     bookmark: s.bookmark,
     paths: s.paths,
     activity: s.activity,
+    prayerProfile: s.prayerProfile,
     settings: s.settings,
   };
   return JSON.stringify(data, null, 2);

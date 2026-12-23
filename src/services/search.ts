@@ -1,5 +1,6 @@
 import MiniSearch from 'minisearch';
-import { MOMENTS, PATHS, PRAYERS, PSALMS, STORIES, THEMES, VERSES, VIDEOS } from '@/content';
+import { MOMENTS, PATHS, PRAYERS, PRAYER_GROUPS, PSALMS, STORIES, THEMES, VERSES, VIDEOS } from '@/content';
+import { FEELING_LABEL } from '@/content/prayerTags';
 import { sceneText } from '@/lib/video';
 import { quotedText } from '@/lib/bible/quoted';
 import { formatRef, readerHref } from '@/lib/bible/reference';
@@ -41,6 +42,8 @@ export interface ContentResult {
   score: number;
 }
 
+const GROUP_TITLE = new Map(PRAYER_GROUPS.map((g) => [g.id, g.title]));
+
 function docs(): Doc[] {
   const out: Doc[] = [];
   for (const m of MOMENTS)
@@ -68,7 +71,7 @@ function docs(): Doc[] {
   for (const p of PSALMS)
     out.push({ id: `psalm:${p.number}`, type: 'psalm', title: `Salmo ${p.number}: ${p.title}`, subtitle: p.summary, href: `/salmi/${p.number}`, tags: `salmo ${p.number} ${p.when.join(' ')}`, body: [p.summary, ...p.explanation, p.context].join(' ') });
   for (const p of PRAYERS)
-    out.push({ id: `prayer:${p.id}`, type: 'prayer', title: p.title, subtitle: p.intro, href: `/preghiere/${p.id}`, tags: 'preghiera', body: [p.intro, ...p.text].join(' ') });
+    out.push({ id: `prayer:${p.id}`, type: 'prayer', title: p.title, subtitle: p.intro, href: `/preghiere/${p.id}`, tags: ['preghiera', ...(p.feelings ?? []).map((f) => FEELING_LABEL.get(f) ?? ''), GROUP_TITLE.get(p.group) ?? ''].join(' '), body: [p.intro, ...p.text].join(' ') });
   for (const t of THEMES)
     out.push({ id: `theme:${t.id}`, type: 'theme', title: t.title, subtitle: t.intro, href: `/motivazione/${t.id}`, tags: '', body: [t.intro, ...t.explanation, t.realism].join(' ') });
   for (const p of PATHS)

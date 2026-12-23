@@ -6,7 +6,10 @@ import { FavoriteButton } from '@/components/FavoriteButton';
 import { ShareButton } from '@/components/ShareSheet';
 import { ContentIcon } from '@/components/ContentIcon';
 import { Section } from '@/components/ui/primitives';
-import { MOMENTS, PRAYERS, PRAYER_BY_ID, PRAYER_GROUPS } from '@/content';
+import { MOMENTS, PRAYER_BY_ID, PRAYER_GROUPS } from '@/content';
+import { FEELING_LABEL } from '@/content/prayerTags';
+import { similarPrayers } from '@/lib/prayerMatch';
+import { PrayerRow } from '@/components/PrayerRow';
 import { useTitle, useTrackView } from '@/lib/hooks';
 
 export function PrayerDetail() {
@@ -26,7 +29,7 @@ export function PrayerDetail() {
   const group = PRAYER_GROUPS.find((g) => g.id === p.group);
   const fav = { key: `prayer:${p.id}`, type: 'prayer' as const, title: p.title, subtitle: group?.title, href: `/preghiere/${p.id}` };
   const moments = MOMENTS.filter((m) => m.prayers.includes(p.id));
-  const siblings = PRAYERS.filter((x) => x.group === p.group && x.id !== p.id);
+  const similar = similarPrayers(p);
   return (
     <>
       <TopBar title={p.title} back="/preghiere" actions={<FavoriteButton fav={fav} />} />
@@ -39,6 +42,18 @@ export function PrayerDetail() {
         <div className="mt-3 flex justify-end">
           <ShareButton compact={false} title={p.title} text={`${p.title}\n\n${p.text.join('\n\n')}\n\n— Preghiera da «La Parola»`} />
         </div>
+
+        {!!p.feelings?.length && (
+          <Section title="Per quando senti">
+            <div className="flex flex-wrap gap-2">
+              {p.feelings.map((f) => (
+                <Link key={f} to={`/preghiere?sento=${f}`} className="chip">
+                  {FEELING_LABEL.get(f)}
+                </Link>
+              ))}
+            </div>
+          </Section>
+        )}
 
         <Section title="La Parola che la ispira">
           <div className="grid gap-3">
@@ -61,18 +76,13 @@ export function PrayerDetail() {
           </Section>
         )}
 
-        {siblings.length > 0 && (
-          <Section title="Altre preghiere">
-            <div className="flex flex-wrap gap-2">
-              {siblings.map((s) => (
-                <Link key={s.id} to={`/preghiere/${s.id}`} className="chip">
-                  <ContentIcon name={s.icon} className="size-3.5" />
-                  {s.title}
-                </Link>
-              ))}
-            </div>
-          </Section>
-        )}
+        <Section title="Preghiere vicine a questa">
+          <div className="card divide-y divide-line overflow-hidden">
+            {similar.map((s) => (
+              <PrayerRow key={s.id} prayer={s} />
+            ))}
+          </div>
+        </Section>
       </Page>
     </>
   );

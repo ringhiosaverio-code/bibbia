@@ -13,7 +13,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['PSA 34:18', 'PSA 147:3', 'MAT 5:4', 'JHN 11:35', 'PSA 42:11', 'PSA 30:5', '2CO 1:3-4', 'REV 21:4'],
     stories: ['lazzaro', 'elia', 'rut'],
     psalms: [42, 13, 6],
-    prayers: ['delusione', 'pace'],
+    prayers: ['delusione', 'pace', 's-vorrei-piangere', 'm-tristezza'],
     reflection: [
       'Quando siamo tristi spesso pensiamo di dover "reagire" in fretta, come se la tristezza fosse un errore da correggere. La Bibbia è più umana: dedica interi Salmi al lamento e un libro intero, le Lamentazioni, al pianto di un popolo. Davanti a Dio si può essere tristi.',
       'Davanti alla tomba di Lazzaro Gesù piange, pur sapendo che stava per riportarlo in vita. Le sue lacrime ci dicono che Dio non guarda il nostro dolore da lontano, ma lo condivide. La tristezza vissuta con Lui non diventa disperazione.',
@@ -39,7 +39,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['HEB 13:5', 'MAT 28:20', 'PSA 27:10', 'ISA 49:15-16', 'JHN 14:18', 'PSA 139:7-10', 'ROM 8:38-39', 'PSA 68:6'],
     stories: ['elia', 'samaritana', 'rut'],
     psalms: [23, 27, 42],
-    prayers: ['solitudine', 'persone-care'],
+    prayers: ['solitudine', 'persone-care', 'm-silenzio-di-casa', 's-nessuno-ha-capito', 'a-la-paura-mi-isola'],
     reflection: [
       'La solitudine è una delle esperienze più dolorose. Il profeta Elia, dopo una grande vittoria, si sentì così solo da dire: "son rimasto io solo" (1 Re 19:10). Dio non lo rimproverò: lo nutrì, lo fece riposare e poi gli rivelò che non era affatto l\'unico fedele rimasto.',
       'La Bibbia ci ricorda due verità insieme. La prima: Dio è con noi "tutti i giorni", anche quando non lo sentiamo. La seconda: Dio "dona al solitario una famiglia", cioè ci chiama a costruire legami, a lasciarci aiutare e ad aiutare.',
@@ -65,7 +65,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['ISA 41:10', 'PSA 27:1', 'PSA 56:3', 'ISA 43:1-2', 'PSA 23:4', '2TI 1:7', 'JHN 14:27', 'ISA 41:13'],
     stories: ['tempesta-sedata', 'daniele', 'davide-e-golia'],
     psalms: [27, 91, 46, 56],
-    prayers: ['paura', 'protezione'],
+    prayers: ['paura', 'protezione', 'm-giorno-temuto', 'paura-del-futuro', 'a-solo-il-tuo-nome'],
     reflection: [
       'La paura è un\'emozione che ci protegge dai pericoli, ma a volte cresce fino a paralizzarci. La Bibbia non chiede di non provare mai paura: Davide scrive "Nel giorno in cui temerò, io confiderò in te". La fede non cancella la paura, le dà una direzione.',
       'Quando i discepoli erano sulla barca nella tempesta, Gesù era con loro. La tempesta era vera, il pericolo anche; ma la presenza di Gesù cambiava tutto. Lui ha calmato il vento, e poi ha chiesto: "Perché siete così paurosi?".',
@@ -91,7 +91,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['PHP 4:6-7', '1PE 5:7', 'MAT 6:34', 'MAT 6:26', 'PSA 55:22', 'PSA 94:19', 'ISA 26:3', 'MAT 11:28-30'],
     stories: ['tempesta-sedata', 'moltiplicazione', 'elia'],
     psalms: [46, 62, 23],
-    prayers: ['ansia', 'pace', 'prima-di-dormire'],
+    prayers: ['ansia', 'pace', 'prima-di-dormire', 'a-respiro-con-te', 'a-cuore-che-corre', 'a-cinque-cose', 'a-pensare-al-peggio', 'a-chiedere-aiuto'],
     reflection: [
       'L\'ansia ci porta continuamente nel futuro: "e se succede questo?", "e se va male?". Gesù ci riporta al presente: "Basta a ciascun giorno il suo affanno". Non è superficialità, ma saggezza: possiamo vivere solo l\'oggi.',
       'Paolo, che scriveva dalla prigione, propone un percorso concreto: trasformare ogni preoccupazione in preghiera, accompagnandola con un ringraziamento. Il risultato promesso non è che tutto si risolverà subito, ma una pace che custodisce il cuore e i pensieri.',
@@ -117,7 +117,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['PSA 139:14', 'EPH 2:10', 'JER 1:5', 'PHP 1:6', 'PHP 4:13', '2CO 12:9', 'ISA 40:29-31'],
     stories: ['mose', 'gedeone', 'pietro-rinnegamento'],
     psalms: [138, 18],
-    prayers: ['forza-e-coraggio', 'strada'],
+    prayers: ['forza-e-coraggio', 'strada', 'm-allo-specchio', 'm-ritrovare-fiducia', 'a-tutti-piu-sicuri'],
     reflection: [
       'Quando Dio chiamò Mosè, lui rispose: "Chi son io?". Quando chiamò Gedeone, lui disse di essere il più piccolo della sua famiglia. Quando chiamò Geremia, lui obiettò di essere solo un ragazzo. La Bibbia è piena di persone che non si sentivano all\'altezza.',
       'Dio non rispose a nessuno di loro con un elenco delle loro qualità. Rispose: "Io sarò con te". La fiducia cristiana non è semplicemente "credere in se stessi", ma credere che Dio crede in noi e ci accompagna.',
@@ -143,7 +143,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['1SA 16:7', 'ISA 43:4', 'ISA 41:10', '1JN 3:1', 'ROM 5:8', 'ZEP 3:17', '1CO 1:27', '2CO 12:9', 'EPH 2:10'],
     stories: ['davide-e-golia', 'gedeone', 'giosue', 'zaccheo'],
     psalms: [103, 138],
-    prayers: ['forza-e-coraggio', 'ringraziamento'],
+    prayers: ['forza-e-coraggio', 'ringraziamento', 'm-la-mia-debolezza', 's-non-contare', 's-mi-sento-indietro'],
     reflection: [
       'Quando Samuele andò a ungere il nuovo re, il padre Isai non chiamò nemmeno il figlio più piccolo, Davide: era nei campi a pascolare le pecore. Nessuno pensava che fosse "abbastanza". Eppure Dio disse: "l\'uomo riguarda all\'apparenza, ma l\'Eterno riguarda al cuore".',
       'Viviamo in un mondo che misura tutto: voti, risultati, aspetto fisico, seguaci, successi. È facile sentirsi sempre un passo indietro. Il Vangelo rovescia la logica: Cristo è morto per noi "mentre eravamo ancora peccatori". L\'amore di Dio non si guadagna, si riceve.',
@@ -169,7 +169,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['ISA 41:10', 'JOS 1:9', 'PSA 37:23-24', 'PRO 24:16', 'PRO 16:3', 'COL 3:23', '2CO 4:8-9', 'PHP 4:13'],
     stories: ['giosue', 'pietro-rinnegamento', 'mose'],
     psalms: [121, 27, 37],
-    prayers: ['partita', 'esame', 'sfida'],
+    prayers: ['partita', 'esame', 'sfida', 'a-paura-di-fallire', 'a-deludere-chi-amo', 'p-non-all-altezza', 'p-sbagliare-davanti-a-tutti'],
     reflection: [
       'Quando Mosè morì, Giosuè dovette guidare un intero popolo nella terra promessa. Un compito enorme, con avversari forti e un predecessore leggendario. Dio gli ripeté più volte: "Sii forte e fatti animo". Non perché Giosuè fosse infallibile, ma perché "l\'Eterno, il tuo Dio, sarà teco dovunque andrai".',
       'Isaia 41:10 dice: "Non temere, perché io son teco". Non significa che non avrai paura, né che vincerai sempre. Significa che puoi affrontare le difficoltà confidando nella presenza di Dio: il risultato non definisce il tuo valore, e anche una sconfitta non ti separa dal suo amore.',
@@ -195,7 +195,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['DEU 31:8', 'ISA 40:29-31', 'PSA 18:29', 'ROM 8:31', '2CH 20:15', '1SA 17:45', 'JAS 1:2-4'],
     stories: ['davide-e-golia', 'giosue', 'ester'],
     psalms: [18, 138, 27],
-    prayers: ['sfida', 'forza-e-coraggio', 'partita'],
+    prayers: ['sfida', 'forza-e-coraggio', 'partita', 'p-mattina-della-partita', 'p-la-piu-importante', 's-vigilia-della-partita'],
     reflection: [
       'Davide non affrontò Golia con l\'armatura del re Saul: era troppo pesante e non era la sua. Andò con ciò che sapeva usare, una fionda e cinque pietre, e con la fiducia in Dio. Le sfide si affrontano con i nostri doni, non con quelli degli altri.',
       'Quando il re Giosafat si trovò davanti a un esercito enorme, pregò: "non sappiamo che fare, ma gli occhi nostri sono su te!" (2 Cronache 20:12). A volte la preghiera più onesta è proprio questa: riconoscere che non abbiamo tutte le risposte.',
@@ -221,7 +221,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['GAL 6:9', 'LAM 3:22-23', 'PSA 42:5', '2CO 4:16-17', 'HEB 12:1-2', '1KI 19:7', 'ISA 40:29-31', 'PHP 1:6'],
     stories: ['elia', 'giobbe', 'chiamata-discepoli'],
     psalms: [42, 13, 62],
-    prayers: ['delusione', 'forza-e-coraggio'],
+    prayers: ['delusione', 'forza-e-coraggio', 's-dopo-una-sconfitta', 'm-senza-voglia'],
     reflection: [
       'Pietro e i suoi compagni avevano pescato tutta la notte senza prendere nulla. Erano stanchi e delusi. Gesù chiese di gettare di nuovo le reti, e Pietro rispose: "Maestro, tutta la notte ci siamo affaticati, e non abbiam preso nulla; però, alla tua parola, calerò le reti" (Luca 5:5). A volte la fede è riprovare ancora una volta, "sulla sua parola".',
       'Elia, sfinito, desiderava morire. Dio non gli fece una predica: gli mandò un angelo con del pane e dell\'acqua, e lo lasciò dormire. Lo scoraggiamento a volte ha bisogno prima di riposo e cura, poi di nuove parole.',
@@ -247,7 +247,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['JOS 1:9', 'DEU 31:6', 'PSA 27:14', 'PSA 31:24', '1CO 16:13', '2TI 1:7', 'EST 4:14', 'ISA 41:13'],
     stories: ['ester', 'daniele', 'giosue'],
     psalms: [27, 31, 18],
-    prayers: ['forza-e-coraggio', 'sfida'],
+    prayers: ['forza-e-coraggio', 'sfida', 'm-giorno-temuto', 'p-prima-di-entrare', 'coraggio-di-dire-no'],
     reflection: [
       'La regina Ester rischiava la vita presentandosi davanti al re senza essere chiamata. Chiese al suo popolo di digiunare con lei, poi disse: "s\'io debbo perire ch\'io perisca!" (Ester 4:16). Il suo coraggio non era incoscienza: era preparato nella preghiera e sostenuto da una comunità.',
       'Daniele continuò a pregare tre volte al giorno davanti alla finestra aperta, anche quando era proibito. Il coraggio biblico non è aggressività, ma fedeltà tranquilla a ciò che è giusto.',
@@ -273,7 +273,7 @@ export const MOMENTS_1: Moment[] = [
     verses: ['EPH 4:26-27', 'JAS 1:19-20', 'PRO 15:1', 'PRO 16:32', 'PSA 4:4', 'PSA 37:8', 'ROM 12:19-21'],
     stories: ['giona', 'giuseppe', 'figliol-prodigo'],
     psalms: [37, 62],
-    prayers: ['pace', 'perdono'],
+    prayers: ['pace', 'perdono', 'a-rabbia-contro-di-me', 'p-non-perdere-la-testa', 's-parole-di-troppo'],
     reflection: [
       '"Adiratevi e non peccate", scrive Paolo. La rabbia di per sé non è sempre sbagliata: anche Gesù si indignò davanti all\'ingiustizia. Il problema nasce quando la rabbia diventa offesa, vendetta o rancore che dura nel tempo.',
       'Giona si arrabbiò con Dio perché aveva perdonato la città di Ninive. Dio gli chiese con pazienza: "Fai tu bene a irritarti così?" (Giona 4:4). È una domanda che possiamo farci anche noi, con calma, quando la rabbia sale.',

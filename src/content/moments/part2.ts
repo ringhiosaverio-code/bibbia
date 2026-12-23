@@ -13,7 +13,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['1JN 1:9', 'PSA 32:5', 'PRO 28:13', 'PSA 103:12', 'MIC 7:18-19', 'ROM 8:1', 'PRO 24:16'],
     stories: ['pietro-rinnegamento', 'figliol-prodigo', 'giona'],
     psalms: [51, 103, 130],
-    prayers: ['perdono', 'ricominciare'],
+    prayers: ['perdono', 'ricominciare', 's-non-mi-perdono', 'p-subito-dopo-un-errore', 'm-dopo-ieri'],
     reflection: [
       'Pietro aveva promesso a Gesù che non l\'avrebbe mai rinnegato. Poche ore dopo, per paura, disse tre volte di non conoscerlo. Quando il gallo cantò, Gesù si voltò e lo guardò, e Pietro "uscito fuori pianse amaramente" (Luca 22:62). Quello sguardo non era di condanna: dopo la risurrezione Gesù lo cercò e gli affidò di nuovo le sue pecore.',
       'Davanti a un errore abbiamo due tentazioni opposte: nasconderlo e minimizzarlo, oppure lasciarci schiacciare dalla vergogna. La Bibbia propone una terza strada: chiamarlo per nome davanti a Dio, accogliere il suo perdono e, quando possibile, riparare il danno fatto.',
@@ -39,7 +39,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['ROM 8:1', '1JN 3:20', 'ISA 1:18', 'ISA 43:25', 'PSA 130:3-4', 'PSA 51:10', 'HEB 4:16', 'JHN 8:10-11'],
     stories: ['pietro-rinnegamento', 'zaccheo', 'samaritana'],
     psalms: [51, 130, 103],
-    prayers: ['perdono', 'ricominciare'],
+    prayers: ['perdono', 'ricominciare', 's-non-mi-perdono', 'm-il-mio-giudice', 's-chi-ho-deluso'],
     reflection: [
       'C\'è un senso di colpa "sano", che ci fa accorgere di aver sbagliato e ci spinge a rimediare. E c\'è un senso di colpa che continua ad accusarci anche dopo che abbiamo chiesto perdono, che ci fa sentire indegni di amore. Il primo viene dalla coscienza; il secondo non viene da Dio.',
       'Quando portarono davanti a Gesù una donna sorpresa in peccato, gli accusatori se ne andarono uno dopo l\'altro. Gesù le disse: "Neppure io ti condanno; va\' e non peccar più". Non ignorò il peccato, ma rifiutò la condanna e le aprì un futuro.',
@@ -65,7 +65,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['2CO 5:17', 'ISA 43:18-19', 'LAM 3:22-23', 'PHP 3:13-14', 'EZK 36:26', 'JOL 2:25', 'REV 21:5'],
     stories: ['giona', 'figliol-prodigo', 'rut', 'pietro-rinnegamento'],
     psalms: [51, 103],
-    prayers: ['ricominciare', 'strada'],
+    prayers: ['ricominciare', 'strada', 'ripartire-da-zero', 'm-dopo-ieri'],
     reflection: [
       'Il libro di Giona contiene una frase piccola e preziosa: "la parola dell\'Eterno fu rivolta a Giona per la seconda volta" (Giona 3:1). Giona era fuggito nella direzione opposta, eppure Dio gli diede un\'altra possibilità. Il Dio della Bibbia è il Dio della seconda volta.',
       'Il figlio della parabola, dopo aver sprecato tutto, decise: "Io mi leverò e me n\'andrò a mio padre" (Luca 15:18). Ricominciare spesso inizia così: con una decisione semplice, umile, concreta. E il Padre, che lo aspettava, gli corse incontro.',
@@ -91,7 +91,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['EPH 4:32', 'COL 3:13', 'MAT 18:21-22', 'MAT 6:14-15', 'LUK 6:37', 'LUK 23:34', 'GEN 50:20'],
     stories: ['giuseppe', 'figliol-prodigo', 'crocifissione'],
     psalms: [103, 130],
-    prayers: ['perdono', 'famiglia'],
+    prayers: ['perdono', 'famiglia', 'perdono-impossibile', 's-lasciare-un-offesa'],
     reflection: [
       'Giuseppe fu venduto come schiavo dai suoi fratelli. Anni dopo, quando li ebbe davanti e aveva il potere di vendicarsi, scelse di perdonarli. Disse loro: "Voi avevate pensato del male contro a me; ma Dio ha pensato di convertirlo in bene". Non chiamò "bene" il male subito, ma lasciò che Dio scrivesse la fine della storia.',
       'Il perdono è spesso un cammino, non un istante. Si può cominciare pregando per chi ci ha ferito, come Gesù sulla croce: "Padre, perdona loro". Si può decidere di rinunciare alla vendetta anche quando il dolore è ancora vivo.',
@@ -117,7 +117,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['PSA 46:1', 'JHN 16:33', 'ROM 8:28', 'NAM 1:7', 'ROM 5:3-5', 'JAS 1:2-4', '2CO 4:8-9', 'PSA 23:4'],
     stories: ['giobbe', 'giuseppe', 'tempesta-sedata'],
     psalms: [46, 23, 22, 31],
-    prayers: ['forza-e-coraggio', 'protezione', 'salute'],
+    prayers: ['forza-e-coraggio', 'protezione', 'salute', 's-senza-forze', 'a-un-passo-alla-volta'],
     reflection: [
       'Gesù non ha mai promesso una vita senza difficoltà: "Nel mondo avrete tribolazione". Ma ha aggiunto: "fatevi animo, io ho vinto il mondo". La fede non è un\'assicurazione contro i problemi, ma la certezza di non attraversarli da soli.',
       'Giobbe perse quasi tutto e per molti capitoli si lamenta, discute, chiede a Dio "perché". La Bibbia non lo censura. Alla fine Giobbe non riceve una spiegazione completa, ma incontra Dio: "Il mio orecchio avea sentito parlar di te ma ora l\'occhio mio t\'ha veduto" (Giobbe 42:5).',
@@ -143,7 +143,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['JER 29:11', 'ROM 15:13', 'HEB 6:19', 'LAM 3:24', 'PSA 130:5', '1PE 1:3', 'ROM 8:18', 'REV 21:4'],
     stories: ['risurrezione', 'noe', 'abramo'],
     psalms: [42, 130, 27],
-    prayers: ['ritrovare-la-fede', 'strada'],
+    prayers: ['ritrovare-la-fede', 'strada', 's-chi-sto-diventando', 's-non-ti-sento'],
     reflection: [
       'Dopo il diluvio, Dio mise un arcobaleno nelle nuvole come segno della sua alleanza. È un\'immagine bellissima: la speranza non nega le nuvole, ma vi appare dentro.',
       'La promessa di Geremia 29:11 fu scritta per persone in esilio, che avrebbero dovuto aspettare settant\'anni. Dio non disse loro che tutto sarebbe finito domani, ma che aveva "pensieri di pace" per loro. La speranza biblica sa attendere.',
@@ -169,7 +169,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['PSA 118:24', '1TH 5:16-18', 'PSA 103:1-2', 'JAS 1:17', 'PSA 100:4-5', 'PHP 4:4', 'PSA 16:11', 'NEH 8:10'],
     stories: ['nascita-di-gesu', 'zaccheo', 'moltiplicazione'],
     psalms: [100, 103, 150, 117],
-    prayers: ['ringraziamento', 'mattino'],
+    prayers: ['ringraziamento', 'mattino', 's-tre-grazie', 's-giornata-normale', 's-giornata-bella'],
     reflection: [
       'Nei Vangeli Gesù rende grazie al Padre prima di spezzare i pani, prima di risuscitare Lazzaro, durante l\'ultima cena. La gratitudine era il respiro della sua preghiera.',
       'Quando i pastori ebbero visto il bambino Gesù, se ne tornarono "glorificando e lodando Iddio" (Luca 2:20). La gioia vera spinge a lodare e a raccontare. Non tenerla per te: condividila con Dio e con gli altri.',
@@ -195,7 +195,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['JAS 4:8', 'PSA 46:10', 'JER 29:13', '1KI 19:11-12', 'ACT 17:27-28', 'REV 3:20', 'PSA 139:7-10', 'MAT 28:20'],
     stories: ['elia', 'samaritana', 'nascita-di-gesu'],
     psalms: [63, 42, 16],
-    prayers: ['ritrovare-la-fede', 'mattino'],
+    prayers: ['ritrovare-la-fede', 'mattino', 'm-lungo-la-giornata', 's-non-ti-sento'],
     reflection: [
       'Elia cercò Dio sul monte Oreb. Ci furono un vento fortissimo, un terremoto e un fuoco, ma "l\'Eterno non era" in quei fenomeni. Poi venne "un suono dolce e sommesso". Spesso Dio non si fa trovare nello straordinario, ma nel silenzio e nella semplicità.',
       'Il Salmo 63 inizia così: "O Dio, tu sei l\'Iddio mio, io ti cerco dall\'alba". Il desiderio di Dio è già un segno della sua presenza: non lo cercheremmo se Lui non ci avesse già cercati per primo.',
@@ -221,7 +221,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['PRO 3:5-6', 'JAS 1:5', 'PSA 32:8', 'PRO 16:9', 'ISA 30:21', 'PSA 119:105', 'PRO 15:22', 'ROM 12:2'],
     stories: ['salomone', 'rut', 'abramo'],
     psalms: [16, 37, 27],
-    prayers: ['decisione', 'strada'],
+    prayers: ['decisione', 'strada', 'a-una-scelta', 'm-mente-lucida'],
     reflection: [
       'Quando divenne re, Salomone avrebbe potuto chiedere a Dio ricchezze o vittorie. Chiese invece "un cuore intelligente" per discernere il bene dal male (1 Re 3:9). La sapienza è il primo dono da chiedere davanti a una decisione.',
       'La Bibbia suggerisce diversi strumenti di discernimento: la preghiera ("chiegga a Dio"), la Parola ("lampada al mio piè"), il consiglio di persone sagge ("riescono, dove son molti i consiglieri") e l\'esame delle proprie motivazioni ("rinnovamento della vostra mente").',
@@ -247,7 +247,7 @@ export const MOMENTS_2: Moment[] = [
     verses: ['JHN 14:27', 'PSA 4:8', 'COL 3:15', 'NUM 6:24-26', 'PSA 131:2', 'ISA 26:3', 'PHP 4:6-7', 'PSA 23:1-3'],
     stories: ['tempesta-sedata', 'elia'],
     psalms: [23, 46, 62],
-    prayers: ['pace', 'sera', 'prima-di-dormire'],
+    prayers: ['pace', 'sera', 'prima-di-dormire', 's-in-braccio', 's-testa-accesa', 'a-respiro-con-te'],
     reflection: [
       'Durante la tempesta sul lago, Gesù dormiva sul guanciale a poppa della barca. La sua pace non dipendeva dalle onde, ma dalla fiducia nel Padre. Poi si alzò, sgridò il vento, e si fece "gran bonaccia" (Marco 4:39).',
       'La pace che Gesù offre non è assenza di problemi, ma presenza di Dio. È la pace del bambino in braccio alla madre di cui parla il Salmo 131: non capisce tutto, ma sa di essere al sicuro.',

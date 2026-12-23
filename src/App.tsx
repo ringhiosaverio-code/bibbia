@@ -27,6 +27,7 @@ const ThemesList = page(() => import('@/pages/themes/ThemesList'), 'ThemesList')
 const ThemeDetail = page(() => import('@/pages/themes/ThemeDetail'), 'ThemeDetail');
 const PrayersList = page(() => import('@/pages/prayers/PrayersList'), 'PrayersList');
 const PrayerDetail = page(() => import('@/pages/prayers/PrayerDetail'), 'PrayerDetail');
+const PrayersForYou = page(() => import('@/pages/prayers/PrayersForYou'), 'PrayersForYou');
 const PathsList = page(() => import('@/pages/paths/PathsList'), 'PathsList');
 const PathDetail = page(() => import('@/pages/paths/PathDetail'), 'PathDetail');
 const PathDayPage = page(() => import('@/pages/paths/PathDay'), 'PathDayPage');
@@ -123,6 +124,7 @@ export function App() {
           <Route path="motivazione" element={<ThemesList />} />
           <Route path="motivazione/:id" element={<ThemeDetail />} />
           <Route path="preghiere" element={<PrayersList />} />
+          <Route path="preghiere/per-te" element={<PrayersForYou />} />
           <Route path="preghiere/:id" element={<PrayerDetail />} />
           <Route path="percorsi" element={<PathsList />} />
           <Route path="percorsi/:id" element={<PathDetail />} />

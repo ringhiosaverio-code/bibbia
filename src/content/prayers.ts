@@ -1,4 +1,9 @@
 import type { Prayer, PrayerGroupInfo } from '@/types/content';
+import { PRAYERS_MATTINO } from './prayersMattino';
+import { PRAYERS_SERA } from './prayersSera';
+import { PRAYERS_ANSIA } from './prayersAnsia';
+import { PRAYERS_PARTITA } from './prayersPartita';
+import { PRAYERS_ALTRE } from './prayersAltre';
 
 /**
  * Preghiere originali scritte per l'app (non sono testi biblici).
@@ -8,23 +13,25 @@ export const PRAYER_GROUPS: PrayerGroupInfo[] = [
   { id: 'mattino', title: 'Al mattino', description: 'Per cominciare la giornata affidandola a Dio.', icon: 'sunrise' },
   { id: 'sera', title: 'Alla sera', description: 'Per chiudere la giornata con gratitudine e senza rimorsi.', icon: 'moon' },
   { id: 'notte', title: 'Prima di dormire', description: 'Per consegnare la notte, i pensieri e le persone care.', icon: 'bed' },
-  { id: 'protezione', title: 'Protezione', description: 'Per sentirsi custoditi, in casa e in viaggio.', icon: 'shield' },
-  { id: 'famiglia', title: 'Famiglia', description: 'Per la casa, le persone care e i legami che pesano o che consolano.', icon: 'home' },
-  { id: 'figli', title: 'Per i figli', description: 'Per chi è genitore, nonno o educatore, e per i figli stessi.', icon: 'sprout' },
-  { id: 'salute', title: 'Salute', description: 'Per la malattia, la guarigione e chi si prende cura.', icon: 'activity' },
+  { id: 'ansia', title: 'Quando ho l\'ansia', description: 'Per il cuore che corre, i pensieri che non si fermano, la paura di non farcela.', icon: 'wind' },
+  { id: 'partita', title: 'Prima di una partita', description: 'Per gare e competizioni: prima, durante e dopo. Lealtà, serenità, gratitudine per il corpo.', icon: 'trophy' },
+  { id: 'paura', title: 'Contro la paura', description: 'Per le paure che hanno un nome: il futuro, il distacco, il buio.', icon: 'shield' },
   { id: 'difficolta', title: 'Momenti difficili', description: 'Per le giornate in cui tutto pesa: delusioni, solitudine, scelte difficili.', icon: 'cloud-rain' },
-  { id: 'paura', title: 'Contro la paura', description: 'Per paure, ansie e preoccupazioni che non si spengono.', icon: 'wind' },
   { id: 'serenita', title: 'Serenità', description: 'Per ritrovare calma, equilibrio e pace interiore.', icon: 'dove' },
-  { id: 'perdono', title: 'Perdono', description: 'Per chiedere perdono, concederlo e perdonare se stessi.', icon: 'undo' },
-  { id: 'grazie', title: 'Ringraziamento', description: 'Per dire grazie, a tavola e nella vita.', icon: 'gift' },
-  { id: 'partita', title: 'Prima di una partita', description: 'Per gare e competizioni: lealtà, serenità, gratitudine per il corpo.', icon: 'trophy' },
-  { id: 'esame', title: 'Prima di un esame', description: 'Per esami, colloqui e prove in cui ci si mette in gioco.', icon: 'book-open' },
-  { id: 'lavoro', title: 'Lavoro e vocazione', description: 'Per il lavoro, lo studio e la ricerca della propria strada.', icon: 'briefcase' },
   { id: 'coraggio', title: 'Coraggio', description: 'Per affrontare sfide e trovare forza quando non ne hai.', icon: 'flame' },
   { id: 'ripartire', title: 'Ricominciare', description: 'Per ripartire dopo un errore, una caduta o un periodo di lontananza.', icon: 'refresh' },
+  { id: 'perdono', title: 'Perdono', description: 'Per chiedere perdono, concederlo e perdonare se stessi.', icon: 'undo' },
+  { id: 'grazie', title: 'Ringraziamento', description: 'Per dire grazie, a tavola e nella vita.', icon: 'gift' },
+  { id: 'famiglia', title: 'Famiglia', description: 'Per la casa, le persone care e i legami che pesano o che consolano.', icon: 'home' },
+  { id: 'figli', title: 'Figli e genitori', description: 'Per chi è genitore, nonno o educatore, e per i figli stessi.', icon: 'sprout' },
+  { id: 'protezione', title: 'Protezione', description: 'Per sentirsi custoditi, in casa e in viaggio.', icon: 'shield' },
+  { id: 'salute', title: 'Salute', description: 'Per la malattia, la guarigione e chi si prende cura.', icon: 'activity' },
+  { id: 'esame', title: 'Prima di un esame', description: 'Per esami, colloqui e prove in cui ci si mette in gioco.', icon: 'book-open' },
+  { id: 'lavoro', title: 'Lavoro e vocazione', description: 'Per il lavoro, lo studio e la ricerca della propria strada.', icon: 'briefcase' },
 ];
 
-export const PRAYERS: Prayer[] = [
+/** Le prime preghiere della raccolta (le altre sono nei file prayers*.ts, divise per momento). */
+const BASE: Prayer[] = [
   {
     id: 'mattino',
     title: 'Preghiera del mattino',
@@ -32,6 +39,8 @@ export const PRAYERS: Prayer[] = [
     group: 'mattino',
     intro: 'Per affidare a Dio la giornata appena iniziata, prima di prendere in mano il telefono e gli impegni.',
     verses: ['LAM 3:22-23', 'PSA 118:24', 'PSA 143:8'],
+    feelings: ['gratitudine', 'speranza'],
+    traits: ['generoso'],
     text: [
       'Signore, grazie per questo nuovo giorno. Mentre apro gli occhi, voglio ricordare che le tue misericordie si rinnovano ogni mattina: non porto con me il peso di ieri, ma ricevo da te una pagina nuova.',
       'Ti affido tutto ciò che mi aspetta: gli impegni, gli incontri, le cose che mi preoccupano e quelle che mi rallegrano. Non so che cosa accadrà oggi, ma so che tu ci sei già.',
@@ -46,6 +55,8 @@ export const PRAYERS: Prayer[] = [
     group: 'sera',
     intro: 'Per rileggere la giornata davanti a Dio: ringraziare, chiedere perdono, consegnare ciò che resta in sospeso.',
     verses: ['PSA 103:1-2', '1JN 1:9', 'PSA 4:8'],
+    feelings: ['colpa', 'gratitudine', 'stanchezza'],
+    traits: ['pensieroso'],
     text: [
       'Signore, la giornata sta finendo e mi fermo davanti a te. Ripercorro le ore che ho vissuto: i volti, le parole, le cose fatte e quelle rimaste a metà.',
       'Ti ringrazio per il bene di oggi, anche per le piccole cose che rischio di dimenticare: un sorriso, un aiuto, un momento di pace. Benedico il tuo nome per ogni tuo dono.',
@@ -60,6 +71,8 @@ export const PRAYERS: Prayer[] = [
     group: 'notte',
     intro: 'Una preghiera breve e serena per lasciare andare i pensieri e addormentarsi affidati a Dio.',
     verses: ['PSA 4:8', 'MAT 11:28-30', 'PSA 121:1-2'],
+    feelings: ['pensieri', 'nervoso', 'stanchezza'],
+    traits: ['pensieroso'],
     text: [
       'Signore, ora mi corico e voglio farlo in pace. Lascio nelle tue mani i pensieri che continuano a girare nella mia mente: non devo risolverli adesso.',
       'Tu non dormi e non ti stanchi: puoi vegliare tu mentre io riposo. Rendi leggero il mio cuore, calma il mio respiro, allontana le paure della notte.',
@@ -74,6 +87,8 @@ export const PRAYERS: Prayer[] = [
     group: 'protezione',
     intro: 'Per chiedere a Dio di custodire te, la tua casa, i tuoi viaggi e le persone che ami. Non una formula, ma un affidamento.',
     verses: ['PSA 121:1-2', 'PSA 46:1', 'NUM 6:24-26'],
+    feelings: ['nervoso'],
+    traits: ['responsabile'],
     text: [
       'Signore, alzo gli occhi verso di te: il mio aiuto viene da te, che hai fatto il cielo e la terra. Mi affido alla tua protezione, oggi e in ogni momento della mia vita.',
       'Custodisci il mio uscire e il mio entrare, le strade che percorrerò, la mia casa e le persone che amo. Proteggimi dai pericoli visibili e da quelli che non vedo, dal male che viene da fuori e da quello che può nascere dentro di me.',
@@ -89,6 +104,8 @@ export const PRAYERS: Prayer[] = [
     group: 'partita',
     intro: 'Per vivere lo sport con impegno, lealtà e serenità. Non per chiedere di vincere a ogni costo, ma per dare il meglio.',
     verses: ['COL 3:23', '2TI 1:7', '1CO 9:24-25'],
+    feelings: ['nervoso', 'pressione', 'fallire'],
+    traits: ['tenace'],
     text: [
       'Signore, sto per scendere in campo. Ti ringrazio per il mio corpo, per le capacità che mi hai dato, per gli allenamenti fatti e per la squadra (o le persone) che mi accompagnano.',
       'Non ti chiedo di vincere a ogni costo: ti chiedo di dare il meglio di me, con impegno e concentrazione. Liberami dall\'ansia che blocca e dalla paura di sbagliare. Donami uno spirito di forza, di amore e di autocontrollo.',
@@ -103,6 +120,9 @@ export const PRAYERS: Prayer[] = [
     group: 'esame',
     intro: 'Per affrontare un esame, un colloquio o una verifica con calma e lucidità, dopo aver fatto la propria parte.',
     verses: ['JAS 1:5', 'PHP 4:6-7', 'ISA 41:10'],
+    feelings: ['nervoso', 'fallire', 'pressione'],
+    traits: ['esigente'],
+    occasion: true,
     text: [
       'Signore, ho davanti a me un esame importante. Ti porto il mio studio, le ore di preparazione, ma anche le lacune e le insicurezze che sento.',
       'Dammi una mente lucida e una memoria serena: fa\' che io ricordi ciò che ho studiato e sappia esprimerlo con chiarezza. Se manco di sapienza, la chiedo a te, che la doni a tutti con generosità.',
@@ -117,6 +137,8 @@ export const PRAYERS: Prayer[] = [
     group: 'coraggio',
     intro: 'Per un momento impegnativo: un nuovo lavoro, un cambiamento, un ostacolo che sembra più grande di te.',
     verses: ['JOS 1:9', 'ISA 41:10', 'PHP 4:13'],
+    feelings: ['nervoso', 'altezza', 'fallire'],
+    traits: ['tenace'],
     text: [
       'Signore, davanti a me c\'è una sfida che mi spaventa. Mi sembra più grande delle mie forze, e a volte vorrei tirarmi indietro.',
       'Tu hai detto a Giosuè: sii forte e coraggioso, non ti spaventare, perché io sono con te dovunque andrai. Ripetilo anche al mio cuore. Non mi chiedi di non avere paura, ma di non lasciarmi fermare dalla paura.',
@@ -131,6 +153,9 @@ export const PRAYERS: Prayer[] = [
     group: 'difficolta',
     intro: 'Per discernere con calma, ascoltando Dio, la propria coscienza e il consiglio di persone sagge.',
     verses: ['JAS 1:5', 'PRO 3:5-6', 'PRO 15:22'],
+    feelings: ['pensieri', 'insicurezza'],
+    traits: ['pensieroso'],
+    occasion: true,
     text: [
       'Signore, devo prendere una decisione importante e mi sento incerto. Ci sono strade diverse davanti a me, e ognuna ha vantaggi e rischi.',
       'Ti chiedo sapienza, come hai promesso a chi te la domanda. Aiutami a vedere con chiarezza, a distinguere ciò che desidero davvero da ciò che è solo paura, orgoglio o fretta.',
@@ -145,6 +170,8 @@ export const PRAYERS: Prayer[] = [
     group: 'lavoro',
     intro: 'Per chi si chiede che cosa fare della propria vita: studi, lavoro, vocazione, futuro.',
     verses: ['PSA 32:8', 'PSA 119:105', 'JER 29:11'],
+    feelings: ['vuoto', 'insicurezza', 'speranza'],
+    traits: ['pensieroso'],
     text: [
       'Signore, mi chiedo spesso quale sia la mia strada. Vedo gli altri che sembrano sapere dove andare, e io a volte mi sento fermo o confuso.',
       'Tu mi conosci meglio di chiunque: conosci i talenti che mi hai dato, i desideri profondi del mio cuore, anche le mie paure. Aiutami a scoprire chi sono e che cosa posso donare al mondo.',
@@ -159,6 +186,8 @@ export const PRAYERS: Prayer[] = [
     group: 'coraggio',
     intro: 'Quando ti senti stanco, debole o senza energie per andare avanti.',
     verses: ['ISA 40:29-31', 'DEU 31:6', '2CO 12:9'],
+    feelings: ['stanchezza', 'insicurezza', 'vuoto'],
+    traits: ['tenace'],
     text: [
       'Signore, mi sento senza forze. La stanchezza pesa sul corpo e sull\'anima, e mi chiedo come farò ad andare avanti.',
       'Tu dai forza allo stanco e moltiplichi il vigore a chi ne è privo. Non ti chiedo di diventare improvvisamente invincibile, ma di ricevere da te la forza per oggi, per il prossimo passo.',
@@ -174,6 +203,8 @@ export const PRAYERS: Prayer[] = [
     group: 'paura',
     intro: 'Per dare un nome alla paura e consegnarla a Dio, un respiro alla volta.',
     verses: ['ISA 41:10', 'PSA 56:3', 'PSA 27:1'],
+    feelings: ['nervoso', 'pensieri'],
+    traits: ['sensibile'],
     text: [
       'Signore, ho paura. A volte so esattamente di che cosa, altre volte è un timore vago che mi stringe il petto. Te lo dico così com\'è, senza vergogna.',
       'Tu hai detto: non temere, perché io sono con te; non ti smarrire, perché io sono il tuo Dio. Ti fortifico, ti soccorro, ti sostengo. Fa\' che queste parole scendano dalla mia mente al mio cuore.',
@@ -185,9 +216,11 @@ export const PRAYERS: Prayer[] = [
     id: 'ansia',
     title: 'Preghiera contro l\'ansia',
     icon: 'wind',
-    group: 'paura',
+    group: 'ansia',
     intro: 'Per quando i pensieri corrono e il cuore non trova pace. Puoi pregarla lentamente, respirando con calma.',
     verses: ['PHP 4:6-7', '1PE 5:7', 'MAT 6:34'],
+    feelings: ['nervoso', 'pensieri'],
+    traits: ['sensibile', 'pensieroso'],
     text: [
       'Signore, la mia mente non si ferma. Penso a tutto ciò che potrebbe andare storto, ai problemi di domani, a ciò che non riesco a controllare.',
       'Mi fermo e respiro. Tu mi inviti a non essere in ansia per nulla, ma a presentarti ogni cosa nella preghiera, con gratitudine. Allora ti presento questa preoccupazione: (nominala davanti a Dio). La getto su di te, perché tu hai cura di me.',
@@ -202,6 +235,9 @@ export const PRAYERS: Prayer[] = [
     group: 'difficolta',
     intro: 'Quando qualcosa in cui speravi non è andato come volevi, o qualcuno ti ha ferito.',
     verses: ['PSA 34:18', 'PSA 42:11', 'ISA 43:18-19'],
+    feelings: ['delusione', 'tristezza'],
+    traits: ['sensibile'],
+    occasion: true,
     text: [
       'Signore, sono deluso. Avevo sperato, mi ero impegnato, avevo creduto, e le cose sono andate diversamente. Sento amarezza, tristezza, forse anche rabbia.',
       'Tu sei vicino a chi ha il cuore spezzato: avvicinati al mio. Non voglio fingere che vada tutto bene; voglio portarti questa ferita così com\'è.',
@@ -216,6 +252,8 @@ export const PRAYERS: Prayer[] = [
     group: 'serenita',
     intro: 'Per ritrovare calma e unità interiore quando ti senti agitato, diviso o inquieto.',
     verses: ['JHN 14:27', 'ISA 26:3', 'PSA 131:2'],
+    feelings: ['nervoso', 'rabbia', 'pensieri'],
+    traits: ['impulsivo'],
     text: [
       'Signore Gesù, tu hai detto: vi lascio pace, vi do la mia pace. Non come la dà il mondo, ma come la dai tu. È di questa pace che ho bisogno.',
       'Dentro di me c\'è agitazione: pensieri, emozioni, voci diverse. Calma il mio cuore come una madre calma il suo bambino. Insegnami a stare in silenzio davanti a te.',
@@ -230,6 +268,9 @@ export const PRAYERS: Prayer[] = [
     group: 'salute',
     intro: 'Per te o per una persona malata. La preghiera accompagna le cure mediche, non le sostituisce.',
     verses: ['JER 17:14', '3JN 1:2', 'PSA 147:3'],
+    feelings: ['nervoso', 'stanchezza'],
+    traits: ['responsabile'],
+    occasion: true,
     text: [
       'Signore della vita, ti affido la mia salute (o quella di una persona cara: pronuncia il suo nome). Tu conosci il corpo che hai creato, le sue fragilità e le sue ferite.',
       'Ti chiedo guarigione, se è secondo la tua volontà. Benedici i medici, gli infermieri e tutti coloro che curano: dona loro competenza, attenzione e delicatezza. Benedici le terapie e i passi da compiere.',
@@ -245,6 +286,8 @@ export const PRAYERS: Prayer[] = [
     group: 'famiglia',
     intro: 'Per la tua famiglia, così com\'è: con le sue gioie, le fatiche, le distanze e le speranze.',
     verses: ['JOS 24:15', 'COL 3:13', '1CO 13:4-7'],
+    feelings: ['gratitudine', 'rabbia'],
+    traits: ['generoso', 'responsabile'],
     text: [
       'Signore, ti affido la mia famiglia. Conosci ognuno di noi: i caratteri, le storie, le ferite, i sogni. Conosci anche le tensioni e le parole che a volte ci feriscono.',
       'Abita nella nostra casa. Insegnaci la pazienza, la gentilezza, il rispetto. Aiutaci a sopportarci e a perdonarci a vicenda, come tu hai perdonato noi.',
@@ -259,6 +302,8 @@ export const PRAYERS: Prayer[] = [
     group: 'famiglia',
     intro: 'Per gli amici e le persone che ami: pronuncia i loro nomi davanti a Dio.',
     verses: ['NUM 6:24-26', 'PHP 1:6', 'EPH 3:20'],
+    feelings: ['gratitudine', 'nervoso'],
+    traits: ['generoso'],
     text: [
       'Signore, ti porto le persone che amo. (Pronuncia i loro nomi, uno alla volta.) Tu le conosci e le ami più di quanto possa amarle io.',
       'Benedicile e custodiscile. Fa\' risplendere il tuo volto su di loro e dona loro la pace. Tu conosci di che cosa hanno bisogno: forza per chi è stanco, consolazione per chi soffre, luce per chi è confuso, gioia per chi è triste.',
@@ -273,6 +318,8 @@ export const PRAYERS: Prayer[] = [
     group: 'difficolta',
     intro: 'Per i momenti in cui ti senti escluso, incompreso o lontano da tutti.',
     verses: ['HEB 13:5', 'ISA 49:15-16', 'PSA 68:6'],
+    feelings: ['solitudine', 'tristezza'],
+    traits: ['riservato', 'sensibile'],
     text: [
       'Signore, mi sento solo. Anche in mezzo agli altri, a volte, mi sembra che nessuno mi capisca davvero. Questo silenzio mi pesa.',
       'Tu hai detto: io non ti lascerò e non ti abbandonerò. Anche se una madre dimenticasse il suo bambino, tu non ti dimentichi di me: mi hai scritto sulle palme delle tue mani.',
@@ -288,6 +335,8 @@ export const PRAYERS: Prayer[] = [
     group: 'ripartire',
     intro: 'Per chi si sente lontano da Dio, pieno di dubbi o spiritualmente spento. Anche un piccolo desiderio è già un inizio.',
     verses: ['MRK 9:24', 'JER 29:13', 'JAS 4:8'],
+    feelings: ['vuoto', 'solitudine', 'speranza'],
+    traits: ['pensieroso'],
     text: [
       'Dio, non so bene come parlarti. Per un po\' ti ho sentito lontano, o forse sono io che mi sono allontanato. Ho domande, dubbi, delusioni. Eppure sono qui.',
       'Come il padre del Vangelo, ti dico: io credo; aiuta la mia incredulità. Non ho una fede forte, ma ho il desiderio di cercarti. Se questo desiderio viene da te, fallo crescere.',
@@ -302,6 +351,8 @@ export const PRAYERS: Prayer[] = [
     group: 'perdono',
     intro: 'Per riconoscere con sincerità un errore e affidarsi alla misericordia di Dio, senza disperarsi.',
     verses: ['PSA 51:10', '1JN 1:9', 'PSA 103:12'],
+    feelings: ['colpa', 'rabbia'],
+    traits: ['esigente'],
     text: [
       'Signore, ho sbagliato. Non voglio nascondermi né cercare scuse: tu conosci quello che ho fatto (dillo a Dio con semplicità) e conosci anche ciò che c\'è nel mio cuore.',
       'Mi pento del male fatto, del bene non fatto, del dolore che ho causato. Abbi pietà di me secondo il tuo amore. Tu hai promesso che, se confessiamo i nostri peccati, sei fedele e giusto da perdonarci.',
@@ -316,6 +367,9 @@ export const PRAYERS: Prayer[] = [
     group: 'ripartire',
     intro: 'Per rialzarsi dopo una caduta e guardare avanti con speranza.',
     verses: ['LAM 3:22-23', '2CO 5:17', 'PRO 24:16'],
+    feelings: ['colpa', 'speranza', 'delusione'],
+    traits: ['tenace'],
+    occasion: true,
     text: [
       'Signore, sono caduto. Ho fatto una scelta sbagliata e ne vedo le conseguenze. A volte penso che non potrò più rimediare.',
       'Ma le tue misericordie non sono finite: si rinnovano ogni mattina. Il giusto cade sette volte e si rialza. Aiutami a rialzarmi anche questa volta.',
@@ -330,6 +384,8 @@ export const PRAYERS: Prayer[] = [
     group: 'grazie',
     intro: 'Per dire grazie a Dio, nei giorni belli e anche in quelli normali.',
     verses: ['1TH 5:16-18', 'PSA 100:4-5', 'JAS 1:17'],
+    feelings: ['gratitudine'],
+    traits: ['generoso'],
     text: [
       'Signore, oggi voglio semplicemente dirti grazie. Grazie per la vita, per il respiro, per questo giorno.',
       'Grazie per le persone che mi vogliono bene, per i momenti di gioia, per il cibo sulla mia tavola, per la bellezza del creato. Ogni dono buono viene da te.',
@@ -338,3 +394,6 @@ export const PRAYERS: Prayer[] = [
     ],
   },
 ];
+
+/** Tutte le preghiere originali dell'app. */
+export const PRAYERS: Prayer[] = [...BASE, ...PRAYERS_MATTINO, ...PRAYERS_SERA, ...PRAYERS_ANSIA, ...PRAYERS_PARTITA, ...PRAYERS_ALTRE];
