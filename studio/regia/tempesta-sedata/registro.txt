@@ -1,0 +1,101 @@
+tempesta-sedata SCENA ROTTA 0 (storm, intro): barca storm 200 y172 n3
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+tempesta-sedata SCENA ROTTA 1 (sea, story): barca stand 340 y150 s.6; barca stand 200 y168 n2 +gesu
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+tempesta-sedata SCENA ROTTA 2 (storm, word): barca storm 200 y172 n3 +gesu
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+tempesta-sedata SCENA ROTTA 3 (storm, story): barca storm 200 y172 n3 +gesu
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+tempesta-sedata SCENA ROTTA 4 (sea, word): gesu stretch 190 y150; barca stand 200 y168 n2
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+tempesta-sedata SCENA ROTTA 5 (sea, story): barca stand 200 y168 n3 +gesu
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+tempesta-sedata SCENA ROTTA 6 (dawn, message): pietro walk 105>280; gesu walk 45>222
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+tempesta-sedata SCENA ROTTA 7 (dawn, message): pietro stand 178; gesu stand 236 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+tempesta-sedata SCENA ROTTA 8 (lamp, prayer): pietro pray 200; luce pray 200 y40
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 563, in <lambda>
+    tun = conserva(f"{spec['body']}-tunica-{c['tunica']}", spec['tunic'], lambda: tunica(h, spec['tunic'], key, None))
+                                                                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 28, in tunica
+    from lp import cloth as C
+  File "/home/runner/work/bibbia/bibbia/studio/lp/cloth.py", line 13, in <module>
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+tempesta-sedata: 9 scene in 4 s
+tempesta-sedata: 9 scene da correggere
