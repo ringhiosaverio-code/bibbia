@@ -62,6 +62,7 @@ def phones(word):
 def track(wav, sr, words, power=1.0):
     """pesi delle espressioni a RATE campioni al secondo"""
     n = int(len(wav) / sr * RATE) + 8
+    wav = np.concatenate([wav, np.zeros(int(sr * 12 / RATE))])      # la bocca si richiude dopo l'ultima parola
     X = np.zeros((n, len(NAMES)))
     for w, a, b in words:
         ph = phones(w)

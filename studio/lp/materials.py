@@ -76,9 +76,9 @@ def skin(name='pelle', sss=.14):
 def eye(iris='#6b4423', radius=.016, name='occhio'):
     """iride e pupilla disegnate attorno all'asse di sguardo (-Y dell'oggetto)"""
     m, nt, b = new(name, Roughness=.14)
-    b.inputs['Coat Weight'].default_value = 1
+    b.inputs['Coat Weight'].default_value = .45
     b.inputs['Coat Roughness'].default_value = .02
-    b.inputs['Specular IOR Level'].default_value = .5
+    b.inputs['Specular IOR Level'].default_value = .30
     tc = nt.nodes.new('ShaderNodeTexCoord')
     s = nt.nodes.new('ShaderNodeSeparateXYZ')
     c = nt.nodes.new('ShaderNodeCombineXYZ')

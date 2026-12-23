@@ -41,6 +41,7 @@ def main():
     ap.add_argument('--prova', action='store_true')
     ap.add_argument('--istanti', type=int, default=3)
     ap.add_argument('--tempi')
+    ap.add_argument('--anima', action='store_true', help='anteprima animata piccola: out/<episodio>/anteprima/<inquadratura>/')
     ap.add_argument('--cadute', action='store_true', help='nei provini simula anche la stoffa')
     ap.add_argument('--worker', default='1/1')
     ap.add_argument('--dim', default='960x540')
@@ -55,6 +56,7 @@ def main():
     if a.prova:
         import cv2
         from lp.grade import develop
+        from lp.post import LOOKS
         for s in shots[k - 1::n]:
             t0 = time.time()
             st = Stage(s, voices, fast=not a.cadute)
@@ -66,7 +68,7 @@ def main():
             for t in ts:
                 st.frame(t)
                 img = film.shoot(out / f'{s.id}.png', 'high')
-                ims.append((develop(img)[..., ::-1] * 255).astype(np.uint8))
+                ims.append((develop(img, **LOOKS[s.sky])[..., ::-1] * 255).astype(np.uint8))
                 (out / f'{s.id}.png').unlink()
             im = np.concatenate(ims, 1)
             cv2.putText(im, f'{s.id}  {s.dur:.1f}s', (8, 20), cv2.FONT_HERSHEY_SIMPLEX, .55, (255, 255, 255), 1, cv2.LINE_AA)
@@ -74,6 +76,10 @@ def main():
             print(f'{s.id}: {time.time() - t0:.1f} s', flush=True)
         return
     # ogni processo prende la prima inquadratura libera
+    if a.anima:
+        a.dim, a.spp = '480x270', 2
+        out = HERE / 'out' / a.episodio / 'anteprima'
+        out.mkdir(parents=True, exist_ok=True)
     w, h = map(int, a.dim.split('x'))
     for s in shots:
         d = out / s.id
@@ -91,7 +97,7 @@ def main():
                 pass
         lock.write_text(str(os.getpid()))
         t0 = time.time()
-        st = Stage(s, voices)
+        st = Stage(s, voices, fast=a.anima and not a.cadute)
         setup_cycles(a.spp, w, h)
         film.passes(depth=True)
         print(f'{s.id}: {len(todo)} fotogrammi, scena pronta in {time.time() - t0:.0f} s', flush=True)
@@ -101,7 +107,7 @@ def main():
             st.frame(i / s.fps)
             bpy.context.view_layer.update()
             meta[str(i)] = dict(m=[list(r) for r in st.co.matrix_world], lens=st.cam.lens, focus=st.focus, loc=st.boat.loc.tolist(), R=st.boat.R.tolist(), flash=float(s.flash(i / s.fps)) if s.flash else 0.0)
-            film.shoot(d / f'{i:05d}.png', 'high', depth=d / f'{i:05d}.z.png')
+            film.shoot(d / f'{i:05d}.png', 'balanced' if a.anima else 'high', depth=d / f'{i:05d}.z.png')
             if i % 12 == 0:
                 (d / 'camera.json').write_text(json.dumps(meta))
                 print(f'  {s.id} {i}/{N} {time.time() - t1:.1f} s', flush=True)

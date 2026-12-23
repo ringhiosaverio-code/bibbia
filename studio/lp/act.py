@@ -18,13 +18,15 @@ def ease(x, kind='s'):
         return 1 - (1 - x) ** 3
     if kind == 'in':
         return x ** 3
-    if kind == 'back':                         # arriva, supera di poco e torna: gesto vivo
-        return 1 + 2.0 * (x - 1) ** 3 + 1.0 * (x - 1) ** 2
+    if kind == 'back':                         # parte morbido, supera di poco e torna: gesto vivo
+        return ease(x / .74) + .055 * np.sin(np.pi * np.clip((x - .56) / .44, 0, 1)) ** 2
     return x
 
 
 def key(t, *ks):
     """valore al tempo t fra chiavi (tempo, valore[, tipo di arrivo])"""
+    if any(b[0] < a[0] - 1e-6 for a, b in zip(ks[:-1], ks[1:])):
+        raise ValueError('chiavi fuori ordine: ' + ', '.join(f'{k[0]:.2f}' for k in ks))
     if t <= ks[0][0]:
         return np.asarray(ks[0][1], float) if not np.isscalar(ks[0][1]) else ks[0][1]
     for a, b in zip(ks[:-1], ks[1:]):
@@ -116,8 +118,9 @@ class Body:
         self.arm = np.linalg.norm(H['lowerarm_l'] - H['upperarm_l']) + np.linalg.norm(H['hand_l'] - H['lowerarm_l'])
         self.hipw = abs(H['thigh_l'][0])
 
-    def pose(self, st, t, tilt=(0, 0)):
+    def pose(self, st, t, tilt=(0, 0), follow=None):
         """
+        follow: dove punta la testa (dai fotogrammi vicini), perché gli occhi arrivino prima e la testa li segua senza scatti
         st: at (x, y) o (x, y, z del bacino), floor, face (gradi: 0 = verso prua, 90 = a sinistra), kind, seat,
             lean (avanti, lato sinistro, torsione) in gradi, crouch (metri), look (punto) o head (gradi: destra-sinistra, su, inclinazione),
             hands {l, r}: dict(to, pole, dir, palm, curl), feet {l, r}: dict(to, toe), body (rotazione completa per chi è sdraiato)
@@ -215,15 +218,16 @@ class Body:
         Rc = p.R['spine_03']
         eye = p.P['head'] + p.R['head'] @ (np.array([0, self.a.H.ye, self.a.H.ze]) - h.head_['head'])
         hy, hp, hr = np.asarray(st.get('head', (0, 0, 0)), float)
-        res = np.zeros(2)
+        res, self.want = np.zeros(2), np.zeros(2)
         if st.get('look') is not None:
             d = Rc.T @ (np.asarray(st['look'], float) - eye)
             wy = np.degrees(np.arctan2(d[0], -d[1]))
             wp = np.degrees(np.arctan2(d[2], np.hypot(d[0], d[1])))
             part = st.get('head_follow', .82)
-            hy0, hp0 = np.clip(wy * part, -66, 66), np.clip(wp * part, -42, 38)
+            self.want = np.array([np.clip(wy * part, -66, 66), np.clip(wp * part, -42, 38)])
+            hy0, hp0 = self.want if follow is None else follow
             hy, hp = hy + hy0, hp + hp0
-            res = np.array([wy - hy, wp - hp])
+            res = np.array([(wy - hy + 180) % 360 - 180, wp - hp])
         hy += .8 * k * noise(t, self.seed + 5, .33)
         hp += .7 * k * noise(t, self.seed + 6, .29)
         hr += .6 * k * noise(t, self.seed + 7, .21)

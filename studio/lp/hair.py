@@ -71,6 +71,17 @@ class Head:
         self.S = Surface(v, triangles())
         self.theta = np.degrees(np.arctan2(np.abs(v[:, 0]), -(v[:, 1] - self.c[1])))
         self.is_head = (v[:, 2] > self.ze - .135) & (np.abs(v[:, 0]) < .13)
+        # padiglione: qui la rete e' fittissima; un'ellisse attorno a quei punti tiene capelli e barba fuori dall'orecchio
+        self.ear = np.zeros(len(v))
+        for sg in (-1, 1):
+            q = np.where((v[:, 0] * sg > .05) & self.is_head)[0]
+            near = cKDTree(v[q]).query(v[q], k=7)[0][:, 1:].mean(1)
+            q = v[q[near < .0055]]
+            q = q[(np.abs(q[:, 2] - self.ze + .01) < .06) & (q[:, 1] > self.c[1] - .06)]
+            lo, hi = np.quantile(q[:, 1:], .02, axis=0), np.quantile(q[:, 1:], .98, axis=0)
+            c, rd = (lo + hi) / 2, (hi - lo) / 2 + (.0035, .0045)
+            e = np.linalg.norm((v[:, 1:] - c) / rd, axis=1)
+            self.ear = np.maximum(self.ear, (1 - smooth(e, .92, 1.12)) * (v[:, 0] * sg > .05))
 
     def scalp(self, rng=None, front=0.068, recede=0.0):
         """zona dei capelli: altezza dell'attaccatura secondo l'angolo attorno alla testa"""
@@ -78,17 +89,17 @@ class Head:
         z = [front, front - .001 + recede * .3, front - .006 + recede, front - .020 + recede * .6, .018, -.010, -.028, -.030, -.066, -.082, -.088]
         line = np.interp(self.theta, t, z)
         dz = self.h.v[:, 2] - self.ze - line
-        return smooth(dz, -.003, .006) * self.is_head * (1 - np.clip(self.ears * 1.4, 0, 1))
+        return smooth(dz, -.003, .006) * self.is_head * (1 - self.ear)
 
     def beard(self, high=0.0, mustache=1.0, neck=.030):
         v, zm = self.h.v, self.mouth[2]
         t = [0, 12, 24, 38, 52, 66, 78, 90]
-        top = np.interp(self.theta, t, [zm + .0185, zm + .0175, zm + .010, zm + .010, zm + .020, zm + .040, zm + .062, zm + .070]) + high
-        low = np.interp(self.theta, t, [zm - .062, zm - .060, zm - .055, zm - .045, zm - .036, zm - .028, zm - .020, zm - .010])
+        top = np.interp(self.theta, t, [zm + .0185, zm + .0175, zm + .010, zm + .010, zm + .022, zm + .046, zm + .092, zm + .110]) + high
+        low = np.interp(self.theta, t, [zm - .062, zm - .060, zm - .055, zm - .045, zm - .036, zm - .026, zm - .012, zm + .004])
         m = smooth(top - v[:, 2], -.002, .008) * smooth(v[:, 2] - low, -neck * .6, .004)
         above = v[:, 2] > zm + .0045
         m *= 1 - np.where(above, smooth(self.lips, .30, .55), smooth(self.lips, .10, .32))
-        m *= (self.theta < 92) * self.is_head * (1 - np.clip(self.ears * 1.4, 0, 1))
+        m *= (1 - smooth(self.theta, 86, 93)) * self.is_head * (1 - self.ear)
         # sotto il naso solo i baffi, senza coprire le narici
         nose = region('nose/nose-volume-incr')
         m *= 1 - smooth(nose, .22, .45)

@@ -493,7 +493,9 @@ class Boat:
         self.lamp.location = self.lamp_at = np.array([-3.66, .36, 1.98])
         b = Builder()
         t = np.linspace(0, 1, 10)[:, None]
-        b.pole(np.array([-3.96, .06, 1.45]) * (1 - t) + np.array([-3.66, .36, 2.14]) * t + np.array([-.13, .02, .08]) * (np.sin(np.pi * t)), .017, 8)
+        b.pole(np.array([-3.96, .06, 1.45]) * (1 - t) + np.array([-3.66, .36, 2.30]) * t + np.array([-.13, .02, .08]) * (np.sin(np.pi * t)), .017, 8)
+        for a in (0, 2.1, 4.2):                 # tre cordicelle che reggono la lucerna
+            b.pole(np.linspace([-3.66, .36, 2.27], [-3.66 + .064 * np.cos(a), .36 + .064 * np.sin(a), 1.925], 5), .0035, 5)
         self.hook = b.object('gancio', self.m_spar, self.coll, self.root)
         # fiammella: goccia luminosa sul beccuccio, si piega e trema
         th = np.linspace(0, 2 * np.pi, 13)

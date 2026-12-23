@@ -59,6 +59,21 @@ def grip(p, d, n, curl=.80):
     return dict(to=np.asarray(p, float) - d * .082 - n * .030, dir=d, palm=n, curl=curl)
 
 
+def glance(t, eye, *ks):
+    """lo sguardo passa da un punto all'altro girando attorno agli occhi (non attraversando la testa): chiavi (tempo, punto)"""
+    eye, out, y0 = np.asarray(eye, float), [], None
+    for x, p in ks:
+        d = np.asarray(p, float) - eye
+        y = np.degrees(np.arctan2(d[1], d[0]))
+        if y0 is not None:
+            y = y0 + (y - y0 + 180) % 360 - 180
+        y0 = y
+        out.append((x, V(y, np.degrees(np.arctan2(d[2], np.hypot(d[0], d[1]))), np.log(np.linalg.norm(d)))))
+    y, p, d = key(t, *out)
+    y, p, d = np.radians(y), np.radians(p), np.exp(d)
+    return eye + d * V(np.cos(y) * np.cos(p), np.sin(y) * np.cos(p), np.sin(p))
+
+
 def helm(t, s, look=V(8, 0, 1.6), mood=None, lean=(7, 0, 0), k=1.0, **o):
     """al timone: tutte e due le mani sulla barra, che si muove con lui"""
     a = 5 * k * noise(t, 5, .28)
@@ -114,22 +129,22 @@ shot('1b', 'tramonto', cam((-.62, 1.28, 1.50), (-1.98, .06, 1.33), 52, (-.80, 1.
 def wave_bye(t, s):
     a = np.sin(t * 6.2) * key(t, (0, 1), (3.6, 1), (4.6, .1))
     up = key(t, (3.8, .82), (4.9, -.55))
-    return dict(kind='stand', at=(-.95, .34), face=key(t, (3.6, 118), (4.6, 150)), look=key(t, (3.7, FAR), (4.4, V(.05, -.32, 1.85))), mood={'sorriso': 1}, lean=(3, 0, 0),
-                hands=dict(l=dict(rel=(.42, .30, up), aim=((.15 + .42 * a, .05, 1), (0, 1, .1)), curl=.08), r=dict(to=V(-.72, 1.02, sheer(-.17) + .04), aim=((.1, .9, -.4), (0, -.4, -1)), curl=.5)))
+    return dict(kind='stand', at=(-.95, .46), face=key(t, (3.3, 118), (4.8, 158)), look=glance(t, (-.95, .46, 1.9), (3.4, FAR), (4.9, V(-2.2, .1, 1.5))), mood={'sorriso': 1}, lean=(4, 0, 0),
+                hands=dict(l=dict(rel=(.42, .30, up), aim=((.15 + .42 * a, .05, 1), (0, 1, .1)), curl=.08), r=dict(to=V(-.74, .94, sheer(-.17) + .07), aim=((.1, .9, -.4), (0, -.4, -1)), curl=.5)))
 
 
 def coil(t, s):
     c = 2 * np.pi * t / 1.7
     return dict(kind='stand', at=(.10, -.32), face=165, look=V(-.38, -.18, 1.12) + V(0, .10 * np.sin(c), .06 * np.cos(c)), mood={'calmo': .6, 'serio': .3}, lean=(17, 0, 0), crouch=.05,
-                hands=dict(l=dict(to=V(-.36, -.36, 1.12), curl=.7, pole=(.3, -.8, -.7)), r=dict(to=V(-.34, -.05 + .13 * np.sin(c), 1.16 + .13 * np.cos(c)), curl=.7, pole=(.4, .8, -.6))))
+                hands=dict(l=dict(to=V(-.32, -.38, 1.14), curl=.7, pole=(.3, -.8, -.7)), r=dict(to=V(-.22, -.10 + .11 * np.sin(c), 1.24 + .10 * np.cos(c)), curl=.7, pole=(.4, .8, -.6))))
 
 
-shot('1c', 'tramonto', cam((-2.75, -1.05, 1.95), (-.45, .16, 1.52), 38, (-2.62, -.85, 1.92), (-.55, .18, 1.55), 40, hand=.35, fstop=4), dur=5.6, sail=0.0, sun=SUN1, t0=33,
+shot('1c', 'tramonto', cam((-2.75, -1.05, 1.95), (-.45, .16, 1.62), 34, (-2.62, -.85, 1.92), (-.55, .18, 1.62), 36, hand=.35, fstop=4), dur=5.6, sail=0.0, sun=SUN1, t0=33,
      cast={'giovanni': dict(act=wave_bye), 'andrea': dict(act=coil)}, props=lambda st: __import__('lp.props', fromlist=['x']).HandRope(st, 'andrea'),
      lights=[light((-2.4, -.2, 2.6), (-.6, .2, 1.6), 24, WARM, 1.2)], note='Giovanni saluta la gente che torna a casa, Andrea raccoglie la cima')
 
 shot('1d', 'tramonto', cam((-.98, .62, 1.47), (-1.96, .08, 1.385), 62, (-1.05, .52, 1.46), (-1.96, .08, 1.39), 66, hand=.25, fstop=2.0), lines=[('g1', 1.5)], tail=1.5, lead=.2, sail=0.0, sun=SUN1, t0=45,
-     cast={'gesu': dict(act=lambda t, s: g_sit(t, s, look=key(t, (.2, FAR), (1.35, V(-.35, -.30, 1.62))), face=key(t, (.2, 26), (1.5, 4)), mood={'calmo': 1, 'tenerezza': key(t, (1.2, 0), (2.4, .85))}, gaze=(0, 0), noblink=.6 < t < 1.2 and False), on=['poppa', 'pagliolo'])},
+     cast={'gesu': dict(act=lambda t, s: g_sit(t, s, look=glance(t, (-1.95, .1, 1.42), (0, FAR), (1.6, V(-.35, -.30, 1.62))), face=key(t, (0, 30), (1.7, 4)), mood={'calmo': 1, 'tenerezza': key(t, (1.2, 0), (2.4, .85))}, gaze=(0, 0), noblink=.6 < t < 1.2 and False), on=['poppa', 'pagliolo'])},
      lights=[light((-.2, .15, 2.05), (-1.96, .08, 1.38), 13, WARM, .9), light((-1.4, -1.9, 1.9), (-1.98, .1, 1.3), 8, SKYB, 1.2)], note='«Passiamo all\'altra riva»')
 
 
@@ -143,9 +158,9 @@ def p_1e(t, s):
 
 def a_1e(t, s):
     a = s.start('a1')
-    h = key(t, (a - .55, 0.0), (a + .15, 1.0))
+    h = key(t, (a - .75, 0.0), (a + .15, 1.0))
     sh = V(-.50, -.06, 1.76)
-    rest = V(-.33, .62, 1.05)
+    rest = V(-.42, .22, 1.20)
     return dict(kind='stand', at=(-.24, .40), face=196, look=key(t, (a - .7, V(-1.98, .1, 1.4)), (a - .1, V(-.5, -.25, 1.95))), mood={'calmo': 1, 'mezzo-sorriso': key(t, (a, .2), (a + .6, 1))}, lean=(3, 0, 0),
                 hands=dict(l=dict(to=rest * (1 - h) + sh * h, pole=(-.2, .9, -.6), dir=(-.25, -.95, .05), palm=(0, 0, -1), curl=.25)))
 
@@ -156,11 +171,11 @@ shot('1e', 'tramonto', cam((-2.45, .62, 1.98), (-.45, .03, 1.80), 46, (-2.30, .5
 
 def p_1f(t, s):
     a = s.start('p2')
-    u = s.dur - 2.0
-    return dict(kind='stand', at=(-.52, -.26), face=key(t, (u, 182), (u + .7, 128)), look=key(t, (.6, V(-.35, .35, 1.95)), (1.3, V(-1.98, .1, 1.4)), (u, V(-1.98, .1, 1.4)), (u + .5, V(.6, 1.6, 3.4))), mood={'mezzo-sorriso': 1, 'sorriso': key(t, (a + .8, 0), (a + 2, .75))},
+    u = a + 1.35
+    return dict(kind='stand', at=(-.52, -.26), face=key(t, (u - .2, 182), (u + .8, 128)), look=glance(t, (-.55, -.25, 1.95), (.3, V(-.35, .35, 1.95)), (1.1, V(-1.98, .1, 1.4)), (u - .25, V(-1.98, .1, 1.4)), (u + .75, V(.6, 1.6, 3.4))), mood={'mezzo-sorriso': 1, 'sorriso': key(t, (a + .8, 0), (a + 2, .75))},
                 extra=dict(browOuterUpLeft=.35, browOuterUpRight=.35), lean=(2, 0, 0),
-                hands=dict(l=dict(rel=key(t, (a - .1, V(.2, .2, -.88)), (a + .4, V(.34, .46, -.12)), (a + 1.3, V(.34, .46, -.16)), (u, V(.2, .22, -.86))), aim=((.45, .6, .55), (0, .5, 1)), curl=.15),
-                           r=dict(rel=key(t, (a - .1, V(.2, .2, -.88)), (a + .4, V(.34, .46, -.12)), (a + 1.3, V(.34, .46, -.16)), (u, V(.2, .3, -.7)), (u + .55, V(.38, .42, .74), 'back')), aim=((.3, .45, .8), (0, .9, .3)), curl=.15)))
+                hands=dict(l=dict(rel=key(t, (a - .35, V(.2, .2, -.88)), (a + .25, V(.34, .46, -.14)), (u - .2, V(.34, .46, -.18)), (u + .5, V(.2, .22, -.86))), aim=((.45, .6, .55), (0, .5, 1)), curl=.15),
+                           r=dict(rel=key(t, (a - .35, V(.2, .2, -.88)), (a + .25, V(.34, .46, -.14)), (u - .2, V(.34, .46, -.20)), (u + .55, V(.36, .44, .76), 'back')), aim=((.3, .45, .8), (0, .9, .3)), curl=.15)))
 
 
 shot('1f', 'tramonto', cam((-1.62, .30, 1.96), (-.52, -.22, 1.92), 50, (-1.66, .34, 1.98), (-.50, -.20, 1.95), 46, hand=.5, fstop=2.4), lines=[('p2', .5)], tail=.7, sail=0.0, sun=SUN1, t0=60,
@@ -171,16 +186,16 @@ def hoist(phase, at, face):
     def f(t, s):
         c = (t / 1.25 + phase) % 1
         pull = key(c, (0, 0.0), (.62, 1.0), (1, 0.0))
-        z = 2.55 - .95 * pull
+        z = 2.16 - .78 * pull
         w = key(t, (4.4, 0), (5.2, 1))
-        return dict(kind='stand', at=at, face=face, look=V(.45, 0, 4.4), mood={'sforzo': .55 * (1 - w), 'sorriso': .8 * w}, lean=(2 + 13 * pull, 0, 0), crouch=.02 + .12 * pull, stance=.18,
+        return dict(kind='stand', at=at, face=face, look=V(.75, 0, 4.4), mood={'sforzo': .55 * (1 - w), 'sorriso': .8 * w}, lean=(2 + 13 * pull, 0, 0), crouch=.02 + .12 * pull, stance=.18,
                     hands=dict(l=dict(to=V(.33, .05, z), curl=.85, pole=(-.6, .7, -.6)), r=dict(to=V(.33, .01, z - .24), curl=.85, pole=(-.6, -.7, -.6))))
     return f
 
 
 shot('1g', 'tramonto', cam((-2.35, -.62, 1.05), (.45, .0, 2.75), 24, (-2.05, -.55, .98), (.5, .05, 3.25), 23, hand=.35, tied=.7), dur=6.2, vo=[('n3', .9)], sail=1.0, sun=SUN1, t0=70,
      sail_fn=lambda t: (key(t, (.2, .10), (3.9, 1.0)), t + 70, key(t, (2.8, .04), (5.2, .62)), .22, key(t, (1.0, .35), (4.6, .9), (5.6, .12))),
-     cast={'andrea': dict(act=hoist(0, (.02, .40), -32), ref=1.0), 'giacomo': dict(act=hoist(.06, (-.10, -.40), 34), ref=1.0)}, lights=[light((-2.0, .2, 2.2), (.2, 0, 2.0), 26, WARM, 1.4)], note='la vela sale e prende il vento')
+     cast={'andrea': dict(act=hoist(0, (.02, .34), -32), ref=1.0), 'giacomo': dict(act=hoist(.06, (-.02, -.31), 44), ref=1.0)}, lights=[light((-2.0, .2, 2.2), (.2, 0, 2.0), 26, WARM, 1.4)], note='la vela sale e prende il vento')
 
 # --- 2. UN CUSCINO A POPPA --------------------------------------------------------------------------------------------
 SUN2 = (-.80, .58, .10)
@@ -191,7 +206,7 @@ shot('2a', 'crepuscolo', cam((10.5, -10.5, 2.3), (-.6, 0, 1.9), 42, (8.6, -12.2,
 
 shot('2b', 'crepuscolo', cam((-1.62, .74, 1.98), (-3.16, -.26, 1.96), 38, (-1.45, .52, 1.95), (-3.10, -.27, 1.98), 38, hand=.5, fstop=3.2), dur=5.4, lamp=15, sun=SUN2, speed=1.3, t0=22,
      cast={'pietro': dict(act=lambda t, s: helm(t, s, look=V(9, key(t, (1.5, 3), (3, -2)), 2.6), mood={'calmo': 1, 'mezzo-sorriso': .7})), 'andrea': dict(act=lambda t, s: dict(kind='stand', at=(-1.72, -.60), face=20, look=key(t, (2.2, V(7, 3, 3.6)), (3.4, V(-3.4, -.2, 2.2))), mood={'calmo': 1, 'mezzo-sorriso': key(t, (3, 0), (4, .8))}, lean=(3, 0, 0), hands=dict(r=dict(to=V(-1.60, -1.02, sheer(-.4) + .05), aim=((.3, .8, -.4), (0, -.4, -1)), curl=.6))))},
-     lights=[light((-.9, 1.7, 2.4), (-3, -.3, 1.9), 13, GOLD, 1.0), light((-1.4, -2.0, 2.4), (-2.8, -.3, 1.9), 9, SKYB, 1.2)], note='Pietro al timone, sicuro di sé')
+     lights=[light((-1.9, 1.1, 2.4), (-3.35, -.2, 2.0), 20, GOLD, 1.0), light((-1.4, -2.0, 2.4), (-3.0, -.3, 1.9), 14, SKYB, 1.2)], note='Pietro al timone, sicuro di sé')
 
 
 def g_2c(t, s):
@@ -202,28 +217,28 @@ def g_2c(t, s):
     k['r'] = dict(to=k['r']['to'] * (1 - rub) + (face_pt + V(.015 * np.sin(9 * t), 0, 0)) * rub, dir=None, palm=None, curl=.30 + .2 * rub, pole=(.4, -.7, -.7))
     if rub > .02:
         k['r'].update(dir=(-.45, .25, .85), palm=(-.9, 0, -.35))
-    return g_sit(t, s, look=key(t, (2.0, V(1.5, 1, .6)), (2.9, V(-1.32, .62, 1.18))), face=30, mood={'stanco': key(t, (2.4, 1), (3.8, .45)), 'calmo': .7, 'tenerezza': key(t, (a + 1.0, 0), (a + 2.2, .9))}, head=(0, key(t, (.3, -9), (2.4, 0)), key(t, (a + 2.4, 0), (a + 3.2, 4)))) | dict(hands=k)
+    return g_sit(t, s, look=key(t, (2.0, V(1.5, .6, .8)), (2.9, V(-1.36, .60, 1.26))), face=30, mood={'stanco': key(t, (2.4, 1), (3.8, .45)), 'calmo': .7, 'tenerezza': key(t, (a + 1.0, 0), (a + 2.2, .9))}, head=(0, key(t, (.3, -9), (2.4, 0)), key(t, (a + 2.4, 0), (a + 3.2, 4)))) | dict(hands=k)
 
 
 def v_2c(t, s):
     a = s.start('v1')
     pt = key(t, (a + 1.9, 0), (a + 2.4, 1), (a + 3.4, 1), (a + 4.2, 0))
-    return dict(kind='kneel', at=(-1.38, .56), face=212, crouch=.16, look=key(t, (a + 1.9, V(-1.94, .08, 1.36)), (a + 2.3, V(-2.9, .1, .9)), (a + 3.1, V(-2.9, .1, .9)), (a + 3.5, V(-1.94, .08, 1.36))), mood={'tenerezza': .9, 'preoccupato': .25}, lean=(7, 0, 0),
+    return dict(kind='kneel', at=(-1.44, .66), face=222, crouch=.16, look=key(t, (a + 1.9, V(-1.94, .08, 1.36)), (a + 2.3, V(-2.9, .1, .9)), (a + 3.1, V(-2.9, .1, .9)), (a + 3.5, V(-1.94, .08, 1.36))), mood={'tenerezza': .9, 'preoccupato': .25}, lean=(7, 0, 0),
                 hands=dict(l=dict(to=V(-1.60, .32, .84), curl=.35, dir=(-.8, -.4, -.3), palm=(0, 0, -1)), r=dict(rel=V(.20, .22, -.80) * (1 - pt) + V(.12, .84, -.20) * pt, aim=((.0, 1, -.1), (0, .1, 1)), curl=[.3, .12, .3, .4, .45])))
 
 
-shot('2c', 'crepuscolo', cam((-.52, -.66, 1.56), (-1.74, .26, 1.17), 38, (-.62, -.56, 1.52), (-1.74, .26, 1.19), 41, hand=.35, fstop=3.2), lines=[('v1', 1.5)], tail=1.2, lead=.3, lamp=17, sun=SUN2, speed=1.2, t0=34,
-     cast={'gesu': dict(act=g_2c, on=['poppa', 'pagliolo']), 'giovanni': dict(act=v_2c, on=['pagliolo'])}, lights=[light((-.5, -1.1, 2.3), (-1.75, .25, 1.2), 14, WARM, 1.0), light((-1.4, 1.9, 2.4), (-1.75, .2, 1.2), 11, SKYB, 1.2)], note='Giovanni offre il cuscino')
+shot('2c', 'crepuscolo', cam((-.42, -.22, 1.50), (-1.76, .34, 1.20), 36, (-.56, -.16, 1.47), (-1.76, .34, 1.23), 39, hand=.35, fstop=3.2), lines=[('v1', 1.5)], tail=1.2, lead=.3, lamp=17, sun=SUN2, speed=1.2, t0=34,
+     cast={'gesu': dict(act=g_2c, on=['poppa', 'pagliolo']), 'giovanni': dict(act=v_2c, on=['pagliolo'])}, lights=[light((-.4, -.5, 2.3), (-1.8, .25, 1.25), 19, WARM, 1.0), light((-1.4, 1.9, 2.4), (-1.75, .2, 1.2), 14, SKYB, 1.2)], note='Giovanni offre il cuscino')
 
 
 def v_2d(t, s):
     h = key(t, (1.9, 1.0), (3.2, 0.0))
     return dict(kind='kneel', at=(-1.60, .40), floor=FLOOR, face=186, crouch=.02, look=V(-2.9, .1, .80), mood={'tenerezza': 1}, lean=(key(t, (1.8, 40), (3.4, 14)), 0, 0),
-                hands=dict(r=dict(to=V(-2.30, .16, .96) * h + V(-1.98, .30, 1.00) * (1 - h), dir=(-.8, -.55, -.15), palm=(0, 0, -1), curl=.2, pole=(.3, 1, .2)), l=dict(to=V(-2.20, .34, .88) * h + V(-1.92, .50, .86) * (1 - h), dir=(-.8, -.5, -.2), palm=(0, 0, -1), curl=.25)))
+                hands=dict(r=dict(to=V(-2.20, .20, .96) * h + V(-1.98, .30, 1.00) * (1 - h), dir=(-.8, -.55, -.15), palm=(0, 0, -1), curl=.2, pole=(.3, 1, .2)), l=dict(to=V(-2.14, .36, .88) * h + V(-1.92, .50, .86) * (1 - h), dir=(-.8, -.5, -.2), palm=(0, 0, -1), curl=.25)))
 
 
 shot('2d', 'crepuscolo', cam((-2.20, 1.42, 2.36), (-2.42, .20, .86), 40, (-2.36, 1.26, 2.20), (-2.62, .16, .84), 44, hand=.3, fstop=3.2), dur=4.4, lamp=17, sun=SUN2, speed=1.2, t0=46,
-     cast={'gesu': dict(act=asleep, on=['poppa', 'pagliolo'], frames=40), 'giovanni': dict(act=v_2d, on=['pagliolo'])}, lights=[light((-1.5, 1.7, 2.7), (-2.6, .1, .8), 16, WARM, 1.0), light((-3.0, -1.6, 2.4), (-2.5, .1, .9), 10, SKYB, 1.2)], note='Gesù si addormenta; Giovanni gli sistema il mantello')
+     cast={'gesu': dict(act=asleep, on=['poppa', 'pagliolo'], frames=40), 'giovanni': dict(act=v_2d, on=['pagliolo'])}, lights=[light((-1.5, 1.7, 2.7), (-2.6, .1, .8), 27, WARM, 1.0), light((-3.0, -1.6, 2.4), (-2.5, .1, .9), 16, SKYB, 1.2)], note='Gesù si addormenta; Giovanni gli sistema il mantello')
 
 
 def p_2e(t, s):
@@ -234,24 +249,27 @@ def p_2e(t, s):
 
 def a_2e(t, s):
     a = s.start('a2')
-    return dict(kind='stand', at=(-1.74, -.60), face=key(t, (a + .6, 172), (a + 1.6, 165)), look=key(t, (a + .5, V(-2.85, .1, .8)), (a + 1.2, V(-3.4, -.2, 2.2))), mood={'tenerezza': .9, 'sorriso': .3}, lean=(6, 0, 0),
-                hands=dict(l=dict(rel=(.14, .16, -.92)), r=dict(rel=(.18, .10, -.92))))
+    return dict(kind='stand', at=(-2.34, -.58), floor=STERN, face=key(t, (a + .4, 128), (a + 1.6, 146)), look=key(t, (a + .5, V(-2.9, .05, .8)), (a + 1.3, V(-3.35, -.15, 2.2))), mood={'tenerezza': .9, 'sorriso': key(t, (a + 1, .2), (a + 2.2, .6))}, lean=(7, 0, 0),
+                hands=dict(l=dict(rel=(.12, .20, -.90)), r=dict(rel=(.10, .34, -.52), aim=((-.55, .75, .1), (-.2, -1, 0)), curl=.4)))
 
 
-shot('2e', 'crepuscolo', cam((-1.02, .86, 1.80), (-2.72, -.30, 1.78), 32, (-1.16, .76, 1.80), (-2.86, -.28, 1.84), 34, hand=.35, fstop=3.2), lines=[('a2', .6), ('p3', .7)], tail=1.0, lamp=17, sun=SUN2, speed=1.2, t0=55,
-     cast={'pietro': dict(act=p_2e), 'andrea': dict(act=a_2e), 'gesu': dict(act=asleep, on=['poppa', 'pagliolo'], frames=40)}, lights=[light((-.9, 1.5, 2.6), (-2.7, -.3, 1.9), 18, WARM, 1.0), light((-1.6, -2.0, 2.4), (-2.4, -.3, 1.8), 10, SKYB, 1.2)], note='«Alla barca pensiamo noi»')
+shot('2e', 'crepuscolo', cam((-1.12, .62, 1.98), (-2.92, -.36, 1.92), 36, (-1.26, .54, 1.98), (-2.96, -.34, 1.95), 38, hand=.35, fstop=3.2), lines=[('a2', .6), ('p3', .7)], tail=1.0, lamp=17, sun=SUN2, speed=1.2, t0=55,
+     cast={'pietro': dict(act=p_2e), 'andrea': dict(act=a_2e), 'gesu': dict(act=asleep, on=['poppa', 'pagliolo'], frames=40)}, lights=[light((-1.4, 1.2, 2.7), (-2.9, -.35, 2.0), 27, WARM, 1.0), light((-1.6, -2.0, 2.4), (-2.7, -.3, 1.9), 16, SKYB, 1.2)], note='«Alla barca pensiamo noi»')
 
 # --- 3. IL SILENZIO PRIMA DEL VENTO ----------------------------------------------------------------------------------
 LIMP = lambda t: (1.0, t + 9, key(t, (0, .10), (3, .03)), .2, .0)
 
 
 def c_bow(t, s, **o):
-    return dict(kind='stand', at=(2.22, .06), face=o.pop('face', 60), stance=.16, lean=o.pop('lean', (3, 0, 0)), hands=dict(r=dict(to=V(2.62, -.42, 1.42), curl=.7, dir=(.6, -.5, .5), palm=(.2, -.9, 0)), l=dict(rel=(.15, .12, -.93))), **o)
+    """Giacomo a prua: una mano sul dritto di prua finché guarda avanti (hold = 1), poi la lascia"""
+    h = o.pop('hold', 0.0)
+    return dict(kind='stand', at=(2.22, .06), face=o.pop('face', 60), stance=.16, lean=o.pop('lean', (3, 0, 0)),
+                hands=dict(r=dict(to=V(2.54, -.28, 1.40) * h + V(2.12, .30, 1.20) * (1 - h), curl=.7 * h + .25 * (1 - h)), l=dict(rel=(.15, .12, -.93))), **o)
 
 
 def c_3a(t, s):
     a = s.start('c1')
-    return c_bow(t, s, face=key(t, (a - .9, 62), (a + .1, 150)), look=key(t, (a - .9, V(9, 9, 3)), (a - .1, V(-3.4, -.2, 2.2))), mood={'preoccupato': .8, 'serio': .3})
+    return c_bow(t, s, hold=key(t, (a - 1.0, 1.0), (a - .1, 0.0)), face=key(t, (a - 1.1, 62), (a + .15, 150)), look=glance(t, (2.2, .06, 1.95), (a - 1.15, V(9, 9, 3)), (a, V(-3.4, -.2, 2.2))), mood={'preoccupato': .8, 'serio': .3})
 
 
 shot('3a', 'notte', cam((.88, .62, 1.92), (2.22, .08, 1.84), 48, (.98, .56, 1.92), (2.22, .08, 1.86), 50, hand=.3, fstop=2.8), lines=[('c1', 1.1)], tail=.5, lead=.3, lamp=18, sail_fn=LIMP, speed=.3, t0=8,
@@ -261,8 +279,8 @@ shot('3b', 'notte', cam((-2.40, .30, 2.08), (-3.34, -.18, 2.14), 54, hand=.3, fs
      cast={'pietro': dict(act=lambda t, s: helm(t, s, look=key(t, (.0, V(6, 2, 2.4)), (.5, V(2.2, .1, 2.0)), (1.3, V(2.2, .1, 2.0)), (1.9, V(1, 0, 4.6))), mood={'serio': .4, 'preoccupato': key(t, (.8, .2), (1.8, .8))}))},
      lights=[light((-2.2, .9, 2.7), (-3.35, -.2, 2.15), 17, MOON, .9), light((-3.3, 1.2, 2.3), (-3.35, -.2, 2.15), 9, LAMP, .5)], note='«Che cosa?»')
 
-shot('3c', 'notte', cam((1.36, .52, 1.92), (2.22, .07, 1.90), 62, (1.42, .48, 1.92), (2.22, .07, 1.91), 66, hand=.25, fstop=2.0), lines=[('c2', .5)], tail=1.3, lead=.2, lamp=18, sail_fn=LIMP, speed=.2, t0=16,
-     cast={'giacomo': dict(act=lambda t, s: c_bow(t, s, face=145, look=key(t, (.9, V(-3.4, -.2, 2.2)), (2.0, V(-1, 3, 5)), (s.dur - .9, V(1, 4, 4.4)), (s.dur - .2, V(8, 8, 2.6))), mood={'preoccupato': .9, 'paura': key(t, (1.5, 0), (4, .35))}))},
+shot('3c', 'notte', cam((1.30, .54, 1.96), (2.22, .07, 1.93), 50, (1.36, .50, 1.95), (2.22, .07, 1.94), 53, hand=.25, fstop=2.0), lines=[('c2', .5)], tail=1.3, lead=.2, lamp=18, sail_fn=LIMP, speed=.2, t0=16,
+     cast={'giacomo': dict(act=lambda t, s: c_bow(t, s, face=145, look=key(t, (.9, V(-3.4, -.2, 2.2)), (2.0, V(-1, 3, 3.5)), (s.dur - .9, V(1, 4, 3.4)), (s.dur - .2, V(8, 8, 2.6))), mood={'preoccupato': .9, 'paura': key(t, (1.5, 0), (4, .35))}))},
      lights=[light((.7, .9, 2.5), (2.2, 0, 1.9), 15, LAMP, .6), light((2.6, 1.6, 2.7), (2.2, 0, 1.85), 28, MOON, 1.0), light((3.3, -1.4, 2.6), (2.2, 0, 1.85), 20, MOON, .8)], note='«Non si sente più niente»')
 
 shot('3d', 'tempesta', cam((13, -9, .9), (-1, 1, 3.6), 30, (12, -8.6, 1.0), (-1, 1, 3.9), 30, space='segue', hand=.12), dur=3.6, lamp=18, sail_fn=lambda t: (1.0, t, key(t, (1.8, .05), (3.2, .5)), .2, key(t, (1.8, 0), (3.2, .8))), speed=.2, t0=2,
@@ -273,7 +291,7 @@ shot('3d', 'tempesta', cam((13, -9, .9), (-1, 1, 3.6), 30, (12, -8.6, 1.0), (-1,
 def a_3e(t, s):
     a = s.start('a3')
     p = key(t, (a + .55, 0), (a + .95, 1, 'back'), (a + 1.9, .85))
-    return dict(kind='stand', at=(-.38, .30), face=key(t, (.2, 140), (.8, 172)), look=key(t, (.1, V(2, 6, 3)), (.5, V(-3.4, -.2, 2.2)), (a + .9, V(-3.4, -.2, 2.2)), (a + 1.3, V(1, 7, 4)), (a + 2.0, V(-3.4, -.2, 2.2))), mood={'grido': .7, 'paura': .55}, lean=(8, 0, 0), stance=.24, crouch=.07,
+    return dict(kind='stand', at=(-.38, .30), face=key(t, (0, 135), (.8, 172)), look=glance(t, (-.4, .3, 1.95), (0, V(1, 6, 3)), (.62, V(-3.4, -.2, 2.2)), (a + .7, V(-3.4, -.2, 2.2)), (a + 1.3, V(.5, 7, 4)), (a + 2.1, V(-3.4, -.2, 2.2))), mood={'grido': .7, 'paura': .55}, lean=(8, 0, 0), stance=.24, crouch=.07,
                 hands=dict(r=dict(to=V(-.44, .96, 1.66), curl=.85, pole=(.4, .6, -.8)), l=dict(rel=V(.25, .30, -.6) * (1 - p) + V(.60, .60, .40) * p, aim=((.6, .5, .4), (0, -.2, -1)), curl=[.4, .05, .5, .6, .6])))
 
 
@@ -289,7 +307,7 @@ def p_storm(t, s, look, mood, amp=1.0, **o):
     return st
 
 
-shot('3f', 'tempesta', cam((-1.98, .72, 1.80), (-3.28, -.22, 1.98), 36, (-2.06, .62, 1.74), (-3.28, -.22, 1.98), 38, hand=1.4, tied=.7, fstop=3.0), lines=[('p5', .25)], tail=.45, lead=.15, lamp=20, sail_fn=FLAP, speed=.4, t0=12,
+shot('3f', 'tempesta', cam((-2.04, .66, 1.82), (-3.26, -.22, 1.97), 40, (-2.12, .56, 1.76), (-3.26, -.22, 1.98), 43, hand=1.4, tied=.7, fstop=3.0), lines=[('p5', .25)], tail=.45, lead=.15, lamp=20, sail_fn=FLAP, speed=.4, t0=12,
      moment=dict(sea=dict(height=1.2, longest=13, shortest=.4, chop=.9, seed=6), wet=.5), flash=flashes((1.6, .8),),
      cast={'pietro': dict(act=lambda t, s: p_storm(t, s, key(t, (.5, V(0, .5, 4.0)), (1.6, V(-.4, .3, 1.9))), {'grido': .9, 'sforzo': .3}))}, lights=STORM_L, note='«Giù la vela!»')
 
@@ -348,19 +366,19 @@ def oars(b, t):
 
 
 shot('4b', 'tempesta', cam((.34, .50, 2.46), (1.46, -.26, 1.42), 32, (.40, .44, 2.36), (1.44, -.27, 1.44), 34, hand=1.5, tied=.75, fstop=3.5), lines=[('c3', .5)], tail=.5, lead=.2, lamp=22, sail_fn=DOWN, oars=oars, speed=.6, t0=31, flash=flashes((.7, .8),),
-     cast={'giacomo': dict(act=C_ROW, on=['banco1', 'pagliolo'])}, lights=[light((.6, 1.9, 3.4), (1.5, -.2, 1.4), 60, COLD, 1.6), light((-1.2, -.3, 2.2), (1.5, -.3, 1.4), 20, LAMP, .5)], note='«La prua non tiene!»')
+     cast={'giacomo': dict(act=C_ROW, on=['banco1', 'pagliolo'])}, lights=[light((.7, 1.6, 3.4), (1.5, -.2, 1.4), 84, COLD, 1.6), light((-.2, .3, 2.7), (1.5, -.3, 1.4), 26, LAMP, .5)], note='«La prua non tiene!»')
 
 shot('4c', 'tempesta', cam((-2.05, .60, 1.70), (-3.28, -.22, 2.00), 40, hand=1.6, tied=.7, fstop=3.0), lines=[('p6', .25)], tail=.5, lead=.1, lamp=22, sail_fn=DOWN, speed=.6, t0=37, flash=flashes((1.3, .7),),
      cast={'pietro': dict(act=lambda t, s: p_storm(t, s, V(0, .2, 1.6), {'grido': 1, 'sforzo': .4}, fwd=20))}, lights=STORM_L, note='«Remate! Non fermatevi!»')
 
 
 def bail(t, s):
-    c = (t / 1.45 + .15) % 1
-    th = key(c, (0, 0.0), (.30, 0.0), (.62, 1.0, 'back'), (1, 0.0))
-    b = V(-.62, .10, .62) * (1 - th) + V(-.52, .82, 1.42) * th
+    c = (t / 1.75 + .10) % 1
+    th = key(c, (0, 0.0), (.22, 0.0), (.64, 1.0, 'back'), (1, 0.0))
+    b = V(-.60, .12, .73) * (1 - th) + V(-.44, .56, 1.36) * th
     d = V(0, -.1, -1) * (1 - th) + V(0, 1, .1) * th
-    return dict(kind='stand', at=(-.22, -.02), face=key(c, (0, 172), (.3, 172), (.62, 128), (1, 172)), look=key(c, (0, V(-.6, .1, .5)), (.3, V(-.6, .1, .5)), (.6, V(-1.5, 1.6, 1.4)), (1, V(-.6, .1, .5))), mood={'sforzo': .6, 'paura': .7}, stance=.24,
-                lean=(48 - 34 * th, 0, 0), crouch=.20 - .10 * th, bucket=(b, d),
+    return dict(kind='stand', at=(-.22, .04), face=key(c, (0, 168), (.2, 168), (.62, 122), (1, 168)), look=key(c, (0, V(-.6, .1, .5)), (.2, V(-.6, .1, .5)), (.6, V(-1.2, 1.7, 1.3)), (1, V(-.6, .1, .5))), mood={'sforzo': .6, 'paura': .7}, stance=.24,
+                lean=(54 - 40 * th, 0, 0), crouch=.27 - .17 * th, bucket=(b, d),
                 hands=dict(l=dict(to=b + V(.02, -.10, .02) * 1.0, curl=.7, pole=(.6, -.7, .2)), r=dict(to=b + V(-.02, .11, .02), curl=.7, pole=(-.2, .9, .3))))
 
 
@@ -384,13 +402,13 @@ def brace(at, face, seat, k, hold=None):
 
 
 shot('4e', 'tempesta', cam((-3.35, .62, 2.35), (-.2, -.30, 1.32), 27, (-3.30, .66, 2.30), (-.1, -.25, 1.30), 27, hand=2.6, tied=.85), dur=2.9, lamp=22, sail_fn=DOWN, speed=.6, t0=47.5, flash=flashes((.75, 1.0),),
-     cast={'andrea': dict(act=brace((-1.33, .40), 172, True, -1, ('r', (-1.42, 1.02, 1.28)))), 'giovanni': dict(act=brace((-.36, -.14), 186, False, -1)), 'giacomo': dict(act=brace((1.57, .1), 180, True, -1, ('r', (1.46, .98, 1.30))), detail=.7)}, lights=[light((-1.0, 2.2, 3.8), (-.4, .1, 1.2), 80, COLD, 1.8), light((-3.2, .5, 2.5), (-.4, .1, 1.2), 34, LAMP, .5)],
+     cast={'andrea': dict(act=brace((-1.33, .40), 172, True, -1, ('r', (-1.42, 1.02, 1.28)))), 'giovanni': dict(act=brace((-.36, -.14), 186, False, -1)), 'giacomo': dict(act=brace((1.57, .1), 180, True, -1, ('r', (1.42, .78, 1.26))), detail=.7)}, lights=[light((-1.0, 2.2, 3.8), (-.4, .1, 1.2), 80, COLD, 1.8), light((-3.2, .5, 2.5), (-.4, .1, 1.2), 34, LAMP, .5)],
      post=dict(splash=[dict(t=.72, at=(-.6, -1.25, 1.35), dir=(.1, .75, .95), n=2600, speed=5.2, spread=.42)]), note='un\'onda si rovescia dentro la barca')
 
 
 def v_4f(t, s):
-    return dict(kind='stand', at=(-2.76, .58), floor=STERN, face=232, look=V(-3.36, -.16, 2.22), mood={'paura': 1, 'grido': .3}, stance=.22, crouch=.08, lean=(14 + 4 * noise(t, 71, .7), 5 * noise(t, 72, .6), 0),
-                hands=dict(r=dict(to=V(-3.20, .15, 1.95), dir=(-.5, -.8, .1), palm=(-.2, -.4, -.9), curl=.5, pole=(-.4, .9, -.5)), l=dict(to=V(-3.02, .06, 1.72), dir=(-.7, -.65, .2), palm=(-.4, .3, -.8), curl=.5, pole=(.7, .1, -.8))))
+    return dict(kind='stand', at=(-2.80, .47), floor=STERN, face=230, look=V(-3.36, -.16, 2.22), mood={'paura': 1, 'grido': .3}, stance=.22, crouch=.08, lean=(14 + 4 * noise(t, 71, .7), 5 * noise(t, 72, .6), 0),
+                hands=dict(r=dict(to=V(-3.13, .05, 1.96), dir=(-.55, -.80, .05), palm=(-.1, -.15, -1), curl=.45, pole=(-.4, .9, -.5)), l=dict(to=V(-3.02, -.06, 1.72), dir=(-.75, -.55, .15), palm=(-.4, .3, -.8), curl=.5, pole=(.7, .1, -.8))))
 
 
 shot('4f', 'tempesta', cam((-1.62, -.52, 2.04), (-3.08, .16, 2.06), 40, (-1.74, -.46, 2.04), (-3.08, .16, 2.08), 43, hand=1.3, tied=.7, fstop=3.2), lines=[('v3', .3)], tail=.6, lead=.1, lamp=22, sail_fn=DOWN, speed=.6, t0=53, flash=flashes((1.9, .7),),
@@ -417,14 +435,14 @@ shot('5a', 'tempesta', cam((-1.92, 1.02, 2.10), (-2.66, .14, .80), 40, (-2.34, .
 
 shot('5b', 'tempesta', cam((-2.72, .10, 1.22), (-1.74, .46, 1.28), 40, (-2.64, .14, 1.22), (-1.74, .46, 1.30), 43, hand=1.0, tied=.85, fstop=2.4), lines=[('v4', .7)], tail=.8, lead=.1, lamp=22, sail_fn=DOWN, speed=.6, t0=77, flash=flashes((.4, .6),),
      cast={'giovanni': dict(act=lambda t, s: dict(kind='kneel', at=(-1.62, .46), face=194, crouch=.04, look=key(t, (s.dur - 1.1, V(-2.95, .08, .80)), (s.dur - .5, V(-3.3, -.2, 2.0))), mood={'smarrito': .8, 'stupore': .4}, lean=(16 + 4 * noise(t, 81, .6), 4 * noise(t, 82, .5), 0),
-                                      hands=dict(l=dict(to=V(-2.02, .14, .66), curl=.3, dir=(-.9, -.3, 0), palm=(0, 0, -1)), r=dict(to=V(-2.02, .72, .66), curl=.3, dir=(-.9, .2, 0), palm=(0, 0, -1)))), on=['pagliolo'])},
+                                      hands=dict(l=dict(to=V(-1.95, .22, .70), curl=.3, dir=(-.9, -.3, 0), palm=(0, 0, -1)), r=dict(to=V(-2.02, .72, .66), curl=.3, dir=(-.9, .2, 0), palm=(0, 0, -1)))), on=['pagliolo'])},
      lights=[light((-3.2, .7, 1.95), (-1.7, .45, 1.3), SWAY(11), LAMP, .4), light((-2.2, -1.7, 3.0), (-1.7, .45, 1.3), 42, COLD, 1.2)], note='«Come fa a dormire?»')
 
 
 def p_5c(t, s):
     a = s.start('p9')
     sh = .035 * np.sin(t * 13) * key(t, (a - .5, 0), (a - .2, 1), (a + 1.0, 1), (a + 1.6, .2))
-    return dict(kind='kneel', at=(-2.44, -.52), floor=STERN, face=118, crouch=.02, look=V(-2.92, .06, .84), mood={'paura': .8, 'grido': .5, 'smarrito': .4}, lean=(36, 0, 0), breath=1.9, breath_amp=1.8,
+    return dict(kind='kneel', at=(-2.42, -.50), floor=STERN, face=118, crouch=.21, look=V(-2.92, .06, .84), mood={'paura': .8, 'grido': .5, 'smarrito': .4}, lean=(34, 0, 0), breath=1.9, breath_amp=1.8,
                 hands=dict(l=dict(to=V(-2.74 + sh, -.04, .99), dir=(-.35, .9, -.1), palm=(0, -.1, -1), curl=.35, pole=(-.7, -.3, .1)), r=dict(to=V(-2.42 + sh, .02, .95), dir=(-.2, .95, -.1), palm=(0, -.1, -1), curl=.35, pole=(.8, -.3, .1))))
 
 
@@ -437,8 +455,8 @@ def g_5c(t, s):
     return st
 
 
-shot('5c', 'tempesta', cam((-1.62, .84, 1.62), (-2.66, -.12, 1.10), 34, (-1.72, .76, 1.56), (-2.68, -.10, 1.10), 36, hand=1.3, tied=.85, fstop=3.2), lines=[('p9', .9)], tail=.6, lead=.1, lamp=23, sail_fn=DOWN, speed=.6, t0=82, flash=flashes((1.2, .7),),
-     cast={'pietro': dict(act=p_5c, on=['pagliolo']), 'gesu': dict(act=g_5c, on=['poppa', 'pagliolo'], frames=40)}, lights=[light((-2.0, 1.5, 2.6), (-2.6, 0, 1.0), SWAY(15), LAMP, .5), light((-1.2, -1.6, 2.9), (-2.5, 0, 1.0), 34, COLD, 1.4)], note='«Maestro, non ti curi tu che noi periamo?»')
+shot('5c', 'tempesta', cam((-1.56, .84, 1.66), (-2.64, -.16, 1.16), 32, (-1.66, .78, 1.60), (-2.66, -.14, 1.16), 34, hand=1.3, tied=.85, fstop=3.2), lines=[('p9', .9)], tail=.6, lead=.1, lamp=23, sail_fn=DOWN, speed=.6, t0=82, flash=flashes((1.2, .7),),
+     cast={'pietro': dict(act=p_5c, on=['pagliolo']), 'gesu': dict(act=g_5c, on=['poppa', 'pagliolo'], frames=40)}, lights=[light((-1.9, 1.4, 2.5), (-2.6, -.1, 1.1), SWAY(21), LAMP, .5), light((-1.2, -1.4, 3.0), (-2.5, 0, 1.0), 52, COLD, 1.4)], note='«Maestro, non ti curi tu che noi periamo?»')
 
 
 def g_5d(t, s):
@@ -463,17 +481,17 @@ shot('5e', 'tempesta', cam((-1.18, -.74, 1.10), (-2.60, .06, 1.42), 27, (-1.26, 
 
 # --- 6. TACI, CALMATI! ----------------------------------------------------------------------------------------------
 def g_stand(t, s, up=0.0, look=V(14, 2, 2.6), mood=None, **o):
-    r = V(.20, .14, -.92) * (1 - up) + V(.36, .60, .60) * up
+    r = V(.20, .14, -.92) * (1 - up) + V(.36, .62, .46) * up
     return dict(kind='stand', at=(-2.62, .08), floor=STERN, face=o.pop('face', 6), look=look, mood=mood or {'autorevole': .8, 'calmo': .4}, stance=.19, lean=o.pop('lean', (2, 0, 0)), blink=7,
                 hands=dict(l=dict(rel=(.20, .14, -.92)), r=dict(rel=r, aim=((.05, .28, .2 + .8 * up), (-.1, 1, -.25 * up)) if up > .02 else ((.0, .2, -1), (-1, 0, 0)), curl=.28 - .20 * up)), cloth_wind=1.25, **o)
 
 
 HUD = {'andrea': dict(act=huddle((-1.33, .38), 180, V(-2.6, 0, 2.2)), detail=.4, drape=False), 'giovanni': dict(act=huddle((-.6, -.2), 180, V(-2.6, 0, 2.2), 'kneel'), detail=.4, drape=False), 'giacomo': dict(act=huddle((1.55, -.1), 180, V(-2.6, 0, 2.2)), detail=.4, drape=False),
        'pietro': dict(act=huddle((-1.75, -.45), 180, V(-2.6, 0, 2.2), 'kneel'), detail=.4, drape=False)}
-shot('6a', 'tempesta', cam((6.8, 5.6, 2.3), (-1.2, .0, 2.0), 46, (5.6, 4.8, 2.2), (-1.4, .0, 2.1), 48, space='segue', hand=.7), dur=4.0, lamp=24, sail_fn=DOWN, speed=.4, t0=102, flash=flashes((.6, 1.0), (2.8, .8)),
+shot('6a', 'tempesta', cam((6.4, 6.4, 2.6), (-1.7, .0, 2.3), 60, (5.6, 5.7, 2.5), (-1.9, .0, 2.35), 64, space='segue', hand=.6), dur=4.0, lamp=24, sail_fn=DOWN, speed=.4, t0=102, flash=flashes((.6, 1.0), (2.8, .8)),
      cast={'gesu': dict(act=lambda t, s: g_stand(t, s), detail=.6), **HUD}, lights=[light((2, 5, 5), (-1.5, 0, 1.6), 340, COLD, 2.5)], moment=dict(sea=dict(height=3.3, longest=20, shortest=.5, chop=3.3, spread=.5, seed=11, speed=1.05)), note='in piedi davanti alla tempesta')
 
-shot('6b', 'tempesta', cam((-1.00, .52, 2.06), (-2.60, -.06, 2.16), 38, (-1.16, .42, 2.08), (-2.60, -.05, 2.20), 43, hand=.7, tied=.8, fstop=2.6), lines=[('g2', 1.9)], tail=1.5, lead=.1, lamp=22, sail_fn=DOWN, speed=.4, t0=108,
+shot('6b', 'tempesta', cam((-1.00, .52, 2.06), (-2.60, -.06, 2.18), 36, (-1.16, .42, 2.08), (-2.60, -.05, 2.22), 40, hand=.6, tied=.85, fstop=2.6), lines=[('g2', 1.9)], tail=1.5, lead=.1, lamp=22, sail_fn=DOWN, speed=.4, t0=108,
      flash=flashes((.8, .8),), calm=lambda t: key(t, (3.7, 1.0), (6.5, .7)), wind=lambda t: key(t, (3.4, 1.15), (4.8, .1)),
      cast={'gesu': dict(act=lambda t, s: g_stand(t, s, up=key(t, (.7, 0), (1.9, 1, 'back')), look=V(9, 3.0, 2.6)) | dict(noblink=t > .5), ref=2.6)}, lights=[light((-.5, 1.6, 3.2), (-2.6, .05, 2.2), 54, COLD, 1.3), light((-3.5, 1.4, 2.6), (-2.7, .05, 2.2), 16, LAMP, .4)], note='«Taci, calmati!»')
 
@@ -482,7 +500,7 @@ shot('6c', 'tempesta', cam((-5.4, 1.35, 3.25), (1.5, -.4, 1.4), 28, (-5.9, 1.5, 
      lights=[light((-2, 3.5, 5), (-1.5, 0, 1.4), 260, COLD, 2.0)], post=dict(dissolve=1.4), note='le onde si abbassano, il vento cessa')
 
 shot('6d', 'quiete', sun=(-.52, .83, .17), camera=cam((9.4, -9.6, 1.1), (-.6, 0, 1.7), 40, (11.6, -10.6, 3.4), (-.4, 0, 1.6), 40, space='segue', hand=.05), dur=6.2, vo=[('n7', 1.0)], lamp=20, sail_fn=lambda t: (0.0, t, 0, .25, 0), t0=4,
-     cast={'gesu': dict(act=lambda t, s: g_stand(t, s, mood={'calmo': 1}, look=V(6, -4, 1.4)), detail=.4, drape=False), **HUD}, note='gran bonaccia: il lago è uno specchio di stelle')
+     cast={'gesu': dict(act=lambda t, s: g_stand(t, s, mood={'calmo': 1}, look=V(6, -4, 1.4)), detail=.4, drape=False), **HUD}, lights=[light((2.0, -4.0, 3.6), (-2.4, 0, 1.5), 150, MOON, 1.6)], post=dict(look=dict(exposure=.12)), note='gran bonaccia: il lago è uno specchio di stelle')
 
 # --- 7. CHI È DUNQUE COSTUI? ------------------------------------------------------------------------------------------
 CALM_SAIL = lambda t: (0.0, t, 0, .25, 0)
@@ -518,10 +536,10 @@ def p_7c(t, s):
 def g_7c(t, s):
     h = key(t, (1.5, 0.0), (2.6, 1.0))
     return dict(kind='sit', at=(-1.99, .06), seat=STERN, face=-14, look=V(-1.42, -.18, 1.38), mood={'tenerezza': 1, 'calmo': .5, 'mezzo-sorriso': key(t, (3.8, 0), (5, .6))}, lean=(11 + 5 * h, 0, 0), stance=.16,
-                hands=dict(l=dict(to=V(-1.58, .24, .82), aim=((.05, .85, -.5), (0, -.35, -1)), curl=.35), r=dict(to=V(-1.62, -.20, .84) * (1 - h) + V(-1.50, -.40, 1.30) * h, dir=(.85, .0, -.2), palm=(.1, .1, -1), curl=.25, pole=(-.4, -.9, -.4))))
+                hands=dict(r=dict(to=V(-1.60, -.12, .82), aim=((.05, .85, -.5), (0, -.35, -1)), curl=.35), l=dict(to=V(-1.60, .30, .86) * (1 - h) + V(-1.50, .10, 1.315) * h, dir=(.92, -.28, -.12), palm=(.05, -.1, -1), curl=.25, pole=(-.2, .55, -1))))
 
 
-shot('7c', 'quiete', cam((-1.36, 1.42, 1.70), (-1.72, -.04, 1.34), 40, (-1.44, 1.26, 1.62), (-1.70, -.06, 1.35), 42, hand=.25, fstop=2.8), dur=5.8, lamp=20, sail_fn=CALM_SAIL, t0=34,
+shot('7c', 'quiete', cam((-1.26, 1.44, 1.80), (-1.70, -.04, 1.34), 40, (-1.36, 1.28, 1.72), (-1.69, -.06, 1.36), 42, hand=.25, fstop=2.8), dur=5.8, lamp=20, sail_fn=CALM_SAIL, t0=34,
      cast={'pietro': dict(act=p_7c, on=['pagliolo']), 'gesu': dict(act=g_7c, ref=4, on=['poppa', 'pagliolo'])}, lights=[light((-1.0, 1.7, 2.8), (-1.7, -.05, 1.35), 20, MOON, 1.0), light((-2.9, 1.0, 2.3), (-1.7, -.05, 1.35), 16, LAMP, .5)], note='una mano sulla spalla')
 
 
@@ -558,7 +576,7 @@ shot('8a', 'alba', cam((-14, -9.5, 3.4), (1.5, 0, 2.0), 40, (-11.2, -10.8, 2.5),
      props=fleet([(-18, 20, 5), (16, 34, -4)]), note='l\'alba sull\'altra riva')
 
 shot('8b', 'alba', cam((-1.66, .74, 2.00), (-3.24, -.22, 1.98), 40, (-1.92, .56, 2.04), (-3.28, -.20, 2.08), 46, hand=.3, fstop=2.8), dur=7.4, sail_fn=SAIL8, sun=SUN8, speed=1.2, t0=18, vo=[('n9', 1.0)],
-     cast={'pietro': dict(act=lambda t, s: helm(t, s, look=key(t, (1.4, V(-2.5, -.4, 1.2)), (3.0, V(2.2, .1, 2.0)), (6, V(2.4, .1, 2.0))), mood={'calmo': 1, 'tenerezza': key(t, (2.4, .1), (4, .7)), 'sorriso': key(t, (4, 0), (6, .5))}))}, lights=[light((-1.4, 1.3, 2.7), (-3.3, -.2, 2.0), 13, WARM, 1.0)], note='Pietro guarda verso prua')
+     cast={'pietro': dict(act=lambda t, s: helm(t, s, look=key(t, (1.4, V(-2.5, -.4, 1.2)), (3.0, V(2.2, .1, 2.0)), (6, V(2.4, .1, 2.0))), mood={'calmo': 1, 'tenerezza': key(t, (2.4, .1), (4, .7)), 'sorriso': key(t, (4, 0), (6, .5))}))}, lights=[light((-1.6, 1.1, 2.6), (-3.3, -.2, 2.0), 21, WARM, 1.0)], note='Pietro guarda verso prua')
 
 
 def nap(at, face, side, head):
@@ -569,11 +587,11 @@ def nap(at, face, side, head):
 
 
 shot('8c', 'alba', cam((-2.55, .10, 1.86), (-1.30, .10, 1.20), 36, (-2.45, .0, 1.84), (-1.30, .10, 1.22), 38, hand=.25, fstop=3.2), dur=6.0, sail_fn=SAIL8, sun=SUN8, speed=1.2, t0=28, vo=[('n10', .6)],
-     cast={'giovanni': dict(act=nap((-1.33, .28), 176, 1, (6, -14, 10)), on=['banco0', 'pagliolo']), 'giacomo': dict(act=nap((-1.33, -.38), 184, -1, (-4, -16, -9)), on=['banco0', 'pagliolo'])}, lights=[light((-2.9, 1.0, 2.6), (-1.3, .1, 1.2), 13, WARM, 1.1)], note='ora dormono loro')
+     cast={'giovanni': dict(act=nap((-1.33, .28), 176, 1, (6, -14, 10)), on=['banco0', 'pagliolo']), 'giacomo': dict(act=nap((-1.33, -.38), 184, -1, (-4, -16, -9)), on=['banco0', 'pagliolo'])}, lights=[light((-2.7, 1.0, 2.6), (-1.3, .05, 1.2), 34, WARM, 1.1), light((-2.4, -1.6, 2.6), (-1.3, .05, 1.2), 22, SKYB, 1.2)], note='ora dormono loro')
 
 
 def g_8d(t, s):
-    return dict(kind='stand', at=(2.18, .02), face=key(t, (1.4, 18), (3.0, 118)), look=key(t, (1.2, V(16, 3, 3)), (2.8, V(-1.3, .1, 1.3)), (5.2, V(-1.3, .1, 1.3))), mood={'calmo': 1, 'tenerezza': key(t, (2, .2), (3.6, 1)), 'sorriso': key(t, (3, 0), (5, .5))}, stance=.16, lean=(2, 0, 0),
+    return dict(kind='stand', at=(2.18, .02), face=key(t, (1.1, 18), (3.3, 122)), look=glance(t, (2.18, .02, 1.9), (1.0, V(16, 3, 3)), (3.0, V(-1.3, .1, 1.3)), (5.2, V(-1.3, .1, 1.3))), mood={'calmo': 1, 'tenerezza': key(t, (2, .2), (3.6, 1)), 'sorriso': key(t, (3, 0), (5, .5))}, stance=.16, lean=(2, 0, 0),
                 hands=dict(l=dict(rel=(.16, .14, -.93)), r=dict(rel=(.16, .14, -.93))))
 
 
