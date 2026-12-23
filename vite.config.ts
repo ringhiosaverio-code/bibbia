@@ -89,5 +89,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['tests/**/*.test.ts'],
+    // i test che leggono centinaia di file audio possono essere lenti con la cache fredda (CI)
+    testTimeout: 30000,
   },
 });
