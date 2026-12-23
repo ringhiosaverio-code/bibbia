@@ -1,0 +1,390 @@
+import type { MassProper } from '@/types/liturgy';
+
+/** Anno B (Vangelo di Marco): testi originali per le domeniche fino a Pentecoste. */
+export const PROPER_B1: Record<string, MassProper> = {
+  'to2-B': {
+    theme: 'Che cosa cerchi?',
+    opening: ['Signore, tante voci mi chiamano ogni giorno, e a volte non distinguo più la tua.', 'Come il piccolo Samuele, voglio dirti: parla, ti ascolto. Per Cristo nostro Signore.'],
+    reflection: [
+      'La prima cosa che Gesù dice nel Vangelo di Giovanni è una domanda: «Che cercate?» (Giovanni 1:38). Non spiega, non comanda: chiede. Due discepoli lo stavano seguendo a distanza, forse senza sapere bene perché, e lui si volta.',
+      'Non rispondono con una grande frase. Gli chiedono dove abita, e lui li invita a venire a vedere. Restano con lui quel giorno, e Giovanni ricorda persino l\'ora. Gli incontri che cambiano la vita si ricordano così.',
+      'Samuele, di notte, si sente chiamare e corre dalla persona sbagliata, tre volte. Ci vuole qualcuno che lo aiuti a riconoscere la voce. Se non sai che cosa Dio vuole da te, non è una colpa: comincia dal dirgli che cosa cerchi tu, davvero.',
+    ],
+    intentions: [
+      'Per la Chiesa: sappia ascoltare le domande prima di dare risposte.',
+      'Per i ragazzi e le ragazze che cercano la loro strada.',
+      'Per chi accompagna gli altri: genitori, insegnanti, allenatori, catechisti.',
+      'Per chi ha smesso di cercare, perché qualcuno lo inviti di nuovo.',
+    ],
+    step: 'Rispondi per iscritto alla domanda di Gesù: che cosa cerco, in questo periodo? Rileggi la risposta domenica prossima.',
+  },
+  'to3-B': {
+    theme: 'Lasciare le reti',
+    opening: ['Signore, tu passi mentre lavoro, mentre sono in mezzo alle mie cose.', 'Rendi leggero il mio cuore, perché possa seguirti senza trascinarmi dietro tutto. Per Cristo nostro Signore.'],
+    reflection: [
+      'Giovanni è stato arrestato: sembra il momento peggiore per cominciare. Eppure proprio allora Gesù dice: «Il tempo è compiuto e il regno di Dio è vicino» (Marco 1:15). Non aspetta che le cose si mettano bene.',
+      'Poi passa lungo il lago e chiama quattro pescatori mentre stanno lavorando. Non li sceglie a scuola né al tempio. E non dice loro che cosa troveranno: dice solo di seguirlo. Loro lasciano le reti, che erano il loro mestiere e la loro sicurezza.',
+      'Anche Giona, nella prima lettura, viene chiamato: è la seconda volta, perché la prima era scappato. Dio richiama anche chi ha già detto di no. Quali sono le reti che oggi ti trattengono? A volte non sono cose cattive: sono solo paure ben annodate.',
+    ],
+    intentions: [
+      'Per la Chiesa: annunci la vicinanza di Dio e non la sua distanza.',
+      'Per chi ha perso il lavoro o ne fa uno che lo umilia.',
+      'Per chi è scappato da una responsabilità e vorrebbe tornare.',
+      'Per noi, perché leggiamo ogni giorno una pagina della Parola di Dio.',
+    ],
+    step: 'Individua una rete che ti trattiene (un\'abitudine, un rancore, una scusa) e lasciala per un giorno intero.',
+  },
+  'to4-B': {
+    theme: 'Una parola che libera',
+    opening: ['Signore, dentro di me ci sono voci che mi dicono che non valgo e che non ce la farò.', 'Di\' tu una parola, e falle tacere. Per Cristo nostro Signore.'],
+    reflection: [
+      'È sabato, a Cafarnao. Gesù insegna e la gente resta colpita: parla con autorità, non come chi ripete parole di altri. Poi, proprio nella sinagoga, un uomo grida. È tormentato da qualcosa che è più forte di lui.',
+      'Gesù non discute con quella voce e non umilia l\'uomo. Le ordina di tacere e di uscire. Distingue la persona dal suo male: è una delle cose più belle del Vangelo. Quell\'uomo non è il suo tormento.',
+      'Neanche tu sei la tua ansia, il tuo errore, la frase cattiva che qualcuno ti ha detto anni fa. Sono voci, e fanno rumore. Ma c\'è una Parola con più autorità della loro. Quando gridano, non sei obbligato a rispondere: puoi portarle davanti a lui.',
+    ],
+    intentions: [
+      'Per chi parla in nome di Dio, perché lo faccia con umiltà.',
+      'Per chi lotta con una dipendenza o con un pensiero che non dà tregua.',
+      'Per i medici, gli psicologi e chi cura le ferite che non si vedono.',
+      'Per noi, perché le nostre parole liberino e non schiaccino.',
+    ],
+    step: 'Quando in settimana arriva il pensiero che ti fa più male, fermati, ordinagli di tacere e ripeti lentamente il nome di Gesù.',
+  },
+  'to5-B': {
+    theme: 'La mano che rialza',
+    opening: ['Signore, quando le giornate sono lunghe e la notte non passa, vieni a prendermi per mano.', 'Rialzami, non perché io sia più forte degli altri, ma perché possa servire. Per Cristo nostro Signore.'],
+    reflection: [
+      'Giobbe conta le notti: sono lunghe, non finiscono, e i giorni corrono via più veloci di una spola. Chi ha passato una notte con l\'ansia conosce queste parole. La Bibbia non le censura.',
+      'Nel Vangelo Gesù entra in una casa dove una donna è a letto con la febbre. Si avvicina, la prende per mano e la fa alzare. Tre gesti semplici: avvicinarsi, toccare, rialzare. E lei, guarita, si mette a servire: la salute ritrovata diventa cura per gli altri.',
+      'La sera c\'è tutta la città davanti alla porta. E la mattina dopo, quando è ancora buio, Gesù esce da solo e va a pregare. Anche lui ha bisogno di un posto silenzioso da cui ripartire. Se ti senti a pezzi, forse non ti manca la volontà: ti manca quel posto.',
+    ],
+    intentions: [
+      'Per i malati e per chi stanotte non riuscirà a dormire.',
+      'Per chi soffre di depressione e non riesce a dirlo.',
+      'Per medici, infermieri e per chi assiste un familiare.',
+      'Per noi, perché impariamo ad avvicinarci invece di dare consigli.',
+    ],
+    step: 'Alzati dieci minuti prima, una mattina di questa settimana, e passali in silenzio con Dio, prima del telefono.',
+  },
+  ceneri: {
+    theme: 'Nel segreto',
+    opening: ['Padre, comincio questa Quaresima così come sto, senza finta.', "Tu che vedi nel segreto, guarda quello che nascondo e aiutami a tornare a te con tutto il cuore. Per Cristo nostro Signore."],
+    reflection: [
+      'La cenere sulla testa dice due cose vere: siamo fragili, e siamo ancora in tempo. Il profeta Gioele chiede di stracciarsi il cuore, e non le vesti: a Dio non interessa la scena.',
+      'Gesù, per tre volte, ripete la stessa parola: nel segreto. L\'elemosina, la preghiera, il digiuno: fatti nel segreto, dove nessuno applaude. In un tempo in cui tutto si mostra e si conta, è quasi una liberazione. C\'è un Padre che vede anche quello che nessuno nota.',
+      'La Quaresima non è una gara di rinunce. È un ritorno a casa, un passo alla volta. Non devi arrivare a Pasqua con un punteggio: devi arrivarci con un cuore un po\' più vero.',
+    ],
+    intentions: [
+      'Per la Chiesa, che oggi riconosce di avere bisogno di perdono.',
+      'Per chi digiuna perché non ha da mangiare.',
+      'Per chi vive di apparenze e ha paura di essere scoperto.',
+      'Per noi, perché questa Quaresima ci renda più liberi.',
+    ],
+    step: 'Scegli tre cose per questi quaranta giorni: una da togliere, una da donare, un momento fisso per pregare. Scrivile, e tienile per te.',
+  },
+  'quar1-B': {
+    theme: 'Nel deserto non si è soli',
+    opening: ['Signore, anche tu sei stato nel deserto, e conosci la fame, il silenzio e la prova.', 'Quando attraverso il mio, ricordami che ci sei già passato. Per Cristo nostro Signore.'],
+    reflection: [
+      'Marco racconta le tentazioni in due righe. Lo Spirito spinge Gesù nel deserto, e lui ci resta quaranta giorni: tentato da Satana, tra le fiere, servito dagli angeli. Ci sono le bestie e ci sono gli angeli, insieme. Spesso anche nelle nostre prove.',
+      'Il deserto viene subito dopo il Battesimo. Un momento prima il cielo aperto, un momento dopo la prova. Non è un castigo e non è il segno che Dio ha cambiato idea: è il posto dove si capisce su che cosa ci si appoggia.',
+      'La prima lettura racconta l\'arcobaleno: dopo il diluvio Dio mette un segno tra le nuvole, proprio dove prima c\'era la tempesta. Se stai attraversando un periodo arido, non devi fare cose straordinarie. Resta. Un giorno alla volta, il deserto finisce.',
+    ],
+    intentions: [
+      'Per la Chiesa: scelga la strada povera di Gesù.',
+      'Per chi vive un deserto di solitudine, di malattia, di dubbio.',
+      'Per chi è tentato di lasciare tutto.',
+      'Per noi, perché non affrontiamo la prova senza la preghiera.',
+    ],
+    step: 'Spegni ogni schermo per un\'ora, una sera di questa settimana, e guarda che cosa viene fuori dal silenzio.',
+  },
+  'quar2-B': {
+    theme: 'Una luce per la salita',
+    opening: ['Padre, sul monte hai fatto vedere ai discepoli la luce di Gesù, prima dei giorni bui.', 'Dammi una luce da ricordare quando sarà difficile vedere. Per Cristo nostro Signore.'],
+    reflection: [
+      'Gesù ha appena detto ai suoi che dovrà soffrire, e loro sono sconvolti. Allora ne porta tre su un monte alto, in disparte, e per un momento si lascia vedere com\'è: le vesti splendenti, Elia e Mosè che parlano con lui.',
+      'Pietro vorrebbe fermare tutto e montare tre tende. Si capisce: quando stiamo bene, vorremmo che il tempo si bloccasse. Invece la nuvola passa e resta soltanto Gesù, quello di sempre, e bisogna scendere. Ma chi ha visto quella luce non scende come è salito.',
+      'Anche Abramo sale un monte, con il peso più grande. E lì scopre che Dio non vuole la morte di suo figlio. Paolo tira le somme: «Se Dio è per noi, chi sarà contro di noi?» (Romani 8:31). Tieni a mente i momenti in cui l\'hai creduto: servono per i giorni di salita.',
+    ],
+    intentions: [
+      'Per la Chiesa: ascolti Gesù prima di parlare di lui.',
+      'Per i genitori che temono per i loro figli.',
+      'Per chi sta scendendo da un momento bello verso uno difficile.',
+      'Per noi, perché sappiamo riconoscere la luce quando c\'è.',
+    ],
+    step: 'Scrivi tre momenti della tua vita in cui hai sentito Dio vicino, e tieni il foglio a portata di mano.',
+  },
+  'quar3-B': {
+    theme: 'Fare pulizia nel cuore',
+    opening: ['Signore, entra nella mia vita come sei entrato nel tempio, e metti in ordine.', 'Porta via quello che ha preso il tuo posto, e lascia solo ciò che mi fa vivere. Per Cristo nostro Signore.'],
+    reflection: [
+      'Gesù entra nel tempio e trova un mercato: animali, monete, affari. Fa una frusta di cordicelle e rovescia i tavoli. Non è una sfuriata: è l\'amore per una casa che è diventata altro. A chi vende dice: «non fate della casa del Padre mio una casa di mercato» (Giovanni 2:16).',
+      'Il mercato ha una regola semplice: io ti do, tu mi dai. A volte trattiamo così anche Dio: io prego, tu mi fai vincere; io mi comporto bene, tu mi eviti il dolore. Ma l\'amore non si compra, e il Padre non ha un listino.',
+      'I dieci comandamenti, nella prima lettura, cominciano da un ricordo: io sono colui che ti ha liberato. Prima la libertà, poi le parole per custodirla. Lascia che Gesù rovesci qualche tavolo dentro di te: non viene a rovinare la casa, viene a restituirtela.',
+    ],
+    intentions: [
+      'Per la Chiesa: sia una casa di preghiera e mai un luogo di affari.',
+      'Per chi amministra il denaro di tutti.',
+      'Per chi si sente trattato come una merce.',
+      'Per noi, perché impariamo a pregare senza contrattare.',
+    ],
+    step: 'Fai pulizia in un posto preciso (un cassetto, il telefono, l\'agenda) e intanto chiediti che cosa occupa troppo spazio nel tuo cuore.',
+  },
+  'quar4-B': {
+    theme: 'Salvati, non giudicati',
+    opening: ['Padre, spesso mi sento sotto processo, e il giudice più severo sono io.', 'Fammi alzare lo sguardo verso tuo Figlio, e lasciami credere al tuo amore. Per Cristo nostro Signore.'],
+    reflection: [
+      'Nicodemo va da Gesù di notte, di nascosto. È una persona importante e ha paura di fare brutta figura. Gesù non lo rimprovera per l\'ora: gli dice le parole più grandi che abbiamo.',
+      '«Infatti Iddio non ha mandato il suo Figliuolo nel mondo per giudicare il mondo, ma perché il mondo sia salvato per mezzo di lui» (Giovanni 3:17). Se nella tua testa Dio è uno che controlla, che aspetta lo sbaglio per punire, questa frase è per te.',
+      'La luce, dice Gesù, a volte la evitiamo perché mostra cose che non vogliamo vedere. Ma non è la luce di un interrogatorio: è quella che si accende in casa quando si torna. E Paolo aggiunge che la salvezza è un dono, non un premio. Si riceve a mani aperte.',
+    ],
+    intentions: [
+      'Per la Chiesa: mostri al mondo il volto di un Dio che salva.',
+      'Per chi vive schiacciato dai sensi di colpa.',
+      'Per i detenuti e per chi lavora nelle carceri.',
+      'Per noi, perché smettiamo di giudicare e cominciamo a capire.',
+    ],
+    step: 'Ogni volta che in settimana ti accorgi di giudicarti con durezza, ripeti: Dio non mi ha mandato un giudice, mi ha mandato un salvatore.',
+  },
+  'quar5-B': {
+    theme: 'Il seme che dà frutto',
+    opening: ['Signore, anche la tua anima è stata turbata, e non te ne sei vergognato.', 'Insegnami a non scappare da ciò che costa, quando è la strada dell\'amore. Per Cristo nostro Signore.'],
+    reflection: [
+      'Alcuni Greci vogliono vedere Gesù. Lui risponde parlando di un seme: «se il granello di frumento caduto in terra non muore, riman solo; ma se muore, produce molto frutto» (Giovanni 12:24). Chi vuole vedere Gesù deve guardare lì: una vita che si dona.',
+      'Poi dice una cosa che ci somiglia: la sua anima è turbata. Anche lui sente il peso dell\'ora che arriva e pensa di chiedere al Padre di evitarla. Non finge di essere tranquillo. Ma resta.',
+      'Il seme sotto terra non sa ancora niente della spiga. Vede solo il buio. Tante fatiche sono così: l\'allenamento che nessuno guarda, la pazienza che sembra sprecata, un perdono che costa. Non è finita: è seminato. E Geremia promette un Dio che scrive nel cuore e non ricorda più il peccato.',
+    ],
+    intentions: [
+      'Per chi annuncia il Vangelo e non ne vede i frutti.',
+      'Per chi si spende per gli altri e si sente stanco.',
+      'Per i malati nel loro ultimo tratto di strada.',
+      'Per noi, perché non abbiamo paura di donare.',
+    ],
+    step: 'Fai una cosa buona di cui non vedrai il risultato, e non controllare se è servita.',
+  },
+  'palme-B': {
+    theme: 'Osanna e croce',
+    opening: ['Signore Gesù, oggi ti accolgo con i rami in mano, e so quanto è facile cambiare voce in pochi giorni.', 'Tienimi vicino a te anche quando la festa finisce. Tu che vivi e regni nei secoli dei secoli.'],
+    reflection: [
+      'In poche pagine passiamo dalle grida di festa al silenzio della croce. Marco racconta senza abbellire: gli amici che si addormentano, uno che tradisce con un bacio, uno che nega, un ragazzo che scappa via lasciando il lenzuolo. Tutti lo abbandonano.',
+      'E Gesù ha paura. Nel Getsemani è pieno di spavento e di angoscia, e prega: «allontana da me questo calice! Ma pure, non quello che io voglio, ma quello che tu vuoi» (Marco 14:36). Chi ha paura prima di una prova non è lontano da lui: è nello stesso giardino.',
+      'Sulla croce grida il suo abbandono con le parole di un salmo. Ed è lì, davanti a un uomo che muore così, che un soldato pagano dice la verità: era Figlio di Dio. Non lo capisce da un miracolo, ma da come ha amato.',
+    ],
+    intentions: [
+      'Per la Chiesa: non abbandoni nessuno sotto la croce.',
+      'Per chi è tradito da un amico.',
+      'Per i condannati innocenti e per le vittime della violenza.',
+      'Per chi oggi ha paura e chiede che il calice passi.',
+    ],
+    step: 'Leggi un pezzo della Passione ogni giorno fino a venerdì, senza fretta, magari allo stesso orario.',
+  },
+  giovedi: {
+    theme: 'In ginocchio davanti a noi',
+    opening: ['Signore Gesù, questa sera ti alzi da tavola, prendi un asciugamano e ti metti in ginocchio davanti ai tuoi.', 'Lasciami stare lì, senza difese, e insegnami a fare lo stesso. Tu che vivi e regni nei secoli dei secoli.'],
+    reflection: [
+      'Giovanni racconta l\'ultima cena e non parla del pane e del vino: racconta un catino d\'acqua. Gesù sa che l\'ora è arrivata, sa chi lo tradirà, e usa quel tempo per lavare i piedi. Anche a Giuda.',
+      'Pietro si ribella: gli sembra troppo. Farsi servire è difficile quanto servire, perché bisogna lasciar vedere i piedi sporchi. Gesù gli risponde: «Tu non sai ora quello che io fo, ma lo capirai dopo» (Giovanni 13:7). Tante cose della vita sono così.',
+      'Paolo ci consegna il racconto più antico della cena: un corpo dato, un patto nuovo, un invito a ricordare. L\'Eucaristia e il catino dicono la stessa cosa con due gesti: la mia vita è per voi. Prima lasciati lavare. Poi potrai chinarti.',
+    ],
+    intentions: [
+      'Per la Chiesa: si riconosca nel grembiule più che negli abiti della festa.',
+      'Per i sacerdoti, soprattutto quelli stanchi e soli.',
+      'Per chi serve ogni giorno senza ricevere un grazie.',
+      'Per chi non riesce a perdonare chi lo ha tradito.',
+    ],
+    step: 'Resta mezz\'ora in silenzio con Gesù stasera, in chiesa se puoi, a casa se non puoi. Non servono parole.',
+  },
+  venerdi: {
+    theme: 'Fino alla fine',
+    opening: ['Signore Gesù, oggi non ho parole. Sto sotto la tua croce e guardo.', 'Accogli il mio silenzio, i miei dolori e quelli di tutto il mondo.'],
+    reflection: [
+      'Nel racconto di Giovanni Gesù non subisce soltanto: cammina incontro a chi lo arresta, dice chi è, porta da sé la croce. È spogliato di tutto, e continua a dare. Dà sua madre al discepolo e il discepolo a sua madre: anche lì, crea una famiglia.',
+      '«È compiuto!» (Giovanni 19:30): sono le sue ultime parole in questo Vangelo. Non dice che è finita, dice che è compiuta. L\'amore è arrivato in fondo, non si è fermato a metà.',
+      'Isaia aveva parlato di un servo che si è caricato dei nostri dolori. Oggi puoi mettere lì i tuoi: quelli che racconti e quelli che non sai spiegare. Dio non li guarda da lontano. Ci è entrato.',
+    ],
+    intentions: [
+      'Per la santa Chiesa di Dio in tutto il mondo.',
+      'Per il popolo ebraico, primo a ricevere la parola di Dio.',
+      'Per chi crede in altro modo e per chi non crede.',
+      'Per chi governa, perché ponga fine alle guerre.',
+      'Per chi soffre, per chi muore da solo, per chi è innocente e condannato.',
+    ],
+    step: 'Spegni per qualche ora musica e telefono, e alle tre del pomeriggio fermati un minuto dove ti trovi.',
+  },
+  'veglia-B': {
+    theme: 'Chi rotolerà via la pietra?',
+    opening: ['Padre, in questa notte la luce vince: dal primo giorno del mondo fino a oggi tu fai uscire la vita dal buio.', 'Risveglia anche me. Per Cristo nostro Signore.'],
+    reflection: [
+      'Le donne vanno al sepolcro di buon mattino con gli aromi e una domanda molto pratica: chi ci sposterà la pietra? È troppo grande per loro. Eppure camminano lo stesso. Quando alzano gli occhi, la pietra è già stata spostata.',
+      'Un giovane vestito di bianco dice loro: «Non vi spaventate! Voi cercate Gesù il Nazareno che è stato crocifisso; egli è risuscitato» (Marco 16:6). E poi un messaggio per i discepoli «ed a Pietro» (Marco 16:7): proprio a lui, che lo aveva rinnegato. Il Risorto lo chiama per nome.',
+      'Il primo giorno Dio disse che ci fosse la luce. Questa notte lo dice di nuovo. Se hai davanti una pietra che non riesci a muovere, non aspettare di essere più forte per metterti in cammino. Vai con la domanda. Qualcuno è già passato prima di te.',
+    ],
+    intentions: [
+      'Per la Chiesa, che in questa notte rinasce dall\'acqua e dalla luce.',
+      'Per chi questa notte riceve il Battesimo.',
+      'Per chi ha davanti una pietra troppo pesante.',
+      'Per i nostri morti, perché vedano il giorno che non finisce.',
+    ],
+    step: 'Domattina, prima di tutto il resto, di\' a qualcuno: Cristo è risorto. Dillo sul serio, non come un augurio qualunque.',
+  },
+  pasqua: {
+    theme: 'Correre verso la vita',
+    opening: ['Padre, oggi tutto ricomincia: tuo Figlio è vivo, e la morte non ha più l\'ultima parola.', 'Fammi correre come Pietro e Giovanni, anche se non ho ancora capito tutto. Per Cristo nostro Signore.'],
+    reflection: [
+      'La mattina di Pasqua comincia al buio, con una donna che piange e due uomini che corrono. Giovanni arriva per primo, ma aspetta. Pietro entra e vede le fasce. Poi entra anche l\'altro discepolo «e vide, e credette» (Giovanni 20:8).',
+      'Che cosa vede? Non vede Gesù. Vede un sepolcro vuoto e un sudario piegato. E Giovanni è sincero: non avevano ancora capito la Scrittura. La fede di Pasqua nasce così, con pochi indizi e un cuore che ama. Non serve aver capito tutto per cominciare a credere.',
+      'Paolo dice di cercare le cose di sopra. Non vuol dire vivere tra le nuvole: vuol dire guardare la vita di ogni giorno sapendo come va a finire. Va a finire bene. Non perché tutto andrà come vuoi, ma perché lui è vivo.',
+    ],
+    intentions: [
+      'Per la Chiesa: annunci con gioia che Cristo è risorto.',
+      'Per i popoli in guerra: la Pasqua porti la pace.',
+      'Per chi piange una persona cara e oggi fatica a fare festa.',
+      'Per noi, perché viviamo da persone risorte.',
+    ],
+    step: 'Fai pace con qualcuno, oggi: è il regalo di Pasqua più bello che puoi fare e ricevere.',
+  },
+  'pasqua2-B': {
+    theme: 'A porte chiuse',
+    opening: ['Signore risorto, tu entri anche dove abbiamo chiuso tutto a chiave.', 'Vieni nelle mie paure e ripetimi il tuo saluto di pace. Tu che vivi e regni nei secoli dei secoli.'],
+    reflection: [
+      'È la sera di Pasqua, e i discepoli sono chiusi in casa per paura. Gesù viene, sta in mezzo a loro e dice pace. Non chiede dove fossero venerdì. Mostra le mani e il costato: le ferite ci sono ancora, ma non fanno più paura.',
+      'Tommaso quella sera non c\'era, e non si accontenta del racconto degli altri. Gesù non si offende. Otto giorni dopo torna apposta per lui e lo invita a toccare. I tuoi dubbi non lo allontanano: possono diventare il punto in cui lo incontri.',
+      'Negli Atti si vede che cosa succede quando si aprono le porte: i credenti hanno un cuore solo, e tra loro nessuno è nel bisogno. La paura chiude i pugni. La pace li apre.',
+    ],
+    intentions: [
+      'Per la Chiesa: porti la pace dove ci sono porte chiuse.',
+      'Per chi non esce più di casa per paura o per tristezza.',
+      'Per chi ha dubbi di fede e non trova con chi parlarne.',
+      'Per noi, perché condividiamo quello che abbiamo.',
+    ],
+    step: 'Scrivi a Gesù il tuo dubbio più sincero, senza addolcirlo, e lascialo nelle sue mani per una settimana.',
+  },
+  'pasqua3-B': {
+    theme: 'Le ferite che consolano',
+    opening: ['Signore, a volte la gioia mi sembra troppo bella per essere vera.', 'Aprimi la mente e il cuore, perché ti riconosca vivo in mezzo a noi. Tu che vivi e regni nei secoli dei secoli.'],
+    reflection: [
+      'I discepoli credono di vedere un fantasma. Gesù chiede: «Perché siete turbati? E perché vi sorgono in cuore tali pensieri?» (Luca 24:38). Poi fa due cose molto concrete: mostra mani e piedi, e chiede qualcosa da mangiare. Gli danno un pezzo di pesce arrostito.',
+      'Il Risorto non è un\'idea e non è un\'emozione. Ha un corpo, porta i segni di quello che ha passato, si siede a tavola. Le ferite non sono state cancellate: sono diventate il modo per riconoscerlo.',
+      'Forse anche tu pensi che per stare bene dovresti dimenticare quello che ti ha ferito. Gesù mostra un\'altra strada: le ferite, consegnate a Dio, possono smettere di sanguinare e cominciare a parlare. Un giorno serviranno a consolare qualcuno.',
+    ],
+    intentions: [
+      'Per la Chiesa: sia testimone, non solo maestra.',
+      'Per chi porta ferite che nessuno conosce.',
+      'Per chi non ha nulla da mettere in tavola.',
+      'Per noi, perché la fede tocchi la vita concreta.',
+    ],
+    step: 'Invita qualcuno a mangiare con te, anche una cosa semplice, e lascia il telefono in un\'altra stanza.',
+  },
+  'pasqua4-B': {
+    theme: 'Il pastore che non scappa',
+    opening: ['Signore, buon pastore, tu mi conosci per nome e non ti stanchi di me.', 'Quando arriva il lupo e la paura mi fa correre lontano, fammi sentire la tua voce. Tu che vivi e regni nei secoli dei secoli.'],
+    reflection: [
+      'C\'è un modo semplice per capire a chi appartieni: guardare chi resta quando arriva il lupo. Il mercenario scappa, perché le pecore non sono sue. Gesù dice: «Io sono il buon pastore, e conosco le mie, e le mie mi conoscono» (Giovanni 10:14).',
+      'Conoscere, nella Bibbia, non vuol dire avere informazioni. Vuol dire voler bene da vicino. Lui conosce la tua stanchezza, il tuo modo di ridere, quello che ti fa vergognare. E la sua vita la dà: nessuno gliela toglie.',
+      'Pietro, negli Atti, parla di una pietra scartata che è diventata la più importante. Se qualcuno ti ha scartato, o se ti metti da parte da te, ascolta Giovanni nella seconda lettura: siamo figli di Dio, e quello che saremo non si è ancora visto.',
+    ],
+    intentions: [
+      'Per i pastori della Chiesa: conoscano le loro pecore una per una.',
+      'Per le vocazioni: chi si sente chiamare trovi il coraggio di rispondere.',
+      'Per chi è stato scartato da un gruppo, da un lavoro, da un amore.',
+      'Per noi, perché restiamo accanto a chi è nel pericolo.',
+    ],
+    step: 'Chiama per nome le persone che incontri in questa settimana, anche quelle che di solito saluti appena.',
+  },
+  'pasqua5-B': {
+    theme: 'Restare attaccati alla vite',
+    opening: ['Signore, senza di te mi secco: corro, faccio, produco, e dentro si spegne tutto.', 'Tienimi vicino a te come il tralcio alla vite. Tu che vivi e regni nei secoli dei secoli.'],
+    reflection: [
+      'In poche righe Gesù ripete più volte lo stesso verbo: dimorare, restare. «Io son la vite, voi siete i tralci» (Giovanni 15:5). Il tralcio non si sforza di fare l\'uva: resta attaccato, e il frutto viene.',
+      'Noi pensiamo il contrario: prima i risultati, poi, se resta tempo, la preghiera. E quando i risultati non arrivano ci sentiamo inutili. Gesù rovescia l\'ordine. Il frutto non è la prova che vali: è la conseguenza di un legame.',
+      'Il Padre pota anche i tralci buoni, perché portino di più. Potare fa male e sembra una perdita. Forse stai vivendo un taglio: qualcosa che è finito, un progetto saltato. Non sempre si capisce subito. Intanto resta lì: la linfa continua a passare.',
+    ],
+    intentions: [
+      'Per la Chiesa: cerchi la vicinanza di Cristo prima dell\'efficienza.',
+      'Per chi si sente inutile o improduttivo.',
+      'Per chi sta vivendo un taglio doloroso.',
+      'Per chi lavora la terra e per i suoi frutti.',
+    ],
+    step: 'Scegli un momento fisso della giornata, anche solo cinque minuti, in cui restare con Gesù senza chiedere nulla.',
+  },
+  'pasqua6-B': {
+    theme: 'Non servi, ma amici',
+    opening: ['Signore Gesù, mi chiami con una parola che mi sorprende sempre: amico.', 'Fammi vivere da persona scelta e amata, e insegnami ad amare come ami tu. Tu che vivi e regni nei secoli dei secoli.'],
+    reflection: [
+      'Gesù sta per morire e dice ai suoi: «Io non vi chiamo più servi [...] ma voi vi ho chiamati amici» (Giovanni 15:15). Il servo esegue e non sa perché. All\'amico si raccontano le cose. Dio non cerca esecutori: cerca confidenza.',
+      'E aggiunge che non siamo stati noi a scegliere lui, ma lui a scegliere noi. Se hai conosciuto la paura di restare fuori dalla scelta, nelle squadre, nelle amicizie, nella vita, fermati su questa frase. Qui sei già tra i nomi chiamati.',
+      'Pietro, a casa di Cornelio, capisce che Dio non fa preferenze di persone: lo Spirito scende anche su chi non era del gruppo. L\'amicizia di Dio non è un club. Chi l\'ha ricevuta la riconosce dal desiderio di allargarla.',
+    ],
+    intentions: [
+      'Per la Chiesa: non chiuda la porta che Dio ha aperto.',
+      'Per chi non ha amici.',
+      'Per chi è escluso a scuola, al lavoro, in squadra.',
+      'Per noi, perché amiamo nei fatti e non solo a parole.',
+    ],
+    step: 'Fai spazio a chi di solito resta fuori: siediti accanto, invita, chiedi il suo parere.',
+  },
+  'ascensione-B': {
+    theme: 'Andare, senza essere soli',
+    opening: ['Signore, oggi sali al Padre e non ci lasci orfani.', 'Togli dai miei occhi la nostalgia e metti nelle mie mani qualcosa da fare per te. Tu che vivi e regni nei secoli dei secoli.'],
+    reflection: [
+      'Gli apostoli restano con il naso all\'insù a guardare il cielo. Due uomini in vesti bianche li riportano a terra: perché state a guardare? È una domanda anche per noi, quando restiamo fermi a rimpiangere com\'era prima.',
+      'Gesù affida il Vangelo a gente che pochi giorni prima era scappata. Non aspetta che siano pronti. Marco finisce così: andarono a predicare dappertutto, e il Signore operava insieme a loro. Non è un\'assenza: è un modo nuovo di esserci.',
+      'Paolo scrive agli Efesini che a ciascuno è stata data una grazia, e che i doni sono diversi perché il corpo cresca. Il tuo non deve assomigliare a quello di un altro. Deve solo essere messo in gioco.',
+    ],
+    intentions: [
+      'Per i missionari e per chi annuncia il Vangelo in terre lontane.',
+      'Per chi comunica: usi le parole per unire.',
+      'Per chi resta bloccato nel rimpianto.',
+      'Per noi, perché troviamo il nostro posto e lo occupiamo con gioia.',
+    ],
+    step: 'Racconta a una persona, con parole tue e senza fare prediche, che cosa ti dà la fede.',
+  },
+  'pentecoste-B': {
+    theme: 'Il soffio che cambia tutto',
+    opening: ['Vieni, Spirito Santo: soffia sulle mie paure e accendi quello che si è spento.', 'Dammi parole che gli altri possano capire, e un cuore che sappia ascoltare. Per Cristo nostro Signore.'],
+    reflection: [
+      'Stavano tutti insieme nello stesso luogo. Poi un rumore come di vento, e lingue come di fuoco che si posano su ciascuno. Uno per uno: lo Spirito non fa le cose in serie. E quelli che avevano paura della gente escono e parlano a tutti.',
+      'Il miracolo non è che tutti parlino la stessa lingua: è che ciascuno sente parlare nella propria. Lo Spirito non cancella le differenze, le mette in comunicazione. È il contrario del voler avere sempre ragione.',
+      'Come si capisce se c\'è? Paolo dà un elenco: «Il frutto dello Spirito, invece, è amore, allegrezza, pace, longanimità, benignità, bontà, fedeltà, dolcezza, temperanza» (Galati 5:22). Frutto, al singolare: cresce tutto insieme, e ci mette il suo tempo. Gesù lo sa: ci sono cose che oggi non riusciamo ancora a portare.',
+    ],
+    intentions: [
+      'Per la Chiesa: lo Spirito la liberi dalla paura e dalla stanchezza.',
+      'Per i ragazzi che ricevono la Cresima.',
+      'Per i popoli divisi, perché tornino a capirsi.',
+      'Per noi, perché lasciamo crescere in noi i frutti dello Spirito.',
+    ],
+    step: 'Scegli dalla lista di Paolo il frutto che ti manca di più e chiedilo ogni mattina di questa settimana.',
+  },
+  'trinita-B': {
+    theme: 'Con voi, tutti i giorni',
+    opening: ['Padre, Figlio e Spirito Santo: siete un mistero, ma non siete lontani.', 'Fatemi vivere dentro il vostro amore, come un bambino che si fida. Per Cristo nostro Signore.'],
+    reflection: [
+      'Gli Undici vanno in Galilea, sul monte. Vedono Gesù, lo adorano; «alcuni però dubitarono» (Matteo 28:17). Matteo non lo nasconde. E Gesù affida la missione a tutti, anche a chi dubita.',
+      'Li manda a battezzare nel nome del Padre, del Figlio e dello Spirito Santo. Dio non è solitudine: è una relazione d\'amore così piena che trabocca. Quando facciamo il segno della croce, ci mettiamo addosso quel nome.',
+      'Paolo scrive che non abbiamo ricevuto uno spirito da schiavi per ricadere nella paura, ma lo Spirito che ci fa gridare Abbà, Padre. E l\'ultima promessa di Gesù è semplice: sarà con noi tutti i giorni. Non i giorni belli. Tutti.',
+    ],
+    intentions: [
+      'Per la Chiesa: l\'amore tra i credenti assomigli a quello di Dio.',
+      'Per chi pensa a Dio con terrore.',
+      'Per i cristiani divisi, perché tornino a essere una cosa sola.',
+      'Per noi, perché facciamo con attenzione il segno della croce.',
+    ],
+    step: 'Ogni volta che in settimana fai il segno della croce, fallo lentamente, pensando ai tre nomi.',
+  },
+  'corpus-B': {
+    theme: 'Una tavola già pronta',
+    opening: ['Signore Gesù, hai scelto il pane, la cosa più semplice, per restare con noi.', 'Nutri la mia fame più profonda, e fammi diventare pane per qualcuno. Tu che vivi e regni nei secoli dei secoli.'],
+    reflection: [
+      'I discepoli chiedono dove preparare la Pasqua. Gesù li manda a cercare un uomo con una brocca d\'acqua: troveranno una stanza grande, già pronta. È bello pensarlo: quando arriviamo, qualcuno ha già apparecchiato per noi.',
+      'Poi, mentre mangiano, prende il pane, lo benedice, lo spezza, lo dà. Quattro gesti che raccontano la sua vita intera. Nella prima lettura Mosè aspergeva il popolo con il sangue del patto; qui Gesù dice: «Questo è il mio sangue, il sangue del patto, il quale è sparso per molti» (Marco 14:24).',
+      'A quella tavola c\'erano Pietro, che lo avrebbe negato, e gli altri, che sarebbero scappati. Gesù lo sapeva e ha dato loro il pane lo stesso. La comunione non è il premio dei perfetti: è il cibo di chi è in cammino.',
+    ],
+    intentions: [
+      'Per la Chiesa, che nasce ogni domenica attorno a un altare.',
+      'Per chi è lontano dalla comunione e ne sente la mancanza.',
+      'Per chi non ha pane, mentre altri lo buttano.',
+      'Per noi, perché impariamo a spezzare la vita e a condividerla.',
+    ],
+    step: 'Porta della spesa, o offri un pasto, a qualcuno che ne ha bisogno. Senza fotografie.',
+  },
+};

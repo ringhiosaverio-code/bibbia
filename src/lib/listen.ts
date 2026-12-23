@@ -13,6 +13,10 @@ export interface ListenSegment {
   /** identificatore del paragrafo da evidenziare */
   id: string;
   text: string;
+  /** secondi di silenzio dopo il paragrafo (preghiera, meditazione) */
+  pause?: number;
+  /** parole dette da tutta l'assemblea (celebrazione della Messa) */
+  all?: boolean;
 }
 
 function storyBlockText(b: Story['narrative'][number]): string {

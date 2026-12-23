@@ -7,10 +7,12 @@ import { formatRef, readerHref } from '@/lib/bible/reference';
 import { loadAllBooks } from '@/lib/bible/loader';
 import { BOOKS } from '@/lib/bible/books';
 import { normalize } from '@/lib/text';
+import { liturgicalYear, readingsOf, upcomingCelebrations } from '@/lib/liturgy';
+import { gospelInfo, massDate, TIME_NAME } from '@/lib/massInfo';
 
 /** Ricerca globale: contenuti dell'app (indice locale) e testo completo della Bibbia. */
 
-export type ResultType = 'moment' | 'story' | 'video' | 'psalm' | 'prayer' | 'theme' | 'path' | 'verse';
+export type ResultType = 'moment' | 'story' | 'video' | 'psalm' | 'prayer' | 'mass' | 'theme' | 'path' | 'verse';
 
 export const RESULT_LABEL: Record<ResultType, string> = {
   moment: 'Momento',
@@ -18,6 +20,7 @@ export const RESULT_LABEL: Record<ResultType, string> = {
   video: 'Video-racconto',
   psalm: 'Salmo',
   prayer: 'Preghiera',
+  mass: 'Santa Messa',
   theme: 'Motivazione e fede',
   path: 'Percorso',
   verse: 'Versetto spiegato',
@@ -78,6 +81,21 @@ function docs(): Doc[] {
     out.push({ id: `path:${p.id}`, type: 'path', title: p.title, subtitle: p.subtitle, href: `/percorsi/${p.id}`, tags: 'percorso', body: [p.description, ...p.days.map((d) => `${d.title} ${d.explanation}`)].join(' ') });
   for (const v of VERSES)
     out.push({ id: `verse:${v.ref}`, type: 'verse', title: formatRef(v.ref), subtitle: quotedText(v.ref) ?? '', href: readerHref(v.ref), tags: v.topics.join(' '), body: `${quotedText(v.ref) ?? ''} ${v.explanation}` });
+  out.push({ id: 'mass:prossima', type: 'mass', title: 'Santa Messa della domenica', subtitle: 'Letture, salmo, Vangelo e preghiere della prossima celebrazione', href: '/messa', tags: 'santa messa liturgia letture del giorno domenica vangelo di oggi', body: 'celebrazione passo per passo, omelia, credo, comunione spirituale' });
+  // le Messe dei prossimi dodici mesi: si trovano per nome, per Vangelo o per tempo liturgico
+  for (const c of upcomingCelebrations(new Date(), 62)) {
+    const r = readingsOf(c.id, c.year);
+    const g = gospelInfo(c.id, c.year);
+    out.push({
+      id: `mass:${c.key}`,
+      type: 'mass',
+      title: `Messa: ${c.name}`,
+      subtitle: `${massDate(c.date, true)} · ${g.title} (${r.gospel.label})`,
+      href: `/messa/${c.key}`,
+      tags: `santa messa domenica letture vangelo liturgia ${TIME_NAME[c.time]} ${g.title} ${c.detail ?? ''} anno ${liturgicalYear(c.date)}`,
+      body: [r.first, r.psalm, r.second, r.gospel].map((x) => x.label).join(' '),
+    });
+  }
   return out;
 }
 

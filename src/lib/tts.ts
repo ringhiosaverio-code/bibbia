@@ -16,6 +16,13 @@ import { cachedAudioUrl } from '@/lib/audioCache';
 export type TtsSegment = ListenSegment;
 export type TtsEngine = 'recorded' | 'device';
 
+/** Un contenuto dentro un ascolto continuo (es. un passo della Messa). */
+export interface TtsItem {
+  sourceId: string;
+  title: string;
+  segments: TtsSegment[];
+}
+
 export function italianVoices(): SpeechSynthesisVoice[] {
   if (!speechAvailable()) return [];
   return window.speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().replace('_', '-').startsWith('it'));
@@ -67,7 +74,12 @@ interface TtsState {
   segments: TtsSegment[];
   index: number;
   error: string | null;
+  /** ascolto continuo di più contenuti: vuoto quando se ne ascolta uno solo */
+  list: TtsItem[];
+  listPos: number;
   play: (sourceId: string, title: string, segments: TtsSegment[], startAt?: number) => void;
+  /** ascolta più contenuti uno dopo l'altro */
+  playList: (items: TtsItem[], from?: number) => void;
   pause: () => void;
   resume: () => void;
   stop: () => void;
@@ -76,7 +88,7 @@ interface TtsState {
 }
 
 /* ---------- voce del dispositivo ---------- */
-let queue: { seg: number; text: string }[] = [];
+let queue: { seg: number; text: string; pause?: number }[] = [];
 let queuePos = 0;
 let runId = 0;
 /** riferimento all'enunciato in corso: senza, Chrome può "perderlo" e la lettura si ferma */
@@ -89,10 +101,32 @@ let audio: HTMLAudioElement | null = null;
 let recorded: RecordedReading | null = null;
 
 export const useTts = create<TtsState>((set, get) => {
+  const idle = () => ({ status: 'idle' as const, sourceId: null, index: 0, list: [], listPos: 0 });
+
   function fail(message: string) {
     stopAll();
-    set({ status: 'idle', sourceId: null, index: 0, error: message });
+    set({ ...idle(), error: message });
     toast(message, 'info');
+  }
+
+  /** Un contenuto è finito da solo: si passa al successivo, se si sta ascoltando una sequenza. */
+  function finished() {
+    const { list, listPos } = get();
+    if (listPos + 1 < list.length) startItem(listPos + 1);
+    else set(idle());
+  }
+
+  function startItem(k: number, startAt = 0) {
+    stopAll();
+    const { list } = get();
+    const it = list[k];
+    set({ sourceId: it.sourceId, title: it.title, segments: it.segments, error: null, index: startAt, listPos: k });
+    const rec = recordedReading(it.segments);
+    if (rec) playRecorded(rec, startAt);
+    else startDevice(startAt);
+    // il file del passo dopo si prepara prima: niente attese fra un passo e l'altro
+    const after = list[k + 1] && recordedReading(list[k + 1].segments);
+    if (after) saveForOffline(after.src);
   }
 
   function stopAll() {
@@ -114,7 +148,7 @@ export const useTts = create<TtsState>((set, get) => {
     window.clearInterval(watchdog);
     queuePos = pos;
     if (pos >= queue.length) {
-      set({ status: 'idle', index: 0, sourceId: null });
+      finished();
       return;
     }
     const item = queue[pos];
@@ -134,7 +168,16 @@ export const useTts = create<TtsState>((set, get) => {
     const finish = () => {
       if (done || my !== runId) return;
       done = true;
-      speakFrom(pos + 1);
+      if (!item.pause) {
+        speakFrom(pos + 1);
+        return;
+      }
+      // silenzio di preghiera prima di continuare
+      window.clearInterval(watchdog);
+      queuePos = pos + 1;
+      window.setTimeout(() => {
+        if (my === runId && get().status === 'playing') speakFrom(pos + 1);
+      }, item.pause * 1000);
     };
     u.onend = finish;
     u.onerror = (e) => {
@@ -171,7 +214,7 @@ export const useTts = create<TtsState>((set, get) => {
       if (i !== get().index) set({ index: i });
     });
     a.addEventListener('ended', () => {
-      if (get().engine === 'recorded') set({ status: 'idle', index: 0, sourceId: null });
+      if (get().engine === 'recorded') finished();
     });
     a.addEventListener('pause', () => {
       // pausa dalle cuffie o dalla schermata di blocco
@@ -247,7 +290,10 @@ export const useTts = create<TtsState>((set, get) => {
       return;
     }
     const segs = get().segments;
-    queue = segs.flatMap((s, i) => chunk(spokenText(s.text)).map((text) => ({ seg: i, text })));
+    queue = segs.flatMap((s, i) => {
+      const parts = chunk(spokenText(s.text));
+      return parts.map((text, k) => ({ seg: i, text, pause: k === parts.length - 1 ? s.pause : undefined }));
+    });
     set({ engine: 'device' });
     if (!warnedNoItalian && italianVoices().length === 0 && window.speechSynthesis.getVoices().length > 0) {
       warnedNoItalian = true;
@@ -255,6 +301,25 @@ export const useTts = create<TtsState>((set, get) => {
     }
     const start = queue.findIndex((q) => q.seg >= startAt);
     speakFrom(Math.max(0, start));
+  }
+
+  /** «Avanti» sull'ultimo paragrafo: passo successivo della sequenza, oppure fine. */
+  function skip() {
+    if (get().listPos + 1 < get().list.length) startItem(get().listPos + 1);
+    else get().stop();
+  }
+
+  /**
+   * iPhone lascia partire una voce solo dopo un tocco. In una sequenza che mescola voce registrata
+   * e voce del dispositivo, si "sveglia" subito quella che servirà più avanti.
+   */
+  function unlockVoices(items: TtsItem[]) {
+    if (!speechAvailable() || !recordedReading(items[0].segments)) return;
+    if (items.some((it) => !recordedReading(it.segments))) {
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      window.speechSynthesis.speak(u);
+    }
   }
 
   return {
@@ -265,12 +330,17 @@ export const useTts = create<TtsState>((set, get) => {
     segments: [],
     index: 0,
     error: null,
+    list: [],
+    listPos: 0,
     play: (sourceId, title, segments, startAt = 0) => {
-      stopAll();
-      set({ sourceId, title, segments, error: null, index: startAt });
-      const rec = recordedReading(segments);
-      if (rec) playRecorded(rec, startAt);
-      else startDevice(startAt);
+      set({ list: [{ sourceId, title, segments }], listPos: 0 });
+      startItem(0, startAt);
+    },
+    playList: (items, from = 0) => {
+      if (!items.length) return;
+      set({ list: items, listPos: from });
+      unlockVoices(items.slice(from));
+      startItem(from);
     },
     pause: () => {
       if (get().engine === 'recorded') audio?.pause();
@@ -291,21 +361,25 @@ export const useTts = create<TtsState>((set, get) => {
     },
     stop: () => {
       stopAll();
-      set({ status: 'idle', sourceId: null, index: 0 });
+      set(idle());
     },
     next: () => {
       const cur = get().index;
       if (get().engine === 'recorded') {
         if (recorded && cur + 1 < recorded.starts.length) seekRecorded(cur + 1);
-        else get().stop();
+        else skip();
         return;
       }
       const pos = queue.findIndex((q) => q.seg > cur);
       if (pos >= 0) speakFrom(pos);
-      else get().stop();
+      else skip();
     },
     prev: () => {
       const cur = get().index;
+      if (cur === 0 && get().listPos > 0) {
+        startItem(get().listPos - 1);
+        return;
+      }
       if (get().engine === 'recorded') {
         seekRecorded(cur - 1);
         return;

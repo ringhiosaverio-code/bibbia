@@ -9,7 +9,7 @@ import { parseUserReference, queryRefHref, queryRefLabel } from '@/lib/bible/ref
 import { chapterName } from '@/lib/bible/books';
 import { useTitle } from '@/lib/hooks';
 
-const TYPE_ORDER: ResultType[] = ['moment', 'story', 'video', 'psalm', 'prayer', 'theme', 'path', 'verse'];
+const TYPE_ORDER: ResultType[] = ['moment', 'story', 'video', 'psalm', 'prayer', 'mass', 'theme', 'path', 'verse'];
 const EXAMPLES = ['paura', 'Salmo 23', 'perdono', 'Giovanni 3:16', 'Zaccheo', 'pace', '"non temere"'];
 
 function useDebounced<T>(value: T, ms = 220): T {
@@ -107,7 +107,7 @@ export function SearchPage() {
               ))}
             </div>
             <p className="mt-6 px-1 text-sm text-muted">
-              Cerca tra momenti, storie, salmi, preghiere, temi, percorsi e versetti spiegati. Puoi anche cercare una parola in tutto il testo della Bibbia, oppure scrivere un riferimento come
+              Cerca tra momenti, storie, salmi, preghiere, Messe, temi, percorsi e versetti spiegati. Puoi anche cercare una parola in tutto il testo della Bibbia, oppure scrivere un riferimento come
               «Isaia 41:10» o «gv 3,16».
             </p>
           </div>

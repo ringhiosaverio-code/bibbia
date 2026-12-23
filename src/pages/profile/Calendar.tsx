@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { BookOpen, ChevronLeft, ChevronRight, Compass, HandHeart, PenLine } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { Section } from '@/components/ui/primitives';
+import { MassDayLinks } from '@/components/mass/MassCard';
 import { useTitle } from '@/lib/hooks';
 import { dayKey, formatFullDate, formatShortDate, fromDayKey } from '@/lib/date';
 import { feastOn, feastsOfYear, seasonOf, upcomingFeasts } from '@/lib/liturgical';
@@ -156,6 +157,7 @@ export function CalendarPage() {
               <span className="line-clamp-2 text-muted">{j.text}</span>
             </Link>
           ))}
+          <MassDayLinks date={sel} />
           <Link to={selected === dayKey(today) ? '/' : `/giorno/${selected}`} className="btn-gold mt-4">
             Versetto, preghiera e storia di quel giorno
           </Link>

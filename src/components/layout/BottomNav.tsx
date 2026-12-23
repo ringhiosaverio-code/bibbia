@@ -6,7 +6,7 @@ const ITEMS = [
   { to: '/bibbia', label: 'Bibbia', Icon: BookOpen, match: (p: string) => /^\/(bibbia|storie|salmi)/.test(p) },
   { to: '/video', label: 'Video', Icon: MonitorPlay, match: (p: string) => p.startsWith('/video') },
   { to: '/momenti', label: 'Momenti', Icon: HeartHandshake, match: (p: string) => /^\/(momenti|motivazione|parla)/.test(p) },
-  { to: '/preghiere', label: 'Preghiere', Icon: HandHeart, match: (p: string) => /^\/(preghiere|percorsi)/.test(p) },
+  { to: '/preghiere', label: 'Preghiere', Icon: HandHeart, match: (p: string) => /^\/(preghiere|percorsi|messa)/.test(p) },
   { to: '/profilo', label: 'Profilo', Icon: UserRound, match: (p: string) => p.startsWith('/profilo') },
 ];
 

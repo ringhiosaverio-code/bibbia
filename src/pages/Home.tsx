@@ -8,6 +8,7 @@ import { ShareButton } from '@/components/ShareSheet';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { VideosSection } from '@/components/VideoCard';
 import { ForYouCard } from '@/components/ForYouCard';
+import { MassCard, MassDayLinks } from '@/components/mass/MassCard';
 import { Section, SeeAll, SourceBadge } from '@/components/ui/primitives';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { dailyFor, type Daily } from '@/lib/daily';
@@ -211,6 +212,8 @@ export function HomePage() {
           <QuickLink to="/motivazione" icon={<Sparkles className="size-5" />} title="Motivazione e fede" />
         </div>
 
+        <MassCard />
+
         <ForYouCard />
 
         <VideosSection />
@@ -276,6 +279,7 @@ export function DayPage() {
             </Link>
           </div>
         )}
+        <MassDayLinks date={d} />
         <DailyContent daily={dailyFor(d)} isToday={isToday} />
       </Page>
     </>

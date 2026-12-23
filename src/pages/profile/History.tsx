@@ -19,6 +19,7 @@ const KIND: Record<HistoryItem['type'], string> = {
   thought: 'Pensiero',
   video: 'Video-racconto',
   assistant: 'Parla con la Parola',
+  mass: 'Santa Messa',
 };
 
 export function HistoryPage() {

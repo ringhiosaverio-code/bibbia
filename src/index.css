@@ -196,6 +196,30 @@
   }
 }
 
+/* Colori liturgici: --lit per testi e dettagli, --lit-bg per i fondi, --lit-band per la fascia */
+.lit-verde { --lit: #47704f; --lit-bg: #e9f0e4; --lit-band: #3d6246; }
+.lit-viola { --lit: #6d4a8c; --lit-bg: #efe8f4; --lit-band: #553a70; }
+.lit-bianco { --lit: #a8802f; --lit-bg: #f6ecd3; --lit-band: #b48f43; }
+.lit-rosso { --lit: #a63a32; --lit-bg: #f8e6e0; --lit-band: #96322b; }
+.lit-rosa { --lit: #b45a78; --lit-bg: #f9e8ec; --lit-band: #b2607c; }
+.dark .lit-verde { --lit: #98c3a3; --lit-bg: #1d2f38; --lit-band: #3d6246; }
+.dark .lit-viola { --lit: #c3a6e0; --lit-bg: #29264a; --lit-band: #5b3f78; }
+.dark .lit-bianco { --lit: #e0c275; --lit-bg: #2a2a3a; --lit-band: #9a7830; }
+.dark .lit-rosso { --lit: #ec9c90; --lit-bg: #35243a; --lit-band: #8c322c; }
+.dark .lit-rosa { --lit: #eda7bd; --lit-bg: #35273f; --lit-band: #a05570; }
+
+/* Capolettera delle letture, come nei messali */
+.drop-cap {
+  float: left;
+  margin: 0.08em 0.06em 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 3.4em;
+  font-weight: 600;
+  line-height: 0.74;
+  text-transform: uppercase;
+  color: var(--lit);
+}
+
 /* Versetto in lettura vocale */
 .tts-active {
   background: color-mix(in srgb, var(--gold-soft) 22%, transparent);

@@ -28,6 +28,8 @@ const ThemeDetail = page(() => import('@/pages/themes/ThemeDetail'), 'ThemeDetai
 const PrayersList = page(() => import('@/pages/prayers/PrayersList'), 'PrayersList');
 const PrayerDetail = page(() => import('@/pages/prayers/PrayerDetail'), 'PrayerDetail');
 const PrayersForYou = page(() => import('@/pages/prayers/PrayersForYou'), 'PrayersForYou');
+const MassPage = page(() => import('@/pages/mass/MassPage'), 'MassPage');
+const MassYearPage = page(() => import('@/pages/mass/MassYear'), 'MassYearPage');
 const PathsList = page(() => import('@/pages/paths/PathsList'), 'PathsList');
 const PathDetail = page(() => import('@/pages/paths/PathDetail'), 'PathDetail');
 const PathDayPage = page(() => import('@/pages/paths/PathDay'), 'PathDayPage');
@@ -126,6 +128,10 @@ export function App() {
           <Route path="preghiere" element={<PrayersList />} />
           <Route path="preghiere/per-te" element={<PrayersForYou />} />
           <Route path="preghiere/:id" element={<PrayerDetail />} />
+          <Route path="messa" element={<MassPage />} />
+          <Route path="messa/anno" element={<MassYearPage />} />
+          <Route path="messa/anno/:year" element={<MassYearPage />} />
+          <Route path="messa/:key" element={<MassPage />} />
           <Route path="percorsi" element={<PathsList />} />
           <Route path="percorsi/:id" element={<PathDetail />} />
           <Route path="percorsi/:id/:day" element={<PathDayPage />} />

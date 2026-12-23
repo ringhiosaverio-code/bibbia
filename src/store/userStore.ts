@@ -22,7 +22,7 @@ export interface Favorite {
 
 export interface HistoryItem {
   key: string;
-  type: FavType | 'chapter' | 'assistant';
+  type: FavType | 'chapter' | 'assistant' | 'mass';
   title: string;
   subtitle?: string;
   href: string;
@@ -113,7 +113,15 @@ export interface UserData {
   activity: Record<string, DayActivity>;
   /** stati d'animo e carattere scelti per le preghiere su misura */
   prayerProfile: PrayerProfile;
+  /** Messa della domenica: intenzione personale e celebrazioni già pregate (chiave = giorno) */
+  mass: Record<string, MassNote>;
   settings: Settings;
+}
+
+export interface MassNote {
+  intention?: string;
+  /** quando è stata completata */
+  done?: number;
 }
 
 interface Actions {
@@ -130,6 +138,7 @@ interface Actions {
   togglePathDay: (pathId: string, day: number) => void;
   resetPath: (pathId: string) => void;
   logActivity: (kind: keyof DayActivity) => void;
+  setMassNote: (key: string, patch: MassNote) => void;
   setPrayerProfile: (p: Partial<PrayerProfile>) => void;
   updateSettings: (s: Partial<Settings>) => void;
   importData: (data: Partial<UserData>) => void;
@@ -147,6 +156,7 @@ const initial: UserData = {
   paths: {},
   activity: {},
   prayerProfile: DEFAULT_PROFILE,
+  mass: {},
   settings: DEFAULT_SETTINGS,
 };
 
@@ -228,6 +238,7 @@ export const useUser = create<UserData & Actions>()(
           day[kind] = (day[kind] ?? 0) + 1;
           return { activity: { ...s.activity, [k]: day } };
         }),
+      setMassNote: (key, patch) => set((s) => ({ mass: { ...s.mass, [key]: { ...s.mass[key], ...patch } } })),
       setPrayerProfile: (patch) => set((s) => ({ prayerProfile: { ...s.prayerProfile, ...patch } })),
       updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
       importData: (data) =>
@@ -242,6 +253,7 @@ export const useUser = create<UserData & Actions>()(
           paths: data.paths ?? s.paths,
           activity: data.activity ?? s.activity,
           prayerProfile: { ...DEFAULT_PROFILE, ...(data.prayerProfile ?? s.prayerProfile) },
+          mass: data.mass ?? s.mass,
           settings: { ...DEFAULT_SETTINGS, ...(data.settings ?? s.settings) },
         })),
       resetAll: () => set({ ...initial, settings: { ...DEFAULT_SETTINGS } }),
@@ -274,6 +286,7 @@ export function exportUserData(): string {
     paths: s.paths,
     activity: s.activity,
     prayerProfile: s.prayerProfile,
+    mass: s.mass,
     settings: s.settings,
   };
   return JSON.stringify(data, null, 2);

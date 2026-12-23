@@ -1,0 +1,339 @@
+{
+  "avv1": {
+    "A": [["Is 2,1-5", "ISA 2:1-5"], ["Sal 121 (122),1-2.4-9", "PSA 122:1-2;PSA 122:4-9", "Andiamo alla casa dell'Eterno.", "PSA 122:1"], ["Rm 13,11-14a", "ROM 13:11-14"], ["Mt 24,37-44", "MAT 24:37-44"], "PSA 85:7"],
+    "B": [["Is 63,16b-17.19b; 64,2-7", "ISA 63:16-17;ISA 64:1;ISA 64:3-8"], ["Sal 79 (80),2-3.15-16.18-19", "PSA 80:1-2;PSA 80:14-15;PSA 80:17-18", "O Dio, ristabiliscici, fa' risplendere il tuo volto, e saremo salvati.", "PSA 80:3"], ["1Cor 1,3-9", "1CO 1:3-9"], ["Mc 13,33-37", "MRK 13:33-37"], "PSA 85:7"],
+    "C": [["Ger 33,14-16", "JER 33:14-16"], ["Sal 24 (25),4-5.8-10.14", "PSA 25:4-5;PSA 25:8-10;PSA 25:14", "A te, o Eterno, io levo l'anima mia.", "PSA 25:1"], ["1Ts 3,12–4,2", "1TH 3:12-13;1TH 4:1-2"], ["Lc 21,25-28.34-36", "LUK 21:25-28;LUK 21:34-36"], "PSA 85:7"]
+  },
+  "avv2": {
+    "A": [["Is 11,1-10", "ISA 11:1-10"], ["Sal 71 (72),1-2.7-8.12-13.17", "PSA 72:1-2;PSA 72:7-8;PSA 72:12-13;PSA 72:17", "Il giusto fiorirà, e vi sarà abbondanza di pace.", "PSA 72:7"], ["Rm 15,4-9", "ROM 15:4-9"], ["Mt 3,1-12", "MAT 3:1-12"], "LUK 3:4;LUK 3:6"],
+    "B": [["Is 40,1-5.9-11", "ISA 40:1-5;ISA 40:9-11"], ["Sal 84 (85),9-14", "PSA 85:8-13", "Mostraci la tua benignità, o Eterno, e dacci la tua salvezza.", "PSA 85:7"], ["2Pt 3,8-14", "2PE 3:8-14"], ["Mc 1,1-8", "MRK 1:1-8"], "LUK 3:4;LUK 3:6"],
+    "C": [["Bar 5,1-9", "@bar5"], ["Sal 125 (126),1-6", "PSA 126:1-6", "L'Eterno ha fatto cose grandi per noi, e noi siamo nella gioia.", "PSA 126:3"], ["Fil 1,4-6.8-11", "PHP 1:4-6;PHP 1:8-11"], ["Lc 3,1-6", "LUK 3:1-6"], "LUK 3:4;LUK 3:6"]
+  },
+  "avv3": {
+    "A": [["Is 35,1-6a.8a.10", "ISA 35:1-6;ISA 35:8;ISA 35:10"], ["Sal 145 (146),7-10", "PSA 146:7-10", "Verrà egli stesso a salvarvi.", "ISA 35:4"], ["Gc 5,7-10", "JAS 5:7-10"], ["Mt 11,2-11", "MAT 11:2-11"], "LUK 4:18"],
+    "B": [["Is 61,1-2a.10-11", "ISA 61:1-2;ISA 61:10-11"], ["Lc 1,46-50.53-54", "LUK 1:46-50;LUK 1:53-54", "L'anima mia festeggerà nel mio Dio.", "ISA 61:10"], ["1Ts 5,16-24", "1TH 5:16-24"], ["Gv 1,6-8.19-28", "JHN 1:6-8;JHN 1:19-28"], "LUK 4:18"],
+    "C": [["Sof 3,14-17", "ZEP 3:14-17"], ["Is 12,2-6", "ISA 12:2-6", "Il Santo d'Israele è grande in mezzo a te.", "ISA 12:6"], ["Fil 4,4-7", "PHP 4:4-7"], ["Lc 3,10-18", "LUK 3:10-18"], "LUK 4:18"]
+  },
+  "avv4": {
+    "A": [["Is 7,10-14", "ISA 7:10-14"], ["Sal 23 (24),1-6", "PSA 24:1-6", "E il Re di gloria entrerà.", "PSA 24:7"], ["Rm 1,1-7", "ROM 1:1-7"], ["Mt 1,18-24", "MAT 1:18-24"], "MAT 1:23"],
+    "B": [["2Sam 7,1-5.8b-12.14a.16", "2SA 7:1-5;2SA 7:8-12;2SA 7:14;2SA 7:16"], ["Sal 88 (89),2-5.27.29", "PSA 89:1-4;PSA 89:26;PSA 89:28", "Io canterò in perpetuo le benignità dell'Eterno.", "PSA 89:1"], ["Rm 16,25-27", "ROM 16:25-27"], ["Lc 1,26-38", "LUK 1:26-38"], "LUK 1:38"],
+    "C": [["Mi 5,1-4a", "MIC 5:1-4"], ["Sal 79 (80),2-3.15-16.18-19", "PSA 80:1-2;PSA 80:14-15;PSA 80:17-18", "O Dio, ristabiliscici, fa' risplendere il tuo volto, e saremo salvati.", "PSA 80:3"], ["Eb 10,5-10", "HEB 10:5-10"], ["Lc 1,39-45", "LUK 1:39-45"], "LUK 1:38"]
+  },
+  "natale-notte": {
+    "*": [["Is 9,1-6", "ISA 9:1-6"], ["Sal 95 (96),1-3.11-13", "PSA 96:1-3;PSA 96:11-13", "Oggi, nella città di Davide, v'è nato un salvatore, che è Cristo, il Signore.", "LUK 2:11"], ["Tt 2,11-14", "TIT 2:11-14"], ["Lc 2,1-14", "LUK 2:1-14"], "LUK 2:10-11"]
+  },
+  "natale-aurora": {
+    "*": [["Is 62,11-12", "ISA 62:11-12"], ["Sal 96 (97),1.6.11-12", "PSA 97:1;PSA 97:6;PSA 97:11-12", "La luce è seminata per il giusto, e la gioia per i diritti di cuore.", "PSA 97:11"], ["Tt 3,4-7", "TIT 3:4-7"], ["Lc 2,15-20", "LUK 2:15-20"], "LUK 2:14"]
+  },
+  "natale": {
+    "*": [["Is 52,7-10", "ISA 52:7-10"], ["Sal 97 (98),1-6", "PSA 98:1-6", "Tutte le estremità della terra han veduto la salvezza del nostro Dio.", "PSA 98:3"], ["Eb 1,1-6", "HEB 1:1-6"], ["Gv 1,1-18", "JHN 1:1-18"], "LUK 2:11"]
+  },
+  "famiglia": {
+    "A": [["Sir 3,2-6.12-14", "@sir3a"], ["Sal 127 (128),1-5", "PSA 128:1-5", "Beato chiunque teme l'Eterno e cammina nelle sue vie!", "PSA 128:1"], ["Col 3,12-21", "COL 3:12-21"], ["Mt 2,13-15.19-23", "MAT 2:13-15;MAT 2:19-23"], "COL 3:15-16"],
+    "B": [["Gen 15,1-6; 21,1-3", "GEN 15:1-6;GEN 21:1-3"], ["Sal 104 (105),1-6.8-9", "PSA 105:1-6;PSA 105:8-9", "Egli si ricorda in perpetuo del suo patto.", "PSA 105:8"], ["Eb 11,8.11-12.17-19", "HEB 11:8;HEB 11:11-12;HEB 11:17-19"], ["Lc 2,22-40", "LUK 2:22-40"], "HEB 1:1-2"],
+    "C": [["1Sam 1,20-22.24-28", "1SA 1:20-22;1SA 1:24-28"], ["Sal 83 (84),2-3.5-6.9-10", "PSA 84:1-2;PSA 84:4-5;PSA 84:8-9", "Beati quelli che abitano nella tua casa.", "PSA 84:4"], ["1Gv 3,1-2.21-24", "1JN 3:1-2;1JN 3:21-24"], ["Lc 2,41-52", "LUK 2:41-52"], "LUK 2:51"]
+  },
+  "madre": {
+    "*": [["Nm 6,22-27", "NUM 6:22-27"], ["Sal 66 (67),2-3.5.6.8", "PSA 67:1-2;PSA 67:4-5;PSA 67:7", "Iddio abbia mercé di noi, e ci benedica.", "PSA 67:1"], ["Gal 4,4-7", "GAL 4:4-7"], ["Lc 2,16-21", "LUK 2:16-21"], "HEB 1:1-2"]
+  },
+  "natale2": {
+    "*": [["Sir 24,1-2.8-12", "@sir24"], ["Sal 147,12-15.19-20", "PSA 147:12-15;PSA 147:19-20", "La Parola è stata fatta carne ed ha abitato per un tempo fra noi.", "JHN 1:14"], ["Ef 1,3-6.15-18", "EPH 1:3-6;EPH 1:15-18"], ["Gv 1,1-18", "JHN 1:1-18"], "1TI 3:16"]
+  },
+  "epifania": {
+    "*": [["Is 60,1-6", "ISA 60:1-6"], ["Sal 71 (72),1-2.7-8.10-13", "PSA 72:1-2;PSA 72:7-8;PSA 72:10-13", "Tutti i re gli si prostreranno dinanzi, tutte le nazioni lo serviranno.", "PSA 72:11"], ["Ef 3,2-3a.5-6", "EPH 3:2-3;EPH 3:5-6"], ["Mt 2,1-12", "MAT 2:1-12"], "MAT 2:2"]
+  },
+  "battesimo": {
+    "A": [["Is 42,1-4.6-7", "ISA 42:1-4;ISA 42:6-7"], ["Sal 28 (29),1-4.9-10", "PSA 29:1-4;PSA 29:9-10", "L'Eterno benedirà il suo popolo dandogli pace.", "PSA 29:11"], ["At 10,34-38", "ACT 10:34-38"], ["Mt 3,13-17", "MAT 3:13-17"], "MRK 9:7"],
+    "B": [["Is 55,1-11", "ISA 55:1-11"], ["Is 12,2-6", "ISA 12:2-6", "Voi attingerete con gioia l'acqua dalle fonti della salvezza.", "ISA 12:3"], ["1Gv 5,1-9", "1JN 5:1-9"], ["Mc 1,7-11", "MRK 1:7-11"], "JHN 1:29"],
+    "C": [["Is 40,1-5.9-11", "ISA 40:1-5;ISA 40:9-11"], ["Sal 103 (104),1-4.24-25.27-30", "PSA 104:1-4;PSA 104:24-25;PSA 104:27-30", "Anima mia, benedici l'Eterno!", "PSA 104:1"], ["Tt 2,11-14; 3,4-7", "TIT 2:11-14;TIT 3:4-7"], ["Lc 3,15-16.21-22", "LUK 3:15-16;LUK 3:21-22"], "LUK 3:16"]
+  },
+  "ceneri": {
+    "*": [["Gl 2,12-18", "JOL 2:12-18"], ["Sal 50 (51),3-6.12-14.17", "PSA 51:1-4;PSA 51:10-12;PSA 51:15", "Abbi pietà di me, o Dio, secondo la tua benignità.", "PSA 51:1"], ["2Cor 5,20–6,2", "2CO 5:20-21;2CO 6:1-2"], ["Mt 6,1-6.16-18", "MAT 6:1-6;MAT 6:16-18"], "PSA 95:7-8"]
+  },
+  "quar1": {
+    "A": [["Gen 2,7-9; 3,1-7", "GEN 2:7-9;GEN 3:1-7"], ["Sal 50 (51),3-6.12-14.17", "PSA 51:1-4;PSA 51:10-12;PSA 51:15", "Abbi pietà di me, o Dio, secondo la tua benignità.", "PSA 51:1"], ["Rm 5,12-19", "ROM 5:12-19"], ["Mt 4,1-11", "MAT 4:1-11"], "MAT 4:4"],
+    "B": [["Gen 9,8-15", "GEN 9:8-15"], ["Sal 24 (25),4-9", "PSA 25:4-9", "Tutti i sentieri dell'Eterno sono benignità e verità.", "PSA 25:10"], ["1Pt 3,18-22", "1PE 3:18-22"], ["Mc 1,12-15", "MRK 1:12-15"], "MAT 4:4"],
+    "C": [["Dt 26,4-10", "DEU 26:4-10"], ["Sal 90 (91),1-2.10-15", "PSA 91:1-2;PSA 91:10-15", "Sarò con lui nella distretta.", "PSA 91:15"], ["Rm 10,8-13", "ROM 10:8-13"], ["Lc 4,1-13", "LUK 4:1-13"], "MAT 4:4"]
+  },
+  "quar2": {
+    "A": [["Gen 12,1-4a", "GEN 12:1-4"], ["Sal 32 (33),4-5.18-20.22", "PSA 33:4-5;PSA 33:18-20;PSA 33:22", "La tua benignità, o Eterno, sia sopra noi, poiché noi abbiamo sperato in te.", "PSA 33:22"], ["2Tm 1,8b-10", "2TI 1:8-10"], ["Mt 17,1-9", "MAT 17:1-9"], "LUK 9:35"],
+    "B": [["Gen 22,1-2.9a.10-13.15-18", "GEN 22:1-2;GEN 22:9-13;GEN 22:15-18"], ["Sal 115 (116),10.15-19", "PSA 116:10;PSA 116:15-19", "Io camminerò nel cospetto dell'Eterno, sulla terra dei viventi.", "PSA 116:9"], ["Rm 8,31b-34", "ROM 8:31-34"], ["Mc 9,2-10", "MRK 9:2-10"], "LUK 9:35"],
+    "C": [["Gen 15,5-12.17-18", "GEN 15:5-12;GEN 15:17-18"], ["Sal 26 (27),1.7-9.13-14", "PSA 27:1;PSA 27:7-9;PSA 27:13-14", "L'Eterno è la mia luce e la mia salvezza.", "PSA 27:1"], ["Fil 3,17–4,1", "PHP 3:17-21;PHP 4:1"], ["Lc 9,28b-36", "LUK 9:28-36"], "LUK 9:35"]
+  },
+  "quar3": {
+    "A": [["Es 17,3-7", "EXO 17:3-7"], ["Sal 94 (95),1-2.6-9", "PSA 95:1-2;PSA 95:6-9", "Oggi, se udite la sua voce, non indurate il vostro cuore.", "PSA 95:7-8"], ["Rm 5,1-2.5-8", "ROM 5:1-2;ROM 5:5-8"], ["Gv 4,5-42", "JHN 4:5-42"], "JHN 4:42"],
+    "B": [["Es 20,1-17", "EXO 20:1-17"], ["Sal 18 (19),8-11", "PSA 19:7-10", "Tu hai parole di vita eterna.", "JHN 6:68"], ["1Cor 1,22-25", "1CO 1:22-25"], ["Gv 2,13-25", "JHN 2:13-25"], "JHN 3:16"],
+    "C": [["Es 3,1-8a.13-15", "EXO 3:1-8;EXO 3:13-15"], ["Sal 102 (103),1-4.6-8.11", "PSA 103:1-4;PSA 103:6-8;PSA 103:11", "L'Eterno è pietoso e clemente, lento all'ira e di gran benignità.", "PSA 103:8"], ["1Cor 10,1-6.10-12", "1CO 10:1-6;1CO 10:10-12"], ["Lc 13,1-9", "LUK 13:1-9"], "MAT 4:17"]
+  },
+  "quar4": {
+    "A": [["1Sam 16,1b.4a.6-7.10-13a", "1SA 16:1;1SA 16:4;1SA 16:6-7;1SA 16:10-13"], ["Sal 22 (23),1-6", "PSA 23:1-6", "L'Eterno è il mio pastore, nulla mi mancherà.", "PSA 23:1"], ["Ef 5,8-14", "EPH 5:8-14"], ["Gv 9,1-41", "JHN 9:1-41"], "JHN 8:12"],
+    "B": [["2Cr 36,14-16.19-23", "2CH 36:14-16;2CH 36:19-23"], ["Sal 136 (137),1-6", "PSA 137:1-6", "Resti la mia lingua attaccata al palato se io non mi ricordo di te.", "PSA 137:6"], ["Ef 2,4-10", "EPH 2:4-10"], ["Gv 3,14-21", "JHN 3:14-21"], "JHN 3:16"],
+    "C": [["Gs 5,9a.10-12", "JOS 5:9-12"], ["Sal 33 (34),2-7", "PSA 34:1-6", "Gustate e vedete quanto l'Eterno è buono!", "PSA 34:8"], ["2Cor 5,17-21", "2CO 5:17-21"], ["Lc 15,1-3.11-32", "LUK 15:1-3;LUK 15:11-32"], "LUK 15:18"]
+  },
+  "quar5": {
+    "A": [["Ez 37,12-14", "EZK 37:12-14"], ["Sal 129 (130),1-8", "PSA 130:1-8", "Presso l'Eterno è benignità e presso di lui è abbondanza di redenzione.", "PSA 130:7"], ["Rm 8,8-11", "ROM 8:8-11"], ["Gv 11,1-45", "JHN 11:1-45"], "JHN 11:25-26"],
+    "B": [["Ger 31,31-34", "JER 31:31-34"], ["Sal 50 (51),3-4.12-15", "PSA 51:1-2;PSA 51:10-13", "O Dio, crea in me un cuor puro.", "PSA 51:10"], ["Eb 5,7-9", "HEB 5:7-9"], ["Gv 12,20-33", "JHN 12:20-33"], "JHN 12:26"],
+    "C": [["Is 43,16-21", "ISA 43:16-21"], ["Sal 125 (126),1-6", "PSA 126:1-6", "L'Eterno ha fatto cose grandi per noi, e noi siamo nella gioia.", "PSA 126:3"], ["Fil 3,8-14", "PHP 3:8-14"], ["Gv 8,1-11", "JHN 8:1-11"], "JOL 2:12-13"]
+  },
+  "palme": {
+    "A": [["Is 50,4-7", "ISA 50:4-7"], ["Sal 21 (22),8-9.17-20.23-24", "PSA 22:7-8;PSA 22:16-19;PSA 22:22-23", "Dio mio, Dio mio, perché mi hai abbandonato?", "PSA 22:1"], ["Fil 2,6-11", "PHP 2:6-11"], ["Mt 26,14–27,66", "MAT 26:14-75;MAT 27:1-66"], "PHP 2:8-9"],
+    "B": [["Is 50,4-7", "ISA 50:4-7"], ["Sal 21 (22),8-9.17-20.23-24", "PSA 22:7-8;PSA 22:16-19;PSA 22:22-23", "Dio mio, Dio mio, perché mi hai abbandonato?", "PSA 22:1"], ["Fil 2,6-11", "PHP 2:6-11"], ["Mc 14,1–15,47", "MRK 14:1-72;MRK 15:1-47"], "PHP 2:8-9"],
+    "C": [["Is 50,4-7", "ISA 50:4-7"], ["Sal 21 (22),8-9.17-20.23-24", "PSA 22:7-8;PSA 22:16-19;PSA 22:22-23", "Dio mio, Dio mio, perché mi hai abbandonato?", "PSA 22:1"], ["Fil 2,6-11", "PHP 2:6-11"], ["Lc 22,14–23,56", "LUK 22:14-71;LUK 23:1-56"], "PHP 2:8-9"]
+  },
+  "giovedi": {
+    "*": [["Es 12,1-8.11-14", "EXO 12:1-8;EXO 12:11-14"], ["Sal 115 (116),12-13.15-18", "PSA 116:12-13;PSA 116:15-18", "Il calice della benedizione che noi benediciamo, non è egli la comunione col sangue di Cristo?", "1CO 10:16"], ["1Cor 11,23-26", "1CO 11:23-26"], ["Gv 13,1-15", "JHN 13:1-15"], "JHN 13:34"]
+  },
+  "venerdi": {
+    "*": [["Is 52,13–53,12", "ISA 52:13-15;ISA 53:1-12"], ["Sal 30 (31),2.6.12-13.15-17.25", "PSA 31:1;PSA 31:5;PSA 31:11-12;PSA 31:14-16;PSA 31:24", "Padre, nelle tue mani rimetto lo spirito mio.", "LUK 23:46"], ["Eb 4,14-16; 5,7-9", "HEB 4:14-16;HEB 5:7-9"], ["Gv 18,1–19,42", "JHN 18:1-40;JHN 19:1-42"], "PHP 2:8-9"]
+  },
+  "veglia": {
+    "A": [["Gen 1,1–2,2", "GEN 1:1-31;GEN 2:1-2"], ["Sal 117 (118),1-2.16-17.22-23", "PSA 118:1-2;PSA 118:16-17;PSA 118:22-23", "Celebrate l'Eterno, poiché egli è buono, perché la sua benignità dura in eterno.", "PSA 118:1"], ["Rm 6,3-11", "ROM 6:3-11"], ["Mt 28,1-10", "MAT 28:1-10"], "PSA 118:1"],
+    "B": [["Gen 1,1–2,2", "GEN 1:1-31;GEN 2:1-2"], ["Sal 117 (118),1-2.16-17.22-23", "PSA 118:1-2;PSA 118:16-17;PSA 118:22-23", "Celebrate l'Eterno, poiché egli è buono, perché la sua benignità dura in eterno.", "PSA 118:1"], ["Rm 6,3-11", "ROM 6:3-11"], ["Mc 16,1-7", "MRK 16:1-7"], "PSA 118:1"],
+    "C": [["Gen 1,1–2,2", "GEN 1:1-31;GEN 2:1-2"], ["Sal 117 (118),1-2.16-17.22-23", "PSA 118:1-2;PSA 118:16-17;PSA 118:22-23", "Celebrate l'Eterno, poiché egli è buono, perché la sua benignità dura in eterno.", "PSA 118:1"], ["Rm 6,3-11", "ROM 6:3-11"], ["Lc 24,1-12", "LUK 24:1-12"], "PSA 118:1"]
+  },
+  "pasqua": {
+    "*": [["At 10,34a.37-43", "ACT 10:34;ACT 10:37-43"], ["Sal 117 (118),1-2.16-17.22-23", "PSA 118:1-2;PSA 118:16-17;PSA 118:22-23", "Questo è il giorno che l'Eterno ha fatto; festeggiamo e rallegriamoci in esso.", "PSA 118:24"], ["Col 3,1-4", "COL 3:1-4"], ["Gv 20,1-9", "JHN 20:1-9"], "1CO 5:7-8"]
+  },
+  "pasqua2": {
+    "A": [["At 2,42-47", "ACT 2:42-47"], ["Sal 117 (118),2-4.13-15.22-24", "PSA 118:2-4;PSA 118:13-15;PSA 118:22-24", "Celebrate l'Eterno, poiché egli è buono, perché la sua benignità dura in eterno.", "PSA 118:1"], ["1Pt 1,3-9", "1PE 1:3-9"], ["Gv 20,19-31", "JHN 20:19-31"], "JHN 20:29"],
+    "B": [["At 4,32-35", "ACT 4:32-35"], ["Sal 117 (118),2-4.16-18.22-24", "PSA 118:2-4;PSA 118:16-18;PSA 118:22-24", "Celebrate l'Eterno, poiché egli è buono, perché la sua benignità dura in eterno.", "PSA 118:1"], ["1Gv 5,1-6", "1JN 5:1-6"], ["Gv 20,19-31", "JHN 20:19-31"], "JHN 20:29"],
+    "C": [["At 5,12-16", "ACT 5:12-16"], ["Sal 117 (118),2-4.22-27", "PSA 118:2-4;PSA 118:22-27", "Celebrate l'Eterno, poiché egli è buono, perché la sua benignità dura in eterno.", "PSA 118:1"], ["Ap 1,9-11a.12-13.17-19", "REV 1:9-13;REV 1:17-19"], ["Gv 20,19-31", "JHN 20:19-31"], "JHN 20:29"]
+  },
+  "pasqua3": {
+    "A": [["At 2,14a.22-33", "ACT 2:14;ACT 2:22-33"], ["Sal 15 (16),1-2.5.7-11", "PSA 16:1-2;PSA 16:5;PSA 16:7-11", "Tu mi mostrerai il sentiero della vita.", "PSA 16:11"], ["1Pt 1,17-21", "1PE 1:17-21"], ["Lc 24,13-35", "LUK 24:13-35"], "LUK 24:32"],
+    "B": [["At 3,13-15.17-19", "ACT 3:13-15;ACT 3:17-19"], ["Sal 4,2.4.7.9", "PSA 4:1;PSA 4:3;PSA 4:6;PSA 4:8", "O Eterno, fa' levare su noi la luce del tuo volto!", "PSA 4:6"], ["1Gv 2,1-5a", "1JN 2:1-5"], ["Lc 24,35-48", "LUK 24:35-48"], "LUK 24:32"],
+    "C": [["At 5,27b-32.40b-41", "ACT 5:27-32;ACT 5:40-41"], ["Sal 29 (30),2.4-6.11-13", "PSA 30:1;PSA 30:3-5;PSA 30:10-12", "Io t'esalto, o Eterno, perché m'hai tratto in alto.", "PSA 30:1"], ["Ap 5,11-14", "REV 5:11-14"], ["Gv 21,1-19", "JHN 21:1-19"], "LUK 24:34"]
+  },
+  "pasqua4": {
+    "A": [["At 2,14a.36-41", "ACT 2:14;ACT 2:36-41"], ["Sal 22 (23),1-6", "PSA 23:1-6", "L'Eterno è il mio pastore, nulla mi mancherà.", "PSA 23:1"], ["1Pt 2,20b-25", "1PE 2:20-25"], ["Gv 10,1-10", "JHN 10:1-10"], "JHN 10:14"],
+    "B": [["At 4,8-12", "ACT 4:8-12"], ["Sal 117 (118),1.8-9.21-23.26.28-29", "PSA 118:1;PSA 118:8-9;PSA 118:21-23;PSA 118:26;PSA 118:28-29", "La pietra che gli edificatori avevano rigettata è divenuta la pietra angolare.", "PSA 118:22"], ["1Gv 3,1-2", "1JN 3:1-2"], ["Gv 10,11-18", "JHN 10:11-18"], "JHN 10:14"],
+    "C": [["At 13,14.43-52", "ACT 13:14;ACT 13:43-52"], ["Sal 99 (100),1-3.5", "PSA 100:1-3;PSA 100:5", "Siamo il suo popolo e il gregge ch'egli pasce.", "PSA 100:3"], ["Ap 7,9.14b-17", "REV 7:9;REV 7:14-17"], ["Gv 10,27-30", "JHN 10:27-30"], "JHN 10:14"]
+  },
+  "pasqua5": {
+    "A": [["At 6,1-7", "ACT 6:1-7"], ["Sal 32 (33),1-2.4-5.18-19", "PSA 33:1-2;PSA 33:4-5;PSA 33:18-19", "La tua benignità, o Eterno, sia sopra noi, poiché noi abbiamo sperato in te.", "PSA 33:22"], ["1Pt 2,4-9", "1PE 2:4-9"], ["Gv 14,1-12", "JHN 14:1-12"], "JHN 14:6"],
+    "B": [["At 9,26-31", "ACT 9:26-31"], ["Sal 21 (22),26-28.30-32", "PSA 22:25-27;PSA 22:29-31", "Tu sei l'argomento della mia lode nella grande assemblea.", "PSA 22:25"], ["1Gv 3,18-24", "1JN 3:18-24"], ["Gv 15,1-8", "JHN 15:1-8"], "JHN 15:4-5"],
+    "C": [["At 14,21b-27", "ACT 14:21-27"], ["Sal 144 (145),8-13", "PSA 145:8-13", "Io t'esalterò, o mio Dio, mio Re, e benedirò il tuo nome in sempiterno.", "PSA 145:1"], ["Ap 21,1-5a", "REV 21:1-5"], ["Gv 13,31-33a.34-35", "JHN 13:31-35"], "JHN 13:34"]
+  },
+  "pasqua6": {
+    "A": [["At 8,5-8.14-17", "ACT 8:5-8;ACT 8:14-17"], ["Sal 65 (66),1-7.16.20", "PSA 66:1-7;PSA 66:16;PSA 66:20", "Fate acclamazioni a Dio, voi tutti abitanti della terra!", "PSA 66:1"], ["1Pt 3,15-18", "1PE 3:15-18"], ["Gv 14,15-21", "JHN 14:15-21"], "JHN 14:23"],
+    "B": [["At 10,25-27.34-35.44-48", "ACT 10:25-27;ACT 10:34-35;ACT 10:44-48"], ["Sal 97 (98),1-4", "PSA 98:1-4", "L'Eterno ha fatto conoscere la sua salvezza.", "PSA 98:2"], ["1Gv 4,7-10", "1JN 4:7-10"], ["Gv 15,9-17", "JHN 15:9-17"], "JHN 14:23"],
+    "C": [["At 15,1-2.22-29", "ACT 15:1-2;ACT 15:22-29"], ["Sal 66 (67),2-3.5.6.8", "PSA 67:1-2;PSA 67:4-5;PSA 67:7", "Ti celebrino i popoli, o Dio, tutti quanti i popoli ti celebrino!", "PSA 67:3"], ["Ap 21,10-14.22-23", "REV 21:10-14;REV 21:22-23"], ["Gv 14,23-29", "JHN 14:23-29"], "JHN 14:23"]
+  },
+  "ascensione": {
+    "A": [["At 1,1-11", "ACT 1:1-11"], ["Sal 46 (47),2-3.6-9", "PSA 47:1-2;PSA 47:5-8", "Iddio è salito in mezzo alle acclamazioni, l'Eterno è salito al suon delle trombe.", "PSA 47:5"], ["Ef 1,17-23", "EPH 1:17-23"], ["Mt 28,16-20", "MAT 28:16-20"], "MAT 28:19-20"],
+    "B": [["At 1,1-11", "ACT 1:1-11"], ["Sal 46 (47),2-3.6-9", "PSA 47:1-2;PSA 47:5-8", "Iddio è salito in mezzo alle acclamazioni, l'Eterno è salito al suon delle trombe.", "PSA 47:5"], ["Ef 4,1-13", "EPH 4:1-13"], ["Mc 16,15-20", "MRK 16:15-20"], "MAT 28:19-20"],
+    "C": [["At 1,1-11", "ACT 1:1-11"], ["Sal 46 (47),2-3.6-9", "PSA 47:1-2;PSA 47:5-8", "Iddio è salito in mezzo alle acclamazioni, l'Eterno è salito al suon delle trombe.", "PSA 47:5"], ["Eb 9,24-28; 10,19-23", "HEB 9:24-28;HEB 10:19-23"], ["Lc 24,46-53", "LUK 24:46-53"], "MAT 28:19-20"]
+  },
+  "pentecoste": {
+    "A": [["At 2,1-11", "ACT 2:1-11"], ["Sal 103 (104),1.24.29-31.34", "PSA 104:1;PSA 104:24;PSA 104:29-31;PSA 104:34", "Tu mandi il tuo spirito, essi sono creati, e tu rinnovi la faccia della terra.", "PSA 104:30"], ["1Cor 12,3b-7.12-13", "1CO 12:3-7;1CO 12:12-13"], ["Gv 20,19-23", "JHN 20:19-23"], "JHN 14:26"],
+    "B": [["At 2,1-11", "ACT 2:1-11"], ["Sal 103 (104),1.24.29-31.34", "PSA 104:1;PSA 104:24;PSA 104:29-31;PSA 104:34", "Tu mandi il tuo spirito, essi sono creati, e tu rinnovi la faccia della terra.", "PSA 104:30"], ["Gal 5,16-25", "GAL 5:16-25"], ["Gv 15,26-27; 16,12-15", "JHN 15:26-27;JHN 16:12-15"], "JHN 14:26"],
+    "C": [["At 2,1-11", "ACT 2:1-11"], ["Sal 103 (104),1.24.29-31.34", "PSA 104:1;PSA 104:24;PSA 104:29-31;PSA 104:34", "Tu mandi il tuo spirito, essi sono creati, e tu rinnovi la faccia della terra.", "PSA 104:30"], ["Rm 8,8-17", "ROM 8:8-17"], ["Gv 14,15-16.23b-26", "JHN 14:15-16;JHN 14:23-26"], "ACT 1:8"]
+  },
+  "trinita": {
+    "A": [["Es 34,4b-6.8-9", "EXO 34:4-6;EXO 34:8-9"], ["Dn 3,52-56", "@dan3", "Degno di lode e di gloria per i secoli.", "@dan3"], ["2Cor 13,11-13", "2CO 13:11-13"], ["Gv 3,16-18", "JHN 3:16-18"], "REV 1:8"],
+    "B": [["Dt 4,32-34.39-40", "DEU 4:32-34;DEU 4:39-40"], ["Sal 32 (33),4-6.9.18-20.22", "PSA 33:4-6;PSA 33:9;PSA 33:18-20;PSA 33:22", "Beato il popolo ch'egli ha scelto per sua eredità.", "PSA 33:12"], ["Rm 8,14-17", "ROM 8:14-17"], ["Mt 28,16-20", "MAT 28:16-20"], "REV 1:8"],
+    "C": [["Pr 8,22-31", "PRO 8:22-31"], ["Sal 8,4-9", "PSA 8:3-8", "O Eterno, Signor nostro, quant'è magnifico il tuo nome in tutta la terra!", "PSA 8:1"], ["Rm 5,1-5", "ROM 5:1-5"], ["Gv 16,12-15", "JHN 16:12-15"], "REV 1:8"]
+  },
+  "corpus": {
+    "A": [["Dt 8,2-3.14b-16a", "DEU 8:2-3;DEU 8:14-16"], ["Sal 147,12-15.19-20", "PSA 147:12-15;PSA 147:19-20", "Celebra l'Eterno, o Gerusalemme! Loda il tuo Dio, o Sion!", "PSA 147:12"], ["1Cor 10,16-17", "1CO 10:16-17"], ["Gv 6,51-58", "JHN 6:51-58"], "JHN 6:51"],
+    "B": [["Es 24,3-8", "EXO 24:3-8"], ["Sal 115 (116),12-13.15-18", "PSA 116:12-13;PSA 116:15-18", "Io prenderò il calice della salvezza e invocherò il nome dell'Eterno.", "PSA 116:13"], ["Eb 9,11-15", "HEB 9:11-15"], ["Mc 14,12-16.22-26", "MRK 14:12-16;MRK 14:22-26"], "JHN 6:51"],
+    "C": [["Gen 14,18-20", "GEN 14:18-20"], ["Sal 109 (110),1-4", "PSA 110:1-4", "Tu sei sacerdote in eterno, secondo l'ordine di Melchisedec.", "PSA 110:4"], ["1Cor 11,23-26", "1CO 11:23-26"], ["Lc 9,11b-17", "LUK 9:11-17"], "JHN 6:51"]
+  },
+  "to2": {
+    "A": [["Is 49,3.5-6", "ISA 49:3;ISA 49:5-6"], ["Sal 39 (40),2.4.7-10", "PSA 40:1;PSA 40:3;PSA 40:6-9", "Eccomi, vengo!", "PSA 40:7-8"], ["1Cor 1,1-3", "1CO 1:1-3"], ["Gv 1,29-34", "JHN 1:29-34"], "JHN 1:14"],
+    "B": [["1Sam 3,3b-10.19", "1SA 3:3-10;1SA 3:19"], ["Sal 39 (40),2.4.7-10", "PSA 40:1;PSA 40:3;PSA 40:6-9", "Eccomi, vengo!", "PSA 40:7-8"], ["1Cor 6,13c-15a.17-20", "1CO 6:13-15;1CO 6:17-20"], ["Gv 1,35-42", "JHN 1:35-42"], "JHN 1:41"],
+    "C": [["Is 62,1-5", "ISA 62:1-5"], ["Sal 95 (96),1-3.7-10", "PSA 96:1-3;PSA 96:7-10", "Raccontate la sua gloria fra le nazioni e le sue maraviglie fra tutti i popoli!", "PSA 96:3"], ["1Cor 12,4-11", "1CO 12:4-11"], ["Gv 2,1-11", "JHN 2:1-11"], "2TH 2:14"]
+  },
+  "to3": {
+    "A": [["Is 8,23b–9,3", "ISA 8:23;ISA 9:1-3"], ["Sal 26 (27),1.4.13-14", "PSA 27:1;PSA 27:4;PSA 27:13-14", "L'Eterno è la mia luce e la mia salvezza.", "PSA 27:1"], ["1Cor 1,10-13.17", "1CO 1:10-13;1CO 1:17"], ["Mt 4,12-23", "MAT 4:12-23"], "MAT 4:23"],
+    "B": [["Gn 3,1-5.10", "JON 3:1-5;JON 3:10"], ["Sal 24 (25),4-9", "PSA 25:4-9", "O Eterno, fammi conoscere le tue vie, insegnami i tuoi sentieri.", "PSA 25:4"], ["1Cor 7,29-31", "1CO 7:29-31"], ["Mc 1,14-20", "MRK 1:14-20"], "MRK 1:15"],
+    "C": [["Ne 8,2-4a.5-6.8-10", "NEH 8:2-6;NEH 8:8-10"], ["Sal 18 (19),8-10.15", "PSA 19:7-9;PSA 19:14", "Le parole che vi ho dette sono spirito e vita.", "JHN 6:63"], ["1Cor 12,12-30", "1CO 12:12-30"], ["Lc 1,1-4; 4,14-21", "LUK 1:1-4;LUK 4:14-21"], "LUK 4:18"]
+  },
+  "to4": {
+    "A": [["Sof 2,3; 3,12-13", "ZEP 2:3;ZEP 3:12-13"], ["Sal 145 (146),7-10", "PSA 146:7-10", "Beati i poveri in ispirito, perché di loro è il regno de' cieli.", "MAT 5:3"], ["1Cor 1,26-31", "1CO 1:26-31"], ["Mt 5,1-12a", "MAT 5:1-12"], "MAT 5:12"],
+    "B": [["Dt 18,15-20", "DEU 18:15-20"], ["Sal 94 (95),1-2.6-9", "PSA 95:1-2;PSA 95:6-9", "Oggi, se udite la sua voce, non indurate il vostro cuore.", "PSA 95:7-8"], ["1Cor 7,32-35", "1CO 7:32-35"], ["Mc 1,21-28", "MRK 1:21-28"], "MAT 4:16"],
+    "C": [["Ger 1,4-5.17-19", "JER 1:4-5;JER 1:17-19"], ["Sal 70 (71),1-6.15.17", "PSA 71:1-6;PSA 71:15;PSA 71:17", "La mia bocca racconterà tuttodì la tua giustizia e le tue liberazioni.", "PSA 71:15"], ["1Cor 12,31–13,13", "1CO 12:31;1CO 13:1-13"], ["Lc 4,21-30", "LUK 4:21-30"], "LUK 4:18"]
+  },
+  "to5": {
+    "A": [["Is 58,7-10", "ISA 58:7-10"], ["Sal 111 (112),4-9", "PSA 112:4-9", "La luce si leva nelle tenebre per quelli che son retti.", "PSA 112:4"], ["1Cor 2,1-5", "1CO 2:1-5"], ["Mt 5,13-16", "MAT 5:13-16"], "JHN 8:12"],
+    "B": [["Gb 7,1-4.6-7", "JOB 7:1-4;JOB 7:6-7"], ["Sal 146 (147),1-6", "PSA 147:1-6", "Egli guarisce chi ha il cuor rotto, e fascia le loro piaghe.", "PSA 147:3"], ["1Cor 9,16-19.22-23", "1CO 9:16-19;1CO 9:22-23"], ["Mc 1,29-39", "MRK 1:29-39"], "MAT 8:17"],
+    "C": [["Is 6,1-2a.3-8", "ISA 6:1-8"], ["Sal 137 (138),1-5.7-8", "PSA 138:1-5;PSA 138:7-8", "Io ti celebrerò con tutto il mio cuore.", "PSA 138:1"], ["1Cor 15,1-11", "1CO 15:1-11"], ["Lc 5,1-11", "LUK 5:1-11"], "MAT 4:19"]
+  },
+  "to6": {
+    "A": [["Sir 15,15-20", "@sir15"], ["Sal 118 (119),1-2.4-5.17-18.33-34", "PSA 119:1-2;PSA 119:4-5;PSA 119:17-18;PSA 119:33-34", "Beati quelli che sono integri nelle loro vie, che camminano secondo la legge dell'Eterno.", "PSA 119:1"], ["1Cor 2,6-10", "1CO 2:6-10"], ["Mt 5,17-37", "MAT 5:17-37"], "MAT 11:25"],
+    "B": [["Lv 13,1-2.45-46", "LEV 13:1-2;LEV 13:45-46"], ["Sal 31 (32),1-2.5.11", "PSA 32:1-2;PSA 32:5;PSA 32:11", "Tu sei il mio ricetto, tu mi guarderai da distretta.", "PSA 32:7"], ["1Cor 10,31–11,1", "1CO 10:31-33;1CO 11:1"], ["Mc 1,40-45", "MRK 1:40-45"], "LUK 7:16"],
+    "C": [["Ger 17,5-8", "JER 17:5-8"], ["Sal 1,1-4.6", "PSA 1:1-4;PSA 1:6", "Beato l'uomo che ripone nell'Eterno la sua fiducia.", "PSA 40:4"], ["1Cor 15,12.16-20", "1CO 15:12;1CO 15:16-20"], ["Lc 6,17.20-26", "LUK 6:17;LUK 6:20-26"], "LUK 6:23"]
+  },
+  "to7": {
+    "A": [["Lv 19,1-2.17-18", "LEV 19:1-2;LEV 19:17-18"], ["Sal 102 (103),1-4.8.10.12-13", "PSA 103:1-4;PSA 103:8;PSA 103:10;PSA 103:12-13", "L'Eterno è pietoso e clemente, lento all'ira e di gran benignità.", "PSA 103:8"], ["1Cor 3,16-23", "1CO 3:16-23"], ["Mt 5,38-48", "MAT 5:38-48"], "1JN 2:5"],
+    "B": [["Is 43,18-19.21-22.24b-25", "ISA 43:18-19;ISA 43:21-22;ISA 43:24-25"], ["Sal 40 (41),2-5.13-14", "PSA 41:1-4;PSA 41:12-13", "O Eterno, abbi pietà di me; sana l'anima mia, perché ho peccato contro a te.", "PSA 41:4"], ["2Cor 1,18-22", "2CO 1:18-22"], ["Mc 2,1-12", "MRK 2:1-12"], "LUK 4:18"],
+    "C": [["1Sam 26,2.7-9.12-13.22-23", "1SA 26:2;1SA 26:7-9;1SA 26:12-13;1SA 26:22-23"], ["Sal 102 (103),1-4.8.10.12-13", "PSA 103:1-4;PSA 103:8;PSA 103:10;PSA 103:12-13", "L'Eterno è pietoso e clemente, lento all'ira e di gran benignità.", "PSA 103:8"], ["1Cor 15,45-49", "1CO 15:45-49"], ["Lc 6,27-38", "LUK 6:27-38"], "JHN 13:34"]
+  },
+  "to8": {
+    "A": [["Is 49,14-15", "ISA 49:14-15"], ["Sal 61 (62),2-3.6-9", "PSA 62:1-2;PSA 62:5-8", "Anima mia, acquétati in Dio solo, poiché da lui viene la mia speranza.", "PSA 62:5"], ["1Cor 4,1-5", "1CO 4:1-5"], ["Mt 6,24-34", "MAT 6:24-34"], "HEB 4:12"],
+    "B": [["Os 2,16b.17b.21-22", "HOS 2:14-15;HOS 2:19-20"], ["Sal 102 (103),1-4.8.10.12-13", "PSA 103:1-4;PSA 103:8;PSA 103:10;PSA 103:12-13", "L'Eterno è pietoso e clemente, lento all'ira e di gran benignità.", "PSA 103:8"], ["2Cor 3,1b-6", "2CO 3:1-6"], ["Mc 2,18-22", "MRK 2:18-22"], "JAS 1:18"],
+    "C": [["Sir 27,4-7", "@sir27"], ["Sal 91 (92),2-3.13-16", "PSA 92:1-2;PSA 92:12-15", "Buona cosa è celebrare l'Eterno.", "PSA 92:1"], ["1Cor 15,54-58", "1CO 15:54-58"], ["Lc 6,39-45", "LUK 6:39-45"], "PHP 2:15-16"]
+  },
+  "to9": {
+    "A": [["Dt 11,18.26-28.32", "DEU 11:18;DEU 11:26-28;DEU 11:32"], ["Sal 30 (31),2-4.17.25", "PSA 31:1-3;PSA 31:16;PSA 31:24", "Tu sei la mia ròcca e la mia fortezza.", "PSA 31:2-3"], ["Rm 3,21-25a.28", "ROM 3:21-25;ROM 3:28"], ["Mt 7,21-27", "MAT 7:21-27"], "JHN 15:5"],
+    "B": [["Dt 5,12-15", "DEU 5:12-15"], ["Sal 80 (81),3-8.10-11", "PSA 81:2-7;PSA 81:9-10", "Cantate con gioia a Dio nostra forza.", "PSA 81:1"], ["2Cor 4,6-11", "2CO 4:6-11"], ["Mc 2,23–3,6", "MRK 2:23-28;MRK 3:1-6"], "JHN 17:17"],
+    "C": [["1Re 8,41-43", "1KI 8:41-43"], ["Sal 116 (117),1-2", "PSA 117:1-2", "Andate per tutto il mondo e predicate l'evangelo ad ogni creatura.", "MRK 16:15"], ["Gal 1,1-2.6-10", "GAL 1:1-2;GAL 1:6-10"], ["Lc 7,1-10", "LUK 7:1-10"], "JHN 3:16"]
+  },
+  "to10": {
+    "A": [["Os 6,3-6", "HOS 6:3-6"], ["Sal 49 (50),1.8.12-15", "PSA 50:1;PSA 50:8;PSA 50:12-15", "A chi regola bene la sua condotta, io farò vedere la salvezza di Dio.", "PSA 50:23"], ["Rm 4,18-25", "ROM 4:18-25"], ["Mt 9,9-13", "MAT 9:9-13"], "LUK 4:18"],
+    "B": [["Gen 3,9-15", "GEN 3:9-15"], ["Sal 129 (130),1-8", "PSA 130:1-8", "Presso l'Eterno è benignità e presso di lui è abbondanza di redenzione.", "PSA 130:7"], ["2Cor 4,13–5,1", "2CO 4:13-18;2CO 5:1"], ["Mc 3,20-35", "MRK 3:20-35"], "JHN 12:31-32"],
+    "C": [["1Re 17,17-24", "1KI 17:17-24"], ["Sal 29 (30),2.4-6.11-13", "PSA 30:1;PSA 30:3-5;PSA 30:10-12", "Io t'esalto, o Eterno, perché m'hai tratto in alto.", "PSA 30:1"], ["Gal 1,11-19", "GAL 1:11-19"], ["Lc 7,11-17", "LUK 7:11-17"], "LUK 7:16"]
+  },
+  "to11": {
+    "A": [["Es 19,2-6a", "EXO 19:2-6"], ["Sal 99 (100),1-3.5", "PSA 100:1-3;PSA 100:5", "Siamo il suo popolo e il gregge ch'egli pasce.", "PSA 100:3"], ["Rm 5,6-11", "ROM 5:6-11"], ["Mt 9,36–10,8", "MAT 9:36-38;MAT 10:1-8"], "MRK 1:15"],
+    "B": [["Ez 17,22-24", "EZK 17:22-24"], ["Sal 91 (92),2-3.13-16", "PSA 92:1-2;PSA 92:12-15", "Buona cosa è celebrare l'Eterno.", "PSA 92:1"], ["2Cor 5,6-10", "2CO 5:6-10"], ["Mc 4,26-34", "MRK 4:26-34"], "LUK 8:11"],
+    "C": [["2Sam 12,7-10.13", "2SA 12:7-10;2SA 12:13"], ["Sal 31 (32),1-2.5.7.11", "PSA 32:1-2;PSA 32:5;PSA 32:7;PSA 32:11", "Tu hai perdonato l'iniquità del mio peccato.", "PSA 32:5"], ["Gal 2,16.19-21", "GAL 2:16;GAL 2:19-21"], ["Lc 7,36–8,3", "LUK 7:36-50;LUK 8:1-3"], "1JN 4:10"]
+  },
+  "to12": {
+    "A": [["Ger 20,10-13", "JER 20:10-13"], ["Sal 68 (69),8-10.14.17.33-35", "PSA 69:7-9;PSA 69:13;PSA 69:16;PSA 69:32-34", "O Dio, nella grandezza della tua misericordia, rispondimi.", "PSA 69:13"], ["Rm 5,12-15", "ROM 5:12-15"], ["Mt 10,26-33", "MAT 10:26-33"], "JHN 15:26-27"],
+    "B": [["Gb 38,1.8-11", "JOB 38:1;JOB 38:8-11"], ["Sal 106 (107),23-26.28-31", "PSA 107:23-26;PSA 107:28-31", "Celebrate l'Eterno, perch'egli è buono, perché la sua benignità dura in eterno!", "PSA 107:1"], ["2Cor 5,14-17", "2CO 5:14-17"], ["Mc 4,35-41", "MRK 4:35-41"], "LUK 7:16"],
+    "C": [["Zc 12,10-11; 13,1", "ZEC 12:10-11;ZEC 13:1"], ["Sal 62 (63),2-6.8-9", "PSA 63:1-5;PSA 63:7-8", "L'anima mia è assetata di te.", "PSA 63:1"], ["Gal 3,26-29", "GAL 3:26-29"], ["Lc 9,18-24", "LUK 9:18-24"], "JHN 10:27"]
+  },
+  "to13": {
+    "A": [["2Re 4,8-11.14-16a", "2KI 4:8-11;2KI 4:14-16"], ["Sal 88 (89),2-3.16-19", "PSA 89:1-2;PSA 89:15-18", "Io canterò in perpetuo le benignità dell'Eterno.", "PSA 89:1"], ["Rm 6,3-4.8-11", "ROM 6:3-4;ROM 6:8-11"], ["Mt 10,37-42", "MAT 10:37-42"], "1PE 2:9"],
+    "B": [["Sap 1,13-15; 2,23-24", "@sap1"], ["Sal 29 (30),2.4-6.11-13", "PSA 30:1;PSA 30:3-5;PSA 30:10-12", "Io t'esalto, o Eterno, perché m'hai tratto in alto.", "PSA 30:1"], ["2Cor 8,7.9.13-15", "2CO 8:7;2CO 8:9;2CO 8:13-15"], ["Mc 5,21-43", "MRK 5:21-43"], "2TI 1:10"],
+    "C": [["1Re 19,16b.19-21", "1KI 19:16;1KI 19:19-21"], ["Sal 15 (16),1-2.5.7-11", "PSA 16:1-2;PSA 16:5;PSA 16:7-11", "L'Eterno è la parte della mia eredità.", "PSA 16:5"], ["Gal 5,1.13-18", "GAL 5:1;GAL 5:13-18"], ["Lc 9,51-62", "LUK 9:51-62"], "1SA 3:9"]
+  },
+  "to14": {
+    "A": [["Zc 9,9-10", "ZEC 9:9-10"], ["Sal 144 (145),1-2.8-11.13-14", "PSA 145:1-2;PSA 145:8-11;PSA 145:13-14", "Io t'esalterò, o mio Dio, mio Re, e benedirò il tuo nome in sempiterno.", "PSA 145:1"], ["Rm 8,9.11-13", "ROM 8:9;ROM 8:11-13"], ["Mt 11,25-30", "MAT 11:25-30"], "MAT 11:25"],
+    "B": [["Ez 2,2-5", "EZK 2:2-5"], ["Sal 122 (123),1-4", "PSA 123:1-5", "Gli occhi nostri guardano all'Eterno, all'Iddio nostro, finché egli abbia pietà di noi.", "PSA 123:3"], ["2Cor 12,7-10", "2CO 12:7-10"], ["Mc 6,1-6", "MRK 6:1-6"], "LUK 4:18"],
+    "C": [["Is 66,10-14c", "ISA 66:10-14"], ["Sal 65 (66),1-7.16.20", "PSA 66:1-7;PSA 66:16;PSA 66:20", "Fate acclamazioni a Dio, voi tutti abitanti della terra!", "PSA 66:1"], ["Gal 6,14-18", "GAL 6:14-18"], ["Lc 10,1-12.17-20", "LUK 10:1-12;LUK 10:17-20"], "COL 3:15-16"]
+  },
+  "to15": {
+    "A": [["Is 55,10-11", "ISA 55:10-11"], ["Sal 64 (65),10-14", "PSA 65:9-13", "Un'altra parte cadde nella buona terra.", "LUK 8:8"], ["Rm 8,18-23", "ROM 8:18-23"], ["Mt 13,1-23", "MAT 13:1-23"], "LUK 8:11"],
+    "B": [["Am 7,12-15", "AMO 7:12-15"], ["Sal 84 (85),9-14", "PSA 85:8-13", "Mostraci la tua benignità, o Eterno, e dacci la tua salvezza.", "PSA 85:7"], ["Ef 1,3-14", "EPH 1:3-14"], ["Mc 6,7-13", "MRK 6:7-13"], "EPH 1:17-18"],
+    "C": [["Dt 30,10-14", "DEU 30:10-14"], ["Sal 18 (19),8-11", "PSA 19:7-10", "I precetti dell'Eterno son giusti, rallegrano il cuore.", "PSA 19:8"], ["Col 1,15-20", "COL 1:15-20"], ["Lc 10,25-37", "LUK 10:25-37"], "JHN 6:63"]
+  },
+  "to16": {
+    "A": [["Sap 12,13.16-19", "@sap12"], ["Sal 85 (86),5-6.9-10.15-16", "PSA 86:5-6;PSA 86:9-10;PSA 86:15-16", "Tu, o Signore, sei buono, pronto a perdonare.", "PSA 86:5"], ["Rm 8,26-27", "ROM 8:26-27"], ["Mt 13,24-43", "MAT 13:24-43"], "MAT 11:25"],
+    "B": [["Ger 23,1-6", "JER 23:1-6"], ["Sal 22 (23),1-6", "PSA 23:1-6", "L'Eterno è il mio pastore, nulla mi mancherà.", "PSA 23:1"], ["Ef 2,13-18", "EPH 2:13-18"], ["Mc 6,30-34", "MRK 6:30-34"], "JHN 10:27"],
+    "C": [["Gen 18,1-10a", "GEN 18:1-10"], ["Sal 14 (15),2-5", "PSA 15:2-5", "O Eterno, chi dimorerà nella tua tenda?", "PSA 15:1"], ["Col 1,24-28", "COL 1:24-28"], ["Lc 10,38-42", "LUK 10:38-42"], "LUK 8:15"]
+  },
+  "to17": {
+    "A": [["1Re 3,5.7-12", "1KI 3:5;1KI 3:7-12"], ["Sal 118 (119),57.72.76-77.127-130", "PSA 119:57;PSA 119:72;PSA 119:76-77;PSA 119:127-130", "Oh, quanto amo la tua legge!", "PSA 119:97"], ["Rm 8,28-30", "ROM 8:28-30"], ["Mt 13,44-52", "MAT 13:44-52"], "MAT 11:25"],
+    "B": [["2Re 4,42-44", "2KI 4:42-44"], ["Sal 144 (145),10-11.15-18", "PSA 145:10-11;PSA 145:15-18", "Tu apri la tua mano, e sazi il desiderio di tutto ciò che vive.", "PSA 145:16"], ["Ef 4,1-6", "EPH 4:1-6"], ["Gv 6,1-15", "JHN 6:1-15"], "LUK 7:16"],
+    "C": [["Gen 18,20-32", "GEN 18:20-32"], ["Sal 137 (138),1-3.6-8", "PSA 138:1-3;PSA 138:6-8", "Nel giorno che ho gridato a te, tu m'hai risposto.", "PSA 138:3"], ["Col 2,12-14", "COL 2:12-14"], ["Lc 11,1-13", "LUK 11:1-13"], "ROM 8:15"]
+  },
+  "to18": {
+    "A": [["Is 55,1-3", "ISA 55:1-3"], ["Sal 144 (145),8-9.15-18", "PSA 145:8-9;PSA 145:15-18", "Tu apri la tua mano, e sazi il desiderio di tutto ciò che vive.", "PSA 145:16"], ["Rm 8,35.37-39", "ROM 8:35;ROM 8:37-39"], ["Mt 14,13-21", "MAT 14:13-21"], "MAT 4:4"],
+    "B": [["Es 16,2-4.12-15", "EXO 16:2-4;EXO 16:12-15"], ["Sal 77 (78),3-4.23-25.54", "PSA 78:3-4;PSA 78:23-25;PSA 78:54", "Dette loro del frumento del cielo.", "PSA 78:24"], ["Ef 4,17.20-24", "EPH 4:17;EPH 4:20-24"], ["Gv 6,24-35", "JHN 6:24-35"], "MAT 4:4"],
+    "C": [["Qo 1,2; 2,21-23", "ECC 1:2;ECC 2:21-23"], ["Sal 89 (90),3-6.12-14.17", "PSA 90:3-6;PSA 90:12-14;PSA 90:17", "O Signore, tu sei stato per noi un rifugio d'età in età.", "PSA 90:1"], ["Col 3,1-5.9-11", "COL 3:1-5;COL 3:9-11"], ["Lc 12,13-21", "LUK 12:13-21"], "MAT 5:3"]
+  },
+  "to19": {
+    "A": [["1Re 19,9a.11-13a", "1KI 19:9;1KI 19:11-13"], ["Sal 84 (85),9-14", "PSA 85:8-13", "Mostraci la tua benignità, o Eterno, e dacci la tua salvezza.", "PSA 85:7"], ["Rm 9,1-5", "ROM 9:1-5"], ["Mt 14,22-33", "MAT 14:22-33"], "PSA 130:5"],
+    "B": [["1Re 19,4-8", "1KI 19:4-8"], ["Sal 33 (34),2-9", "PSA 34:1-8", "Gustate e vedete quanto l'Eterno è buono!", "PSA 34:8"], ["Ef 4,30–5,2", "EPH 4:30-32;EPH 5:1-2"], ["Gv 6,41-51", "JHN 6:41-51"], "JHN 6:51"],
+    "C": [["Sap 18,6-9", "@sap18"], ["Sal 32 (33),1.12.18-20.22", "PSA 33:1;PSA 33:12;PSA 33:18-20;PSA 33:22", "Beato il popolo ch'egli ha scelto per sua eredità.", "PSA 33:12"], ["Eb 11,1-2.8-19", "HEB 11:1-2;HEB 11:8-19"], ["Lc 12,32-48", "LUK 12:32-48"], "MAT 24:42;MAT 24:44"]
+  },
+  "to20": {
+    "A": [["Is 56,1.6-7", "ISA 56:1;ISA 56:6-7"], ["Sal 66 (67),2-3.5.6.8", "PSA 67:1-2;PSA 67:4-5;PSA 67:7", "Ti celebrino i popoli, o Dio, tutti quanti i popoli ti celebrino!", "PSA 67:3"], ["Rm 11,13-15.29-32", "ROM 11:13-15;ROM 11:29-32"], ["Mt 15,21-28", "MAT 15:21-28"], "MAT 4:23"],
+    "B": [["Pr 9,1-6", "PRO 9:1-6"], ["Sal 33 (34),2-3.10-15", "PSA 34:1-2;PSA 34:9-14", "Gustate e vedete quanto l'Eterno è buono!", "PSA 34:8"], ["Ef 5,15-20", "EPH 5:15-20"], ["Gv 6,51-58", "JHN 6:51-58"], "JHN 6:56"],
+    "C": [["Ger 38,4-6.8-10", "JER 38:4-6;JER 38:8-10"], ["Sal 39 (40),2-4.18", "PSA 40:1-3;PSA 40:17", "O Eterno, affrettati in mio aiuto!", "PSA 40:13"], ["Eb 12,1-4", "HEB 12:1-4"], ["Lc 12,49-53", "LUK 12:49-53"], "JHN 10:27"]
+  },
+  "to21": {
+    "A": [["Is 22,19-23", "ISA 22:19-23"], ["Sal 137 (138),1-3.6.8", "PSA 138:1-3;PSA 138:6;PSA 138:8", "La tua benignità, o Eterno, dura in perpetuo; non abbandonare le opere delle tue mani.", "PSA 138:8"], ["Rm 11,33-36", "ROM 11:33-36"], ["Mt 16,13-20", "MAT 16:13-20"], "MAT 16:18"],
+    "B": [["Gs 24,1-2a.15-17.18b", "JOS 24:1-2;JOS 24:15-18"], ["Sal 33 (34),2-3.16-23", "PSA 34:1-2;PSA 34:15-22", "Gustate e vedete quanto l'Eterno è buono!", "PSA 34:8"], ["Ef 5,21-32", "EPH 5:21-32"], ["Gv 6,60-69", "JHN 6:60-69"], "JHN 6:63"],
+    "C": [["Is 66,18b-21", "ISA 66:18-21"], ["Sal 116 (117),1-2", "PSA 117:1-2", "Andate per tutto il mondo e predicate l'evangelo ad ogni creatura.", "MRK 16:15"], ["Eb 12,5-7.11-13", "HEB 12:5-7;HEB 12:11-13"], ["Lc 13,22-30", "LUK 13:22-30"], "JHN 14:6"]
+  },
+  "to22": {
+    "A": [["Ger 20,7-9", "JER 20:7-9"], ["Sal 62 (63),2-6.8-9", "PSA 63:1-5;PSA 63:7-8", "L'anima mia è assetata di te.", "PSA 63:1"], ["Rm 12,1-2", "ROM 12:1-2"], ["Mt 16,21-27", "MAT 16:21-27"], "EPH 1:17-18"],
+    "B": [["Dt 4,1-2.6-8", "DEU 4:1-2;DEU 4:6-8"], ["Sal 14 (15),2-5", "PSA 15:2-5", "O Eterno, chi dimorerà nella tua tenda?", "PSA 15:1"], ["Gc 1,17-18.21b-22.27", "JAS 1:17-18;JAS 1:21-22;JAS 1:27"], ["Mc 7,1-8.14-15.21-23", "MRK 7:1-8;MRK 7:14-15;MRK 7:21-23"], "JAS 1:18"],
+    "C": [["Sir 3,17-20.28-29", "@sir3b"], ["Sal 67 (68),4-7.10-11", "PSA 68:3-6;PSA 68:9-10", "Padre degli orfani e difensore delle vedove è Iddio.", "PSA 68:5"], ["Eb 12,18-19.22-24a", "HEB 12:18-19;HEB 12:22-24"], ["Lc 14,1.7-14", "LUK 14:1;LUK 14:7-14"], "MAT 11:29"]
+  },
+  "to23": {
+    "A": [["Ez 33,1.7-9", "EZK 33:1;EZK 33:7-9"], ["Sal 94 (95),1-2.6-9", "PSA 95:1-2;PSA 95:6-9", "Oggi, se udite la sua voce, non indurate il vostro cuore.", "PSA 95:7-8"], ["Rm 13,8-10", "ROM 13:8-10"], ["Mt 18,15-20", "MAT 18:15-20"], "2CO 5:19"],
+    "B": [["Is 35,4-7a", "ISA 35:4-7"], ["Sal 145 (146),7-10", "PSA 146:7-10", "Anima mia, loda l'Eterno.", "PSA 146:1"], ["Gc 2,1-5", "JAS 2:1-5"], ["Mc 7,31-37", "MRK 7:31-37"], "MAT 4:23"],
+    "C": [["Sap 9,13-18", "@sap9"], ["Sal 89 (90),3-6.12-14.17", "PSA 90:3-6;PSA 90:12-14;PSA 90:17", "O Signore, tu sei stato per noi un rifugio d'età in età.", "PSA 90:1"], ["Fm 9b-10.12-17", "PHM 1:9-10;PHM 1:12-17"], ["Lc 14,25-33", "LUK 14:25-33"], "PSA 119:135"]
+  },
+  "to24": {
+    "A": [["Sir 27,30–28,7", "@sir28"], ["Sal 102 (103),1-4.9-12", "PSA 103:1-4;PSA 103:9-12", "L'Eterno è pietoso e clemente, lento all'ira e di gran benignità.", "PSA 103:8"], ["Rm 14,7-9", "ROM 14:7-9"], ["Mt 18,21-35", "MAT 18:21-35"], "JHN 13:34"],
+    "B": [["Is 50,5-9a", "ISA 50:5-9"], ["Sal 114 (116),1-6.8-9", "PSA 116:1-6;PSA 116:8-9", "Io camminerò nel cospetto dell'Eterno, sulla terra dei viventi.", "PSA 116:9"], ["Gc 2,14-18", "JAS 2:14-18"], ["Mc 8,27-35", "MRK 8:27-35"], "GAL 6:14"],
+    "C": [["Es 32,7-11.13-14", "EXO 32:7-11;EXO 32:13-14"], ["Sal 50 (51),3-4.12-13.17.19", "PSA 51:1-2;PSA 51:10-11;PSA 51:15;PSA 51:17", "Io mi leverò e me n'andrò a mio padre.", "LUK 15:18"], ["1Tm 1,12-17", "1TI 1:12-17"], ["Lc 15,1-32", "LUK 15:1-32"], "2CO 5:19"]
+  },
+  "to25": {
+    "A": [["Is 55,6-9", "ISA 55:6-9"], ["Sal 144 (145),2-3.8-9.17-18", "PSA 145:2-3;PSA 145:8-9;PSA 145:17-18", "L'Eterno è presso a tutti quelli che lo invocano.", "PSA 145:18"], ["Fil 1,20c-24.27a", "PHP 1:20-24;PHP 1:27"], ["Mt 20,1-16", "MAT 20:1-16"], "ACT 16:14"],
+    "B": [["Sap 2,12.17-20", "@sap2"], ["Sal 53 (54),3-6.8", "PSA 54:1-4;PSA 54:6", "Ecco, Iddio è colui che m'aiuta.", "PSA 54:4"], ["Gc 3,16–4,3", "JAS 3:16-18;JAS 4:1-3"], ["Mc 9,30-37", "MRK 9:30-37"], "2TH 2:14"],
+    "C": [["Am 8,4-7", "AMO 8:4-7"], ["Sal 112 (113),1-2.4-8", "PSA 113:1-2;PSA 113:4-8", "Egli rileva il misero dalla polvere.", "PSA 113:7"], ["1Tm 2,1-8", "1TI 2:1-8"], ["Lc 16,1-13", "LUK 16:1-13"], "2CO 8:9"]
+  },
+  "to26": {
+    "A": [["Ez 18,25-28", "EZK 18:25-28"], ["Sal 24 (25),4-9", "PSA 25:4-9", "Ricordati, o Eterno, delle tue compassioni e delle tue benignità.", "PSA 25:6"], ["Fil 2,1-11", "PHP 2:1-11"], ["Mt 21,28-32", "MAT 21:28-32"], "JHN 10:27"],
+    "B": [["Nm 11,25-29", "NUM 11:25-29"], ["Sal 18 (19),8.10.12-14", "PSA 19:7;PSA 19:9;PSA 19:11-13", "I precetti dell'Eterno son giusti, rallegrano il cuore.", "PSA 19:8"], ["Gc 5,1-6", "JAS 5:1-6"], ["Mc 9,38-43.45.47-48", "MRK 9:38-43;MRK 9:45;MRK 9:47-48"], "JHN 17:17"],
+    "C": [["Am 6,1a.4-7", "AMO 6:1;AMO 6:4-7"], ["Sal 145 (146),7-10", "PSA 146:7-10", "Anima mia, loda l'Eterno.", "PSA 146:1"], ["1Tm 6,11-16", "1TI 6:11-16"], ["Lc 16,19-31", "LUK 16:19-31"], "2CO 8:9"]
+  },
+  "to27": {
+    "A": [["Is 5,1-7", "ISA 5:1-7"], ["Sal 79 (80),9.12-16.19-20", "PSA 80:8;PSA 80:11-15;PSA 80:18-19", "La vigna dell'Eterno degli eserciti è la casa d'Israele.", "ISA 5:7"], ["Fil 4,6-9", "PHP 4:6-9"], ["Mt 21,33-43", "MAT 21:33-43"], "JHN 15:16"],
+    "B": [["Gen 2,18-24", "GEN 2:18-24"], ["Sal 127 (128),1-6", "PSA 128:1-6", "L'Eterno ti benedica da Sion.", "PSA 128:5"], ["Eb 2,9-11", "HEB 2:9-11"], ["Mc 10,2-16", "MRK 10:2-16"], "1JN 4:12"],
+    "C": [["Ab 1,2-3; 2,2-4", "HAB 1:2-3;HAB 2:2-4"], ["Sal 94 (95),1-2.6-9", "PSA 95:1-2;PSA 95:6-9", "Oggi, se udite la sua voce, non indurate il vostro cuore.", "PSA 95:7-8"], ["2Tm 1,6-8.13-14", "2TI 1:6-8;2TI 1:13-14"], ["Lc 17,5-10", "LUK 17:5-10"], "1PE 1:25"]
+  },
+  "to28": {
+    "A": [["Is 25,6-10a", "ISA 25:6-10"], ["Sal 22 (23),1-6", "PSA 23:1-6", "Io abiterò nella casa dell'Eterno per lunghi giorni.", "PSA 23:6"], ["Fil 4,12-14.19-20", "PHP 4:12-14;PHP 4:19-20"], ["Mt 22,1-14", "MAT 22:1-14"], "EPH 1:17-18"],
+    "B": [["Sap 7,7-11", "@sap7"], ["Sal 89 (90),12-17", "PSA 90:12-17", "Saziaci al mattino della tua benignità, e noi giubileremo.", "PSA 90:14"], ["Eb 4,12-13", "HEB 4:12-13"], ["Mc 10,17-30", "MRK 10:17-30"], "MAT 5:3"],
+    "C": [["2Re 5,14-17", "2KI 5:14-17"], ["Sal 97 (98),1-4", "PSA 98:1-4", "L'Eterno ha fatto conoscere la sua salvezza.", "PSA 98:2"], ["2Tm 2,8-13", "2TI 2:8-13"], ["Lc 17,11-19", "LUK 17:11-19"], "1TH 5:18"]
+  },
+  "to29": {
+    "A": [["Is 45,1.4-6", "ISA 45:1;ISA 45:4-6"], ["Sal 95 (96),1.3-5.7-10", "PSA 96:1;PSA 96:3-5;PSA 96:7-10", "Date all'Eterno gloria e forza.", "PSA 96:7"], ["1Ts 1,1-5b", "1TH 1:1-5"], ["Mt 22,15-21", "MAT 22:15-21"], "PHP 2:15-16"],
+    "B": [["Is 53,10-11", "ISA 53:10-11"], ["Sal 32 (33),4-5.18-20.22", "PSA 33:4-5;PSA 33:18-20;PSA 33:22", "La tua benignità, o Eterno, sia sopra noi, poiché noi abbiamo sperato in te.", "PSA 33:22"], ["Eb 4,14-16", "HEB 4:14-16"], ["Mc 10,35-45", "MRK 10:35-45"], "MRK 10:45"],
+    "C": [["Es 17,8-13", "EXO 17:8-13"], ["Sal 120 (121),1-8", "PSA 121:1-8", "Il mio aiuto vien dall'Eterno che ha fatto il cielo e la terra.", "PSA 121:2"], ["2Tm 3,14–4,2", "2TI 3:14-17;2TI 4:1-2"], ["Lc 18,1-8", "LUK 18:1-8"], "HEB 4:12"]
+  },
+  "to30": {
+    "A": [["Es 22,20-26", "EXO 22:21-27"], ["Sal 17 (18),2-4.47.51", "PSA 18:1-3;PSA 18:46;PSA 18:50", "Io t'amo, o Eterno, mia forza!", "PSA 18:1"], ["1Ts 1,5c-10", "1TH 1:5-10"], ["Mt 22,34-40", "MAT 22:34-40"], "JHN 14:23"],
+    "B": [["Ger 31,7-9", "JER 31:7-9"], ["Sal 125 (126),1-6", "PSA 126:1-6", "L'Eterno ha fatto cose grandi per noi, e noi siamo nella gioia.", "PSA 126:3"], ["Eb 5,1-6", "HEB 5:1-6"], ["Mc 10,46-52", "MRK 10:46-52"], "2TI 1:10"],
+    "C": [["Sir 35,12-14.16-18", "@sir35"], ["Sal 33 (34),2-3.17-19.23", "PSA 34:1-2;PSA 34:16-18;PSA 34:22", "Quest'afflitto ha gridato, e l'Eterno l'ha esaudito.", "PSA 34:6"], ["2Tm 4,6-8.16-18", "2TI 4:6-8;2TI 4:16-18"], ["Lc 18,9-14", "LUK 18:9-14"], "2CO 5:19"]
+  },
+  "to31": {
+    "A": [["Ml 1,14b–2,2b.8-10", "MAL 1:14;MAL 2:1-2;MAL 2:8-10"], ["Sal 130 (131),1-3", "PSA 131:1-3", "Ho calmata e quietata l'anima mia.", "PSA 131:2"], ["1Ts 2,7b-9.13", "1TH 2:7-9;1TH 2:13"], ["Mt 23,1-12", "MAT 23:1-12"], "MAT 23:9-10"],
+    "B": [["Dt 6,2-6", "DEU 6:2-6"], ["Sal 17 (18),2-4.47.51", "PSA 18:1-3;PSA 18:46;PSA 18:50", "Io t'amo, o Eterno, mia forza!", "PSA 18:1"], ["Eb 7,23-28", "HEB 7:23-28"], ["Mc 12,28b-34", "MRK 12:28-34"], "JHN 14:23"],
+    "C": [["Sap 11,22–12,2", "@sap11"], ["Sal 144 (145),1-2.8-11.13-14", "PSA 145:1-2;PSA 145:8-11;PSA 145:13-14", "Io t'esalterò, o mio Dio, mio Re, e benedirò il tuo nome in sempiterno.", "PSA 145:1"], ["2Ts 1,11–2,2", "2TH 1:11-12;2TH 2:1-2"], ["Lc 19,1-10", "LUK 19:1-10"], "JHN 3:16"]
+  },
+  "to32": {
+    "A": [["Sap 6,12-16", "@sap6"], ["Sal 62 (63),2-8", "PSA 63:1-7", "L'anima mia è assetata di te.", "PSA 63:1"], ["1Ts 4,13-18", "1TH 4:13-18"], ["Mt 25,1-13", "MAT 25:1-13"], "MAT 24:42;MAT 24:44"],
+    "B": [["1Re 17,10-16", "1KI 17:10-16"], ["Sal 145 (146),7-10", "PSA 146:7-10", "Anima mia, loda l'Eterno.", "PSA 146:1"], ["Eb 9,24-28", "HEB 9:24-28"], ["Mc 12,38-44", "MRK 12:38-44"], "MAT 5:3"],
+    "C": [["2Mac 7,1-2.9-14", "@mac7"], ["Sal 16 (17),1.5-6.8.15", "PSA 17:1;PSA 17:5-6;PSA 17:8;PSA 17:15", "Mi sazierò, al mio risveglio, della tua sembianza.", "PSA 17:15"], ["2Ts 2,16–3,5", "2TH 2:16-17;2TH 3:1-5"], ["Lc 20,27-38", "LUK 20:27-38"], "REV 1:5-6"]
+  },
+  "to33": {
+    "A": [["Pr 31,10-13.19-20.30-31", "PRO 31:10-13;PRO 31:19-20;PRO 31:30-31"], ["Sal 127 (128),1-5", "PSA 128:1-5", "Beato chiunque teme l'Eterno e cammina nelle sue vie!", "PSA 128:1"], ["1Ts 5,1-6", "1TH 5:1-6"], ["Mt 25,14-30", "MAT 25:14-30"], "JHN 15:4-5"],
+    "B": [["Dn 12,1-3", "DAN 12:1-3"], ["Sal 15 (16),5.8-11", "PSA 16:5;PSA 16:8-11", "Preservami, o Dio, perché io confido in te.", "PSA 16:1"], ["Eb 10,11-14.18", "HEB 10:11-14;HEB 10:18"], ["Mc 13,24-32", "MRK 13:24-32"], "LUK 21:36"],
+    "C": [["Ml 3,19-20a", "MAL 4:1-2"], ["Sal 97 (98),5-9", "PSA 98:5-8", "Egli giudicherà il mondo con giustizia, e i popoli con rettitudine.", "PSA 98:8"], ["2Ts 3,7-12", "2TH 3:7-12"], ["Lc 21,5-19", "LUK 21:5-19"], "LUK 21:28"]
+  },
+  "re": {
+    "A": [["Ez 34,11-12.15-17", "EZK 34:11-12;EZK 34:15-17"], ["Sal 22 (23),1-3.5-6", "PSA 23:1-3;PSA 23:5-6", "L'Eterno è il mio pastore, nulla mi mancherà.", "PSA 23:1"], ["1Cor 15,20-26.28", "1CO 15:20-26;1CO 15:28"], ["Mt 25,31-46", "MAT 25:31-46"], "MRK 11:9-10"],
+    "B": [["Dn 7,13-14", "DAN 7:13-14"], ["Sal 92 (93),1-2.5", "PSA 93:1-2;PSA 93:5", "L'Eterno regna; egli s'è rivestito di maestà.", "PSA 93:1"], ["Ap 1,5-8", "REV 1:5-8"], ["Gv 18,33b-37", "JHN 18:33-37"], "MRK 11:9-10"],
+    "C": [["2Sam 5,1-3", "2SA 5:1-3"], ["Sal 121 (122),1-5", "PSA 122:1-5", "Andiamo alla casa dell'Eterno.", "PSA 122:1"], ["Col 1,12-20", "COL 1:12-20"], ["Lc 23,35-43", "LUK 23:35-43"], "MRK 11:9-10"]
+  },
+  "immacolata": {
+    "*": [["Gen 3,9-15.20", "GEN 3:9-15;GEN 3:20"], ["Sal 97 (98),1-4", "PSA 98:1-4", "Cantate all'Eterno un cantico nuovo, perch'egli ha compiuto maraviglie.", "PSA 98:1"], ["Ef 1,3-6.11-12", "EPH 1:3-6;EPH 1:11-12"], ["Lc 1,26-38", "LUK 1:26-38"], "LUK 1:28"]
+  },
+  "presentazione": {
+    "*": [["Ml 3,1-4", "MAL 3:1-4"], ["Sal 23 (24),7-10", "PSA 24:7-10", "È l'Eterno degli eserciti; egli è il Re di gloria.", "PSA 24:10"], ["Eb 2,14-18", "HEB 2:14-18"], ["Lc 2,22-40", "LUK 2:22-40"], "LUK 2:30-32"]
+  },
+  "giovanni": {
+    "*": [["Is 49,1-6", "ISA 49:1-6"], ["Sal 138 (139),1-3.13-15", "PSA 139:1-3;PSA 139:13-15", "Io ti celebrerò, perché sono stato fatto in modo maraviglioso, stupendo.", "PSA 139:14"], ["At 13,22-26", "ACT 13:22-26"], ["Lc 1,57-66.80", "LUK 1:57-66;LUK 1:80"], "LUK 1:76"]
+  },
+  "pietro": {
+    "*": [["At 12,1-11", "ACT 12:1-11"], ["Sal 33 (34),2-9", "PSA 34:1-8", "Io ho cercato l'Eterno, ed egli m'ha risposto e m'ha liberato da tutti i miei spaventi.", "PSA 34:4"], ["2Tm 4,6-8.17-18", "2TI 4:6-8;2TI 4:17-18"], ["Mt 16,13-19", "MAT 16:13-19"], "MAT 16:18"]
+  },
+  "trasfigurazione": {
+    "A": [["Dn 7,9-10.13-14", "DAN 7:9-10;DAN 7:13-14"], ["Sal 96 (97),1-2.5-6.9", "PSA 97:1-2;PSA 97:5-6;PSA 97:9", "Tu, o Eterno, sei l'Altissimo su tutta la terra.", "PSA 97:9"], ["2Pt 1,16-19", "2PE 1:16-19"], ["Mt 17,1-9", "MAT 17:1-9"], "MAT 17:5"],
+    "B": [["Dn 7,9-10.13-14", "DAN 7:9-10;DAN 7:13-14"], ["Sal 96 (97),1-2.5-6.9", "PSA 97:1-2;PSA 97:5-6;PSA 97:9", "Tu, o Eterno, sei l'Altissimo su tutta la terra.", "PSA 97:9"], ["2Pt 1,16-19", "2PE 1:16-19"], ["Mc 9,2-10", "MRK 9:2-10"], "MAT 17:5"],
+    "C": [["Dn 7,9-10.13-14", "DAN 7:9-10;DAN 7:13-14"], ["Sal 96 (97),1-2.5-6.9", "PSA 97:1-2;PSA 97:5-6;PSA 97:9", "Tu, o Eterno, sei l'Altissimo su tutta la terra.", "PSA 97:9"], ["2Pt 1,16-19", "2PE 1:16-19"], ["Lc 9,28b-36", "LUK 9:28-36"], "MAT 17:5"]
+  },
+  "assunta": {
+    "*": [["Ap 11,19a; 12,1-6a.10ab", "REV 11:19;REV 12:1-6;REV 12:10"], ["Sal 44 (45),10-12.15-16", "PSA 45:9-11;PSA 45:14-15", "Alla tua destra sta la regina.", "PSA 45:9"], ["1Cor 15,20-27a", "1CO 15:20-27"], ["Lc 1,39-56", "LUK 1:39-56"], "LUK 1:46-47"]
+  },
+  "croce": {
+    "*": [["Nm 21,4b-9", "NUM 21:4-9"], ["Sal 77 (78),1-2.34-38", "PSA 78:1-2;PSA 78:34-38", "Si ricordavano che Dio era la loro ròcca.", "PSA 78:35"], ["Fil 2,6-11", "PHP 2:6-11"], ["Gv 3,13-17", "JHN 3:13-17"], "JHN 12:32"]
+  },
+  "santi": {
+    "*": [["Ap 7,2-4.9-14", "REV 7:2-4;REV 7:9-14"], ["Sal 23 (24),1-6", "PSA 24:1-6", "Tale è la generazione di quelli che lo cercano.", "PSA 24:6"], ["1Gv 3,1-3", "1JN 3:1-3"], ["Mt 5,1-12a", "MAT 5:1-12"], "MAT 11:28"]
+  },
+  "defunti": {
+    "*": [["Gb 19,1.23-27a", "JOB 19:1;JOB 19:23-27"], ["Sal 26 (27),1.4.7-9.13-14", "PSA 27:1;PSA 27:4;PSA 27:7-9;PSA 27:13-14", "L'Eterno è la mia luce e la mia salvezza.", "PSA 27:1"], ["Rm 5,5-11", "ROM 5:5-11"], ["Gv 6,37-40", "JHN 6:37-40"], "JHN 6:40"]
+  },
+  "laterano": {
+    "*": [["Ez 47,1-2.8-9.12", "EZK 47:1-2;EZK 47:8-9;EZK 47:12"], ["Sal 45 (46),2-3.5-6.8-9", "PSA 46:1-2;PSA 46:4-5;PSA 46:7-8", "V'è un fiume, i cui rivi rallegrano la città di Dio.", "PSA 46:4"], ["1Cor 3,9c-11.16-17", "1CO 3:9-11;1CO 3:16-17"], ["Gv 2,13-22", "JHN 2:13-22"], "JHN 4:23"]
+  }
+}

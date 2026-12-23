@@ -7,11 +7,11 @@
  * - percorre tutte le pagine (anche ogni momento, storia, salmo, preghiera, tema e percorso)
  *   e fallisce se compaiono errori JavaScript o pagine vuote;
  * - prova le funzioni principali: lettore, evidenziazione, note, preferiti, assistente,
- *   ricerca nel testo biblico, percorsi, diario, tema scuro;
+ *   ricerca nel testo biblico, percorsi, diario, Messa della domenica, tema scuro;
  * - salva alcuni screenshot in test-results/screens.
  */
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium, devices } from './playwright.mjs';
 
@@ -23,9 +23,11 @@ mkdirSync(OUT, { recursive: true });
 // ——— ID dei contenuti, letti dai sorgenti (senza importare TypeScript) ———
 const ids = (file, re) => [...readFileSync(file, 'utf8').matchAll(re)].map((m) => m[1]);
 const momentIds = [...ids('src/content/moments/part1.ts', /^    id: '([a-z-]+)'/gm), ...ids('src/content/moments/part2.ts', /^    id: '([a-z-]+)'/gm)];
-const storyIds = ['ot1', 'ot2', 'ot3', 'ot4', 'nt1', 'nt2', 'nt3', 'nt4'].flatMap((f) => ids(`src/content/stories/${f}.ts`, /^    id: '([a-z-]+)'/gm));
+const storyIds = readdirSync('src/content/stories')
+  .filter((f) => /^[on]t\d+\.ts$/.test(f))
+  .flatMap((f) => ids(`src/content/stories/${f}`, /^    id: '([a-z0-9-]+)'/gm));
 const psalmNums = ids('src/content/psalms.ts', /^    number: (\d+),/gm);
-const prayerIds = ids('src/content/prayers.ts', /^    id: '([a-z-]+)'/gm);
+const prayerIds = ['prayers', 'prayersMattino', 'prayersSera', 'prayersAnsia', 'prayersPartita', 'prayersAltre'].flatMap((f) => ids(`src/content/${f}.ts`, /^    id: '([a-z0-9-]+)'/gm));
 const themeIds = ids('src/content/themes.ts', /^    id: '([a-z-]+)'/gm);
 const videoIds = [...ids('src/content/videos.ts', /^    id: '([a-z-]+)'/gm), ...ids('src/content/videosNew.ts', /^      id: '([a-z-]+)'/gm)];
 const pathIds = [...ids('src/content/paths/short.ts', /^    id: '([a-z0-9-]+)'/gm), ...ids('src/content/paths/long.ts', /^    id: '([a-z0-9-]+)'/gm)];
@@ -63,25 +65,31 @@ async function main() {
   await waitForServer();
   const browser = await chromium.launch();
   const context = await browser.newContext({ ...devices['iPhone 13'], locale: 'it-IT', serviceWorkers: 'block' });
-  const page = await context.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(`${page.url()} → ${e.message}`));
-  page.on('console', (m) => {
-    if (m.type() === 'error') errors.push(`${page.url()} → console: ${m.text()}`);
-  });
-
-  const go = async (path) => {
-    await page.goto(`${BASE}#${path}`);
-    await page.waitForLoadState('networkidle');
-    await page.waitForSelector('main', { timeout: 10000 });
+  const newPage = async (ctx = context) => {
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => errors.push(`${p.url()} → ${e.message}`));
+    p.on('console', (m) => {
+      if (m.type() === 'error') errors.push(`${p.url()} → console: ${m.text()}`);
+    });
+    return p;
   };
+  const page = await newPage();
+
+  const open = async (p, path) => {
+    await p.goto(`${BASE}#${path}`);
+    await p.waitForLoadState('networkidle');
+    await p.waitForSelector('main', { timeout: 10000 });
+  };
+  const go = (path) => open(page, path);
   const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png` });
 
   // 1. Tutte le pagine si aprono senza errori e con contenuto
   const routes = [
     '/', '/giorno/2026-12-25', '/bibbia', '/bibbia/GEN', '/bibbia/PSA/23', '/storie', '/salmi', '/salmi/91/approfondimento', '/momenti', '/motivazione', '/preghiere',
     '/percorsi', '/parla', '/cerca', '/profilo', '/profilo/preferiti', '/profilo/cronologia', '/profilo/diario', '/profilo/diario/nuovo', '/profilo/note',
-    '/profilo/calendario', '/profilo/impostazioni', '/info', '/pagina-inesistente', '/video',
+    '/profilo/calendario', '/profilo/impostazioni', '/info', '/pagina-inesistente', '/video', '/preghiere/per-te', '/preghiere/per-te?momento=partita',
+    '/messa', '/messa/anno', '/messa/anno/2028', '/messa/2026-12-25', '/messa/2027-01-03', '/messa/2027-02-10', '/messa/2027-03-21', '/messa/2027-03-25', '/messa/2027-03-26', '/messa/2027-03-27', '/messa/2027-03-28', '/messa/2027-05-16',
     ...videoIds.map((id) => `/video/${id}`),
     ...momentIds.map((id) => `/momenti/${id}`),
     ...storyIds.map((id) => `/storie/${id}`),
@@ -90,12 +98,19 @@ async function main() {
     ...themeIds.map((id) => `/motivazione/${id}`),
     ...pathIds.flatMap((id) => [`/percorsi/${id}`, `/percorsi/${id}/1`]),
   ];
-  for (const r of routes) {
-    await go(r);
-    const text = (await page.textContent('main'))?.trim() ?? '';
-    if (text.length < 40) fail(`pagina vuota: ${r}`);
-    if (/non trovat/i.test(text) && r !== '/pagina-inesistente') fail(`contenuto non trovato: ${r}`);
-  }
+  // più schede in parallelo: le pagine sono centinaia
+  const todo = [...routes];
+  const visit = async (p) => {
+    for (let r = todo.shift(); r; r = todo.shift()) {
+      await open(p, r);
+      const text = (await p.textContent('main'))?.trim() ?? '';
+      if (text.length < 40) fail(`pagina vuota: ${r}`);
+      if (/non trovat/i.test(text) && r !== '/pagina-inesistente') fail(`contenuto non trovato: ${r}`);
+    }
+  };
+  const tabs = await Promise.all(Array.from({ length: 5 }, () => newPage()));
+  await Promise.all(tabs.map(visit));
+  await Promise.all(tabs.map((p) => p.close()));
   if (videoIds.length !== 57) fail(`video-racconti attesi: 57, trovati ${videoIds.length}`);
   ok(`${routes.length} pagine aperte (${videoIds.length} video, ${momentIds.length} momenti, ${storyIds.length} storie, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
 
@@ -396,6 +411,77 @@ async function main() {
   await page.waitForTimeout(300);
   if (await page.getByRole('button', { name: 'Interrompi ascolto' }).count()) fail('Ascolto: «Interrompi» non chiude il mini-lettore');
   ok('Ascolto delle storie con la voce registrata');
+
+  // 10d. Santa Messa: dalla Home alla celebrazione guidata, fino alla fine
+  await go('/');
+  await page.getByRole('link', { name: /^Segui la/ }).click();
+  const guide = page.locator('[role="dialog"]').first();
+  await guide.waitFor({ timeout: 8000 });
+  const steps = Number(/di (\d+)/.exec(await guide.innerText())?.[1]);
+  const seenSteps = new Set();
+  for (let i = 0; i < steps; i++) {
+    seenSteps.add(await guide.locator('h2').first().innerText());
+    if (i < steps - 1) await page.getByRole('button', { name: 'Avanti', exact: true }).click();
+  }
+  if (!(steps >= 12) || seenSteps.size !== steps) fail(`Messa: passi attesi ${steps}, visti ${seenSteps.size}`);
+  await page.getByRole('button', { name: 'Concludi' }).click();
+  if (!(await page.getByText(/L'hai pregata il/).waitFor({ timeout: 4000 }).then(() => true, () => false))) fail('Messa: la celebrazione completata non viene ricordata');
+  // il tasto indietro chiude la guida senza uscire dalla pagina
+  await go('/messa/2027-01-17');
+  await page.getByText('Passo', { exact: false }).count();
+  await page.getByRole('button', { name: 'Inizia la Messa' }).click();
+  await page.getByRole('button', { name: 'Avanti', exact: true }).click();
+  await page.goBack();
+  await page.waitForTimeout(300);
+  if ((await page.locator('[role="dialog"]').count()) || !page.url().endsWith('#/messa/2027-01-17')) fail(`Messa: «indietro» non torna alla pagina (${page.url()})`);
+  // intenzione personale: resta sul dispositivo
+  await go('/messa/2027-01-17?passo=fedeli');
+  await guide.getByPlaceholder(/Per chi o per che cosa/).fill('Per la mia squadra');
+  await page.reload();
+  await guide.waitFor({ timeout: 8000 });
+  if ((await guide.getByPlaceholder(/Per chi o per che cosa/).inputValue()) !== 'Per la mia squadra') fail("Messa: l'intenzione personale non viene salvata");
+  await shot('13-messa-guidata');
+  await go('/messa/2027-01-17');
+  await shot('14-messa');
+  ok(`Santa Messa: ${steps} passi guidati, celebrazione ricordata, tasto indietro, intenzione personale`);
+
+  // 10e. Ascolto continuo della Messa, con una voce di prova che "legge" subito (nel browser dei test non ci sono voci)
+  const voiced = await browser.newContext({ ...devices['iPhone 13'], locale: 'it-IT', serviceWorkers: 'block' });
+  await voiced.addInitScript(() => {
+    let timer = 0;
+    const synth = {
+      speaking: false,
+      pending: false,
+      paused: false,
+      getVoices: () => [{ lang: 'it-IT', localService: true, name: 'prova', voiceURI: 'prova' }],
+      speak(u) {
+        synth.speaking = true;
+        timer = setTimeout(() => {
+          synth.speaking = false;
+          u.onend?.({});
+        }, 250);
+      },
+      cancel() {
+        clearTimeout(timer);
+        synth.speaking = false;
+      },
+      pause() {},
+      resume() {},
+    };
+    Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+    window.SpeechSynthesisUtterance = class {
+      constructor(t) {
+        this.text = t;
+      }
+    };
+  });
+  const vp = await newPage(voiced);
+  await open(vp, '/messa/2070-01-19?passo=pace');
+  await vp.getByRole('button', { name: 'Ascolta da qui' }).click();
+  if (!(await vp.waitForFunction(() => document.querySelector('[role="dialog"] .tts-active'), null, { timeout: 4000 }).then(() => true, () => false))) fail('Messa: il paragrafo in lettura non è evidenziato');
+  if (!(await vp.waitForFunction(() => /passo=agnello/.test(location.hash), null, { timeout: 9000 }).then(() => true, () => false))) fail(`Messa: l'ascolto continuo non passa al passo successivo (${vp.url()})`);
+  await voiced.close();
+  ok('Santa Messa: ascolto continuo da un passo al successivo');
 
   // 11. Tema scuro
   await go('/profilo/impostazioni');

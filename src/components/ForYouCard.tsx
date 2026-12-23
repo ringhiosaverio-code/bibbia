@@ -31,7 +31,7 @@ export function ForYouCard() {
           </Link>
           <Link to="/preghiere/per-te" className="btn-ghost">
             <Sparkles className="size-4" />
-            Su misura per te
+            Su misura
           </Link>
         </div>
       </div>
