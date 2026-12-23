@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from voice_kokoro import Voice, VOICE  # noqa: E402
+from voice_choir import Choir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / 'public' / 'read-audio'
@@ -29,15 +30,29 @@ SEG_GAP = 0.6    # pausa tra un paragrafo (o versetto) e il successivo
 TAIL = 0.8       # silenzio finale
 
 
+_choir = None
+
+
 def record(voice, it, mp3):
-    """Sintetizza una lettura e la salva in MP3; restituisce durata e inizio dei paragrafi."""
+    """Sintetizza una lettura e la salva in MP3; restituisce durata e inizio dei paragrafi.
+
+    Un segmento è un testo oppure {t, pause, all}: pause = secondi di silenzio dopo (preghiera),
+    all = parole dette da tutta l'assemblea (voice_choir.py).
+    """
+    global _choir
     sr = voice.sr
     silence = lambda sec: b'\x00\x00' * int(sr * sec)
     pcm = bytearray(silence(LEAD))
     starts = []
-    for i, text in enumerate(it['segments']):
+    for i, seg in enumerate(it['segments']):
+        seg = seg if isinstance(seg, dict) else {'t': seg}
         starts.append(round(max(0.0, len(pcm) / 2 / sr - 0.1), 3) if i else 0.0)
-        pcm += voice.pcm(text)
+        if seg.get('all'):
+            _choir = _choir or Choir(voice)
+            pcm += _choir.pcm(seg['t'])
+        else:
+            pcm += voice.pcm(seg['t'])
+        pcm += silence(seg.get('pause') or 0)
         pcm += silence(SEG_GAP if i < len(it['segments']) - 1 else TAIL)
     duration = round(len(pcm) / 2 / sr, 2)
     tmp = mp3.with_suffix('.tmp.mp3')

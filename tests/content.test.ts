@@ -33,11 +33,26 @@ import { MOMENTS_OF_DAY, composePrayer, matchPrayers, momentNow } from '@/lib/pr
 import { chapterSegments, prayerSegments, spokenText, storySegments, verseSegments, type ListenSegment } from '@/lib/listen';
 import { recordedReading } from '@/lib/readAudio';
 import { greekPsalmNumber, psalmNumberingNote } from '@/lib/psalms';
+import { upcomingCelebrations } from '@/lib/liturgy';
+import { buildMass } from '@/lib/mass';
+import { massRefs, stepSegments } from '@/lib/massListen';
+import { parseRef } from '@/lib/bible/reference';
 import type { Ref } from '@/types/content';
 
 function expectRef(ref: Ref, where: string) {
   expect(isValidRef(ref), `${where}: riferimento non valido "${ref}"`).toBe(true);
   expect(getQuoted(ref), `${where}: testo non estratto per "${ref}"`).toBeDefined();
+}
+
+const bibleCache = new Map<string, { v: string[] }[]>();
+
+/** Versetti presi dai file della Bibbia pubblicati, come fa la pagina della Messa. */
+function bibleLines(ref: Ref): [number, string][] {
+  const r = parseRef(ref)!;
+  if (!bibleCache.has(r.book)) bibleCache.set(r.book, JSON.parse(readFileSync(resolve(__dirname, `../public/bible/${r.book}.json`), 'utf8')).chapters);
+  const v = bibleCache.get(r.book)![r.chapter - 1].v;
+  const from = r.from ?? 1;
+  return Array.from({ length: (r.to ?? r.from ?? v.length) - from + 1 }, (_, i) => [from + i, v[from + i - 1]] as [number, string]).filter((l) => l[1]);
 }
 
 function unique(ids: (string | number)[], label: string) {
@@ -387,6 +402,15 @@ describe('Video-racconti', () => {
         .join(' ')
         .replace(/\s*\n\s*/g, ' ');
       check(`versetto ${v.ref}`, verseSegments(v.ref, text));
+    }
+    // Messe registrate finora (il periodo si allunga con scripts/video-audio/export-readings.mjs)
+    for (const c of upcomingCelebrations(new Date(2026, 11, 24), 32)) {
+      const steps = buildMass(c);
+      const verses = Object.fromEntries(massRefs(steps).map((ref) => [ref, bibleLines(ref)]));
+      for (const st of steps) {
+        const segs = stepSegments(st, verses);
+        if (segs.length) check(`messa ${c.key} ${st.id}`, segs);
+      }
     }
     // Elenco dei testi che hanno già la voce registrata: se uno di questi viene modificato la registrazione
     // non vale più (il testo cambia l'impronta) e va rifatta. I testi nuovi, non ancora registrati, si

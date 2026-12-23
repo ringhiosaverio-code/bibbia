@@ -1,11 +1,17 @@
 /**
- * Esporta i testi da registrare per l'ascolto (storie, preghiere, salmi dell'app, versetti del giorno),
- * costruiti con le stesse funzioni usate dalle pagine (src/lib/listen.ts), per build_readings.py.
+ * Esporta i testi da registrare per l'ascolto (storie, preghiere, salmi dell'app, versetti del giorno, Messe),
+ * costruiti con le stesse funzioni usate dalle pagine (src/lib/listen.ts, massListen.ts), per build_readings.py.
  * Uso: node scripts/video-audio/export-readings.mjs <file.json>
+ *
+ * Le Messe registrate sono quelle del periodo MASS_FROM–MASS_TO: per aggiungerne altre si sposta la seconda data
+ * (circa 3 MB a celebrazione; le parti uguali ogni domenica si registrano una volta sola).
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+
+const MASS_FROM = '2026-12-24';
+const MASS_TO = '2027-05-30';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const out = process.argv[2];
@@ -40,13 +46,38 @@ try {
       .replace(/\s*\n\s*/g, ' ');
     add(`versetto ${v.ref}`, L.verseSegments(v.ref, text));
   }
+  // Messe, in ordine di data: ogni passo è una lettura a sé
+  const { upcomingCelebrations } = await vite.ssrLoadModule('/src/lib/liturgy.ts');
+  const { buildMass } = await vite.ssrLoadModule('/src/lib/mass.ts');
+  const { massRefs, stepSegments } = await vite.ssrLoadModule('/src/lib/massListen.ts');
+  const { parseRef } = await vite.ssrLoadModule('/src/lib/bible/reference.ts');
+  const books = new Map();
+  const versesOf = (ref) => {
+    const r = parseRef(ref);
+    if (!books.has(r.book)) books.set(r.book, JSON.parse(readFileSync(new URL(`../../public/bible/${r.book}.json`, import.meta.url), 'utf8')).chapters);
+    const v = books.get(r.book)[r.chapter - 1].v;
+    const from = r.from ?? 1;
+    return Array.from({ length: (r.to ?? r.from ?? v.length) - from + 1 }, (_, i) => [from + i, v[from + i - 1]]).filter((l) => l[1]);
+  };
+  const [fy, fm, fd] = MASS_FROM.split('-').map(Number);
+  let masses = 0;
+  for (const c of upcomingCelebrations(new Date(fy, fm - 1, fd), 80)) {
+    if (c.key > MASS_TO) break;
+    masses++;
+    const steps = buildMass(c);
+    const verses = Object.fromEntries(massRefs(steps).map((ref) => [ref, versesOf(ref)]));
+    for (const st of steps) add(`messa ${c.key} ${st.id}`, stepSegments(st, verses));
+  }
   const items = new Map();
   for (const l of lists) {
     const key = L.readingKey(l.segments);
-    if (!items.has(key)) items.set(key, { key, label: l.label, segments: l.segments.map((s) => L.spokenText(s.text)) });
+    // un segmento è un testo; se serve una pausa di silenzio o la voce di tutti, un oggetto
+    const segments = l.segments.map((s) => (s.pause || s.all ? { t: L.spokenText(s.text), pause: s.pause, all: s.all } : L.spokenText(s.text)));
+    if (!items.has(key)) items.set(key, { key, label: l.label, segments });
   }
   writeFileSync(out, JSON.stringify({ items: [...items.values()] }, null, 1));
-  const chars = [...items.values()].reduce((n, i) => n + i.segments.join(' ').length, 0);
+  console.log(`Messe: ${masses} (dal ${MASS_FROM} al ${MASS_TO})`);
+  const chars = [...items.values()].reduce((n, i) => n + i.segments.map((s) => s.t ?? s).join(' ').length, 0);
   console.log(`Letture esportate: ${items.size} (${lists.length} elenchi), ${chars} caratteri`);
 } finally {
   await vite.close();

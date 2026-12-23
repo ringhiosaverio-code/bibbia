@@ -17,3 +17,8 @@ src/content/videoFiles.json.tmp
 public/video-files/.*.tmp.mp4
 scripts/video-audio/__pycache__/
 public/video-files/.*.tmp.wav
+
+# studio di animazione: modelli scaricati e fotogrammi
+studio/assets
+studio/out
+studio/**/__pycache__
