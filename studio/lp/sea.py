@@ -75,7 +75,7 @@ class Sea:
         return np.array([loc[0], loc[1], c * 1.0]), R
 
 
-def water_material(deep='#06222b', crest='#1f6a6c', foam='#dfe8ea', rough=.10, haze=None, bump=.5, bump_scale=2.2, haze_dist=260.0):
+def water_material(deep='#06222b', crest='#1f6a6c', foam='#dfe8ea', rough=.10, haze=None, bump=.5, bump_scale=2.2, haze_dist=260.0, streaks=0.0, wind=0.0):
     m, nt, b = M.new('acqua')
     N, K = nt.nodes, nt.links
     a = N.new('ShaderNodeAttribute')
@@ -96,6 +96,28 @@ def water_material(deep='#06222b', crest='#1f6a6c', foam='#dfe8ea', rough=.10, h
     ad.inputs[1].default_value = 1.15
     K.new(fn.outputs[0], ad.inputs[2])
     fm = M.ramp(nt, [(.66, 0.0), (.80, .42), (1.05 if False else .98, 1.0)], ad.outputs[0])
+    if streaks:
+        # strisce di schiuma stirate dal vento
+        ro = N.new('ShaderNodeVectorRotate')
+        ro.rotation_type = 'Z_AXIS'
+        ro.inputs['Angle'].default_value = -wind
+        K.new(g.outputs['Position'], ro.inputs['Vector'])
+        sc = N.new('ShaderNodeVectorMath')
+        sc.operation = 'MULTIPLY'
+        sc.inputs[1].default_value = (.42, 2.3, .5)
+        K.new(ro.outputs[0], sc.inputs[0])
+        sn = N.new('ShaderNodeTexNoise')
+        sn.inputs['Scale'].default_value, sn.inputs['Detail'].default_value, sn.inputs['Roughness'].default_value = 1.0, 6, .62
+        K.new(sc.outputs[0], sn.inputs[0])
+        st = M.ramp(nt, [(.54, 0.0), (.74, 1.0)], sn.outputs[0])
+        k1 = N.new('ShaderNodeMath')
+        k1.operation, k1.inputs[1].default_value = 'MULTIPLY', streaks
+        K.new(st, k1.inputs[0])
+        k2 = N.new('ShaderNodeMath')
+        k2.operation, k2.use_clamp = 'ADD', True
+        K.new(k1.outputs[0], k2.inputs[0])
+        K.new(fm, k2.inputs[1])
+        fm = k2.outputs[0]
     mix = N.new('ShaderNodeMix')
     mix.data_type = 'RGBA'
     K.new(fm, mix.inputs[0])

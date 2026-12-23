@@ -35,11 +35,20 @@ def ramp(nt, stops, src, interp='LINEAR'):
     return r.outputs[0]
 
 
+def rest(nt):
+    """coordinate del modello a riposo: la trama resta attaccata alla superficie quando si muove"""
+    a = nt.nodes.new('ShaderNodeAttribute')
+    a.attribute_name = 'riposo'
+    return a.outputs['Vector']
+
+
 def skin(name='pelle', sss=.14):
     m, nt, b = new(name, Roughness=.52)
+    q = rest(nt)
     a = nt.nodes.new('ShaderNodeVertexColor')
     a.layer_name = 'Col'
     n = nt.nodes.new('ShaderNodeTexNoise')
+    nt.links.new(q, n.inputs[0])
     n.inputs['Scale'].default_value = 34
     n.inputs['Detail'].default_value = 4
     mix = nt.nodes.new('ShaderNodeMix')
@@ -54,6 +63,7 @@ def skin(name='pelle', sss=.14):
     b.inputs['Subsurface Scale'].default_value = .010
     b.inputs['Specular IOR Level'].default_value = .38
     f = nt.nodes.new('ShaderNodeTexNoise')
+    nt.links.new(q, f.inputs[0])
     f.inputs['Scale'].default_value = 420
     bump = nt.nodes.new('ShaderNodeBump')
     bump.inputs['Strength'].default_value = .035
@@ -84,7 +94,7 @@ def eye(iris='#6b4423', radius=.016, name='occhio'):
     nt.links.new(ln.outputs['Value'], d.inputs[0])
     base = np.array([int(iris[i:i + 2], 16) for i in (1, 3, 5)])
     h = lambda k: '#' + ''.join(f'{int(np.clip(v * k, 0, 255)):02x}' for v in base)
-    col = ramp(nt, [(0, '#040302'), (.205, '#040302'), (.235, h(.55)), (.36, h(1.25)), (.44, h(1.0)), (.50, h(.38)), (.525, '#5e4c40'), (.56, '#e8dfd4'), (1, '#dccabd')], d.outputs[0])
+    col = ramp(nt, [(0, '#040302'), (.205, '#040302'), (.235, h(.55)), (.36, h(1.25)), (.44, h(1.0)), (.50, h(.38)), (.525, '#57463b'), (.56, '#c6b9ac'), (1, '#b7a598')], d.outputs[0])
     nt.links.new(col, b.inputs['Base Color'])
     return m
 
@@ -102,36 +112,65 @@ def hair(dark, light, name='capelli', grey=0.0):
     return m
 
 
-def cloth(color, name='stoffa', weave=1400, dark=None, sheen=.25, rough=.92):
-    """lino/lana: trama sottile, leggere differenze di tinta, bordi appena più chiari"""
+def cloth(color, name='stoffa', sheen=.25, rough=.92, wrinkle=1.0, slub=1.0, hem=True):
+    """lino/lana: tinta irregolare, fili più grossi (fiammature), pieghe fini, orlo cucito"""
     m, nt, b = new(name, Roughness=rough)
+    N, K = nt.nodes, nt.links
     c0 = lin(color)
-    n = nt.nodes.new('ShaderNodeTexNoise')
-    n.inputs['Scale'].default_value = 5.5
-    n.inputs['Detail'].default_value = 6
-    r = nt.nodes.new('ShaderNodeValToRGB')
+    q = rest(nt)
+
+    def noise(scale, detail, stretch=None, rough_=.5):
+        n = N.new('ShaderNodeTexNoise')
+        n.inputs['Scale'].default_value, n.inputs['Detail'].default_value, n.inputs['Roughness'].default_value = scale, detail, rough_
+        if stretch:
+            mp = N.new('ShaderNodeVectorMath')
+            mp.operation = 'MULTIPLY'
+            mp.inputs[1].default_value = stretch
+            K.new(q, mp.inputs[0])
+            K.new(mp.outputs[0], n.inputs[0])
+        else:
+            K.new(q, n.inputs[0])
+        return n.outputs[0]
+
+    def math(op, a, v):
+        x = N.new('ShaderNodeMath')
+        x.operation = op
+        for k, y in enumerate((a, v)):
+            if isinstance(y, (int, float)):
+                x.inputs[k].default_value = y
+            else:
+                K.new(y, x.inputs[k])
+        return x.outputs[0]
+    big = noise(5.5, 4)
+    warp = noise(1.0, 2, (260, 260, 16))               # fili verticali
+    weft = noise(1.0, 2, (14, 14, 230))                # fili orizzontali
+    threads = math('ADD', warp, weft)                  # ~1 in media
+    r = N.new('ShaderNodeValToRGB')
     r.color_ramp.elements[0].position, r.color_ramp.elements[1].position = .3, .72
     r.color_ramp.elements[0].color = (*(c0 * .80), 1)
     r.color_ramp.elements[1].color = (*np.clip(c0 * 1.12, 0, 1), 1)
-    nt.links.new(n.outputs[0], r.inputs[0])
-    nt.links.new(r.outputs[0], b.inputs['Base Color'])
+    K.new(math('ADD', big, math('MULTIPLY', math('SUBTRACT', threads, 1.0), .42 * slub)), r.inputs[0])
+    out = r.outputs[0]
+    fine = noise(1.0, 3, (34, 34, 15), .55)             # piegoline cadenti
+    height = math('ADD', math('MULTIPLY', fine, 1.0 * wrinkle), math('MULTIPLY', threads, .10 * slub))
+    if hem:
+        a = N.new('ShaderNodeAttribute')
+        a.attribute_name = 'orlo'
+        k = ramp(nt, [(0, .86), (.30, .96), (.40, .55), (.47, .60), (.56, 1.0)], math('MULTIPLY', a.outputs['Fac'], 30.0))
+        mx = N.new('ShaderNodeMix')
+        mx.data_type, mx.blend_type = 'RGBA', 'MULTIPLY'
+        mx.inputs[0].default_value = 1
+        K.new(out, mx.inputs[6])
+        K.new(k, mx.inputs[7])
+        out = mx.outputs[2]
+        height = math('ADD', height, math('MULTIPLY', k, .35))
+    K.new(out, b.inputs['Base Color'])
     b.inputs['Sheen Weight'].default_value = sheen
     b.inputs['Sheen Roughness'].default_value = .5
     b.inputs['Specular IOR Level'].default_value = .2
-    tc = nt.nodes.new('ShaderNodeTexCoord')
-    w = [nt.nodes.new('ShaderNodeTexWave') for _ in range(2)]
-    for k, x in enumerate(w):
-        x.bands_direction = 'Z' if k else 'X'
-        x.inputs['Scale'].default_value = weave / 10
-        x.inputs['Distortion'].default_value = 1.2
-        nt.links.new(tc.outputs['Object'], x.inputs[0])
-    ad = nt.nodes.new('ShaderNodeMath')
-    ad.operation = 'ADD'
-    nt.links.new(w[0].outputs[1], ad.inputs[0])
-    nt.links.new(w[1].outputs[1], ad.inputs[1])
-    bump = nt.nodes.new('ShaderNodeBump')
-    bump.inputs['Strength'].default_value = .10
-    bump.inputs['Distance'].default_value = .0015
-    nt.links.new(ad.outputs[0], bump.inputs['Height'])
-    nt.links.new(bump.outputs[0], b.inputs['Normal'])
+    bump = N.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = .55
+    bump.inputs['Distance'].default_value = .010
+    K.new(height, bump.inputs['Height'])
+    K.new(bump.outputs[0], b.inputs['Normal'])
     return m

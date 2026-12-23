@@ -61,7 +61,7 @@ CHARACTERS = {
             'eyebrows/eyebrows-trans-forward': .25, 'chin/chin-width-incr': .1,
         },
         style=dict(head=1.08, eyes=1.17, hands=1.03),
-        colors=dict(skin='#ba855e', blush='#b76a50', lips='#a65f50', shade='#8f5d45', eyes='#5b7050', hair=('#2a180e', '#6b4226')),
+        colors=dict(skin='#ba855e', blush='#b76a50', lips='#a65f50', shade='#8f5d45', eyes='#7e5d36', hair=('#2a180e', '#6b4226')),
         hair=dict(kind='short', count=8200, points=16, length=.080, clumps=300, pull=.80, lift=.75, gravity=.85, messy=.25, wave=.0075, turns=8, front=.063, volume=.018),
         brows=dict(thick=.95, arch=.0042, low=.0030, count=650),
         clothes=dict(tunic='#95583c', mantle='#c9b48c', belt='#54402c'),

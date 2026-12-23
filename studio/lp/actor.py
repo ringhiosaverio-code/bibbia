@@ -23,6 +23,13 @@ def mesh_object(name, v, faces, mat=None, smooth_=True, sub=0, coll=None):
     return ob
 
 
+def point_attr(ob, name, x):
+    """dato fisso per vertice (posizione a riposo, distanza dall'orlo…) da usare nei materiali"""
+    x = np.asarray(x, np.float32)
+    a = ob.data.attributes.new(name, 'FLOAT_VECTOR' if x.ndim == 2 else 'FLOAT', 'POINT')
+    a.data.foreach_set('vector' if x.ndim == 2 else 'value', x.ravel())
+
+
 def set_verts(ob, v):
     ob.data.vertices.foreach_set('co', np.asarray(v, np.float32).ravel())
     ob.data.update()
@@ -106,6 +113,7 @@ class Actor:
         self.body = mesh_object(f'{name}-corpo', v[self.body_i], fs, self.m_skin, sub=1, coll=self.coll)
         a = self.body.data.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
         a.data.foreach_set('color', np.concatenate([col[self.body_i], np.ones((len(self.body_i), 1))], 1).ravel())
+        point_attr(self.body, 'riposo', v[self.body_i])
 
         # --- viso: ciglia, denti, lingua ---
         def part(groups, mat, n):
@@ -169,7 +177,7 @@ class Actor:
         self.garments.append(g)
         self.tunic = g
         bv, bf = C.belt_mesh(h, v, f, z)
-        self.belt = C.Garment(self, 'cintura', bv, bf, C._weights(h, bv, bf, rounds=6), M.cloth(c['belt'], f'cintura-{self.name}', sheen=.05, rough=.7), thick=.002)
+        self.belt = C.Garment(self, 'cintura', bv, bf, C._weights(h, bv, bf, rounds=6), M.cloth(c['belt'], f'cintura-{self.name}', sheen=.05, rough=.7, wrinkle=.3, hem=False), thick=.002)
         self.garments.append(self.belt)
         if self.spec.get('mantle') is not None:
             mv, mf, mw, mp = C.make_mantle(h, self.spec['mantle'], (v, f), [self.spec['shape'], self.spec.get('style')])

@@ -17,7 +17,7 @@ MOMENTS = {
     'tramonto': dict(sea=dict(height=.16, longest=7, shortest=.25, chop=.5, seed=3), water=dict(deep='#0a2430', crest='#1f5a68', rough=.07, bump=.35), haze=1300, wet=0, foam=.2, damp=1.0, wind=((.3, 1, 0), .16)),
     'crepuscolo': dict(sea=dict(height=.24, longest=8, shortest=.28, chop=.55, seed=4), water=dict(deep='#081a2c', crest='#1b4660', rough=.07, bump=.4), haze=1300, wet=0, foam=.3, damp=1.0, wind=((1, .35, 0), .32)),
     'notte': dict(sea=dict(height=.10, longest=7, shortest=.25, chop=.4, seed=5), water=dict(deep='#050d1a', crest='#12304a', rough=.07, bump=.3), haze=1100, wet=0, foam=.1, damp=1.0, wind=((1, .2, 0), .05)),
-    'tempesta': dict(sea=dict(height=2.1, longest=17, shortest=.45, chop=1.0, spread=.6, seed=6, speed=1.05), water=dict(deep='#0c2026', crest='#3a7a76', rough=.13, bump=.9), haze=150, wet=.8, foam=1.0, damp=.82, wind=((-.9, .45, 0), 1.15)),
+    'tempesta': dict(sea=dict(height=2.7, longest=18, shortest=.5, chop=3.3, spread=.55, seed=6, speed=1.05), water=dict(deep='#0b1b21', crest='#426a6c', rough=.13, bump=.8, streaks=.30), haze=150, wet=.8, foam=1.0, damp=.82, wind=((-.9, .45, 0), 1.15)),
     'quiete': dict(sea=dict(height=.035, longest=6, shortest=.22, chop=.3, seed=7), water=dict(deep='#06122a', crest='#16365e', rough=.035, bump=.14), haze=1500, wet=.7, foam=.0, damp=1.0, wind=((1, .2, 0), .03)),
     'alba': dict(sea=dict(height=.12, longest=7, shortest=.25, chop=.45, seed=8), water=dict(deep='#0e3242', crest='#2f7484', rough=.06, bump=.3), haze=1300, wet=.15, foam=.15, damp=1.0, wind=((1, .3, 0), .20)),
 }
@@ -47,7 +47,7 @@ class Stage:
         self.sky = Sky(shot.sky, shot.sun)
         hills(self.sky)
         self.sea = Sea(wind=shot.wave_dir, **m['sea'])
-        self.water = Water(self.sea, water_material(haze=self.sky.haze, haze_dist=m['haze'], **m['water']))
+        self.water = Water(self.sea, water_material(haze=self.sky.haze, haze_dist=m['haze'], wind=shot.wave_dir, **m['water']))
         self.boat = Boat(wet=m['wet'], sail='su' if shot.sail > .5 else 'giu', lamp=0)
         self.actors = {}
         for i, (n, o) in enumerate(shot.cast.items()):
@@ -143,6 +143,8 @@ class Stage:
             f = st.get('windy', 1.0) * w_force
             a.apply(p, body.face(st, t), g, wind=act.hair_dyn(T, np.asarray(w_dir, float), f, p.R['head'], i, st.get('hair_floor')), cloth=cloth_wind(T, w_dir, f * st.get('cloth_wind', 1.0), i))
             self.now[n] = st
+            if 'steer' in st:
+                b.steer(st['steer'])
         for o, l in self.lights:
             q = b.world(l['at'](t) if callable(l['at']) else l['at'])
             o.location = q

@@ -311,6 +311,13 @@ def hair_dyn(t, direction, force, R_head, seed=0, floor=None, gust=.5):
         lim = np.minimum(1.0, np.linalg.norm((root - c) / rad, axis=2) * .99)
         m = (r < lim) & (q[..., 2] > c[2] - .10)
         q = np.where(m[..., None], c + (q - c) * (lim / np.maximum(r, 1e-6))[..., None], q)
+        # 4. i capelli lunghi non attraversano il viso: davanti si aprono ai lati
+        if name == 'capelli':
+            long = smooth(ln, .13, .20)
+            ahead = smooth(c[1] - q[..., 1], .035, .075) * smooth(q[..., 2], zc + .050, zc + .015) * long
+            sg = np.where(np.abs(root[..., 0]) > .004, np.sign(root[..., 0]), 1.0)
+            gap = (.074 + .010 * np.sin(ph * 1.7)) * ahead
+            q[..., 0] = np.where(ahead > 0, sg * np.maximum(q[..., 0] * sg, gap), q[..., 0])
         if floor is not None:
             a, nn = floor
             h = (q - a) @ nn

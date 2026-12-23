@@ -6,6 +6,7 @@ import bpy
 import numpy as np
 
 from . import materials as M
+from .actor import mesh_object, set_verts
 from .human import norm, rot, smooth
 
 L, B, D = 8.4, 2.35, 1.22          # lunghezza, larghezza, altezza a metà nave
@@ -61,6 +62,16 @@ def side(x, z, inner=.05):
     k = np.clip((z - keel(s)) / (sheer(s) - keel(s)), 0, 1)
     a = np.arccos(np.clip((1 - k) ** (1 / .95), 0, 1))
     return beam(s) * np.sin(a) ** .72 - inner
+
+
+# timone: asta fissata a destra della poppa e barra che arriva alle mani del timoniere
+SHAFT = np.array([-3.60, -.80, 1.84]), np.array([-4.66, -1.00, -.55])
+BAR = np.array([-3.706, -.82, 1.60]), np.array([-2.92, -.47, 1.55])
+
+
+def tiller(u, a=0.0):
+    """punto sulla barra (0 = impugnatura, 1 = asta) quando la barra è girata di a gradi"""
+    return BAR[0] + rot(tuple(norm(SHAFT[0] - SHAFT[1])), a) @ ((BAR[1] - BAR[0]) * (1 - u))
 
 
 class Builder:
@@ -419,7 +430,6 @@ class Boat:
         z = np.where(z > 0, z * (1 - .30 * np.exp(-((x / .11) ** 2 + (y / .13) ** 2))), z * .7)
         P = np.stack([x, y, z], -1).reshape(-1, 3)
         f = [[i * m + j, ((i + 1) % n) * m + j, ((i + 1) % n) * m + j + 1, i * m + j + 1] for i in range(n) for j in range(m - 1)]
-        from .actor import mesh_object
         self.cushion = mesh_object('cuscino', P, f, M.cloth('#7c5a3a', 'cuscino', rough=.8, sheen=.1), coll=self.coll)
         self.cushion.parent = self.root
         self.cushion.location = (-3.02, 0, STERN + .058)
@@ -454,7 +464,22 @@ class Boat:
             o = b.object(f'remo{k}', self.m_spar, self.coll, self.root)
             o.rotation_mode = 'QUATERNION'
             self.oars.append(o)
+        # barra del timone e traversa che regge l'asta
+        b = Builder()
+        t = np.linspace(0, 1, 14)[:, None]
+        q = (BAR[1] - BAR[0]) * t
+        rad = np.interp(t[:, 0], [0, .1, .6, .93, .97, 1], [.030, .028, .021, .023, .026, .016])
+        b.pole(np.concatenate([-(BAR[1] - BAR[0]) * .06 + 0 * q[:1], q]), np.concatenate([[.026], rad]), 10)
+        self.bar = b.object('barra', self.m_spar, self.coll, self.root)
+        self.bar.location = BAR[0]
+        self.bar.rotation_mode = 'QUATERNION'
+        b = Builder()
+        for dz in (0.0, .12):
+            q = SHAFT[0] + (SHAFT[1] - SHAFT[0]) * ((SHAFT[0][2] - 1.36 + dz) / (SHAFT[0][2] - SHAFT[1][2]))
+            b.beam(np.linspace([q[0] + .06, -.30, 1.40 - dz], [q[0] + .06, q[1] - .12, 1.40 - dz], 6), .07, .055)
+        self.brace = b.object('traversa', self.m_spar, self.coll, self.root)
         self.rest_oars()
+        self.steer(0)
         # lucerna appesa a poppa
         z = np.linspace(0, 1, 9)
         r = np.array([.02, .055, .070, .072, .066, .058, .064, .040, .012])
@@ -465,31 +490,52 @@ class Boat:
         self.lamp_mat = bs
         self.lamp = mesh_object('lucerna', P, f, m, coll=self.coll)
         self.lamp.parent = self.root
-        self.lamp.location = self.lamp_at = np.array([-3.62, .0, 2.02])
+        self.lamp.location = self.lamp_at = np.array([-3.66, .36, 1.98])
         b = Builder()
         t = np.linspace(0, 1, 10)[:, None]
-        b.pole(np.array([-3.95, 0, 1.45]) * (1 - t) ** 1 + np.array([-3.62, 0, 2.18]) * t + np.array([-.14, 0, .06]) * (np.sin(np.pi * t)), .017, 8)
+        b.pole(np.array([-3.96, .06, 1.45]) * (1 - t) + np.array([-3.66, .36, 2.14]) * t + np.array([-.13, .02, .08]) * (np.sin(np.pi * t)), .017, 8)
         self.hook = b.object('gancio', self.m_spar, self.coll, self.root)
+        # fiammella: goccia luminosa sul beccuccio, si piega e trema
+        th = np.linspace(0, 2 * np.pi, 13)
+        zz = np.linspace(0, 1, 9)
+        rr = .021 * np.sin(np.pi * np.clip(zz, 0, 1) ** .62) ** .9 + .0008
+        self.fl0 = np.stack([np.stack([rr_ * np.cos(th), rr_ * np.sin(th), np.full(13, z_ * .085)], 1) for z_, rr_ in zip(zz, rr)]).reshape(-1, 3)
+        f = [[i * 13 + j, i * 13 + j + 1, (i + 1) * 13 + j + 1, (i + 1) * 13 + j] for i in range(8) for j in range(12)]
+        m, nt, self.flame_mat = M.new('fuoco', Base_Color=(0, 0, 0, 1))
+        self.flame_mat.inputs['Emission Color'].default_value = (1, .50, .14, 1)
+        self.tongue = mesh_object('fiammella', self.fl0, f, m, coll=self.coll)
+        self.tongue.parent = self.root
+        self.tongue.location = self.lamp_at + [0, 0, -.004]
+        self.tongue.visible_shadow = False
         l = bpy.data.lights.new('fiamma', 'POINT')
         l.color, l.shadow_soft_size, l.energy = (1, .55, .22), .05, 0
         self.flame = bpy.data.objects.new('fiamma', l)
         self.coll.objects.link(self.flame)
         self.flame.parent = self.root
-        self.flame.location = self.lamp_at + [.0, 0, -.26]
+        self.flame.location = self.lamp_at + [.0, 0, .05]
         self.lamp_power(lamp)
 
     def lamp_power(self, w, t=0.0):
         k = 1 + .10 * np.sin(11 * t) + .07 * np.sin(23.7 * t + 1) + .05 * np.sin(41 * t)
         self.flame.data.energy = w * k
         self.lamp_mat.inputs['Emission Color'].default_value = (1, .42, .12, 1)
-        self.lamp_mat.inputs['Emission Strength'].default_value = min(2.6, w * .16) * k
+        self.lamp_mat.inputs['Emission Strength'].default_value = min(.30, w * .02) * k
+        self.flame_mat.inputs['Emission Strength'].default_value = 7.0 * k if w > 0 else 0.0
+        v = self.fl0.copy() * [1, 1, (1 + .22 * np.sin(9 * t) + .12 * np.sin(21 * t)) if w > 0 else 0.0]
+        u = np.clip(v[:, 2:3] / .085, 0, 1.4)
+        v[:, :2] += u ** 1.6 * .022 * np.array([np.sin(6.1 * t) + .5 * np.sin(15 * t), np.sin(7.7 * t + 1)])
+        set_verts(self.tongue, v)
 
     def rest_oars(self):
         for k, o in enumerate(self.oars[:4]):
             sg = 1 if k % 2 else -1
             x0 = -1.7 + .35 * (k // 2)
             self.set_oar(k, (x0, sg * (.72 - .10 * (k // 2)), .82), (x0 + 3.4, sg * (.62 - .12 * (k // 2)), .80))
-        self.set_oar(4, (-3.55, -.62, 1.92), (-4.75, -.80, -.55))
+
+    def steer(self, a):
+        import mathutils
+        self.set_oar(4, *SHAFT, roll=a)
+        self.bar.rotation_quaternion = mathutils.Matrix(rot(tuple(norm(SHAFT[0] - SHAFT[1])), a).tolist()).to_quaternion()
 
     def set_oar(self, k, handle, blade, roll=0.0):
         """remo k: dall'impugnatura verso la pala (assi della barca)"""

@@ -16,7 +16,7 @@ def setup_cycles(samples=8, w=960, h=540, world=None, look='AgX - Medium High Co
     c.transmission_bounces, c.transparent_max_bounces, c.volume_bounces = 3, 6, 0
     c.caustics_reflective = c.caustics_refractive = False
     c.sample_clamp_indirect = 3
-    c.sample_clamp_direct = 9
+    c.sample_clamp_direct = 6
     c.use_denoising = True
     c.denoiser = 'OPENIMAGEDENOISE'
     c.denoising_quality = quality

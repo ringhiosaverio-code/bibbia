@@ -507,11 +507,13 @@ class Garment:
     """stoffa in scena: segue lo scheletro, con pieghe proprie per le famiglie di pose e movimento del vento"""
 
     def __init__(self, actor, name, v, faces, W, mat, thick=.004, sub=1):
-        from .actor import mesh_object
+        from .actor import mesh_object, point_attr
         self.a, self.v, self.f, self.W, self.name = actor, v, faces, W, name
         self.drapes = {}
         self.mix = {}
         self.ob = mesh_object(f'{actor.name}-{name}', v, faces, mat, coll=actor.coll)
+        point_attr(self.ob, 'riposo', v)
+        point_attr(self.ob, 'orlo', hem_distance(v, faces))
         so = self.ob.modifiers.new('spessore', 'SOLIDIFY')
         so.thickness, so.offset = thick, 1
         if sub:
@@ -548,6 +550,19 @@ class Garment:
         out = simulate(start, self.f, bv, bf, pin=p, frames=frames, colliders=extra)
         self.drapes[key] = unskin(h, pose, out - start, self.W)
         np.save(fn, self.drapes[key])
+
+
+def hem_distance(v, faces):
+    """distanza (metri) di ogni vertice dal bordo più vicino: serve a disegnare l'orlo cucito"""
+    from scipy.spatial import cKDTree
+    e = np.concatenate([np.stack([f, np.roll(f, -1)], 1) for f in map(np.asarray, faces)])
+    k, i, n = np.unique(np.sort(e, 1), axis=0, return_index=True, return_counts=True)
+    b = e[i[n == 1]]
+    if not len(b):
+        return np.full(len(v), 9.0)
+    a, c = v[b[:, 0]], v[b[:, 1]]
+    p = np.concatenate([a * (1 - u) + c * u for u in np.linspace(0, 1, 6)])
+    return cKDTree(p).query(v)[0]
 
 
 def belt_mesh(h, v, faces, z, width=.020, thick=.007):
