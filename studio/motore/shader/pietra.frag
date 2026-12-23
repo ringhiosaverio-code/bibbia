@@ -1,5 +1,5 @@
 #include materia
-uniform float rough, scale;
+uniform float rough, scale, liscia;    // liscia: 0 = pietra viva, 1 = levigata
 uniform vec4 blocks;     // altezza dei corsi, larghezza dei blocchi, fuga, irregolarità
 uniform vec3 mortar;
 // superfici verticali: corsi di blocchi; orizzontali: lastre. La direzione si sceglie dalla normale a riposo
@@ -8,7 +8,7 @@ void main() {
   if (!gl_FrontFacing) N = -N;
   vec4 a = nz(vT * .13 * scale), b = nz(vT * .9 * scale), d = nz(vT * 3.1 * scale);
   vec3 c = vC.rgb * vC.rgb;
-  float h = (b.g - .5) * .030 + (b.b - .5) * .016 + (d.b - .5) * .006;
+  float h = ((b.g - .5) * .030 + (b.b - .5) * .016 + (d.b - .5) * .006) * (1.0 - liscia);
   float t = 1.0;
   if (blocks.x > 0.0) {
     vec3 n = abs(N);
@@ -26,7 +26,7 @@ void main() {
     c = mix(c, c * vec3(1.08, .98, .86), fract(id * 9.1) * .6);
     h += smoothstep(0.0, blocks.z * 3.0, m) * .018 + id * .004;
   }
-  c *= .86 + .42 * (a.g - .5) + .40 * (b.g - .5) + .30 * (d.b - .5) + .14;
+  c *= 1.0 + (.42 * (a.g - .5) + .40 * (b.g - .5) + .30 * (d.b - .5)) * (1.0 - liscia * .55);
   c = mix(mortar * (.8 + .4 * b.g), c, t);
   N = bump(N, h / scale);
   put(c, vC.a * mix(.72, 1.0, t), N, 0.0, rough - .35 * misc.w);

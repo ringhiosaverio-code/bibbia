@@ -278,7 +278,10 @@ class GL:
                 p = prog_of(m)
                 for k, x in m.uni.items():
                     if k in p:
-                        p[k].value = x if np.isscalar(x) else tuple(np.asarray(x, float).ravel().tolist())
+                        if np.ndim(x) == 2:
+                            p[k].write(np.asarray(x, np.float32).tobytes())
+                        else:
+                            p[k].value = x if np.isscalar(x) else tuple(np.asarray(x, float).ravel().tolist())
             getattr(m, key).render(moderngl.TRIANGLES, vertices=getattr(m, 'show', None) or -1, instances=m.n)
             if m.una and not shadow:
                 self.ctx.disable(moderngl.CULL_FACE)

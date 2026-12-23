@@ -34,7 +34,7 @@ def sparsi(n, area, seed=0, vuoto=None, h=None, minimo=0.0):
     while len(out) < n and tries < n * 40:
         tries += 1
         p = np.array([r.uniform(x0, x1), r.uniform(y0, y1)])
-        if any(np.hypot(*((p - v[:2]) / (v[2] if len(v) == 3 else np.array(v[2:4])))) < 1 for v in (vuoto or ())):
+        if any(np.hypot(*((p - np.array(v[:2])) / (np.array([v[2], v[2]]) if len(v) == 3 else np.array(v[2:4])))) < 1 for v in (vuoto or ())):
             continue
         if minimo and any(np.hypot(*(p - q[:2])) < minimo for q in out):
             continue
@@ -108,7 +108,7 @@ def _foglie(centri, raggi, n, dim, c, seed, forma=1.0, giu=0.0):
     w = raggi.prod(1) ** (2 / 3)
     k = r.choice(len(centri), n, p=w / w.sum())
     d = norm(r.normal(size=(n, 3)))
-    q = r.uniform(.55, 1.05, n) ** .6
+    q = r.uniform(.40, 1.05, n) ** .7
     p = centri[k] + d * raggi[k] * q[:, None]
     a = norm(np.cross(d, r.normal(size=(n, 3))) + d * .35 + np.array([0, 0, -giu]))
     b = norm(np.cross(a, d))
@@ -118,7 +118,7 @@ def _foglie(centri, raggi, n, dim, c, seed, forma=1.0, giu=0.0):
     t = np.concatenate([i + [0, 1, 2], i + [0, 2, 3]])
     nn = norm(d + np.array([0, 0, .25]))
     f = G.Forma(v, t, np.repeat(nn, 4, 0), c=c)
-    ao = np.clip(.35 + .65 * (q - .55) / .45, .3, 1) * np.clip(.72 + .35 * d[:, 2], .45, 1)
+    ao = np.clip(.30 + .70 * (q - .5) / .5, .28, 1) * np.clip(.72 + .35 * d[:, 2], .45, 1)
     f.ao = np.repeat(ao, 4)
     f.c = f.c * r.uniform(.75, 1.15, (n, 1)).repeat(4, 0)
     return f
@@ -139,21 +139,22 @@ def _merge(*fs):
     return f
 
 
-def ulivo(seed=0, n=2600, alt=3.6):
+def ulivo(seed=0, n=2600, alt=3.6, seg=9):
     r = np.random.default_rng(seed)
     tr, cc, rr = [], [], []
     base = [np.array([0, 0, -.1]), np.array([.06, .02, .45]), np.array([-.04, .05, .9])]
-    tr.append(_tronco(base, .30, .20, lin('#6b5a48'), seed))
+    tr.append(_tronco(base, .21, .13, lin('#75655a'), seed))
+    tr.append(_tronco([[.10, -.06, -.1], [.12, -.02, .5], [.02, .06, .95]], .13, .08, lin('#6f5f52'), seed + 9))
     for k in range(5):
         a = k * 1.257 + r.uniform(-.3, .3)
         l = r.uniform(.8, 1.3)
         p = [base[-1] - [0, 0, .1], base[-1] + [np.cos(a) * .35, np.sin(a) * .35, .45], base[-1] + [np.cos(a) * l, np.sin(a) * l, 1.0 + r.uniform(0, .5)]]
-        tr.append(_tronco(p, .11, .03, lin('#6b5a48'), seed + k, 7))
+        tr.append(_tronco(p, .085, .022, lin('#75655a'), seed + k, 7))
         cc.append(p[-1] + [0, 0, .15])
-        rr.append([r.uniform(.6, .9), r.uniform(.6, .9), r.uniform(.42, .6)])
-        cc.append(base[-1] + [np.cos(a + .6) * l * .55, np.sin(a + .6) * l * .55, 1.45 + r.uniform(0, .3)])
-        rr.append([.62, .62, .42])
-    fo = _foglie(cc, rr, n, .085, lin('#7c8a5c'), seed, .75)
+        rr.append([r.uniform(.6, .85), r.uniform(.6, .85), r.uniform(.42, .58)])
+        cc.append(base[-1] + [np.cos(a + .6) * l * .55, np.sin(a + .6) * l * .55, 1.40 + r.uniform(0, .3)])
+        rr.append([.66, .66, .46])
+    fo = _foglie(cc, rr, n, .115 * (2600 / n) ** .42, lin('#84945f'), seed, .85)
     s = alt / 3.2
     a, b = _merge(*tr).move(s=s), fo.move(s=s)
     a.ao, b.ao = np.ones(len(a.v)), fo.ao
@@ -165,16 +166,16 @@ def quercia(seed=0, n=3200, alt=5.0, c='#5f7a3a', largo=1.0):
     r = np.random.default_rng(seed)
     tr, cc, rr = [], [], []
     P = [np.array([0, 0, -.1]), np.array([.05, 0, .8]), np.array([0, .06, 1.6])]
-    tr.append(_tronco(P, .34, .22, lin('#6a5442'), seed))
+    tr.append(_tronco(P, .26, .17, lin('#6f5a48'), seed))
     for k in range(7):
         a, l, z = k * .9 + r.uniform(-.2, .2), r.uniform(.9, 1.7) * largo, r.uniform(.8, 2.1)
         p = [P[-1] - [0, 0, .15], P[-1] + [np.cos(a) * l * .5, np.sin(a) * l * .5, z * .55], P[-1] + [np.cos(a) * l, np.sin(a) * l, z]]
-        tr.append(_tronco(p, .12, .035, lin('#6a5442'), seed + k, 7))
+        tr.append(_tronco(p, .10, .028, lin('#6f5a48'), seed + k, 7))
         cc.append(p[-1])
         rr.append([r.uniform(.75, 1.05), r.uniform(.75, 1.05), r.uniform(.55, .8)])
     cc += [P[-1] + [0, 0, 2.0], P[-1] + [.3, -.3, 1.4], P[-1] + [-.4, .2, 1.5]]
     rr += [[1.1, 1.1, .8], [1.0, 1.0, .7], [1.0, 1.0, .7]]
-    fo = _foglie(cc, rr, n, .115, lin(c), seed, 1.15)
+    fo = _foglie(cc, rr, n, .150 * (3200 / n) ** .42, lin(c), seed, 1.15)
     s = alt / 4.6
     a, b = _merge(*tr).move(s=s), fo.move(s=s)
     a.ao, b.ao = np.ones(len(a.v)), fo.ao
@@ -209,11 +210,11 @@ def palma(seed=0, alt=6.0):
     return tr, fo
 
 
-def cipresso(seed=0, alt=6.5):
+def cipresso(seed=0, alt=6.5, n=2400):
     z = np.linspace(.35, 1, 7)
     cc = [[0, 0, a * alt * .92] for a in np.linspace(.14, .96, 9)]
     rr = [[.52 * np.sin(np.pi * min(1, a * .86 + .16)) + .10] * 2 + [alt * .085] for a in np.linspace(.14, .96, 9)]
-    fo = _foglie(cc, rr, 1900, .10, lin('#3f5a34'), seed, .6)
+    fo = _foglie(cc, rr, n, .13 * (2400 / n) ** .42, lin('#46633a'), seed, .6)
     tr = _tronco([[0, 0, -.1], [0, 0, alt * .3]], .12, .09, lin('#5a4636'), seed, 7)
     return tr, fo
 
