@@ -1,0 +1,23 @@
+{
+ "id": "pietro-acque",
+ "durata": 137.58,
+ "attesa": 137.58,
+ "inquadrature": 32,
+ "peso": 12.7,
+ "kb_video": 673,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 14.3,
+  "voce_su_ambiente": 6.5,
+  "durata": 137.59
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  35,
+  92
+ ],
+ "volti": 0.96,
+ "errori": []
+}
