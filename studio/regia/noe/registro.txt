@@ -16,5 +16,5 @@ Traceback (most recent call last):
              ~~~~~~~~^~~~~~~~~~~
 ZeroDivisionError: integer modulo by zero
 
-noe: 15 scene in 63 s
+noe: 15 scene in 71 s
 noe: 2 scene da correggere
