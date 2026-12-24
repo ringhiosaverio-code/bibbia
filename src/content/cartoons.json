@@ -269,11 +269,65 @@
    "hash": "144fa37ba79b0f",
    "bytes": 13384417,
    "duration": 189.8
+  },
+  "tempesta-sedata": {
+   "v": "421874f2",
+   "hash": "77c764d032bfa",
+   "bytes": 13323105,
+   "duration": 135.6
+  },
+  "abramo": {
+   "v": "f51e11a6",
+   "hash": "fe0d271f4fb62",
+   "bytes": 13393041,
+   "duration": 198.2
+  },
+  "abramo-isacco": {
+   "v": "c220f19c",
+   "hash": "1cb5ccc0f3a31b",
+   "bytes": 13381285,
+   "duration": 193.9
+  },
+  "ester": {
+   "v": "40640469",
+   "hash": "181bab26d577e5",
+   "bytes": 13392712,
+   "duration": 213.8
+  },
+  "rut": {
+   "v": "fb185c86",
+   "hash": "1decca856ed132",
+   "bytes": 13347895,
+   "duration": 163.8
+  },
+  "mar-rosso": {
+   "v": "de528f92",
+   "hash": "1e75c8fdef797a",
+   "bytes": 13348510,
+   "duration": 170.4
+  },
+  "giobbe": {
+   "v": "b2fdb3ff",
+   "hash": "51ba200c3ad7b",
+   "bytes": 13423650,
+   "duration": 217.4
+  },
+  "mose": {
+   "v": "d7cac389",
+   "hash": "9fd42834f8e8d",
+   "bytes": 13366821,
+   "duration": 156.1
+  },
+  "eliseo": {
+   "v": "71aba111",
+   "hash": "90057baeda240",
+   "bytes": 13394991,
+   "duration": 151.8
   }
  },
  "status": {
-  "tempesta-sedata": "in-revisione",
-  "eliseo": "in-revisione",
-  "mose": "in-revisione"
+  "giosue": "in-revisione",
+  "tsiklag": "in-revisione",
+  "pietro-rinnegamento": "in-revisione"
  }
 }

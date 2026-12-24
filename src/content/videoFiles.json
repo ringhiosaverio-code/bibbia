@@ -1,45 +1,5 @@
 {
  "videos": {
-  "abramo": {
-   "engine": 2,
-   "hash": "fe0d271f4fb62",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "342af0e3bf4a",
-   "bytes": 4251368,
-   "duration": 187.3
-  },
-  "abramo-isacco": {
-   "engine": 2,
-   "hash": "1cb5ccc0f3a31b",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "8815e8b97e02",
-   "bytes": 4398123,
-   "duration": 193.8
-  },
-  "eliseo": {
-   "engine": 2,
-   "hash": "90057baeda240",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "f27c8245d613",
-   "bytes": 3539724,
-   "duration": 148.5
-  },
-  "ester": {
-   "engine": 2,
-   "hash": "181bab26d577e5",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "5c45b0187741",
-   "bytes": 4781417,
-   "duration": 211
-  },
-  "giobbe": {
-   "engine": 2,
-   "hash": "51ba200c3ad7b",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "a94a23568cc6",
-   "bytes": 4631423,
-   "duration": 217.5
-  },
   "giosue": {
    "engine": 2,
    "hash": "2fb570469a85a",
@@ -48,22 +8,6 @@
    "bytes": 2845196,
    "duration": 128.8
   },
-  "mar-rosso": {
-   "engine": 2,
-   "hash": "1e75c8fdef797a",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "054f9a983504",
-   "bytes": 4383276,
-   "duration": 170.7
-  },
-  "mose": {
-   "engine": 2,
-   "hash": "9fd42834f8e8d",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "6f19b0d7aa0f",
-   "bytes": 3438467,
-   "duration": 150
-  },
   "pietro-rinnegamento": {
    "engine": 2,
    "hash": "139fd4581a67a5",
@@ -71,22 +15,6 @@
    "audio": "71779126b913",
    "bytes": 4636053,
    "duration": 202.1
-  },
-  "rut": {
-   "engine": 2,
-   "hash": "1decca856ed132",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "93ffd69f3f63",
-   "bytes": 3722300,
-   "duration": 163.5
-  },
-  "tempesta-sedata": {
-   "engine": 2,
-   "hash": "77c764d032bfa",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "b8493bd0ed9b",
-   "bytes": 4601492,
-   "duration": 130.3
   },
   "tsiklag": {
    "engine": 2,
