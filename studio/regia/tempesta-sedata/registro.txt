@@ -1,2 +1,2 @@
-tempesta-sedata: 10 scene in 236 s
-tempesta-sedata: 33 inquadrature, 136 s, dissolvenze 12, volti poco visibili [1, 3, 9, 10, 11, 12, 13, 15, 23]
+tempesta-sedata: 10 scene in 262 s
+tempesta-sedata: 33 inquadrature, 136 s, dissolvenze 12, volti poco visibili [1, 9, 10, 11, 12, 13, 15, 23]

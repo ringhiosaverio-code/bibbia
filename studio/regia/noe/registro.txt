@@ -1,20 +1,2 @@
-noe SCENA ROTTA 11 (dawn, message): noe walk 105>280; donna walk 45>222
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/serie/gira.py", line 150, in piano
-    q = piano_scena(R, O, i)
-  File "/home/runner/work/bibbia/bibbia/studio/serie/gira.py", line 114, in piano_scena
-    x = noti[(g + i) % len(noti)]
-             ~~~~~~~~^~~~~~~~~~~
-ZeroDivisionError: integer modulo by zero
-
-noe SCENA ROTTA 12 (dawn, message): noe stand 178; donna stand 236 f
-Traceback (most recent call last):
-  File "/home/runner/work/bibbia/bibbia/studio/serie/gira.py", line 150, in piano
-    q = piano_scena(R, O, i)
-  File "/home/runner/work/bibbia/bibbia/studio/serie/gira.py", line 114, in piano_scena
-    x = noti[(g + i) % len(noti)]
-             ~~~~~~~~^~~~~~~~~~~
-ZeroDivisionError: integer modulo by zero
-
-noe: 15 scene in 95 s
-noe: 2 scene da correggere
+noe: 19 scene in 143 s
+noe: 46 inquadrature, 190 s, dissolvenze 19, volti poco visibili []

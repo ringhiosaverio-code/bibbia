@@ -1,2 +1,2 @@
-natale: 13 scene in 189 s
-natale: 44 inquadrature, 190 s, dissolvenze 15, volti poco visibili [2, 6]
+natale: 13 scene in 214 s
+natale: 44 inquadrature, 190 s, dissolvenze 15, volti poco visibili [2, 30]
