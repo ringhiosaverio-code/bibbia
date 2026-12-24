@@ -1,2 +1,2 @@
-iairo: 14 scene in 233 s
-iairo: 45 inquadrature, 177 s, dissolvenze 16, volti poco visibili []
+iairo: 14 scene in 182 s
+iairo: 45 inquadrature, 177 s, dissolvenze 16, volti poco visibili [5, 6, 23]
