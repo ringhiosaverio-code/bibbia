@@ -1,0 +1,23 @@
+{
+ "id": "tommaso",
+ "durata": 152.83,
+ "attesa": 152.83,
+ "inquadrature": 42,
+ "peso": 12.8,
+ "kb_video": 605,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.5,
+  "voce_su_ambiente": 28.4,
+  "durata": 152.83
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  110
+ ],
+ "volti": 0.88,
+ "errori": []
+}
