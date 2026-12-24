@@ -24,30 +24,6 @@
    "bytes": 3665149,
    "duration": 170.9
   },
-  "anna": {
-   "engine": 2,
-   "hash": "af82ef15a99ec",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "44855deaff8c",
-   "bytes": 3608775,
-   "duration": 161.9
-  },
-  "cananea": {
-   "engine": 2,
-   "hash": "a9404b917ec70",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "62b3258e40a7",
-   "bytes": 3433693,
-   "duration": 147
-  },
-  "cinque-pani": {
-   "engine": 2,
-   "hash": "2ab8981cc5ebf",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "cf58134ecf07",
-   "bytes": 3495342,
-   "duration": 154.9
-  },
   "daniele": {
    "engine": 2,
    "hash": "517b086f6e8b2",
@@ -71,30 +47,6 @@
    "audio": "5c45b0187741",
    "bytes": 4781417,
    "duration": 211
-  },
-  "fornace": {
-   "engine": 2,
-   "hash": "496f521a778a",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "694df4d64f30",
-   "bytes": 3798491,
-   "duration": 169.6
-  },
-  "gerico": {
-   "engine": 2,
-   "hash": "11bdeac031e6b4",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "87a3cca436d9",
-   "bytes": 3997734,
-   "duration": 164.3
-  },
-  "giacobbe-betel": {
-   "engine": 2,
-   "hash": "19b9f8fa49268b",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "8fecb875a254",
-   "bytes": 3345468,
-   "duration": 151.6
   },
   "giobbe": {
    "engine": 2,
@@ -192,22 +144,6 @@
    "bytes": 4530751,
    "duration": 187.1
   },
-  "naufragio": {
-   "engine": 2,
-   "hash": "1a8b3051cc387b",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "b8b8400f6baf",
-   "bytes": 5569341,
-   "duration": 163.1
-  },
-  "neemia": {
-   "engine": 2,
-   "hash": "1991e46750333e",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "6adb0b92409c",
-   "bytes": 5077346,
-   "duration": 216.2
-  },
   "noe": {
    "engine": 2,
    "hash": "122b29de3144e0",
@@ -223,14 +159,6 @@
    "audio": "5f956f7b80d5",
    "bytes": 3666413,
    "duration": 160.9
-  },
-  "paolo-e-sila": {
-   "engine": 2,
-   "hash": "f77b5b8d8596",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "8e2591602db6",
-   "bytes": 3786519,
-   "duration": 171.3
   },
   "pesca-miracolosa": {
    "engine": 2,
@@ -280,14 +208,6 @@
    "bytes": 4601492,
    "duration": 130.3
   },
-  "tommaso": {
-   "engine": 2,
-   "hash": "1e3830478e174e",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "463ffc480b01",
-   "bytes": 3379600,
-   "duration": 148.4
-  },
   "tsiklag": {
    "engine": 2,
    "hash": "7bd8ecb2d8429",
@@ -295,22 +215,6 @@
    "audio": "34254f1212f8",
    "bytes": 4422931,
    "duration": 188.9
-  },
-  "vedova-nain": {
-   "engine": 2,
-   "hash": "a71d840c6bcf6",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "8baa20d0d2a0",
-   "bytes": 3423483,
-   "duration": 149.1
-  },
-  "vedova-sarepta": {
-   "engine": 2,
-   "hash": "1990e1d50f7f38",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "e385009fe3c2",
-   "bytes": 3807999,
-   "duration": 174
   }
  }
 }

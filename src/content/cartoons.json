@@ -107,6 +107,78 @@
    "hash": "12fcc106ad6200",
    "bytes": 13359187,
    "duration": 169.3
+  },
+  "paolo-e-sila": {
+   "v": "94dc41de",
+   "hash": "f77b5b8d8596",
+   "bytes": 13400610,
+   "duration": 174.0
+  },
+  "vedova-sarepta": {
+   "v": "fe7c9f7a",
+   "hash": "1990e1d50f7f38",
+   "bytes": 13392740,
+   "duration": 174.0
+  },
+  "tommaso": {
+   "v": "d738fbd1",
+   "hash": "1e3830478e174e",
+   "bytes": 13406297,
+   "duration": 152.8
+  },
+  "vedova-nain": {
+   "v": "2a22a659",
+   "hash": "a71d840c6bcf6",
+   "bytes": 13366911,
+   "duration": 153.4
+  },
+  "cananea": {
+   "v": "6a394c60",
+   "hash": "a9404b917ec70",
+   "bytes": 13375342,
+   "duration": 148.4
+  },
+  "neemia": {
+   "v": "ebc0e7f2",
+   "hash": "1991e46750333e",
+   "bytes": 13465979,
+   "duration": 223.7
+  },
+  "anna": {
+   "v": "bd4fa126",
+   "hash": "af82ef15a99ec",
+   "bytes": 13142225,
+   "duration": 162.9
+  },
+  "cinque-pani": {
+   "v": "7c6c3e89",
+   "hash": "2ab8981cc5ebf",
+   "bytes": 13364956,
+   "duration": 155.9
+  },
+  "gerico": {
+   "v": "36cf98f3",
+   "hash": "11bdeac031e6b4",
+   "bytes": 13403055,
+   "duration": 166.2
+  },
+  "giacobbe-betel": {
+   "v": "3d7598eb",
+   "hash": "19b9f8fa49268b",
+   "bytes": 13394413,
+   "duration": 154.6
+  },
+  "fornace": {
+   "v": "34d1b79a",
+   "hash": "496f521a778a",
+   "bytes": 13389352,
+   "duration": 170.4
+  },
+  "naufragio": {
+   "v": "43fee53a",
+   "hash": "1a8b3051cc387b",
+   "bytes": 13324992,
+   "duration": 164.8
   }
  },
  "status": {}
