@@ -1,2 +1,2 @@
-mose: 12 scene in 141 s
-mose: 41 inquadrature, 163 s, dissolvenze 11, volti poco visibili [2, 3]
+mose: 16 scene in 103 s
+mose: 41 inquadrature, 156 s, dissolvenze 13, volti poco visibili [2, 3]
