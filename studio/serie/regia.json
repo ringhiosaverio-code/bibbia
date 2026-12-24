@@ -399,19 +399,20 @@
   "con": "donna",
   "cast": {
    "1": "noe pray 115; luce stand 115 s.8; soldato fight 290 f; persona fear 345 f",
-   "2": "arcanoe stand 196; noe call 338 f; donna stand 372 f; pecora walk 205>300 n2; cavallo walk 110>215 n2; cammello walk -30>85 n2; leone walk -110>-10; leonessa walk -140>-40",
+   "2": "arcanoe stand 180 +vedi; noe call 312 f; donna stand 346 f; pecora walk 180>276 n2; cavallo walk 90>196 n2 +vedi; cammello walk -30>76 n2 +vedi; leone walk -120>-24; leonessa walk -152>-56",
    "4": "noe pray 205; donna sit 262 f",
    "5": "noe sit/sad.62 176; donna sit 244 f; giovane stand 296 f",
    "6": "noe stand 170; donna stand 236 f",
-   "7": "noe stretch 70; colomba fly 110>420 t.62",
-   "8": "noe stretch 70; colomba fly 110>420 t.35",
-   "9": "noe stand 90",
+   "7": "arcanoe stand 200 +chiusa",
+   "8": "noe stretch 202; colomba fly 100>400 t.35",
+   "9": "noe stand 202",
    "10": "noe raise 180; donna raise 222; giovane praise 262 f; pecora stand 330 n3; cavallo stand 60 n2"
   },
   "luoghi": {
    "2": "valley",
    "8": "dove",
-   "9": "dove"
+   "9": "dove",
+   "7": "mountain"
   },
   "spezza": {
    "6": [
@@ -427,7 +428,7 @@
     {
      "luogo": "dove",
      "luce": "tramonto",
-     "cast": "noe reach 80; colomba fly 380>120 +olivo"
+     "cast": "noe stretch/hold.62 202; colomba fly 380>120 +olivo"
     }
    ],
    "9": [
@@ -438,7 +439,18 @@
      "cast": "arcanoe stand 110; noe walk 128>262; donna walk 98>232; giovane walk 70>204; pecora walk 200>345 n4; cavallo walk 10>150 n2; cammello walk -110>30 n2; leone walk -190>-50; leonessa walk -220>-80",
      "musica": "gioia"
     }
+   ],
+   "7": [
+    1,
+    {
+     "luogo": "dove",
+     "luce": "giorno",
+     "cast": "noe stretch 202; colomba fly 100>400 t.12 +torna"
+    }
    ]
+  },
+  "luci": {
+   "7": "coperto"
   }
  },
  "risurrezione": {
@@ -923,7 +935,7 @@
     {
      "luogo": "valley",
      "luce": "tramonto",
-     "cast": "cavaliere run 110>330 n4 +siro; carro run -40>180; carro run -150>70",
+     "cast": "cavaliere run 110>470 n4 +siro; carro run -40>440; carro run -150>420",
      "musica": "pericolo"
     }
    ],

@@ -1,34 +1,19 @@
 {
  "voci": 0,
  "provini": [
+  "noe",
   "samuele",
+  "mose",
+  "giosue",
+  "eliseo",
+  "tempesta-sedata",
+  "ester",
   "pietro-rinnegamento",
-  "pesca-miracolosa",
-  "tempesta-sedata"
+  "natale",
+  "abramo",
+  "abramo-isacco",
+  "mar-rosso",
+  "daniele"
  ],
- "riprese": [
-  "vedova-nain",
-  "fornace",
-  "giacobbe-betel",
-  "vedova-sarepta",
-  "cinque-pani",
-  "manna",
-  "giona",
-  "iairo",
-  "anna",
-  "paolo-e-sila",
-  "giobbe",
-  "naufragio",
-  "cananea",
-  "neemia",
-  "tommaso",
-  "agar",
-  "gerico",
-  "ossa-secche",
-  "lazzaro",
-  "giuseppe",
-  "giosafat",
-  "mefibosheth",
-  "pietro-carcere"
- ]
+ "riprese": []
 }

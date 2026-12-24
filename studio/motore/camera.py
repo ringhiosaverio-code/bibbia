@@ -13,8 +13,8 @@ from .scena import Persona, V
 
 AL = 20.25                       # altezza del fotogramma 16:9 su un sensore largo 36 mm
 # quanto è grande, e dov'è il centro, ciò che accade a un oggetto
-INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'pietratomba': ((0, 0, 1.1), 1.7), 'altare': ((0, 0, .9), 1.5), 'fuococielo': ((0, 0, 2.6), 3.2), 'acque': ((0, 10, 2.6), 6.4), 'carrifuoco': ((0, 24, 4.6), 9.5), 'pescione': ((-1.5, 0, .15), 4.1), 'porta': ((0, 0, 1.2), 1.5), 'catene': ((0, 0, .5), .7), 'barca': ((0, 0, 1.5), 3.2),
-            'nave': ((0, 0, 3.0), 6.6), 'arcanoe': ((0, 0, 3.5), 9.0), 'carro': ((0, 0, 1.2), 2.4), 'leone': ((0, 0, .7), 1.1), 'pecora': ((0, 0, .45), 1.1), 'montone': ((0, 0, .5), .9), 'maiale': ((0, 0, .4), 1.0), 'leonessa': ((0, 0, .7), 1.2), 'cavallo': ((0, 0, .95), 1.6), 'cavaliere': ((0, 0, 1.2), 2.2), 'roveto': ((0, 0, .85), 1.0), 'asino': ((0, 0, .75), 1.2), 'bue': ((0, 0, .8), 1.5), 'cammello': ((0, 0, 1.2), 2.0), 'pesci': ((0, .8, .4), 1.1), 'colomba': ((0, 0, 0), .7),
+INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'pietratomba': ((0, 0, 1.1), 1.7), 'altare': ((0, 0, .9), 1.5), 'fuococielo': ((0, 0, 2.6), 3.2), 'acque': ((0, 10, 2.6), 6.4), 'carrifuoco': ((0, 15.5, 2.6), 5.4), 'pescione': ((-1.5, 0, .15), 4.1), 'porta': ((0, 0, 1.2), 1.5), 'catene': ((0, 0, .5), .7), 'barca': ((0, 0, 1.5), 3.2),
+            'nave': ((0, 0, 3.0), 6.6), 'arcanoe': ((0, 0, 3.5), 9.0), 'carro': ((0, 0, 1.2), 2.4), 'leone': ((0, 0, .7), 1.1), 'pecora': ((0, 0, .45), 1.1), 'montone': ((0, 0, .5), .9), 'maiale': ((0, 0, .4), 1.0), 'leonessa': ((0, 0, .7), 1.2), 'cavallo': ((0, 0, .95), 1.6), 'cavaliere': ((0, 0, 1.2), 2.2), 'roveto': ((0, 0, .85), 1.0), 'asino': ((0, 0, .75), 1.2), 'bue': ((0, 0, .8), 1.5), 'cammello': ((0, 0, 1.2), 2.0), 'pesci': ((0, .8, .4), 1.1), 'colomba': ((0, 0, 1.25), 1.0),
             'gloria': ((0, 14, 7.5), 8.0), 'nuvola': ((0, 3.2, 3.6), 4.4), 'stella': ((0, 0, 0), 0), 'arca': ((0, 0, .5), 1.4), 'bara': ((0, 0, .2), 1.4), 'calato': ((0, .35, 1.6), 1.7), 'mangiatoia': ((0, 0, .5), .75), 'statua': ((0, 0, 2.6), 3.2),
             'brace': ((0, 0, .3), .75), 'pietre': ((0, .5, .5), 1.2), 'ceste': ((0, .3, .3), 1.9), 'cuore': ((0, .35, 1.9), .5), 'covone': ((0, 0, .5), .9), 'trono': ((0, 0, .9), 1.3), 'lettere': ((0, 3, 1), 3), 'vaso': ((0, 0, .35), .6), 'orcio': ((0, 0, .25), .5)}
 # parole del racconto → persone
@@ -182,7 +182,9 @@ class Operatore:
             elif fatti:
                 q.update(tipo='evento', chi=(sin(P) or P)[:2], cosa=S.cose.index(fatti[0]))
             elif not P:
-                q.update(tipo='evento' if S.cose and k % 2 == 0 and any(c.q.chi in INGOMBRO for c in S.cose) else 'totale', chi=[], cosa=next((i for i, c in enumerate(S.cose) if c.q.chi in INGOMBRO), None))
+                bei = [i for i, c in enumerate(S.cose) if c.q.chi in INGOMBRO]
+                corrono = [i for i in bei if S.cose[i].q.chi in ('cavaliere', 'carro')]
+                q.update(tipo='evento' if bei and (k % 2 == 0 or corrono) else 'totale', chi=[], cosa=(corrono or bei or [None])[(k // 1 if corrono else 0) % max(1, len(corrono or bei))])
             else:
                 N = self.nominati(S, a, b)
                 cam = [p for p in P if p.path is not None and p.path.ta < b - .8 and p.path.tb > a + .8]
@@ -367,6 +369,14 @@ class Operatore:
                     rr *= k.q.s if k.q.s < 1 else 1
                     pt = [p_ for p_ in pt if np.linalg.norm(p_[:2] - w[:2]) < 5.5] if rr < 5 else pt
                     pt += [w + V(rr, 0, 0), w - V(rr, 0, 0), w + V(0, 0, rr * .8), w - V(0, 0, min(rr * .6, w[2]))]
+                if c['tipo'] in ('totale', 'gruppo'):
+                    for k in S.cose:
+                        if 'vedi' in k.q.ogg and k.q.chi in INGOMBRO:
+                            o, rr = INGOMBRO[k.q.chi]
+                            b = V(*k.p[:2], 0) if k.q.chi == 'arcanoe' else k.centro(float(np.clip(t, S.t0, S.t1)))
+                            rr = rr * (.62 if k.q.chi == 'arcanoe' else 1.0 + .35 * max(0, k.q.n - 1))
+                            w = b + V(*o)
+                            pt += [w + V(rr, 0, 0), w - V(rr, 0, 0), w + V(0, 0, min(rr, 2.2)), V(w[0], w[1], 0)]
                 fu = S.L.posti.get('fulcro')
                 if fu is not None and len(P) <= 2 and c['tipo'] in ('totale', 'gruppo') and all(np.hypot(p.casa[0] - fu[0], p.casa[1] - fu[1]) < 5 for p in P):
                     w, rr = V(*fu[:3]), fu[3]

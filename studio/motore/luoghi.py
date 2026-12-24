@@ -334,8 +334,9 @@ def luogo(*nomi):
     return d
 
 
-def costruisci(gl, nome, seme=0, stile='israele'):
+def costruisci(gl, nome, seme=0, stile='israele', vuole=None):
     L = Luogo(gl, nome, seme, stile)
+    L.vuole = vuole                                              # la luce chiesta dalla regia: serve a chi dipinge ciò che si vede fuori
     REG[nome](L)
     L.dipingi_cielo()
     return L
@@ -1854,10 +1855,80 @@ def betesda(L):
     L.suoni = ['piazza', 'fontana']
 
 
-@luogo('moriah', 'fire', 'cross', 'rainbow', 'dove')
+def acque_fuori(L, sera=False):
+    """fuori dalla finestra dell'arca: il cielo, le acque e le prime cime che spuntano (colori già dipinti, come nei fondali)"""
+    alto, basso, mare, riva, sole = ('#5c5aa0', '#f2a062', '#3a5c78', '#e09a6a', '#ffd9a0') if sera else ('#3f7fc8', '#cfe3ec', '#256b88', '#8fbcc4', '#fff3d6')
+    X = []
+    u, v = np.meshgrid(np.linspace(0, 2 * np.pi, 97), np.linspace(-.06, 1.25, 34))
+    f = G.telo((np.stack([np.cos(u) * np.cos(v), np.sin(u) * np.cos(v), np.sin(v)], -1) * 180)[::-1])
+    e = np.clip(f.v[:, 2] / 180, 0, 1)[:, None]
+    nu = np.clip(G.rumore2(f.v[:, 0] * .26 + 4, f.v[:, 1] * .26 + f.v[:, 2] * .9, 5, 4, .030) * 2.5 - 1.05, 0, 1)[:, None] * np.clip(1 - e * 1.4, 0, 1)
+    f.c = np.clip((lin(basso) * (1 - e ** .5) + lin(alto) * e ** .5) * (1 - .65 * nu) + lin('#fff6ea' if not sera else '#ffcf9e') * .65 * nu, 0, 1)
+    f.n = -norm(f.v)
+    X.append(f)
+    x, y = np.meshgrid(np.linspace(-150, 150, 160), np.r_[np.linspace(3.4, 40, 60), np.linspace(42, 176, 50)])
+    f = G.telo(np.stack([x, y, 0 * x - 3.4], -1))
+    if f.n[:, 2].mean() < 0:
+        f.n, f.t = -f.n, f.t[:, ::-1]
+    d = np.clip(f.v[:, 1:2] / 170, 0, 1) ** .6
+    o = np.clip(G.rumore2(f.v[:, 0] * .35, f.v[:, 1] * 1.6, 9, 3, .30) * 1.6 - .55, 0, 1)[:, None]
+    lu = np.exp(-((f.v[:, :1] - f.v[:, 1:2] * .16) / (3 + f.v[:, 1:2] * .10)) ** 2) * np.clip(G.rumore2(f.v[:, 0] * .9, f.v[:, 1] * 3.0, 11, 2, .5) * 2.6 - 1.2, 0, 1)[:, None]
+    f.c = np.clip((lin(mare) * (1 - d) + lin(riva) * d) * (.86 + .34 * o) + lin(sole) * lu * .9, 0, 1)
+    X.append(f)
+    r = np.random.default_rng(7)
+    k = norm(V(-.6, -.35, .55) if not sera else V(.7, -.2, .30))
+    for i, (cx, cy, R, H) in enumerate(((-7, 74, 9, 2.7), (17, 96, 14, 4.4), (-22, 124, 22, 6.2), (40, 142, 26, 7.6), (5, 156, 18, 3.4), (-58, 150, 30, 8.0), (13, 52, 4, .9))):
+        a, q = np.meshgrid(np.linspace(0, 2 * np.pi, 49), np.linspace(0, 1, 20))
+        q2 = q * (1 + .22 * np.sin(a * 3 + i) + .12 * np.sin(a * 7 + i * 2))
+        z = H * (1 - q) ** 1.35 * (1 + .55 * (G.rumore2(np.cos(a) * q * 3 + i, np.sin(a) * q * 3, 4, 4, 1.1) - .5) * np.clip(q * 5, 0, 1)) - .3
+        f = G.telo(np.stack([cx + np.cos(a) * q2 * R, cy + np.sin(a) * q2 * R, z - 3.4], -1))
+        if f.n[:, 2].mean() < 0:
+            f.n, f.t = -f.n, f.t[:, ::-1]
+        li = np.clip(f.n @ k, 0, 1)[:, None]
+        w = 1 - np.exp(-np.hypot(cx, cy) / 330)
+        c = lin('#8f8466') * (1 - np.clip((f.v[:, 2:3] + 3.4) / H, 0, 1)) + lin('#7d8a5a') * np.clip((f.v[:, 2:3] + 3.4) / H, 0, 1)
+        f.c = np.clip(c * (lin('#ffe2b8' if not sera else '#ffb27a') * li * 1.25 + lin('#7f95b5') * .55) * (1 - w) + lin(basso) * w * .92, 0, 1)
+        X.append(f)
+    f = G.unisci(*X)
+    f.ao = np.ones(len(f.v))
+    L.metti(K.Pezzi().add('luce', f), ombra=False, power=1.25 if sera else 1.3)
+
+
+@luogo('dove')
+def _dove(L):
+    """la stanza alta dell'arca con la finestra aperta sulle acque: da qui Noè manda fuori la colomba"""
+    s = L.seme
+    sera, L.luce_sua = L.vuole == 'tramonto', True
+    L.tinta_luce('stanza', faro=((1.6, 1.2, 2.3), 110), raggio=4.4, **(dict(col=('#ffc48a', 4.0)) if sera else {}))
+    A, B = K.stanza(7.6, 5.2, 3.0, '#8a603c', '#7d5737', finestre=[('n', 1.25, 1.75, .98, 2.20, False)], mat='legno', pavmat='legno', avanti=2.6)
+    L.metti(A, una=True, ombra=False)
+    P = B
+    for x in (.30, 2.20):                                        # lo stipite e l'imposta aperta
+        P.add('legno', G.scatola(.12, .16, 1.46, '#5f3f28', .02).move((x, 2.56, .86)))
+    P.add('legno', G.scatola(2.10, .18, .12, '#5f3f28', .02).move((1.25, 2.55, 2.20)), G.scatola(2.16, .30, .09, '#6b4a30', .02).move((1.25, 2.50, .89)))
+    P.add('legno', G.scatola(.94, .06, 1.24, '#7a5436', .02).move((2.74, 2.44, .97), G.giro(-14)))
+    for x in (-3.4, -1.75, 3.55):                                # le costole dello scafo
+        P.add('legno', G.tubo([[x, 2.52, 0], [x, 2.50, 1.7], [x * .97, 2.36, 2.7], [x * .9, 1.9, 3.0]], .10, lin('#5a3b25'), 9))
+    P += K.sacco(.75).move((-2.7, 1.9, 0))
+    P += K.sacco(.62).move((-3.05, 1.35, 0))
+    P += K.vaso(.62, 1).move((-2.0, 2.15, 0))
+    P += K.cesta(.24, .26).move((3.0, 1.7, 0))
+    L.metti(P)
+    fi = N.ciuffo(3, 14, .28, '#c2a45c', .007)
+    fi.v[:, 2] *= .14
+    L.forma(fi, 'paglia', inst=N.matrici(N.sparsi(170, (-3.5, 3.5, -1.0, 2.3), s), (.6, 1.4), None, 0, s), ombra=False)
+    acque_fuori(L, sera)
+    finestra_luce(L, (1.25, 2.55, 1.75), 1.5, (1.0, .74, .48) if sera else (1.0, .93, .78), k=.17, rot=.35)
+    L.polvere(70, (-1.5, 2.6, -.5, 2.4, .3, 2.6), k=.7)
+    L.posti['colomba'] = ((1.0, 1.55, 1.42), (1.35, 2.75, 1.72), (9.0, 62.0, 13.0))      # mano di Noè, finestra, lontano
+    L.limiti = (-3.2, 3.2, -5.2, 2.2)
+    L.suoni = ['legno', 'vento']
+
+
+@luogo('moriah', 'fire', 'cross', 'rainbow')
 def _moriah(L):
     s, n = L.seme, L.nome
-    ora = {'moriah': 'alba', 'fire': 'coperto', 'cross': 'tempesta', 'rainbow': 'giorno', 'dove': 'coperto'}[n]
+    ora = {'moriah': 'alba', 'fire': 'coperto', 'cross': 'tempesta', 'rainbow': 'giorno'}[n]
     if n == 'cross':
         L.tinta_luce('tramonto')
         h = lambda x, y: 1.6 * np.exp(-((x / 9) ** 2 + ((y - 9) / 6) ** 2)) * 1.6 + .04 * G.rumore2(x, y, s, 3, .6) * np.clip((np.abs(x) - 4) / 4, 0, 1)
@@ -1876,15 +1947,15 @@ def _moriah(L):
         L.forma(f, 'liscio', uni=dict(rough=.97, grain=.25, relief=.0, scale=.05), ombra=False)
         L.suoni = ['vento']
         return
-    h = campagna(L, ora, '#b09a66', '#8f8a50', '#d3ba8a', 16, s, (0, .1, 1.5, .5), 4 if n != 'rainbow' else 0, 0, querce=2 if n == 'moriah' else 0, erba=600, erbac='#9aa054' if n != 'dove' else '#6f8f54', sassi=150, muretti=False, valle=2.0, monti=('#9a8aa4', 150, 430), fiori=120 if n == 'rainbow' else 0)
+    h = campagna(L, ora, '#b09a66', '#8f8a50', '#d3ba8a', 16, s, (0, .1, 1.5, .5), 4 if n != 'rainbow' else 0, 0, querce=2 if n == 'moriah' else 0, erba=600, erbac='#9aa054' , sassi=150, muretti=False, valle=2.0, monti=('#9a8aa4', 150, 430), fiori=120 if n == 'rainbow' else 0)
     L.sassi(16, (-20, 20, 5, 24), '#b39a7c', (.6, 2.0), s + 3)
     if n == 'rainbow':
         arcobaleno(L)
-    if n in ('rainbow', 'dove'):
+    if n == 'rainbow':
         arca_ferma(L, (-9.5, 17, 0), h)
     if n == 'fire':
         altare_grande(L, (0, 1.6, 0))
-    L.suoni = ['vento'] if n in ('fire', 'dove') else ['uccelli', 'brezza']
+    L.suoni = ['vento'] if n == 'fire' else ['uccelli', 'brezza']
 
 
 def arcobaleno(L, on=None):

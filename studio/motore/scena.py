@@ -1292,8 +1292,8 @@ class Regia:
     def luogo(self, nome, luce=None):
         k = (nome, self.seme, self.stile, luce)
         if k not in self.luoghi:
-            L = self.costruisci(self.gl, nome, self.seme, self.stile)
-            if luce:
+            L = self.costruisci(self.gl, nome, self.seme, self.stile, luce)
+            if luce and not getattr(L, 'luce_sua', False):
                 L.tinta_luce(luce)
             self.luoghi[k] = L
         L = self.luoghi[k]

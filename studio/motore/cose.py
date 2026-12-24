@@ -187,6 +187,12 @@ class Bestia(Cosa):
     def testa(self):
         return self.b[0][0].testa_at
 
+    def centro(self, t):
+        q = self.q
+        p, yaw, _, _ = self.S.cammino(q, t, PASSO.get(self.specie, 1.0) if q.posa == 'walk' else 0.0)
+        o = np.mean([V(*x[1][:2]) for x in self.b], 0)
+        return V(p[0] + (o[0] if abs(yaw) < 90 else -o[0]), p[1] + o[1], 0)
+
 
 class Leone(Bestia):
     specie = 'leone'
@@ -645,23 +651,61 @@ class Gloria(Cosa):
 
 
 class Volo(Cosa):
-    """la colomba che attraversa il cielo; con l'olivo torna con il ramoscello"""
+    """la colomba che attraversa il cielo; con l'olivo torna con il ramoscello. Alla finestra dell'arca parte dalla mano di Noè, o ci torna;
+    'torna' = va e, non trovando dove posarsi, rientra"""
 
     def fai(self):
-        self.b = O.Colomba(self.L, 'olivo' in self.q.ogg, 1.5 * self.q.s)
+        self.b = O.Colomba(self.L, 'olivo' in self.q.ogg, (1.5 if 'colomba' not in self.L.posti else 1.15) * self.q.s)
+        self.dir = 0.0
+
+    def rotta(self, t):
+        """alla finestra: (dove, quanto batte le ali)"""
+        S, q = self.S, self.q
+        M, W, O_ = (V(*x) for x in self.L.posti['colomba'])
+        ev = q.t if q.t is not None else S.t0 + .25 * (S.t1 - S.t0)
+
+        def via(k):                                               # 0 = sulla mano, 1 = lontano
+            if k < .22:
+                u = ease(k / .22, 'io')
+                return M * (1 - u) + W * u + V(0, 0, .22 * np.sin(np.pi * u))
+            u = (k - .22) / .78
+            return W * (1 - u ** 1.7) + O_ * u ** 1.7 + V(1.4 * np.sin(u * 5) * u, 0, .6 * np.sin(u * 7) * u)
+        D = 5.0
+        if 'olivo' in q.ogg:
+            k = 1 - np.clip((t - S.t0) / D, 0, 1)
+        elif 'torna' in q.ogg:
+            m = S.t1 - .8
+            k = np.clip((t - ev) / D, 0, 1) if t < (ev + m) / 2 else np.clip((m - t) / D, 0, 1)
+        else:
+            k = np.clip((t - ev) / D, 0, 1)
+        return via(float(k)), 0.0 if k < 1e-3 else 1.0
 
     def muovi(self, t, dt):
         S, q = self.S, self.q
+        if 'colomba' in self.L.posti:
+            self.p, bat = self.rotta(t)
+            d = self.rotta(t + .06)[0] - self.rotta(t - .06)[0]
+            if np.linalg.norm(d[:2]) > .004:
+                self.dir = float(np.degrees(np.arctan2(d[1], d[0])))
+            elif bat == 0:
+                self.dir = 60.0 if 'olivo' not in q.ogg else 235.0
+            self.b.muovi(t, self.p, self.dir, bat, 6 if bat else 0)
+            return
         u = np.clip((t - S.t0) / (S.t1 - S.t0), 0, 1)
         x = -7 + 9.0 * ease(u * 1.35, 'out')
         y = 6 - 5.5 * ease(u * 1.35, 'out')
         z = 4.0 - 1.9 * ease(u * 1.35, 'out') + .25 * np.sin(t * .9)
-        f = u * 1.35 < .98
         self.p = V(x, y, z)
         self.b.muovi(t, self.p, -31, 1.0, 6)
 
     def testa(self):
-        return getattr(self, "p", self.at + V(0, 0, 1.5))
+        p = getattr(self, 'p', self.at + V(0, 0, 1.5))
+        return p if 'colomba' not in self.L.posti or p[1] < 6 else V(*self.L.posti['colomba'][1]) + V(.3, 1.0, .25)
+
+    def centro(self, t):
+        if 'colomba' in self.L.posti:
+            return V(.95, 1.75, 0)
+        return super().centro(t)
 
 
 class Cuore(Cosa):
@@ -867,6 +911,10 @@ class ArcaNoe(Cosa):
         if self.terra:
             self.p = V(self.at[0], 12.5)
             z = float(self.S.piano(self.p[0], self.p[1]))
+            if 'chiusa' in self.q.ogg:                               # posata sui monti: la porta non è ancora aperta
+                self.m = O.Rigido(self.L, P)
+                self.m.muovi((self.p[0], self.p[1], z - .35), G.giro(-11) @ G.giro(2.5, 'x') @ G.giro(-2, 'y'))
+                return
             P.add('scuro', G.scatola(1.70, .10, 2.10, '#060302', .02).move((1.25, -2.72, 1.00)))      # la porta aperta
             r = G.scatola(1.9, 5.6, .10, '#a5784c', .02).move((1.25, -5.35, .52), G.giro(10.5, 'x'))
             r.x = r.v[:, [1, 0, 2]]
