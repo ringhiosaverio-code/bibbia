@@ -1,2 +1,2 @@
-samuele: 11 scene in 129 s
-samuele: 36 inquadrature, 142 s, dissolvenze 13, volti poco visibili []
+samuele: 11 scene in 122 s
+samuele: 36 inquadrature, 142 s, dissolvenze 13, volti poco visibili [10]
