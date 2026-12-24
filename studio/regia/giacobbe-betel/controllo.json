@@ -1,0 +1,23 @@
+{
+ "id": "giacobbe-betel",
+ "durata": 154.62,
+ "attesa": 154.62,
+ "inquadrature": 35,
+ "peso": 12.8,
+ "kb_video": 597,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 16.7,
+  "voce_su_ambiente": 25.3,
+  "durata": 154.62
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  109
+ ],
+ "volti": 0.87,
+ "errori": []
+}
