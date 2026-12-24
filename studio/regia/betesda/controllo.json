@@ -1,0 +1,23 @@
+{
+ "id": "betesda",
+ "durata": 131.67,
+ "attesa": 131.67,
+ "inquadrature": 34,
+ "peso": 11.4,
+ "kb_video": 626,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 16.4,
+  "voce_su_ambiente": 19.5,
+  "durata": 131.69
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  148
+ ],
+ "volti": 0.77,
+ "errori": []
+}
