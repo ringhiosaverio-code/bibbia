@@ -1,0 +1,25 @@
+{
+ "id": "giacobbe-lotta",
+ "durata": 173.42,
+ "attesa": 173.42,
+ "inquadrature": 44,
+ "peso": 12.8,
+ "kb_video": 523,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.0,
+  "voce_su_ambiente": 20.9,
+  "durata": 173.42
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  105
+ ],
+ "volti": 0.75,
+ "errori": [
+  "volti poco visibili"
+ ]
+}
