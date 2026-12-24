@@ -1,14 +1,18 @@
 {
  "voci": 0,
  "provini": [
+  "tempesta-sedata",
   "giosue",
+  "paralitico",
   "lazzaro",
   "risurrezione",
+  "natale",
   "getsemani",
   "pietro-rinnegamento",
   "lebbroso",
   "cinque-pani",
   "pesca-miracolosa",
+  "emmaus",
   "tommaso",
   "maria-maddalena",
   "iairo",
@@ -19,6 +23,7 @@
   "mose",
   "mar-rosso",
   "manna",
+  "braccia-alzate",
   "gerico",
   "abramo",
   "abramo-isacco",
@@ -28,7 +33,9 @@
   "rut",
   "samuele",
   "anna",
+  "agar",
   "giobbe",
+  "daniele",
   "fornace",
   "ester",
   "neemia",
@@ -44,14 +51,5 @@
   "pietro-carcere",
   "naufragio"
  ],
- "riprese": [
-  "elia",
-  "davide-e-golia",
-  "bartimeo",
-  "figliol-prodigo",
-  "zaccheo",
-  "pietro-acque",
-  "gedeone",
-  "samaritana"
- ]
+ "riprese": []
 }

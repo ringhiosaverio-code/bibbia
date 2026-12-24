@@ -1,16 +1,24 @@
 #!/bin/bash
-# Tempi, inquadrature e provino di alcune storie; ogni piano finito viene consegnato subito.
+# Tempi, inquadrature e provino di alcune storie, lavorate insieme (un processo ciascuna) e consegnate tutte alla fine:
+# la consegna riporta questa copia allo stato del ramo, quindi non deve avvenire mentre un'altra storia è in lavorazione.
 cd "$(dirname "$0")/.."
+
+uno() {
+  mkdir -p "out/serie/$1" "regia/$1"
+  python serie/gira.py linea "$1" > "regia/$1/registro.txt" 2>&1 \
+    && python serie/gira.py piano "$1" >> "regia/$1/registro.txt" 2>&1 \
+    && python serie/materiali.py piano "$1"
+}
+
 r=0
+p=()
+c=()
+for s in "$@"; do uno "$s" & p+=($!); c+=("studio/regia/$s"); done
+i=0
 for s in "$@"; do
-  mkdir -p "out/serie/$s" "regia/$s"
-  rm -f "out/serie/$s/linea.json" "out/serie/$s/piano.json"
-  if python serie/gira.py linea "$s" > "regia/$s/registro.txt" 2>&1 && python serie/gira.py piano "$s" >> "regia/$s/registro.txt" 2>&1; then
-    python serie/materiali.py piano "$s"
-  else
-    echo "::error::$s: provino non riuscito"; r=1
-  fi
+  wait "${p[$i]}" || { echo "::error::$s: provino non riuscito"; r=1; }
+  i=$((i + 1))
   tail -n 40 "regia/$s/registro.txt"
-  remoto/consegna.sh "Provino: $s" "studio/regia/$s" || r=1
 done
+remoto/consegna.sh "Provini: $*" "${c[@]}" || r=1
 exit $r

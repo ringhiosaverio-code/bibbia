@@ -149,6 +149,7 @@ class Persona:
         self.mani_occ, self.presa = None, []
         self.battute = []
         self.appoggio = None
+        self.misure = {}
 
     # --- dove sta ------------------------------------------------------------------------------------------------
     def colloca(self, at, rot):
@@ -187,9 +188,10 @@ class Persona:
                 self.path = Percorso(A, A[:2] + dr * L, ta, ta + L / v, parte=parte, arriva=False)
             else:
                 B = np.asarray(at, float)[:2]
-                if strada:
-                    dr = P.norm(V(d * .42, -1.0))
-                    L = min(L, max(1.2, (ar[3] - B[1]) / abs(dr[1])))
+                if strada:                                       # arriva dal fondo della strada, senza sbucare dalle case
+                    lato = max(0.0, ((B[0] - ar[0]) if d > 0 else (ar[1] - B[0])) - .5)
+                    L = min(L, max(1.2, (ar[3] - B[1]) / .92))
+                    dr = P.norm(V(d * min(.42, lato / max(L * .92, .1)), -1.0))
                 else:
                     dr = P.norm(V(d, -.16 if S.L.interno is False else -.05))
                     lim = (B[0] - ar[0]) if d > 0 else (ar[1] - B[0])
@@ -209,8 +211,8 @@ class Persona:
         S = self.S
         if self.barca is not None:
             c, lx, ly, r = self.barca
-            p = c.b.punto(lx, ly)
-            return p[0], p[1], p[2], r + c.yaw, 0.0, 0.0
+            p, yaw = c.bordo(t, lx, ly)
+            return p[0], p[1], p[2], r + yaw, 0.0, 0.0
         if self.path is not None:
             p, yaw, s, v = self.path(t)
             yaw = gira_verso(yaw, -90, 0.0 if not S.area[4] else 0.0)
@@ -253,7 +255,8 @@ class Persona:
             for a, b, e in parla:
                 if a >= fine or b <= t:
                     continue
-                m = {'stand': 'talk', 'idle': 'talk', 'hold': 'talk', 'guard': 'talk', 'sit': 'sittalk', 'throne': 'thronetalk', 'siteat': 'sittalk', 'tableeat': 'tabletalk'}.get(n)
+                m = {'stand': 'talk', 'idle': 'talk', 'hold': 'talk', 'guard': 'talk', 'sit': 'sittalk', 'throne': 'thronetalk', 'siteat': 'sittalk', 'tableeat': 'tabletalk',
+                     'weep': 'talk', 'sad': 'sittalk', 'sitweep': 'sittalk', 'bow': 'beg', 'prostrate': 'beg', 'kneelweep': 'beg', 'kneel': 'beg' if len(S.persone) > 1 else None}.get(n)
                 if m:
                     new.append((max(a, t + .05), m))
                     if b < fine - .3:
@@ -533,6 +536,12 @@ class Persona:
 
     def misura(self, t):
         """dove sono testa, petto, mani e volto a un certo momento, senza muovere il modello"""
+        k = round(float(t), 3)
+        if k not in self.misure:
+            self.misure[k] = self._misura(t)
+        return self.misure[k]
+
+    def _misura(self, t):
         vec, (x, y, z), yaw, um, n, v = self.corpo(t)
         k = self.scala
         lk = (None, None) if n in RACCOLTE else tuple(q / k for q in self.sguardo(t, x, y, z, yaw))
@@ -872,15 +881,20 @@ class Scena:
         disc = ['discepolo', 'discepolo2', 'giovanni', 'andrea', 'giacomo'] if any(p in regola for p in ('gesu', 'pietro') for regola in [app_nomi(self.regia.sid)]) else ['marinaio', 'operaio', 'persona', 'servo', 'marinaio']
         disc = [d for d in disc if d in app()['looks'] and d not in nomi] or ['persona']
         occ = {round(p.barca[1], 1) for p in self.persone if p.barca and p.barca[0] is c}
-        posti = ([(-1.57, .30), (.11, -.28), (1.62, .10), (.11, .34), (-1.57, -.34), (1.62, -.2)] if not c.nave else [(3.2, -.9), (.4, -1.2), (-1.8, -1.1), (4.6, .3), (2.0, .9), (-1.0, .8)])
+        posti = ([(-1.57, .30), (.11, -.28), (1.62, .08), (.11, .34), (-1.57, -.34), (1.02, -.26)] if not c.nave else [(3.2, -.9), (.4, -1.2), (-1.8, -1.1), (4.6, .3), (2.0, .9), (-1.0, .8)])
         if nomi:
             posti = [p for p in posti if p[0] > -1.0 or c.nave]
         r = np.random.default_rng(q.i + 3)
         for k, n in enumerate(nomi):
-            v = Voce(self, f"{n} {('sleep' if n == 'gesu' else 'stand') if tem else 'sittalk'} {int(q.x)}", 40 + k)
-            lx = (-1.62 if n == 'gesu' or not tem else .5) if not c.nave else 2.4
-            p = Persona(self, v, n, 0, [c, lx if not (tem and n == 'gesu') else -.55, 0.0 if not c.nave else -1.0, 0.0])
-            self.persone.append(p)
+            if c.nave:
+                posa, lx, ly, r_ = 'stand' if tem else 'talk', 2.4 - 1.5 * k, -1.0, 0.0
+            elif n == 'gesu' or k == 0:                                      # a poppa: Gesù siede, o dorme durante la tempesta
+                posa, lx, ly, r_ = ('sleep' if n == 'gesu' else 'sitbeg') if tem else 'sittalk', -.55 if tem and n == 'gesu' else -1.62, 0.0, 0.0
+            else:                                                            # gli altri nominati stanno davanti a lui, rivolti a lui
+                posa, lx, ly, r_ = 'sitbeg' if tem else 'sit', *[(.11, -.28), (1.62, .08), (.11, .34)][(k - 1) % 3], 180.0
+                posti = [p for p in posti if np.hypot(p[0] - lx, p[1] - ly) > .4]
+            v = Voce(self, f'{n} {posa} {int(q.x)}', 40 + k)
+            self.persone.append(Persona(self, v, n, 0, [c, lx, ly, r_]))
         j = 0
         for k in range(q.n if q.n > 1 else (0 if occ or nomi else 2)):
             if j >= len(posti):
@@ -895,7 +909,7 @@ class Scena:
             if tem and not c.nave and posa == 'fear':
                 posa = 'sitbeg'
             v = Voce(self, f'{disc[k % len(disc)]} {posa} {int(q.x)}', 50 + k)
-            self.persone.append(Persona(self, v, disc[k % len(disc)], k, [c, lx, ly, 0.0 if posa == 'row' else float(r.uniform(-60, 60))]))
+            self.persone.append(Persona(self, v, disc[k % len(disc)], k, [c, lx, ly, 0.0 if posa == 'row' else (180.0 if lx > 0 else 0.0) + float(r.uniform(-24, 24)) if tem and not c.nave else float(r.uniform(-60, 60))]))
 
     # --- collocazione ---
     def _colloca(self, p):
@@ -965,6 +979,12 @@ class Scena:
                 p.fisso = True
                 continue
             p.casa[:2] = o.casa[0] + s * d0, o.casa[1] + (.05 if 'hug' in n else -.02)
+        # più persone sdraiate a terra: sfalsate, non una sull'altra
+        G_ = [p for p in T if p.path is None and {x for x, _ in p.q.pose} & {'lie', 'sleep', 'fallen'} and not p.folla]
+        if len(G_) > 1:
+            for k, p in enumerate(sorted(G_, key=lambda x: x.casa[0])):
+                p.casa[1] += (0.0, .95, .10)[k % 3]
+                p.storto = (-9.0, 14.0, 5.0)[k % 3]
         # chi sta fermo non si sovrappone
         F = [p for p in T if p.path is None or p.path.rb]
         for _ in range(12):
@@ -1015,7 +1035,7 @@ class Scena:
             n = {x for x, _ in p.q.pose}
             if n & {'lie', 'sleep', 'throne', 'thronetalk', 'thronepoint', 'fallen', 'full'} or p.casa[2] > .5 and p.path is None:
                 if n & {'lie', 'sleep', 'fallen', 'full'}:
-                    p.rot = (0.0 if not p.q.f else 180.0) + (-12 if not p.q.f else 12)
+                    p.rot = (0.0 if not p.q.f else 180.0) + (-12 if not p.q.f else 12) + getattr(p, 'storto', 0.0)
                 continue
             dx = -1 if p.q.f else 1
             if p.path is not None and p.path.rb:
@@ -1081,7 +1101,7 @@ class Scena:
             if c.q.chi == 'calato' and p.nome.startswith('paralitico'):
                 p.calato = c
         for o in q.ogg:
-            if o in app()['looks'] or o in ('nosail', 'nomast', 'fuoco'):
+            if o in app()['looks'] or o in ('nosail', 'novela', 'nomast', 'fuoco'):
                 continue
             if o == 'gesu' or p.k > 0 and o in ('rete', 'cesta', 'pani'):
                 continue

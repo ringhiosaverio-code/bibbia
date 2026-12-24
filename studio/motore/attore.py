@@ -8,6 +8,8 @@ from . import calcolo as K
 from .corpo import ossa
 
 FI = {n: i for i, n in enumerate(FACE_UNITS)}
+# quando si provano le inquadrature: 0 = tutto per davvero, 1 = stoffe assestate in fretta, 2 = stoffe che seguono il corpo
+BOZZA = [0]
 
 
 def palla(n=20, m=28):
@@ -197,9 +199,10 @@ class Stoffa:
     def apply(self, M, pose, t, wind, dt):
         g = self.g
         K.pelle(g['v'], g['B'], g['W'], M, self.T)
-        if self.a.lod >= 2 or g.get('rigid'):
+        if self.a.lod >= 2 or g.get('rigid') or BOZZA[0] == 2:
             K.normali(self.T, g['tri'], self.N)
             self.a._su(self.mesh, self.T, self.N)
+            self.x = None
             return
         K.gira(g['out'], g['B'], g['W'], M, self.Tn)
         K.gira(self.giu, g['B'], g['W'], M, self.Tg)
@@ -209,7 +212,7 @@ class Stoffa:
         first = self.x is None or self.a.t is None or abs(t - self.a.t) > .4
         if first:
             self.x, self.xp = self.T.copy(), self.T.copy()
-        for k in range(22 if first else 1):
+        for k in range((8 if BOZZA[0] else 22) if first else 1):
             K.stoffa(self.x, self.xp, self.T, self.Tn, self.Tg, g['rad'], g['back'], g['inv'], self.goal, g['E'], g['L'], g['ks'], cp, self.cr, self.a.piano + .004, 6.5, wv, .93 if not first else .85, 5, dt, t)
         K.normali(self.x, g['tri'], self.N)
         self.a._su(self.mesh, self.x, self.N)

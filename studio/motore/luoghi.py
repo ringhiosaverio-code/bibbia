@@ -20,7 +20,7 @@ LUCI = {
     'meriggio': dict(cielo=dict(top='#2a6fc2', mid='#79b2e6', low='#dfe9ea', glo='#fff2d2', cl='#ffffff', cd='#b9c4d4', nad='#b7a484', cover=.34), astro=(-.40, .55, .72),
                      sole=(-.42, -.50, .86), col=('#fff1d8', 2.85), su=('#86b0ea', .66), giu=('#c89c68', .32), aria=('#dbe4e6', .0040, 34), alone=('#fff0d0', .12), orlo=('#fff2d8', .9, (.4, .75, .45)), look=dict(sat=1.14, contrast=1.16, exposure=-.42)),
     'tramonto': dict(cielo=dict(top='#36508e', mid='#c08a9c', low='#ffb066', glo='#ff9a4a', cl='#ffcf9e', cd='#8f6a8c', nad='#8a6250', cover=.50, disk=.8), astro=(.40, .90, .07),
-                     sole=(.76, -.30, .36), col=('#ffbe88', 2.7), su=('#8f90cc', .62), giu=('#a8705a', .34), aria=('#dca48c', .0060, 24), alone=('#ff9c50', .42), orlo=('#ffa860', 1.7, (-.35, .85, .32)), look=dict(sat=1.03, contrast=1.10, exposure=-.10)),
+                     sole=(.64, -.48, .42), col=('#ffc898', 2.8), su=('#9a98cc', .76), giu=('#b07c62', .40), aria=('#dca48c', .0060, 24), alone=('#ff9c50', .42), orlo=('#ffa860', 1.6, (-.35, .85, .32)), look=dict(sat=1.03, contrast=1.09, exposure=.02)),
     'notte': dict(cielo=dict(top='#060d24', mid='#122250', low='#35518a', glo='#7f9ad0', cl='#4a6296', cd='#121c3e', nad='#16203a', cover=.26, stars=1.0, band=1.2), astro=(.45, .70, .50),
                   sole=(.42, -.48, .72), col=('#9ab8ff', 1.05), su=('#3f5fa8', .52), giu=('#26304e', .40), aria=('#24386a', .0060, 22), alone=('#5f7ec0', .22), orlo=('#a8c4ff', 1.25, (-.40, .82, .42)), look=dict(sat=1.06, contrast=1.06, exposure=.42)),
     'tempesta': dict(cielo=dict(top='#101a28', mid='#25364a', low='#4a6274', glo='#6a7f8e', cl='#5f7484', cd='#101824', nad='#141e28', cover=.95), astro=(.35, .70, .55),
@@ -103,7 +103,8 @@ class Luogo:
                 a, e = np.radians(chiave[0]), np.radians(chiave[1])
                 dd = np.clip(np.linalg.norm(V(*p) - V(*fuoco)), 1.9, 4.2)
                 p = V(*fuoco) + V(np.cos(a) * np.cos(e), np.sin(a) * np.cos(e), np.sin(e)) * dd
-                p = (float(np.clip(p[0], -3.4, 3.4)), float(p[1]), float(min(p[2], 3.0)))
+                m = self.limiti                              # sempre dentro la stanza: fuori la coprirebbero i muri
+                p = (float(np.clip(p[0], m[0] + .15, m[1] - .15)), float(np.clip(p[1], m[2] + .15, m[3] - .15)), float(min(p[2], getattr(self, 'alto', 2.75) - .1)))
             q.update(dir=norm(V(*p) - V(*fuoco)), spot=(V(*p), ap), spotk=1.0, bend=L['raggio'], focus=(V(0, .3, .3), V(0, .3, .3)))
         else:
             so = norm(V(*L['sole']))

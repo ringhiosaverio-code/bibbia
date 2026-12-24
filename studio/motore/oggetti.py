@@ -270,16 +270,16 @@ class Barca:
             for k in range(6):
                 P += K.sacco(.7, seme=k).move((1.6 + (k % 3) * .5, -.7 + (k // 3) * .6, 1.68))
             P += K.vaso(.8, 0).move((3.4, .5, 1.68))
-            self.ponte, H, at = 1.68, 6.4, (.4, 0)
+            self.ponte, H, at = 1.68, 7.2, (.4, 0)
             self.albero = [G.tubo([[.4, 0, .3], [.4, 0, H + 1.7]], [.15, .08], lin('#8a6238'), 10), G.tubo([[.45, -2.9, H + .6], [.45, 2.9, H + .6]], .07, lin('#8a6238'), 8)]
             self.tela = vela(5.6, 4.0, '#eadbb8', .85, '#a8503c').move((.52, 0, H - 3.4))
             self.corde = [G.tubo([[.4, 0, H + 1.4], [x, y, 2.2]], .016, lin('#b09a70'), 5) for x, y in ((6.0, 0), (-5.6, 0), (-1.2, 1.9), (-1.2, -1.9), (1.8, 1.9), (1.8, -1.9))]
         else:
             P = scafo()
             self.ponte = .24
-            H = 3.6
+            H = 4.35                                     # la vela sta sopra le teste: chi è a bordo si vede sempre
             self.albero = [G.tubo([[.30, 0, .2], [.30, 0, H]], [.075, .045], lin('#8a6238'), 9), G.tubo([[.34, -1.55, H - .35], [.34, 1.55, H - .35]], .040, lin('#8a6238'), 7)]
-            self.tela = vela(2.9, 2.35, '#e6d6b2', .42).move((.38, 0, H - 2.72))
+            self.tela = vela(2.9, 1.95, '#e6d6b2', .42).move((.38, 0, H - 2.32))
             self.corde = [G.tubo([[.3, 0, H - .1], [x, y, 1.15]], .010, lin('#b09a70'), 5) for x, y in ((2.6, 0), (-2.5, 0), (-.5, .85), (-.5, -.85))]
             for sg in (-1, 1):
                 P.add('legno', G.tubo([[-.9, sg * .80, 1.12], [-1.35, sg * 2.1, .35]], [.030, .024], lin('#a87a4a'), 7), G.scatola(.20, .60, .035, '#a87a4a', .01).move((-1.45, sg * 2.38, .16), G.giro(sg * -18, 'x')))
@@ -298,7 +298,12 @@ class Barca:
             m.visible = on
 
     def muovi(self, t, at=(0, 0), yaw=0.0, z=0.0, dondola=1.0):
-        """segue le onde: altezza media e inclinazione sotto lo scafo"""
+        self.R, self.p = self.stato(t, at, yaw, z, dondola)
+        for m, f in self.m:
+            m.update((f.v @ self.R.T + self.p).astype(np.float32), (f.n @ self.R.T / self.k).astype(np.float32))
+
+    def stato(self, t, at=(0, 0), yaw=0.0, z=0.0, dondola=1.0):
+        """segue le onde: altezza media e inclinazione sotto lo scafo → (rotazione, posizione), senza muovere nulla"""
         L = self.L
         l = 6.0 if self.nave else 2.4
         ca, sa = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
@@ -310,10 +315,7 @@ class Barca:
             zz, be, ro = 0.0, 0.0, 0.0
         be += .012 * np.sin(t * .9)
         ro += .018 * np.sin(t * .7 + 1)
-        self.R = G.giro(yaw) @ G.giro(-np.degrees(be), 'y') @ G.giro(np.degrees(ro), 'x') * self.k
-        self.p = V(at[0], at[1], zz + z - (.75 if self.nave else .30) * self.k)
-        for m, f in self.m:
-            m.update((f.v @ self.R.T + self.p).astype(np.float32), (f.n @ self.R.T / self.k).astype(np.float32))
+        return G.giro(yaw) @ G.giro(-np.degrees(be), 'y') @ G.giro(np.degrees(ro), 'x') * self.k, V(at[0], at[1], zz + z - (.75 if self.nave else .30) * self.k)
 
     def punto(self, x, y, z=None):
         """un punto della barca nel mondo"""

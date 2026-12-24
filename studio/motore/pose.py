@@ -11,11 +11,11 @@ from lp.human import Pose, norm, rot
 UP = np.array([0, 0, 1.0])
 D = {}          # nome del campo -> fetta del vettore
 _n = 0
-for _k, _s in (('pel', 3), ('giro', 3), ('lean', 3), ('shrug', 1), ('head', 3), ('segue', 1), ('vivo', 1), ('fiato', 1)):
+for _k, _s in (('pel', 3), ('giro', 3), ('lean', 3), ('shrug', 1), ('head', 3), ('segue', 1), ('vivo', 1), ('fiato', 1), ('sulviso', 1)):
     D[_k] = slice(_n, _n + _s)
     _n += _s
 for _l in 'lr':
-    for _k, _s in (('foot', 3), ('pole', 3), ('toe', 3), ('fup', 3), ('hand', 3), ('hpole', 3), ('dir', 3), ('palm', 3), ('curl', 5), ('abs', 3), ('wabs', 1)):
+    for _k, _s in (('foot', 3), ('pole', 3), ('toe', 3), ('fup', 3), ('hand', 3), ('hpole', 3), ('dir', 3), ('palm', 3), ('curl', 5), ('abs', 3), ('wabs', 1), ('wbocca', 1)):
         D[_k + _l] = slice(_n, _n + _s)
         _n += _s
 NV = _n
@@ -255,7 +255,8 @@ def posa(nome, b, t, seme=0, **o):
         v = metti(dritto(avanti=.10), lean=(5, 0, 0), head=(0, 6, 0))
         v = mani(v, 'bocca' if o.get('bocca', 1) else 'giu', 'saluta')
         if o.get('bocca', 1):
-            v[D['handl']] += (.125, -.02, -.02)              # accanto alla bocca, non davanti
+            v[D['handl']] += (.125, -.02, -.02)
+            v[D['wboccal']] = 1                              # accanto alla bocca, non davanti: segue la testa
         v[D['handr']] += (.10 * OND(t, 1.25), 0, .02 * OND(t, 2.5))
         return v
     if nome == 'shout':
@@ -318,6 +319,7 @@ def posa(nome, b, t, seme=0, **o):
     if nome == 'weep':
         v = metti(dritto(giu=.045), head=(0, -24, 4), lean=(11, 0, 0), segue=.2)
         v = mani(v, 'viso', 'viso') if seme % 3 else mani(v, 'cuore', 'viso')
+        v[D['sulviso']] = 1
         return singhiozzo(v, t, seme)
     if nome == 'fear':
         v = mani(metti(dritto(avanti=-.12, giu=.09), lean=(-7, 0, 8), head=(0, -3, 0)), 'paura', 'paura')
@@ -383,7 +385,7 @@ def posa(nome, b, t, seme=0, **o):
         v = mani(metti(dritto(larga=.02), lean=(-7, 0, 0), head=(0, 9, 0), segue=.3), 'regge', 'regge')
         v[D['handr']], v[D['handl']] = (-.20, .52, .22), (-.28, .74, .30)
         v[D['curll']] = v[D['curlr']] = .85
-        v[D['fiato']] = 2.2
+        v[D['fiato']], v[D['sulviso']] = 2.2, 1
         return v
     if nome in ('swim', 'sink'):
         v = gambe_dritte(b)
@@ -417,7 +419,7 @@ def posa(nome, b, t, seme=0, **o):
         v[D['handr']] += (.02 * OND(t, .3), 0, .02 * OND(t, .4, .3))
         return v
     if nome == 'kneelweep':
-        return singhiozzo(mani(metti(gambe_ginocchio(b, sedute=.95), head=(0, -20, 0), lean=(24, 0, 0), segue=.1), 'viso', 'viso'), t, seme)
+        return singhiozzo(mani(metti(gambe_ginocchio(b, sedute=.95), head=(0, -20, 0), lean=(24, 0, 0), segue=.1, sulviso=1), 'viso', 'viso'), t, seme)
     if nome in ('bow', 'prostrate'):
         k = 1.0 if nome == 'prostrate' else .82
         v = metti(gambe_ginocchio(b, sedute=.98), lean=(46 * k, 0, 0), giro=(44 * k, 0, 0), head=(0, -16, 0), segue=0, vivo=.4)
@@ -447,13 +449,13 @@ def posa(nome, b, t, seme=0, **o):
         k = ease(c / .22) * (1 - ease((c - .45) / .22))
         v = fra(mani(v, 'regge', 'regge'), mani(v, 'regge', 'cibo'), k)
         v[D['head']] += (0, -7 * (1 - k), 0)
-        v[D['segue']] = .7
+        v[D['segue']], v[D['sulviso']] = .7, 1
         return v
     if nome == 'sad':
         v = metti(gs(), lean=(27, 0, 0), head=(0, -20, 5), segue=.15)
         return singhiozzo(mani(v, 'grembo', 'grembo'), t, seme, .18)
     if nome == 'sitweep':
-        return singhiozzo(mani(metti(gs(), lean=(29, 0, 0), head=(0, -18, 0), segue=.1), 'viso', 'viso'), t, seme)
+        return singhiozzo(mani(metti(gs(), lean=(29, 0, 0), head=(0, -18, 0), segue=.1, sulviso=1), 'viso', 'viso'), t, seme)
     if nome == 'sitraise':
         v = mani(metti(gs(), lean=(-3, 0, 0), head=(0, 17, 0)), 'alto', 'alto')
         v[D['handl']] += (.02 * OND(t, .3), 0, .02 * OND(t, .4))
@@ -476,10 +478,10 @@ def posa(nome, b, t, seme=0, **o):
     # --- a terra
     if nome in ('sleep', 'lie'):
         v = gambe_steso(b, alt=o.get('letto', 0.0))
-        v = metti(v, head=(12 if seme % 2 else -12, -13, 0), lean=(-3, 0, 0))
+        v = metti(v, head=(12 if seme % 2 else -12, -13, 0), lean=(-3, 0, 0), sulviso=1)
         return mani(v, dict(mano('giu'), hand=(.24, .02, -.93)), dict(mano('cuore'), hand=(-.10, .30, -.56), hpole=(-.2, 1.0, -.3)) if nome == 'sleep' else dict(mano('giu'), hand=(.24, .02, -.93)))
     if nome in ('fallen', 'full'):
-        v = metti(gambe_steso(b, True), head=(35, 0, 0), lean=(-3, 0, 0))
+        v = metti(gambe_steso(b, True), head=(35, 0, 0), lean=(-3, 0, 0), sulviso=1)
         v = mani(v, 'alto', 'alto')
         v[D['handl']], v[D['handr']] = (.48, .02, .62), (.62, .02, .25)
         v[D['palml']] = v[D['palmr']] = (0, 1, 0)
@@ -604,8 +606,6 @@ def componi(h, H, v, at, piano, yaw, t, seme=0, look=None, look2=None, mani_mond
         p.arm[s] = dict(to=to + UP * .004 * noise(t, seme + 9 + g, .3) * vivo, pole=pw, dir=d, palm=n)
         c = v[D['curl' + s]]
         p.fingers[s] = list(np.clip(c, 0, 1))
-    p.solve()
-    Rc = p.R['spine_03']
     eye = p.P['head'] + p.R['head'] @ (np.array([0, H.ye, H.ze]) - h.head_['head'])
     hy, hp, hr = v[D['head']]
     seg = v[D['segue']][0]
@@ -617,7 +617,7 @@ def componi(h, H, v, at, piano, yaw, t, seme=0, look=None, look2=None, mani_mond
     if look is not None and seg > .02:
         wy, wp = verso(look2 if look2 is not None else look)
         hy += np.clip(wy * .80, -62, 62) * seg
-        hp += np.clip(wp * .80, -38, 34) * seg - v[D['head']][1] * .55 * seg
+        hp += np.clip(wp * .80, -27, 34) * seg - v[D['head']][1] * .55 * seg
         gy, gp = verso(look)
         res = np.array([(gy - hy + 180) % 360 - 180, gp - hp]) * min(1, seg * 1.5)
     hy += .8 * vivo * noise(t, seme + 5, .33)
@@ -625,8 +625,44 @@ def componi(h, H, v, at, piano, yaw, t, seme=0, look=None, look2=None, mani_mond
     hr += .6 * vivo * noise(t, seme + 7, .21)
     for b, w in (('neck_01', .40), ('head', .60)):
         p.set(b, rot((0, 0, 1), hy * w) @ rot((1, 0, 0), -hp * w) @ rot((0, 1, 0), hr * w))
+    scosta(p, h, H, v)
     p.solve()
     return p, np.clip(res, [-30, -22], [30, 20])
+
+
+def scosta(p, h, H, v):
+    """le mani restano fuori da una sfera intorno al volto, tranne nelle pose in cui lo toccano; chi chiama tiene la mano accanto alla bocca"""
+    libere = 1 - v[D['sulviso']][0]
+    Rn = p.R['spine_03'] @ p.L['neck_01']                    # dove sarà la testa: collo e capo appena girati
+    Ph = p.P['neck_01'] + Rn @ (h.head_['head'] - h.head_['neck_01'])
+    Rh = Rn @ p.L['head']
+    su = lambda x, y, z: Ph + Rh @ (np.array([x, y, z]) - h.head_['head'])
+    cen = su(0, H.ye + .070, H.ze - .035)
+    S_ = {}
+    for s, g in (('l', 1), ('r', -1)):
+        a = p.arm[s]
+        w = v[D['wbocca' + s]][0]
+        if w > .02:
+            a['to'] = a['to'] * (1 - w) + su(g * .122, H.ye - .040, H.ze - .165) * w
+            a['dir'] = norm(a['dir'] * (1 - w) + w * (Rh @ np.array([g * .10, -.42, .90])))
+            n = a['palm'] * (1 - w) + w * (Rh @ np.array([-g * 1.0, -.15, .0]))
+            a['palm'] = norm(n - a['dir'] * np.dot(n, a['dir']) + 1e-6)
+        elif libere > .05:
+            m = np.zeros(3)
+            for k, r in ((0.0, .150), (.085, .175), (.165, .170)):
+                e = a['to'] + a['dir'] * k - cen
+                d = np.linalg.norm(e)
+                if d < r:
+                    q = norm(e / (d + 1e-6) + Rh @ np.array([g * .55, -.45, -.25])) * (r - d) * 1.25      # verso l'esterno, avanti e in basso
+                    m = q if np.linalg.norm(q) > np.linalg.norm(m) else m
+            if m.any():
+                S_[s] = m * libere
+    if S_ and np.linalg.norm(p.arm['l']['to'] - p.arm['r']['to']) < .18:          # mani giunte: si spostano insieme
+        m = max(S_.values(), key=np.linalg.norm)
+        x = Rh @ np.array([1.0, 0, 0])
+        S_ = dict.fromkeys('lr', m - x * np.dot(m, x))
+    for s, m in S_.items():
+        p.arm[s]['to'] = p.arm[s]['to'] + m
 
 
 # --- volti -------------------------------------------------------------------------------------------------------------------

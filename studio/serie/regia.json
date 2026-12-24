@@ -9,7 +9,15 @@
  },
  "giuseppe": {
   "chi": "giuseppere",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "8": "egypt",
+   "9": "egypt"
+  },
+  "musica": {
+   "8": "gioia",
+   "9": "pace"
+  }
  },
  "samaritana": {
   "chi": "samaritana",
@@ -51,27 +59,66 @@
  },
  "giacobbe-betel": {
   "chi": "giacobbe",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "1": "tent"
+  }
  },
  "getsemani": {
   "chi": "pietro",
-  "con": "gesu"
+  "con": "gesu",
+  "luoghi": {
+   "5": "gethsemane",
+   "6": "gethsemane",
+   "9": "gethsemane"
+  }
  },
  "lebbroso": {
   "chi": "lebbroso",
-  "con": "gesu"
+  "con": "gesu",
+  "luoghi": {
+   "7": "touch"
+  },
+  "musica": {
+   "7": "gioia"
+  }
  },
  "vedova-nain": {
   "chi": "vedova",
-  "con": "giovane"
+  "con": "giovane",
+  "luoghi": {
+   "4": "city",
+   "5": "city",
+   "6": "city",
+   "7": "city",
+   "8": "city"
+  },
+  "musica": {
+   "4": "dolore",
+   "5": "pace",
+   "6": "meraviglia",
+   "7": "meraviglia",
+   "8": "gioia"
+  }
  },
  "maria-maddalena": {
   "chi": "maddalena",
-  "con": "gesu"
+  "con": "gesu",
+  "luoghi": {
+   "8": "garden",
+   "9": "upperroom"
+  },
+  "musica": {
+   "8": "gioia",
+   "9": "gioia"
+  }
  },
  "mefibosheth": {
   "chi": "mefibosheth",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "2": "house"
+  }
  },
  "natale": {
   "chi": "mariamadre",
@@ -87,7 +134,16 @@
  },
  "emmaus": {
   "chi": "cleopa",
-  "con": "discepolo"
+  "con": "discepolo2",
+  "luoghi": {
+   "6": "city"
+  },
+  "luci": {
+   "6": "tramonto"
+  },
+  "musica": {
+   "6": "cammino"
+  }
  },
  "neemia": {
   "chi": "neemia",
@@ -95,7 +151,15 @@
  },
  "ossa-secche": {
   "chi": "ezechiele",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "6": "valley",
+   "7": "valley"
+  },
+  "musica": {
+   "6": "meraviglia",
+   "7": "pace"
+  }
  },
  "betesda": {
   "chi": "paralitico",
@@ -131,15 +195,49 @@
  },
  "daniele": {
   "chi": "daniele",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "8": "lions"
+  },
+  "cast": {
+   "8": "daniele raise 180; angelo stand 232 f"
+  },
+  "musica": {
+   "8": "meraviglia"
+  }
  },
  "fornace": {
   "chi": "giovane",
-  "con": "giovane2"
+  "con": "giovane2",
+  "luoghi": {
+   "6": "city"
+  },
+  "musica": {
+   "6": "gioia"
+  }
  },
  "naufragio": {
   "chi": "paolo",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "6": "sea",
+   "7": "sea",
+   "8": "sea"
+  },
+  "luci": {
+   "6": "notte",
+   "7": "coperto",
+   "8": "alba"
+  },
+  "cast": {
+   "6": "nave stand 200 y168; paolo kneel 180 y144; angelo talk 246 y144 f t.274",
+   "7": "nave stand 200 y168 n4; paolo raise 200 y144",
+   "8": "nave stand 200 y168 n5; paolo talk 200 y144 +pane"
+  },
+  "musica": {
+   "6": "meraviglia",
+   "8": "pace"
+  }
  },
  "lazzaro": {
   "chi": "marta",
@@ -147,11 +245,20 @@
  },
  "giosafat": {
   "chi": "giosafat",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "8": "valley"
+  }
  },
  "paolo-e-sila": {
   "chi": "paolo",
-  "con": "sila"
+  "con": "sila",
+  "luoghi": {
+   "7": "prison"
+  },
+  "cast": {
+   "7": "porta open 330; paolo call 160; sila stand 120; carceriere hold 252 f +spada"
+  }
  },
  "vedova-sarepta": {
   "chi": "vedova",
@@ -159,7 +266,15 @@
  },
  "iairo": {
   "chi": "iairo",
-  "con": "ragazza"
+  "con": "ragazza",
+  "luoghi": {
+   "9": "house",
+   "10": "house"
+  },
+  "musica": {
+   "9": "meraviglia",
+   "10": "gioia"
+  }
  },
  "mar-rosso": {
   "chi": "mose",
@@ -199,7 +314,10 @@
  },
  "abramo": {
   "chi": "abramo",
-  "con": "sara"
+  "con": "sara",
+  "luoghi": {
+   "11": "tent"
+  }
  },
  "ester": {
   "chi": "ester",
@@ -207,7 +325,18 @@
  },
  "tempesta-sedata": {
   "chi": "pietro",
-  "con": "gesu"
+  "con": "gesu",
+  "cast": {
+   "1": "barca stand 340 y150 s.6; barca stand 200 y168 n2 +gesu +pietro",
+   "2": "barca storm 200 y172 n3 +gesu +pietro",
+   "3": "barca storm 200 y172 n3 +gesu +pietro",
+   "4": "gesu stretch 190 y150; barca stand 200 y168 n2 +novela +pietro",
+   "5": "barca stand 200 y168 n3 +novela +gesu +pietro"
+  },
+  "luci": {
+   "4": "alba",
+   "5": "alba"
+  }
  },
  "pietro-rinnegamento": {
   "chi": "pietro",

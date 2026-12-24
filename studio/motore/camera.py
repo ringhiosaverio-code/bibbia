@@ -8,13 +8,13 @@ import numpy as np
 
 from lp.act import ease, noise
 
-from . import cose as C
-from .scena import RACCOLTE, Persona, V
+from . import attore, cose as C
+from .scena import Persona, V
 
 AL = 20.25                       # altezza del fotogramma 16:9 su un sensore largo 36 mm
 # quanto è grande, e dov'è il centro, ciò che accade a un oggetto
-INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'pietratomba': ((0, 0, 1.1), 1.7), 'altare': ((0, 0, .9), 1.5), 'fuococielo': ((0, 0, 2.6), 3.2), 'acque': ((0, 14, 2.4), 7.0), 'porta': ((0, 0, 1.2), 1.5), 'catene': ((0, 0, .5), .7), 'barca': ((0, 0, 1.2), 2.9),
-            'nave': ((0, 0, 2.6), 6.2), 'arcanoe': ((0, 0, 3.5), 9.0), 'carro': ((0, 0, 1.2), 2.4), 'leone': ((0, 0, .7), 1.1), 'pecora': ((0, 0, .45), 1.1), 'montone': ((0, 0, .5), .9), 'maiale': ((0, 0, .4), 1.0), 'pesci': ((0, .8, .4), 1.1), 'colomba': ((0, 0, 0), .7),
+INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'pietratomba': ((0, 0, 1.1), 1.7), 'altare': ((0, 0, .9), 1.5), 'fuococielo': ((0, 0, 2.6), 3.2), 'acque': ((0, 14, 2.4), 7.0), 'porta': ((0, 0, 1.2), 1.5), 'catene': ((0, 0, .5), .7), 'barca': ((0, 0, 1.5), 3.2),
+            'nave': ((0, 0, 3.0), 6.6), 'arcanoe': ((0, 0, 3.5), 9.0), 'carro': ((0, 0, 1.2), 2.4), 'leone': ((0, 0, .7), 1.1), 'pecora': ((0, 0, .45), 1.1), 'montone': ((0, 0, .5), .9), 'maiale': ((0, 0, .4), 1.0), 'pesci': ((0, .8, .4), 1.1), 'colomba': ((0, 0, 0), .7),
             'gloria': ((0, 14, 7.5), 8.0), 'nuvola': ((0, 3.2, 3.6), 4.4), 'stella': ((0, 0, 0), 0), 'arca': ((0, 0, .5), 1.4), 'bara': ((0, 0, .2), 1.4), 'calato': ((0, .35, 1.6), 1.7), 'mangiatoia': ((0, 0, .5), .75), 'statua': ((0, 0, 2.6), 3.2),
             'brace': ((0, 0, .3), .75), 'pietre': ((0, .5, .5), 1.2), 'ceste': ((0, .3, .3), 1.9), 'cuore': ((0, .35, 1.9), .5), 'covone': ((0, 0, .5), .9), 'trono': ((0, 0, .9), 1.3), 'lettere': ((0, 3, 1), 3), 'vaso': ((0, 0, .35), .6), 'orcio': ((0, 0, .25), .5)}
 # parole del racconto → persone
@@ -22,6 +22,15 @@ NOMI = {'gesu': 'gesù|signore|maestro|cristo', 'samaritana': 'donna|samaritana'
         'maddalena': 'maria|maddalena', 'vedova': 'vedova|madre|donna', 'figlio': 'figlio|ragazzo|giovane', 'figliostracci': 'figlio', 'padre': 'padre', 'maggiore': 'maggiore|fratello', 'davideuomo': 'davide', 'davidere': 'davide|re', 'giuseppere': 'giuseppe', 'isaccogiovane': 'isacco|figlio|ragazzo',
         'samuelegiovane': 'samuele|ragazzo|bambino', 'eli': 'eli|sacerdote', 'angelo': 'angelo|angeli', 'soldato': 'soldati|guardie|soldato', 'nemico': 'nemici', 'servo': 'servo|servi', 'faraone': 'faraone', 'golia': 'golia|gigante|filisteo', 'saul': 'saul|re', 'ragazza': 'figlia|ragazza|fanciulla|bambina',
         'emorroissa': 'donna', 'quarto': 'quarto', 'giovane': 'giovani|tre', 'giovane2': 'giovani|tre', 'giovane3': 'giovani|tre', 'mefibambino': 'mefibosheth|bambino', 'giacobbezoppo': 'giacobbe', 'giacobbevecchio': 'giacobbe', 'giobbemalato': 'giobbe', 'lottatore': 'uomo|lotta', 'mardocheosacco': 'mardocheo'}
+
+
+# pose che, viste di spalle, coprono chi parla
+BRACCIA = {'raise', 'praise', 'dance', 'kneelraise', 'sitraise', 'fear', 'call', 'hug', 'touch', 'reach', 'bow', 'prostrate', 'lie', 'sleep', 'fallen', 'kneelweep', 'sitweep', 'weep', 'bless', 'fight', 'shout', 'sling', 'throw'}
+PIANTO = {'weep', 'kneelweep', 'sitweep'}
+P_norm = lambda v: v / (np.linalg.norm(v) + 1e-9)
+# se un taglio non riesce, quali provare
+ALTRI = {'mezza': ('gruppo', 'primo', 'alto'), 'primo': ('mezza', 'gruppo', 'basso'), 'primissimo': ('primo', 'mezza', 'basso'), 'spalla': ('primo', 'mezza', 'gruppo'), 'gruppo': ('mezza', 'totale'), 'totale': ('gruppo', 'mezza'), 'alto': ('mezza', 'gruppo'),
+         'basso': ('primo', 'gruppo', 'mezza'), 'dietro': ('mezza', 'gruppo'), 'carrellata': ('gruppo', 'mezza'), 'evento': ('totale', 'gruppo'), 'dettaglio': ('primo', 'mezza')}
 
 
 def az_el(d):
@@ -240,10 +249,13 @@ class Operatore:
         else:
             fatt = 1.0
         fatt *= x.scala
+        barca = x.barca is not None and not x.barca[0].nave
+        if barca and tipo == 'basso':
+            tipo = 'mezza'
         if tipo in ('totale', 'gruppo'):
             base = [[(-90 + r.uniform(-12, 12), r.uniform(5, 9)), (-66, 8), (-114, 8), (-78, 15)][(i + c0) % 4] for i in range(4)] + [(-60, 12), (-120, 12), (-90, 24)]
             for az, el in base:
-                add(tipo, 0, 27 if tipo == 'totale' else 38, az, el)
+                add(tipo, 0, 29 if tipo == 'totale' else 38, az, el + (10 if barca and tipo == 'gruppo' else 0))
             return out
         if tipo == 'carrellata':
             d = float(m['rot'])
@@ -258,8 +270,10 @@ class Operatore:
                 add(tipo, 1.75 * fatt, 34, phi + 180 + dz, 7)
             out += self.proposte(S, {**q, 'tipo': 'mezza'})
             return out
-        if tipo == 'spalla' and len(P) > 1 and np.linalg.norm(P[1].misura(t)['viso'] - m['viso']) > 3.7:
-            tipo = 'mezza'
+        if tipo == 'spalla' and len(P) > 1:
+            m1 = P[1].misura(t)
+            if np.linalg.norm(m1['viso'] - m['viso']) > 3.7 or abs(m1['viso'][2] - m['viso'][2]) > .36 or m1['posa'] in BRACCIA:
+                tipo = 'mezza'
         if tipo == 'spalla' and len(P) > 1:
             for sg in (1, -1):
                 for l in (.36, .50):
@@ -274,13 +288,17 @@ class Operatore:
                 add('mezza', 1.15 * fatt, 50, ruota(phi, verso_noi, dz), 8)
             return out
         h, lens, el = {'mezza': (1.08, 52, 2), 'primo': (.60, 72, 1.5), 'primissimo': (.44, 85, 0), 'dettaglio': (.46, 80, 12)}.get(tipo, (1.08, 52, 2))
-        giu = m['posa'] in ('kneel', 'pray', 'weep', 'kneelweep', 'sitweep', 'sad', 'sitpray')
-        if giu:
-            el -= 9 if m['posa'] not in ('pray',) else 5
+        ev = az_el(m['verso'])[1]
+        if m['posa'] in PIANTO:                                   # il volto è fra le mani: non serve scendere
+            el += float(np.clip(.2 * ev, -5, 0))
+        else:
+            el += float(np.clip(.75 * ev + 5, -12 if inter else -20, 0)) if ev < -7 else float(np.clip(.35 * (ev - 14), 0, 9))
+        if x.barca is not None:
+            el = max(el, 11 if barca else 5)
         lati = (30, 56, 14, 40, -16)
         for i, dz in enumerate([lati[(j + c0) % 5] for j in range(5)] + [74, 90, 24]):
             az = ruota(phi, verso_noi, dz) if dz > 0 else phi + dz
-            add(tipo, h * fatt * (1.0, .92, 1.10)[c0 % 3], lens, az, el + (0, 4, -3, 7)[(i + c0) % 4])
+            add(tipo, h * fatt * (1.0, .92, 1.10)[c0 % 3], lens, az, el + (0, 4, -3, 7)[(i + c0) % 4] + (12 if barca and i in (2, 4, 6) else 0))
         add('gruppo', 0, 40, -90, 9)
         return out
 
@@ -289,16 +307,18 @@ class Operatore:
         if '_t' in q:
             return q
         c = q['cam']
-        T = np.arange(q['a'] - .8, q['b'] + 1.3, .16)
+        T = np.arange(q['a'] - .8, q['b'] + 1.3, .24)
         P = [S.persone[i] for i in q['ci']]
         if c['tipo'] in ('totale', 'gruppo', 'vista', 'evento') or not P:
             C_, R_ = [], []
-            for t in T[::3]:
+            for t in T[::2]:
                 pt = []
                 for p in P[:7]:
                     tt = float(np.clip(t, max(p.a, S.t0) + .02, min(p.b, S.t1 + 1) - .02))
-                    x, y, z = p.corpo(tt)[1]
-                    pt += [V(x, y, z + .1), V(x, y, z + p.alta * (1.02 if p.corpo(tt)[4] not in RACCOLTE else .8)), V(x - .38, y, z + 1), V(x + .38, y, z + 1)]
+                    m = p.misura(tt)
+                    x, y, z = m['piedi']
+                    ci = m['cima'] + V(0, 0, .10 * p.scala)
+                    pt += [V(x, y, z + .1), ci, (ci + V(x, y, z)) / 2 - V(.38, 0, 0), (ci + V(x, y, z)) / 2 + V(.38, 0, 0)]
                 if q.get('cosa') is not None and c['tipo'] == 'evento':
                     k = S.cose[q['cosa']]
                     o, rr = INGOMBRO[k.q.chi]
@@ -316,7 +336,7 @@ class Operatore:
                 C_.append(pt)
             n = min(len(x) for x in C_)
             A = np.array([x[:n] for x in C_])
-            q['_t'], q['_p'] = T[::3], A
+            q['_t'], q['_p'] = T[::2], A
             return q
         x = P[0]
         M = [x.misura(float(np.clip(t, max(x.a, -1e8) + .02, min(x.b, 1e8) - .02))) for t in T]
@@ -324,12 +344,12 @@ class Operatore:
         pet = np.array([m['petto'] for m in M])
         man = np.array([m['mani'] for m in M])
         pie = np.array([m['piedi'] for m in M])
-        g = np.exp(-.5 * (np.arange(-4, 5) / 2.6) ** 2)
+        g = np.exp(-.5 * (np.arange(-3, 4) / 1.75) ** 2)
         g /= g.sum()
-        fil = lambda a: np.stack([np.convolve(np.pad(a[:, i], 4, 'edge'), g, 'valid') for i in range(3)], 1)
+        fil = lambda a: np.stack([np.convolve(np.pad(a[:, i], 3, 'edge'), g, 'valid') for i in range(3)], 1)
         q.update(_t=T, _v=fil(occ), _d=fil(vis), _c=fil(pet), _m=fil(man), _b=fil(pie))
         if c['tipo'] == 'spalla' and len(P) > 1:
-            N = [P[1].misura(float(np.clip(t, max(P[1].a, -1e8) + .02, min(P[1].b, 1e8) - .02))) for t in T[::4]]
+            N = [P[1].misura(float(np.clip(t, max(P[1].a, -1e8) + .02, min(P[1].b, 1e8) - .02))) for t in T[::3]]
             q['_n'] = np.mean([m['nuca'] for m in N], 0)
         # chi è quasi fermo si riprende a macchina ferma
         for k in ('_v', '_c', '_m', '_b', '_d'):
@@ -362,13 +382,13 @@ class Operatore:
             up = up if up[2] > 0 else -up
             rel = A - cen
             f = lens / 36 * 2
-            pieno = {'totale': .58, 'gruppo': .84, 'vista': .9, 'evento': .80}[tipo]
+            pieno = {'totale': .68, 'gruppo': .84, 'vista': .9, 'evento': .80}[tipo]
             d = 1.0
             for p in rel:                                   # la distanza minima che fa stare tutti dentro
                 z = p @ D
                 d = max(d, z + abs(p @ right) * f / pieno, z + abs(p @ up) * f * asp / pieno)
-            d = max(d, {'totale': 5.6 if L.interno else 8.0, 'gruppo': 3.2, 'vista': 7.5, 'evento': 2.5}[tipo]) * zoom
-            to = cen + V(0, 0, {'totale': .55 if not L.interno else .25, 'vista': 1.4}.get(tipo, .0))
+            d = max(d, {'totale': 5.0 if L.interno else 6.6, 'gruppo': 3.2, 'vista': 7.5, 'evento': 2.5}[tipo]) * zoom
+            to = cen + V(0, 0, {'totale': .42 if not L.interno else .20, 'vista': 1.4}.get(tipo, .0))
             at = to + D * d
             fuoco = float(np.linalg.norm(at - cen))
             stop = 5.6 if tipo != 'totale' else 8.0
@@ -417,6 +437,16 @@ class Operatore:
             lens = float(np.clip(lens * b / max(a, .1), 20, 120))
             fuoco = max(.35, fuoco + (b - a))
             at = p
+            if '_p' in q and b > .3:
+                D = (to - at) / b
+                R = V(D[1], -D[0], 0) / (np.hypot(D[0], D[1]) + 1e-9)
+                U = np.cross(R, D)
+                w = A - at
+                z = np.maximum(w @ D, .3)
+                X, Y = w @ R / z, w @ U / z
+                x0, x1, y0, y1 = X.min(), X.max(), Y.min(), Y.max()
+                to = at + P_norm(D + R * (x0 + x1) / 2 + U * (y0 + y1) / 2) * b
+                lens = float(np.clip(18 * pieno / max((x1 - x0) / 2, (y1 - y0) / 2 * asp, .05), 17, max(lens, 20)))
         w = q.get('mano', .0012)
         fr = np.linalg.norm(at - to)
         to = to + V(noise(t, 71, .35), noise(t, 72, .31), noise(t, 73, .37)) * w * fr
@@ -426,7 +456,7 @@ class Operatore:
         """nei piani stretti la luce principale gira quel tanto che basta a illuminare il volto"""
         k = q.get('chiave')
         f = None
-        if k is not None:
+        if k is not None or q.get('fill', .5) > .6:
             f = (cam['at'] + V(0, 0, .45), q.get('fill', .5) * (np.linalg.norm(cam['at'] - cen) / 2.0) ** 1.2)
         return S.L.luce(t, cen, 3.2 if '_p' in q else 1.9, S.lampo, k, f)
 
@@ -445,12 +475,14 @@ class Operatore:
         return (a, float(np.clip(e, 24, 46)))
 
     # --- prova di ogni inquadratura -------------------------------------------------------------------------------------
-    def prova(self, S, q, t, ripeti=False):
+    def prova(self, S, q, t, ripeti=False, bozza=1):
         """disegna in piccolo e misura: quanto del volto si vede, quanto è luminoso, se qualcosa copre l'obiettivo"""
         gl = self.gl
         gl.formato('prova', 320, 180, 1.0)
         if not ripeti:
+            attore.BOZZA[0] = bozza
             S.aggiorna(t)
+            attore.BOZZA[0] = 0
         cam, dist, stop, cen = self.camera(S, q, t)
         k = dict(S.L.L.get('look') or {})
         k['exposure'] = k.get('exposure', 0) + q.get('luce', 0.0)
@@ -459,35 +491,43 @@ class Operatore:
         lum = im[::-1].astype(float) @ V(.2126, .7152, .0722)
         out = dict(media=float(lum.mean()), bianco=float((lum > 246).mean()), davanti=float((Z < .55).mean()), im=im)
         P = [S.persone[i] for i in q['ci']]
-        voti, visi = [], []
+        voti, visi, out['coperto'] = [], [], 0.0
         for p in P[:4] if q['cam']['tipo'] in ('totale', 'gruppo', 'evento') else P[:1]:
             if p.pose is None or not getattr(p, 'vivo', False):
                 continue
             R, c = p.pose.R['head'], p.pose.P['head']
             H, h = p.att.H, p.att.h
-            pt = [(x, H.ye + .02 + abs(x) * .6, H.ze + z) for x in (-.05, 0, .05) for z in (-.09, -.03, .03)]
+            pt = [(x, H.ye + .02 + abs(x) * .6, H.ze + z) for x in (-.07, 0, .07) for z in (-.10, -.04, .02, .07)]
             w = np.array([(c + R @ (V(*a) - h.head_['head'])) * p.scala for a in pt])
             X, Y, D = gl.su_schermo(w)
             ok = (X > 3) & (X < gl.w - 3) & (Y > 3) & (Y < gl.h - 3) & (D > .1)
             xi, yi = np.clip(X.astype(int), 0, gl.w - 1), np.clip(Y.astype(int), 0, gl.h - 1)
-            vis = ok & (Z[yi, xi] > D - .16)
+            vis = ok & (Z[yi, xi] > D - .10)
             voti.append(vis.mean())
             if vis.any():
                 visi.append(float(lum[yi[vis], xi[vis]].mean()))
+            if q['cam']['tipo'] not in ('totale', 'gruppo', 'evento', 'vista', 'dettaglio', 'dietro') and p.misura(t)['posa'] not in PIANTO | {'lie', 'sleep', 'fallen', 'full', 'bow', 'prostrate'}:      # qualcuno o qualcosa davanti al volto e nel quadro
+                x0, y0, d0 = X.mean(), Y.mean(), float(D.mean())
+                r = max(4, .17 * p.scala * cam['lens'] / 36 * gl.w / max(d0, .2))
+                B = Z[max(0, int(y0 - r)):int(y0 + r) + 1, max(0, int(x0 - r)):int(x0 + r) + 1]
+                out['coperto'] = (float((B < d0 - .27).mean()) if B.size else 1.0) * 1.1 + .7 * max(0, float((Z < d0 * .62).mean()) - (.45 if q['cam']['tipo'] == 'spalla' else .12))
         out['visto'] = float(np.mean(voti)) if voti else 1.0
         out['viso'] = float(np.mean(visi)) if visi else None
         return out
+
+    def momenti(self, q, n):
+        return [float(t) for t in np.linspace(q['a'] + .06, q['b'] - .06, n)]
 
     def fuori(self, S, q):
         """teste tagliate o corpi addosso all'obiettivo in qualche momento dell'inquadratura: chi cammina può uscire dal quadro"""
         self.ancora(S, q)
         tipo = q['cam']['tipo']
-        if tipo in ('totale', 'gruppo', 'vista', 'evento', 'dettaglio') or not q['ci']:
+        if tipo in ('totale', 'vista', 'evento', 'dettaglio') or not q['ci']:
             return 0.0
         orlo = 1.16 if tipo in ('primo', 'primissimo', 'spalla') else 1.0
         colpa = {}
-        for t in np.linspace(q['a'] + .05, q['b'] - .05, 6):
-            cam = self.camera(S, q, float(t))[0]
+        for t in self.momenti(q, 6):
+            cam = self.camera(S, q, t)[0]
             D = cam['to'] - cam['at']
             D = D / np.linalg.norm(D)
             R = V(D[1], -D[0], 0) / (np.hypot(D[0], D[1]) + 1e-9)
@@ -496,18 +536,55 @@ class Operatore:
             for j, p in enumerate(S.persone):
                 if not p.a <= t <= p.b or tipo == 'spalla' and j != q['ci'][0]:
                     continue
-                a = p.misura(float(t))['viso'] - cam['at']
+                a = p.misura(t)['viso'] - cam['at']
                 z = float(a @ D)
                 if z < .15:
                     continue
                 x, y = float(a @ R) / z * k, float((a + V(0, 0, .17 * p.scala)) @ U) / z * k * 16 / 9
                 petto = float((a - V(0, 0, .5 * p.scala)) @ U) / z * k * 16 / 9
-                if j == q['ci'][0]:
+                if tipo == 'gruppo':
+                    c = .30 * (j in q['ci'][:4] and (y > 1.02 or abs(x) > 1.0)) + .30 * (j not in q['ci'] and y > 1.06 and abs(x) < .92 and petto > -1)
+                elif j == q['ci'][0]:
                     c = .5 * (y > orlo) + .5 * (abs(x) > .94) + .3 * (z < .8)
-                else:
-                    c = (.35 if z < 3.5 else .15) * (y > 1.06 and abs(x) < .92 and petto > -1)
+                else:                                             # un vicino senza testa ai bordi del quadro
+                    c = (.45 if z < 3.5 else .25) * (y > 1.06 and abs(x) < .92 and petto > -1)
                 colpa[j] = max(colpa.get(j, 0), c)
         return min(1.0, sum(colpa.values()))
+
+    def girato(self, S, q):
+        """volti di spalle, di profilo stretto o troppo chini rispetto alla macchina"""
+        tipo = q['cam']['tipo']
+        if tipo in ('totale', 'vista', 'evento', 'dettaglio', 'dietro') or not q['ci']:
+            return 0.0
+        chi = [S.persone[i] for i in q['ci'][:1 if tipo != 'gruppo' else 3]]
+        z = {}
+        for t in self.momenti(q, 4):
+            at = self.camera(S, q, t)[0]['at']
+            for p in chi:
+                if p.a <= t <= p.b:
+                    m = p.misura(t)
+                    if m['posa'] in ('bow', 'prostrate', 'lie', 'sleep', 'fallen'):
+                        continue
+                    d, w = at - m['viso'], m['verso']
+                    if m['posa'] in PIANTO:
+                        d, w = d * [1, 1, 0], P_norm(w * [1, 1, 0])
+                    z.setdefault(id(p), []).append(float(w @ d / (np.linalg.norm(d) + 1e-6)))
+        if not z:
+            return 0.0
+        if tipo == 'gruppo':                                      # nel gruppo basta che qualcuno si veda in faccia
+            c = max(np.mean(x) for x in z.values())
+            return .5 * float(np.clip((.25 - c) / .6, 0, .6))
+        x = next(iter(z.values()))
+        return float(np.clip((.40 - .5 * (min(x) + np.mean(x))) / .55, 0, .70))
+
+    def vuoto(self, S, q):
+        """i luoghi all'aperto sono costruiti davanti a noi: guardando dalla parte opposta non c'è quasi nulla"""
+        if S.L.interno:
+            return 0.0
+        c = self.camera(S, q, (q['a'] + q['b']) / 2)[0]
+        D = c['to'] - c['at']
+        k = float(np.clip(-D[1] / (np.hypot(D[0], D[1]) + 1e-6), 0, 1))
+        return k * {'dietro': .36, 'totale': .36, 'gruppo': .30, 'vista': .36, 'evento': .30, 'carrellata': .20, 'mezza': .14, 'spalla': .14, 'basso': .10}.get(q['cam']['tipo'], .06)
 
     def scegli(self, S, q):
         """prova le posizioni proposte finché una funziona"""
@@ -520,35 +597,76 @@ class Operatore:
         forte = any(x in ('storm', 'fear', 'run', 'fight', 'shout', 'fall') for v in S.voci for x, _ in v.pose)
         q['mano'] = .0030 if forte else .0011
         q['luce'] = 0.0
-        migliore, voto = None, -1
         t = q['a'] + .55 * dur
-        S.aggiorna(q['a'] + .25 * dur)
-        prop = self.proposte(S, q)
-        for n, c in enumerate(prop[:9]):
-            q['cam'] = c
+        buio = L.ora in ('notte', 'tempesta', 'lucerna', 'carcere')
+
+        def mettiti(c):
             for k in [k for k in q if k[0] == '_']:
                 del q[k]
-            q['mossa'] = [(.09, 0, 0), (.0, 5.0, 0), (.05, -3.5, 0), (.05, 0, -2.5), (-.06, 2.0, 0), (.04, 0, 2.0)][int(r.integers(6))]
+            q.update({k: x for k, x in c.items() if k in ('cam', 'mossa', 'chiave') or k[0] == '_'}, fill=c.get('fill', .5))
+
+        def prepara(c, malus):
+            m = [(.09, 0, 0), (.0, 5.0, 0), (.05, -3.5, 0), (.05, 0, -2.5), (-.06, 2.0, 0), (.04, 0, 2.0)][int(r.integers(6))]
             if c['tipo'] in ('totale', 'vista'):
-                q['mossa'] = [(.14, 0, -2.0), (.06, 6.0, 0), (.10, -4.0, -1.5), (.03, 0, -5.0)][int(r.integers(4))]
+                m = [(.14, 0, -2.0), (.06, 6.0, 0), (.10, -4.0, -1.5), (.03, 0, -5.0)][int(r.integers(4))]
+            mettiti(dict(cam=c, mossa=m))
             q['chiave'] = self._chiave(S, q, t)
-            m = self.prova(S, q, t, ripeti=n > 0)
-            v = m['visto'] - 2.5 * max(0, m['davanti'] - (.22 if c['tipo'] == 'spalla' else .04)) - .035 * n
-            if c['tipo'] in ('dietro', 'dettaglio'):
-                v = 1 - 2.5 * m['davanti'] - .035 * n
-            v -= self.fuori(S, q)
-            if v > voto:
-                m['im'] = m['im'].copy()
-                migliore, voto, mis = dict(cam=c, mossa=q['mossa'], chiave=q['chiave']), v, m
-            if v > .80 - .035 * n:
+            g = -malus - self.fuori(S, q) - self.girato(S, q) - self.vuoto(S, q)
+            return dict(cam=c, mossa=m, chiave=q['chiave'], g=g, **{k: x for k, x in q.items() if k[0] == '_'})
+
+        def guarda(c, t, ripeti, bozza=1):
+            mettiti(c)
+            m = self.prova(S, q, t, ripeti, bozza)
+            tipo = c['cam']['tipo']
+            v = 1.0 if tipo in ('dietro', 'dettaglio') else m['visto']
+            v -= 2.5 * max(0, m['davanti'] - (.22 if tipo == 'spalla' else .04 if tipo != 'dietro' else 0))
+            v -= min(.6, m['coperto'])
+            if m['viso'] is not None and tipo not in ('totale', 'vista', 'evento', 'dietro'):      # volto in controluce
+                v -= .45 * float(np.clip(((38 if buio else 70) - m['viso']) / 36, 0, 1))
+            m['im'] = m['im'].copy()
+            return v, m
+
+        C = sorted((prepara(c, .035 * n) for n, c in enumerate(self.proposte(S, q)[:11])), key=lambda c: -c['g'])
+        if C[0]['g'] < -.22:                                      # nessuna posizione va bene davvero: si prova un altro taglio
+            for x in ALTRI.get(q['tipo'], ('mezza', 'gruppo')):
+                C += [prepara(c, .10 + .035 * n) for n, c in enumerate(self.proposte(S, {**q, 'tipo': x})[:5])]
+            C.sort(key=lambda c: -c['g'])
+        fatte, buone, k = [], [], 0
+        while True:
+            # il momento centrale: ci si ferma quando le prossime non possono più superare le due migliori
+            for j, c in enumerate(C[k:k + 4]):
+                if len(fatte) >= 2 and 1 + c['g'] < sorted(x['v'] for x in fatte)[-2]:
+                    break
+                v, c['m'] = guarda(c, t, j > 0)
+                for ch, fi in ((None, .5), (c['chiave'], 1.5), (None, 2.6)):       # volto in ombra: luce del luogo, poi un pannello che rischiara
+                    if (c['m']['viso'] or 99) >= (40 if buio else 78) or c['cam']['tipo'] in ('totale', 'vista', 'evento', 'dietro', 'gruppo'):
+                        break
+                    v2, m2 = guarda(dict(c, chiave=ch, fill=fi), t, True)
+                    if v2 > v + .02 or abs(v2 - v) <= .02 and (m2['viso'] or 0) > c['m']['viso'] + 6:
+                        c.update(chiave=ch, fill=fi, m=m2)
+                        v = v2
+                c['v'] = v + c['g']
+                fatte.append(c)
+            k += 4
+            # le due migliori anche all'inizio e alla fine
+            top = [c for c in sorted(fatte, key=lambda c: -c['v'])[:2] if 'vm' not in c]
+            for c in top:
+                c['vv'] = [c['v']]
+            for u in (.12, .90) if dur > 1.6 else (.85,):
+                for j, c in enumerate(top):
+                    c['vv'].append(guarda(c, q['a'] + u * dur, j > 0, 2)[0] + c['g'])
+            for c in top:
+                c['vm'] = .6 * min(c['vv']) + .4 * float(np.mean(c['vv']))
+            buone = sorted((c for c in fatte if 'vm' in c), key=lambda c: -c['vm'])
+            if buone[0]['vm'] > .60 or k >= min(len(C), 12) or 1 + C[k]['g'] < buone[0]['vm']:
                 break
-        q.update(migliore)
+        c = buone[0]
+        mis = c['m']
+        q.update(cam=c['cam'], mossa=c['mossa'], chiave=c['chiave'], fill=c.get('fill', .5))
         q['tipo'] = q['cam']['tipo']
         for k in [k for k in q if k[0] == '_']:
             del q[k]
         # luce giusta: volti leggibili, niente bianchi bruciati
-        ora = L.ora
-        buio = ora in ('notte', 'tempesta', 'lucerna', 'carcere')
         lv, lm = (92, 58) if buio else (132, 112)
         w = 0.0
         if mis['viso'] is not None and q['tipo'] not in ('totale', 'vista', 'evento', 'dietro'):
@@ -557,7 +675,7 @@ class Operatore:
         w = w * .62 + w2 * .38 if w else w2
         q['luce'] = float(np.clip(w - 2.2 * max(0, mis['bianco'] - .06), -.75, .75))
         q['_im'] = mis['im']
-        q['voto'] = [round(mis['visto'], 2), round(mis['media']), None if mis['viso'] is None else round(mis['viso']), round(mis['bianco'], 3)]
+        q['voto'] = [round(c['vm'], 2), round(mis['media']), None if mis['viso'] is None else round(mis['viso']), round(mis['bianco'], 3)]
         return q
 
     def pianifica(self, S, nuovo=True):

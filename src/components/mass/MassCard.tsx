@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router';
 import { Church } from 'lucide-react';
 import { SceneImage } from '@/components/SceneImage';
@@ -29,7 +30,12 @@ export function MassCard() {
       <div className="p-5">
         <p className="font-semibold">{gospel.title}</p>
         <p className="mt-1 text-[0.87rem] leading-relaxed text-muted">
-          {r.first.label} · {r.psalm.label} · {r.second.label} · <span className="font-semibold text-ink-soft">{r.gospel.label}</span>
+          {[r.first.label, r.psalm.label, r.second.label].map((l) => (
+            <Fragment key={l}>
+              <span className="whitespace-nowrap">{l} ·</span>{' '}
+            </Fragment>
+          ))}
+          <span className="font-semibold whitespace-nowrap text-ink-soft">{r.gospel.label}</span>
         </p>
         <div className="mt-4 flex gap-2">
           <Link to={`/messa/${c.key}?passo=${firstStep(c)}`} className="btn-primary flex-1">

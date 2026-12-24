@@ -218,7 +218,7 @@ class Imbarcazione(Cosa):
     def fai(self):
         q = self.q
         riva = getattr(self.L, 'riva', None) is not None
-        self.b = O.Barca(self.L, self.nave, vele=q.posa != 'storm' or self.nave is False and False, scala=q.s, albero='nosail' not in q.ogg)
+        self.b = O.Barca(self.L, self.nave, vele=q.posa != 'storm' and 'novela' not in q.ogg, scala=q.s, albero='nosail' not in q.ogg)
         self.a_riva = riva and not self.nave
         self.yaw = (180 if q.f else 0) + (18 if self.a_riva else -14 if not self.nave else -10)
         x, y = self.at[:2]
@@ -228,15 +228,30 @@ class Imbarcazione(Cosa):
             y = max(y, 2.5)
         self.p = V(x, y)
         self.k = 1.35 if q.posa == 'storm' else 1.0
+        self.arriva = q.t is not None and not q.t_proprio and not self.a_riva      # non compare dal nulla: arriva dal largo
+        if self.arriva:
+            self.yaw = 194.0 if x >= 0 else -14.0
 
-    def muovi(self, t, dt):
+    def visto(self, t):
+        return self.arriva or super().visto(t)
+
+    def rotta(self, t):
+        """dove si trova la barca al tempo t: (posto, direzione, quota, quanto dondola)"""
         p = self.p
         if self.a_riva:
-            z = self.S.piano(p[0], p[1])
-            self.b.muovi(t, p, self.yaw, max(z, -.10) + .30 + .012 * np.sin(t * .8), 0.0)
-        else:
-            d = V(.10 * np.sin(t * .21), .15 * np.sin(t * .17 + 1))
-            self.b.muovi(t, p + d, self.yaw + 3.5 * np.sin(t * .23), 0, self.k)
+            return p, self.yaw, max(self.S.piano(p[0], p[1]), -.10) + .30 + .012 * np.sin(t * .8), 0.0
+        if self.arriva:
+            p = p + V(15.0 if p[0] >= 0 else -15.0, 4.5) * (1 - ease((t - self.q.t + 6.0) / 7.5))
+        return p + V(.10 * np.sin(t * .21), .15 * np.sin(t * .17 + 1)), self.yaw + 3.5 * np.sin(t * .23), 0.0, self.k
+
+    def muovi(self, t, dt):
+        self.b.muovi(t, *self.rotta(t))
+
+    def bordo(self, t, x, y):
+        """un punto del ponte e la direzione della barca in un momento qualsiasi, senza spostarla"""
+        q = self.rotta(t)
+        R, p = self.b.stato(t, *q)
+        return R @ V(x, y, self.b.ponte) + p, q[1]
 
     def part(self, t):
         """spruzzi contro la prua quando il mare è mosso"""
