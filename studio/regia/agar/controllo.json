@@ -1,0 +1,23 @@
+{
+ "id": "agar",
+ "durata": 172.12,
+ "attesa": 172.12,
+ "inquadrature": 42,
+ "peso": 12.8,
+ "kb_video": 528,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 16.4,
+  "voce_su_ambiente": 18.9,
+  "durata": 172.12
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  42,
+  136
+ ],
+ "volti": 0.86,
+ "errori": []
+}
