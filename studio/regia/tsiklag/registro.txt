@@ -1,2 +1,2 @@
-tsiklag: 14 scene in 238 s
-tsiklag: 50 inquadrature, 200 s, dissolvenze 15, volti poco visibili [1, 10, 30, 43]
+tsiklag: 14 scene in 181 s
+tsiklag: 48 inquadrature, 192 s, dissolvenze 14, volti poco visibili [1, 10, 27, 40]
