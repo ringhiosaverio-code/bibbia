@@ -1,2 +1,156 @@
-mar-rosso: 13 scene in 123 s
-mar-rosso: 41 inquadrature, 170 s, dissolvenze 13, volti poco visibili [9, 18]
+mar-rosso SCENA ROTTA 1 (desert, story): folla walk 60>150 n5 h.335; carro run 420>180 t.335; carro run 500>260 t.335; cavaliere run 590>350 n2 t.335
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 611, in <lambda>
+    G['velo'] = conserva(f"{spec['body']}-telo", 0, lambda: velo(h, H, tun, None, .40, .47, capelli=.006)) | dict(uni=vu)
+                                                            ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 266, in velo
+    p = _cadi(P, flat, F, [(body, bf), (tv, tf)], pin, frames=64)
+  File "/home/runner/work/bibbia/bibbia/studio/motore/vesti.py", line 193, in _cadi
+    import bpy
+ModuleNotFoundError: No module named 'bpy'
+
+mar-rosso SCENA ROTTA 2 (desert, word): folla fear 100 n5; carro run 430>300; carro run 500>370; cavaliere run 580>450 n2
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 3 (desert, story): mose stand 150; folla shout 255 n4 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 4 (redshore, word): folla stand 95 n3; mose talk 200 +verga; folla stand 305 n3 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 5 (redshore, story): folla stand 80 n3; mose stretch 160 +verga; nuvola fire 330 y200
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 6 (redsea, word): acque open 200 y214 t.207; mose stretch 110 y214 +verga; folla fear 320 y200 n4 f h.60; folla walk 205>205 y214>-240 n6 t.60
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 7 (redsea, story): carro run 172>172 y214>-330; carro run 236>236 y260>-280; acque close 200 y214 t.52
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 8 (redshore, story): folla praise 100 n4; mose raise 205 +verga; folla praise 310 n4 f
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 9 (dawn, message): mose walk 105>280
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 10 (dawn, message): mose stand 178
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 11 (dawn, word): mose raise 200
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso SCENA ROTTA 12 (lamp, prayer): mose pray 200; luce pray 200 y40
+Traceback (most recent call last):
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1348, in metti
+    self.scena.butta()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/scena.py", line 1260, in butta
+    L.gl.drop(m)
+    ~~~~~~~~~^^^
+  File "/home/runner/work/bibbia/bibbia/studio/motore/gl.py", line 308, in drop
+    self.items.remove(m)
+    ~~~~~~~~~~~~~~~~~^^^
+ValueError: list.remove(x): x not in list
+
+mar-rosso: 13 scene in 73 s
+mar-rosso: 12 scene da correggere
