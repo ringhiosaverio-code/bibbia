@@ -1,0 +1,23 @@
+{
+ "id": "fornace",
+ "durata": 170.42,
+ "attesa": 170.42,
+ "inquadrature": 42,
+ "peso": 12.8,
+ "kb_video": 534,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.4,
+  "voce_su_ambiente": 17.4,
+  "durata": 170.42
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  38,
+  121
+ ],
+ "volti": 0.82,
+ "errori": []
+}

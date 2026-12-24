@@ -1,0 +1,23 @@
+{
+ "id": "anna",
+ "durata": 162.88,
+ "attesa": 162.88,
+ "inquadrature": 40,
+ "peso": 12.5,
+ "kb_video": 550,
+ "suono": {
+  "volume": -16.1,
+  "picco": -1.5,
+  "voce_su_musica": 14.4,
+  "voce_su_ambiente": 29.1,
+  "durata": 162.88
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  42,
+  142
+ ],
+ "volti": 0.85,
+ "errori": []
+}

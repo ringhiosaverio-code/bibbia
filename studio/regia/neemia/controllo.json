@@ -1,0 +1,23 @@
+{
+ "id": "neemia",
+ "durata": 223.67,
+ "attesa": 223.67,
+ "inquadrature": 55,
+ "peso": 12.8,
+ "kb_video": 390,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 14.6,
+  "voce_su_ambiente": 20.6,
+  "durata": 223.65
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  39,
+  136
+ ],
+ "volti": 0.83,
+ "errori": []
+}

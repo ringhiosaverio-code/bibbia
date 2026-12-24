@@ -1,0 +1,23 @@
+{
+ "id": "cinque-pani",
+ "durata": 155.92,
+ "attesa": 155.92,
+ "inquadrature": 37,
+ "peso": 12.7,
+ "kb_video": 590,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 14.0,
+  "voce_su_ambiente": 18.9,
+  "durata": 155.93
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  140
+ ],
+ "volti": 0.9,
+ "errori": []
+}

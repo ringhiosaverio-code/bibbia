@@ -1,0 +1,23 @@
+{
+ "id": "naufragio",
+ "durata": 164.83,
+ "attesa": 164.83,
+ "inquadrature": 41,
+ "peso": 12.7,
+ "kb_video": 552,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 17.6,
+  "voce_su_ambiente": 8.0,
+  "durata": 164.84
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  40,
+  102
+ ],
+ "volti": 0.78,
+ "errori": []
+}
