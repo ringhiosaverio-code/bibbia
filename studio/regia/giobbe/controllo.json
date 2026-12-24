@@ -1,0 +1,23 @@
+{
+ "id": "giobbe",
+ "durata": 217.42,
+ "attesa": 217.42,
+ "inquadrature": 50,
+ "peso": 12.8,
+ "kb_video": 402,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.3,
+  "voce_su_ambiente": 20.2,
+  "durata": 217.42
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  120
+ ],
+ "volti": 0.91,
+ "errori": []
+}
