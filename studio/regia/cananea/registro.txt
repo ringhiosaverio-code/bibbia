@@ -1,2 +1,2 @@
-cananea: 11 scene in 153 s
-cananea: 42 inquadrature, 156 s, dissolvenze 14, volti poco visibili []
+cananea: 11 scene in 136 s
+cananea: 41 inquadrature, 156 s, dissolvenze 14, volti poco visibili [7, 25]
