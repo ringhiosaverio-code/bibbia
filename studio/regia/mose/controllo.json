@@ -3,7 +3,7 @@
  "durata": 156.12,
  "attesa": 156.12,
  "inquadrature": 41,
- "peso": 12.8,
+ "peso": 12.7,
  "kb_video": 589,
  "suono": {
   "volume": -16.0,
@@ -18,6 +18,6 @@
   41,
   128
  ],
- "volti": 0.87,
+ "volti": 0.89,
  "errori": []
 }
