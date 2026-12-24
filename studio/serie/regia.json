@@ -103,8 +103,9 @@
   "chi": "giobbe",
   "con": null,
   "cast": {
-   "2": "giobbe stand 160; servo run 380>232",
-   "4": "giobbemalato sad 205"
+   "2": "giobbe stand 160; servo run 380>232; cammello stand 60 n2",
+   "4": "giobbemalato sad 205",
+   "1": "giobbe bless 140; giovane stand 205 f; giovane2 stand 232 f; ragazza stand 258 f; cammello stand 345 n3 f +vedi; bue stand 40 n2 +vedi; asino stand 300 n2 f"
   },
   "luoghi": {
    "2": "flock"
@@ -124,6 +125,12 @@
     }
    ],
    "12": [
+    1,
+    {
+     "luogo": "flock",
+     "luce": "alba",
+     "cast": "giobbe pray/raise.55 150; cammello walk 210>330 n4 +vedi; bue walk 60>150 n2; asino walk -20>76 n2"
+    },
     2,
     {
      "luogo": "table",

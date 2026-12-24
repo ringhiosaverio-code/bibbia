@@ -19,6 +19,7 @@ import {
   STORY_BY_ID,
   VIDEOS,
   VIDEO_THEMES,
+  VIDEO_ALSO,
   VIDEO_BY_ID,
   MOMENT_BY_ID,
 } from '@/content';
@@ -298,6 +299,11 @@ describe('Video-racconti', () => {
     expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia', 'abramo', 'ester', 'tempesta-sedata', 'pietro-rinnegamento', 'eliseo', 'pietro-acque', 'cinque-pani', 'samuele', 'centurione', 'tommaso']);
     unique(VIDEOS.map((v) => v.id), 'video');
     unique(VIDEOS.flatMap((v) => (v.storyId ? [v.storyId] : [])), 'storia collegata a un video');
+    for (const [story, video] of Object.entries(VIDEO_ALSO)) {
+      expect(STORY_BY_ID.has(story), `${story}: storia inesistente`).toBe(true);
+      expect(VIDEO_BY_ID.has(video), `${story}: video inesistente ${video}`).toBe(true);
+      expect(VIDEOS.some((v) => v.storyId === story), `${story}: ha già il suo video`).toBe(false);
+    }
     for (const v of VIDEOS) {
       if (v.storyId) expect(STORY_BY_ID.has(v.storyId), `${v.id}: storia inesistente`).toBe(true);
       expect(isValidPassage(v.passage), `${v.id}: passo non valido ${v.passage}`).toBe(true);

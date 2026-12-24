@@ -633,6 +633,7 @@ export const VIDEOS: VideoStory[] = [
   },
   {
     id: 'giacobbe-betel',
+    storyId: 'giacobbe-ed-esau',
     title: 'Giacobbe e la scala del cielo',
     tagline: 'Quando sei lontano da casa e ti senti solo',
     theme: 'solitudine',
@@ -682,6 +683,7 @@ export const VIDEOS: VideoStory[] = [
   },
   {
     id: 'getsemani',
+    storyId: 'gesu-nel-getsemani',
     title: 'Gesù nel Getsemani',
     tagline: 'Quando anche gli amici ti lasciano solo',
     theme: 'solitudine',
@@ -743,6 +745,7 @@ export const VIDEOS: VideoStory[] = [
 
   {
     id: 'lebbroso',
+    storyId: 'guarigione-del-lebbroso',
     title: 'Il lebbroso che Gesù toccò',
     tagline: 'Quando ti senti escluso da tutti',
     theme: 'solitudine',
@@ -1026,7 +1029,7 @@ export const VIDEOS: VideoStory[] = [
   },
   {
     id: 'emmaus',
-    storyId: 'risurrezione',
+    storyId: 'discepoli-di-emmaus',
     title: 'I due di Emmaus',
     tagline: 'Quando hai perso la speranza',
     theme: 'motivazione',
@@ -1086,6 +1089,7 @@ export const VIDEOS: VideoStory[] = [
   },
   {
     id: 'neemia',
+    storyId: 'neemia-ricostruisce-le-mura',
     title: 'Neemia e le mura da ricostruire',
     tagline: 'Quando il lavoro è troppo e le forze mancano',
     theme: 'motivazione',
@@ -1499,6 +1503,7 @@ export const VIDEOS: VideoStory[] = [
   },
   {
     id: 'fornace',
+    storyId: 'tre-giovani-nella-fornace',
     title: 'Tre giovani nella fornace',
     tagline: 'Quando sei nel fuoco della prova',
     theme: 'difficolta',
@@ -1551,6 +1556,7 @@ export const VIDEOS: VideoStory[] = [
   },
   {
     id: 'naufragio',
+    storyId: 'naufragio-di-paolo',
     title: 'Paolo e il naufragio',
     tagline: 'Quando ogni speranza sembra perduta',
     theme: 'difficolta',
@@ -1724,6 +1730,7 @@ export const VIDEOS: VideoStory[] = [
 
   {
     id: 'paolo-e-sila',
+    storyId: 'paolo-e-sila-in-carcere',
     title: 'Paolo e Sila: canti a mezzanotte',
     tagline: 'Quando sei nel buio e non vedi una via d’uscita',
     theme: 'difficolta',
@@ -1845,6 +1852,7 @@ export const VIDEOS: VideoStory[] = [
   },
   {
     id: 'iairo',
+    storyId: 'figlia-di-giairo',
     title: 'Iairo e la donna che toccò il mantello',
     tagline: 'Quando ti dicono che non c’è più speranza',
     theme: 'difficolta',
@@ -1913,6 +1921,7 @@ export const VIDEOS: VideoStory[] = [
   },
   {
     id: 'mar-rosso',
+    storyId: 'mar-rosso',
     title: 'Il popolo davanti al Mar Rosso',
     tagline: 'Quando sei con le spalle al muro',
     theme: 'difficolta',
@@ -2523,6 +2532,7 @@ export const VIDEOS: VideoStory[] = [
   },
   {
     id: 'pietro-acque',
+    storyId: 'gesu-cammina-sulle-acque',
     title: 'Pietro cammina sulle acque',
     tagline: 'Quando la paura ti fa affondare',
     theme: 'insicurezza',
@@ -2639,8 +2649,25 @@ export const VIDEOS: VideoStory[] = [
 ];
 
 export const VIDEO_BY_ID = new Map(VIDEOS.map((v) => [v.id, v]));
-/** video collegati a una storia dell'app (al massimo uno per storia, lo controllano i test) */
-export const VIDEO_BY_STORY = new Map(VIDEOS.flatMap((v) => (v.storyId ? [[v.storyId, v] as const] : [])));
+/** altre storie dell'app che un video racconta, anche solo in parte: storia → video */
+export const VIDEO_ALSO: Record<string, string> = {
+  'chiamata-di-abramo': 'abramo',
+  'abramo-e-la-promessa': 'abramo',
+  'giuseppe-venduto': 'giuseppe',
+  'giuseppe-in-egitto': 'giuseppe',
+  'giuseppe-interpreta-i-sogni': 'giuseppe',
+  'giuseppe-perdona-i-fratelli': 'giuseppe',
+  'roveto-ardente': 'mose',
+  'elia-sul-monte-oreb': 'elia',
+  'annuncio-ai-pastori': 'natale',
+  'donna-che-tocca-il-mantello': 'iairo',
+  'pesca-dopo-la-risurrezione': 'pietro-rinnegamento',
+};
+/** il video di una storia dell'app (un video appartiene al massimo a una storia, lo controllano i test) */
+export const VIDEO_BY_STORY = new Map<string, VideoStory>([
+  ...Object.entries(VIDEO_ALSO).flatMap(([s, id]) => (VIDEO_BY_ID.has(id) ? [[s, VIDEO_BY_ID.get(id)!] as const] : [])),
+  ...VIDEOS.flatMap((v) => (v.storyId ? [[v.storyId, v] as const] : [])),
+]);
 
 export const VIDEO_THEMES: { id: VideoStory['theme']; title: string; text: string }[] = [
   { id: 'solitudine', title: 'Quando ti senti solo', text: 'Storie di persone che si sono sentite sole, tradite o escluse, e non sono state lasciate sole.' },

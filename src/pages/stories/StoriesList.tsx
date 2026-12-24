@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import { Search } from 'lucide-react';
+import { Play, Search } from 'lucide-react';
 import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { StoryCard } from '@/components/blocks';
 import { EmptyState } from '@/components/ui/primitives';
-import { STORIES } from '@/content';
+import { STORIES, VIDEO_BY_STORY } from '@/content';
+import { cartoonOf } from '@/lib/cartoons';
 import { normalize } from '@/lib/text';
 import { useTitle } from '@/lib/hooks';
 
@@ -19,12 +20,15 @@ const TEACHINGS = (() => {
   return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'it')).map(([t]) => t);
 })();
 
+const WITH_CARTOON = new Set(STORIES.filter((s) => VIDEO_BY_STORY.has(s.id) && cartoonOf(VIDEO_BY_STORY.get(s.id)!)).map((s) => s.id));
+
 export function StoriesList() {
   useTitle('Storie bibliche');
   const [params, setParams] = useSearchParams();
   const testament = (params.get('t') as 'AT' | 'NT' | null) ?? null;
   const facet = (params.get('per') as Facet | null) ?? 'periodo';
   const value = params.get('val');
+  const cartoon = params.get('cartone') === '1';
   const [q, setQ] = useState('');
 
   const set = (patch: Record<string, string | null>) => {
@@ -42,6 +46,7 @@ export function StoriesList() {
     const nq = normalize(q);
     return STORIES.filter((s) => {
       if (testament && s.testament !== testament) return false;
+      if (cartoon && !WITH_CARTOON.has(s.id)) return false;
       if (value) {
         if (facet === 'periodo' && s.period !== value) return false;
         if (facet === 'personaggio' && !s.characters.includes(value)) return false;
@@ -50,7 +55,7 @@ export function StoriesList() {
       if (nq) return normalize([s.title, s.summary, ...s.characters, ...s.teachings, s.period].join(' ')).includes(nq);
       return true;
     });
-  }, [testament, facet, value, q]);
+  }, [testament, cartoon, facet, value, q]);
 
   return (
     <>
@@ -73,6 +78,11 @@ export function StoriesList() {
               {label}
             </button>
           ))}
+          {WITH_CARTOON.size > 0 && (
+            <button onClick={() => set({ cartone: cartoon ? null : '1' })} className={`chip shrink-0 ${cartoon ? 'chip-active' : ''}`} aria-pressed={cartoon}>
+              <Play className="size-3 fill-current" /> Con il cartone
+            </button>
+          )}
         </div>
 
         <div className="mt-4 flex items-center gap-1 text-[0.93rem]">

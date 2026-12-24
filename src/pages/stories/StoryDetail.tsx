@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import { ChevronLeft, ChevronRight, ExternalLink, Video } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Play, Video } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { Hero, Labeled, NotFoundBlock, PrayerBlock, Tile } from '@/components/blocks';
 import { ExplainedVerse, OpenInBible, VerseCard } from '@/components/VerseCard';
@@ -11,6 +11,7 @@ import { MOMENTS, STORIES, STORY_BY_ID, VIDEO_BY_STORY } from '@/content';
 import { VideoCard } from '@/components/VideoCard';
 import { formatPassage, formatRef, readerHref } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
+import { cartoonOf } from '@/lib/cartoons';
 import { useTitle, useTrackView } from '@/lib/hooks';
 import { storySegments } from '@/lib/listen';
 
@@ -44,7 +45,7 @@ export function StoryDetail() {
     <>
       <TopBar title={story.title} back="/storie" actions={<FavoriteButton fav={fav} />} />
       <Page>
-        <Hero scene={story.scene} eyebrow={`${story.testament === 'AT' ? 'Antico Testamento' : 'Nuovo Testamento'} · ${story.period}`} title={story.title}>
+        <Hero scene={story.scene} video={videoStory} eyebrow={`${story.testament === 'AT' ? 'Antico Testamento' : 'Nuovo Testamento'} · ${story.period}`} title={story.title}>
           <Link to={readerHref(story.passage)} className="mt-1 inline-block font-display text-base font-semibold text-accent hover:underline">
             {formatPassage(story.passage)}
           </Link>
@@ -57,6 +58,11 @@ export function StoryDetail() {
             ))}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
+            {videoStory && cartoonOf(videoStory) && (
+              <Link to={`/video/${videoStory.id}`} className="btn btn-primary">
+                <Play className="size-4 fill-current" /> Guarda il cartone
+              </Link>
+            )}
             <ListenButton sourceId={sourceId} title={story.title} segments={segments} label="Ascolta il racconto" />
             <OpenInBible refOrPassage={story.passage} />
             <ShareButton compact={false} title={story.title} text={`${story.title} (${formatPassage(story.passage)})\n${story.summary}`} />

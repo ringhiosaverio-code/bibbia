@@ -123,6 +123,7 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
   motivazione: [
     {
       id: 'risurrezione',
+      storyId: 'risurrezione',
       title: 'L’alba della risurrezione',
       tagline: 'Quando pensi che sia tutto finito',
       theme: 'motivazione',
@@ -177,6 +178,7 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
     },
     {
       id: 'manna',
+      storyId: 'manna-nel-deserto',
       title: 'La manna nel deserto',
       tagline: 'Quando ti preoccupi per il domani',
       theme: 'motivazione',
@@ -337,6 +339,7 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
   difficolta: [
     {
       id: 'abramo-isacco',
+      storyId: 'fede-di-abramo',
       title: 'Abramo sul monte Moria',
       tagline: 'Quando la prova ti sembra troppo grande',
       theme: 'difficolta',
@@ -392,6 +395,7 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
     },
     {
       id: 'giacobbe-lotta',
+      storyId: 'lotta-di-giacobbe',
       title: 'Giacobbe lotta fino all’alba',
       tagline: 'Quando la notte sembra non finire',
       theme: 'difficolta',
@@ -447,6 +451,7 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
     },
     {
       id: 'paralitico',
+      storyId: 'paralitico-calato-dal-tetto',
       title: 'Il paralitico calato dal tetto',
       tagline: 'Quando da solo non ce la fai',
       theme: 'difficolta',
@@ -559,6 +564,7 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
   insicurezza: [
     {
       id: 'samuele',
+      storyId: 'samuele-ascolta-dio',
       title: 'Samuele ascolta nella notte',
       tagline: 'Quando non sai riconoscere la voce di Dio',
       theme: 'insicurezza',
@@ -608,6 +614,7 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
     },
     {
       id: 'centurione',
+      storyId: 'servo-del-centurione',
       title: 'La fede del centurione',
       tagline: 'Quando ti senti indegno',
       theme: 'insicurezza',
@@ -657,6 +664,7 @@ export const NEW_VIDEOS: Record<VideoTheme, VideoStory[]> = {
     },
     {
       id: 'tommaso',
+      storyId: 'gesu-appare-a-tommaso',
       title: 'Tommaso e i suoi dubbi',
       tagline: 'Quando i dubbi ti bloccano',
       theme: 'insicurezza',

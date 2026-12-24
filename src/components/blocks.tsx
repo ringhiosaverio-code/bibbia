@@ -1,22 +1,40 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { Check, ChevronRight, HandHeart } from 'lucide-react';
+import { Check, ChevronRight, HandHeart, Play } from 'lucide-react';
 import { SceneImage } from './SceneImage';
+import { Cover, PlayDot } from './VideoCard';
 import { ContentIcon } from './ContentIcon';
 import { ListenButton, useActiveSegment } from './ListenButton';
 import { FavoriteButton, type FavInput } from './FavoriteButton';
 import { SourceBadge } from './ui/primitives';
+import { VIDEO_BY_STORY } from '@/content';
 import { formatPassage } from '@/lib/bible/reference';
+import { cartoonOf, clock } from '@/lib/cartoons';
 import { prayerSegments } from '@/lib/listen';
 import { useUser } from '@/store/userStore';
 import { toast } from './ui/toast';
-import type { IconName, SceneName, Story } from '@/types/content';
+import type { IconName, SceneName, Story, VideoStory } from '@/types/content';
 
 /** Intestazione illustrata delle pagine di dettaglio. */
-export function Hero({ scene, eyebrow, title, subtitle, children }: { scene: SceneName; eyebrow?: string; title: string; subtitle?: string; children?: ReactNode }) {
+export function Hero({ scene, video, eyebrow, title, subtitle, children }: { scene: SceneName; video?: VideoStory; eyebrow?: string; title: string; subtitle?: string; children?: ReactNode }) {
+  const cartoon = video && cartoonOf(video);
   return (
     <header>
-      <SceneImage scene={scene} eager className="aspect-[16/9] w-full rounded-[1.75rem] shadow-soft" />
+      {cartoon ? (
+        <Link to={`/video/${video.id}`} aria-label={`Guarda il cartone: ${video.title}`} className="group relative block aspect-[16/9] w-full overflow-hidden rounded-[1.75rem] shadow-soft transition active:scale-[0.99]">
+          <Cover video={video} eager className="transition duration-700 group-hover:scale-105" />
+          <span className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent to-55%" />
+          <span className="absolute inset-0 grid place-items-center">
+            <PlayDot />
+          </span>
+          <span className="su-foto absolute inset-x-4 bottom-3 flex items-end justify-between gap-3 text-white">
+            <span className="text-[0.95rem] font-semibold">Guarda il cartone</span>
+            <span className="text-[0.8rem] font-semibold">{clock(cartoon.duration)}</span>
+          </span>
+        </Link>
+      ) : (
+        <SceneImage scene={scene} eager className="aspect-[16/9] w-full rounded-[1.75rem] shadow-soft" />
+      )}
       <div className="pt-5">
         {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
         <h1 className="title-display text-[1.95rem] leading-[1.12] text-balance">{title}</h1>
@@ -94,9 +112,20 @@ export function PrayerBlock({ id, title, paragraphs, fav, eyebrow = 'Preghiera',
 }
 
 export function StoryCard({ story, compact = false }: { story: Story; compact?: boolean }) {
+  const video = VIDEO_BY_STORY.get(story.id);
+  const cartoon = video && cartoonOf(video);
   return (
     <Link to={`/storie/${story.id}`} className="card-tap flex items-center gap-3.5 p-2.5 pr-3">
-      <SceneImage scene={story.scene} className={`${compact ? 'size-20' : 'size-[6.25rem]'} shrink-0 rounded-2xl`} />
+      {cartoon ? (
+        <span className={`relative block ${compact ? 'size-20' : 'size-[6.25rem]'} shrink-0 overflow-hidden rounded-2xl`}>
+          <Cover video={video} />
+          <span className="absolute right-1.5 bottom-1.5 grid size-7 place-items-center rounded-full bg-white/95 text-night shadow-lift" role="img" aria-label="Con il cartone animato">
+            <Play className="ml-0.5 size-3 fill-current" />
+          </span>
+        </span>
+      ) : (
+        <SceneImage scene={story.scene} className={`${compact ? 'size-20' : 'size-[6.25rem]'} shrink-0 rounded-2xl`} />
+      )}
       <span className="min-w-0 flex-1 py-1">
         <span className="tinta-storie block text-[0.78rem] font-semibold text-tinta">{formatPassage(story.passage)}</span>
         <span className="mt-0.5 block text-[1.02rem] leading-snug font-bold tracking-tight">{story.title}</span>
