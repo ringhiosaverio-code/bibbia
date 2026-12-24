@@ -1,0 +1,23 @@
+{
+ "id": "abramo",
+ "durata": 198.17,
+ "attesa": 198.17,
+ "inquadrature": 49,
+ "peso": 12.8,
+ "kb_video": 448,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 16.4,
+  "voce_su_ambiente": 23.6,
+  "durata": 198.17
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  112
+ ],
+ "volti": 0.91,
+ "errori": []
+}
