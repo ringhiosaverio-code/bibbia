@@ -32,22 +32,6 @@
    "bytes": 3608775,
    "duration": 161.9
   },
-  "betesda": {
-   "engine": 2,
-   "hash": "17819b97a30203",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "143822f10619",
-   "bytes": 2738855,
-   "duration": 128.2
-  },
-  "braccia-alzate": {
-   "engine": 2,
-   "hash": "bdb3ee770a557",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "6522af7d76f5",
-   "bytes": 3377545,
-   "duration": 144.1
-  },
   "cananea": {
    "engine": 2,
    "hash": "a9404b917ec70",
@@ -55,14 +39,6 @@
    "audio": "62b3258e40a7",
    "bytes": 3433693,
    "duration": 147
-  },
-  "centurione": {
-   "engine": 2,
-   "hash": "499c057d18f5a",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "5eb6b5139bba",
-   "bytes": 2807585,
-   "duration": 121
   },
   "cinque-pani": {
    "engine": 2,
@@ -88,14 +64,6 @@
    "bytes": 3539724,
    "duration": 148.5
   },
-  "emmaus": {
-   "engine": 2,
-   "hash": "2a3e8a92a0b15",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "dc742c1cbc30",
-   "bytes": 4291009,
-   "duration": 176.5
-  },
   "ester": {
    "engine": 2,
    "hash": "181bab26d577e5",
@@ -120,14 +88,6 @@
    "bytes": 3997734,
    "duration": 164.3
   },
-  "getsemani": {
-   "engine": 2,
-   "hash": "16483cda3d6537",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "7e8b6cf2d022",
-   "bytes": 3284284,
-   "duration": 146.6
-  },
   "giacobbe-betel": {
    "engine": 2,
    "hash": "19b9f8fa49268b",
@@ -135,14 +95,6 @@
    "audio": "8fecb875a254",
    "bytes": 3345468,
    "duration": 151.6
-  },
-  "giacobbe-lotta": {
-   "engine": 2,
-   "hash": "ac6e6e7d39f4b",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "1286bb666623",
-   "bytes": 3805455,
-   "duration": 171.4
   },
   "giobbe": {
    "engine": 2,
@@ -200,14 +152,6 @@
    "bytes": 3730791,
    "duration": 161.7
   },
-  "lebbroso": {
-   "engine": 2,
-   "hash": "166679d2606be5",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "3cd1c9bbc61c",
-   "bytes": 3433319,
-   "duration": 154.3
-  },
   "manna": {
    "engine": 2,
    "hash": "1e7e53b94fc3f",
@@ -223,14 +167,6 @@
    "audio": "054f9a983504",
    "bytes": 4383276,
    "duration": 170.7
-  },
-  "maria-maddalena": {
-   "engine": 2,
-   "hash": "599375bcdb8f0",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "ae897aa9e46a",
-   "bytes": 3898749,
-   "duration": 171.6
   },
   "mefibosheth": {
    "engine": 2,
@@ -296,14 +232,6 @@
    "bytes": 3786519,
    "duration": 171.3
   },
-  "paralitico": {
-   "engine": 2,
-   "hash": "1f46c4abab13ab",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "5836e12a77e6",
-   "bytes": 3114865,
-   "duration": 139
-  },
   "pesca-miracolosa": {
    "engine": 2,
    "hash": "14f00c5f83ef72",
@@ -327,14 +255,6 @@
    "audio": "71779126b913",
    "bytes": 4636053,
    "duration": 202.1
-  },
-  "risurrezione": {
-   "engine": 2,
-   "hash": "12fcc106ad6200",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "b55735e0289f",
-   "bytes": 3941182,
-   "duration": 166.4
   },
   "rut": {
    "engine": 2,

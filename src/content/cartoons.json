@@ -47,6 +47,66 @@
    "hash": "17766adf2901e6",
    "bytes": 12562146,
    "duration": 135.2
+  },
+  "getsemani": {
+   "v": "cf591517",
+   "hash": "16483cda3d6537",
+   "bytes": 13373432,
+   "duration": 149.5
+  },
+  "lebbroso": {
+   "v": "29d05934",
+   "hash": "166679d2606be5",
+   "bytes": 13373435,
+   "duration": 158.6
+  },
+  "emmaus": {
+   "v": "2de1ef8c",
+   "hash": "2a3e8a92a0b15",
+   "bytes": 13396805,
+   "duration": 178.6
+  },
+  "maria-maddalena": {
+   "v": "97eddb01",
+   "hash": "599375bcdb8f0",
+   "bytes": 13374849,
+   "duration": 175.6
+  },
+  "centurione": {
+   "v": "677907c7",
+   "hash": "499c057d18f5a",
+   "bytes": 13494176,
+   "duration": 124.3
+  },
+  "giacobbe-lotta": {
+   "v": "6bab7b9f",
+   "hash": "ac6e6e7d39f4b",
+   "bytes": 13387613,
+   "duration": 173.4
+  },
+  "betesda": {
+   "v": "5a28451e",
+   "hash": "17819b97a30203",
+   "bytes": 11906593,
+   "duration": 131.7
+  },
+  "paralitico": {
+   "v": "4937c399",
+   "hash": "1f46c4abab13ab",
+   "bytes": 13387990,
+   "duration": 143.7
+  },
+  "braccia-alzate": {
+   "v": "ddcee3ba",
+   "hash": "bdb3ee770a557",
+   "bytes": 13376909,
+   "duration": 147.2
+  },
+  "risurrezione": {
+   "v": "3121b56c",
+   "hash": "12fcc106ad6200",
+   "bytes": 13359187,
+   "duration": 169.3
   }
  },
  "status": {}
