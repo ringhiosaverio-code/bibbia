@@ -1,0 +1,23 @@
+{
+ "id": "ossa-secche",
+ "durata": 162.33,
+ "attesa": 162.33,
+ "inquadrature": 40,
+ "peso": 12.8,
+ "kb_video": 565,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 14.9,
+  "voce_su_ambiente": 19.4,
+  "durata": 162.34
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  130
+ ],
+ "volti": 0.89,
+ "errori": []
+}
