@@ -469,6 +469,13 @@ def posa(nome, b, t, seme=0, **o):
         v = mani(metti(gs(), lean=(7, 0, 0), head=(0, 8, 0)), 'coscia', 'offre')
         v[D['handr']] += (0, .03 * OND(t, .4), .03 * OND(t, .6))
         return v
+    if nome == 'cavalca':                                    # in sella: ginocchia larghe attorno al dorso, redini in mano
+        v = gambe_sedia(b, .52)
+        for s, g in (('l', 1), ('r', -1)):
+            v[D['foot' + s]] = (.12, g * .335, b.caviglia)
+            v[D['pole' + s]] = (1, g * .85, .35)
+            v[D['toe' + s]] = (1, g * .22, .1)
+        return mani(metti(v, lean=(8, 0, 0), head=(0, 4, 0)), dict(mano('regge'), hand=(-.24, .46, -.30)), dict(mano('regge'), hand=(-.16, .50, -.34)))
     if nome == 'row':
         v = metti(gs(), lean=(10, 0, 0))
         k, q = OND(t, .5, seme * .02), OND(t, .5, seme * .02 + .25)

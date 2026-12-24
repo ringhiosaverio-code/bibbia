@@ -40,6 +40,9 @@ def carica(nome):
             f = G.Forma(z[v].astype(float), z[t].astype(int), z[n].astype(float) / (127 if a == 'pelle' else 1), z[c].astype(float))
             if a == 'pelle':
                 f.ao = z['ao'].astype(float) / 255
+            if a == 'pelle':                                     # dove si monta in sella
+                k = (np.abs(f.v[:, 0] - .06) < .10) & (np.abs(f.v[:, 1]) < .06)
+                d['sella'] = np.array([.06, 0, f.v[k, 2].max() if k.any() else d['J'][0][2]])
             d[a] = dict(f=f, i=i, w=(q / q.sum(1, keepdims=True)).astype(np.float32), v=f.v.astype(np.float32), n=f.n.astype(np.float32))
         _PRONTI[nome] = d
     return _PRONTI[nome]
@@ -218,3 +221,75 @@ class Animale:
             T = np.einsum('vk,vkij->vij', q['w'], B[q['i']])
             self.m[a, 0][0].update(np.einsum('vij,vj->vi', T[:, :, :3], q['v']) + T[:, :, 3], np.einsum('vij,vj->vi', T[:, :, :3], q['n']))
         self.testa_at = self.at + W @ M['testa'][1]
+        self.sella = self.at + W @ (r0 + R0 @ (self.d['sella'] - J['corpo'])), W @ R0 / k      # punto e direzione della sella
+
+
+def fermo(L, specie, posa='bruca', t=4.5, seme=0):
+    """la forma di un animale fermo in una posa: per le greggi lontane, tante copie di poche figure"""
+    nome = specie + '_lontana' if (CASSA / f'{specie}_lontana.npz').exists() else specie
+    if nome not in MODI:
+        MODI[nome] = MODI[specie]
+    n0 = len(L.maglie)
+    a = Animale(L, nome, seme=seme, posa=posa)
+    a.muovi(t, (0, 0, 0), 0, None, posa)
+    F = []
+    for m, f in a.m.values():
+        g = G.Forma(m.dyn[:, :3].astype(float).copy(), f.t, m.dyn[:, 3:].astype(float).copy(), f.c)
+        g.ao = getattr(f, 'ao', None) if getattr(f, 'ao', None) is not None else np.ones(len(g.v))
+        F.append(g)
+    ao = np.concatenate([g.ao for g in F])
+    for m in L.maglie[n0:]:
+        L.gl.drop(m)
+    del L.maglie[n0:]
+    u = G.unisci(*F)
+    u.ao = ao
+    return u
+
+
+def occupato(L, h):
+    """dove ci sono già alberi, sassi e muretti: restituisce f(x, y) = metri liberi attorno"""
+    from scipy.spatial import cKDTree
+    P, D = [], []
+    for m in L.maglie:
+        if m.inst is None:
+            v = m.dyn[:, :3]
+            k = v[:, 2] > h(v[:, 0], v[:, 1]) + .14
+            if k.any() and np.ptp(v[:, 0]) < 60:
+                P.append(v[k][::3, :2])
+        elif m.copie is not None:
+            I, _, r = m.copie
+            k = r > .32
+            if k.any():
+                D.append(np.c_[I[k, 3], I[k, 7], np.minimum(.95, r[k] * .75)])
+    T = cKDTree(np.concatenate(P)) if P else None
+    D = np.concatenate(D) if D else np.zeros((0, 3))
+
+    def f(x, y):
+        a = T.query((x, y))[0] if T is not None else 9.0
+        b = float((np.hypot(D[:, 0] - x, D[:, 1] - y) - D[:, 2]).min()) if len(D) else 9.0
+        return min(a, b)
+    return f
+
+
+def gregge(L, h, vive, lontane, seme=0, specie='pecora', pose=('bruca', 'bruca', 'sta'), notte=False):
+    """vive: [(x, y, verso, posa)] si muovono davvero; lontane: [(x, y)] sono copie ferme, piccole nell'inquadratura"""
+    from . import natura as N
+    r = np.random.default_rng(seme + 5)
+    B = [Animale(L, specie, (x, y, float(h(x, y))), yaw, r.uniform(.90, 1.06), seme * 3 + i, posa) for i, (x, y, yaw, posa) in enumerate(vive)]
+
+    def mv(t, dt):
+        for a in B:
+            a.muovi(t)
+    if B:
+        L.moto.append(mv)
+        mv(0, 0)
+        L.bestie = getattr(L, 'bestie', []) + B
+    P = np.array(lontane, float).reshape(-1, 2)
+    if len(P):
+        k = r.integers(0, len(pose), len(P))
+        for i, posa in enumerate(pose):
+            q = P[k == i]
+            if len(q):
+                L.forma(fermo(L, specie, posa, 4.5 if posa == 'bruca' else 1.0 + i, i + 1), 'cuoio', gruppo='fermo', cull=False, uni=dict(rough=.90, grain=.26, relief=.020, scale=5.0),
+                        inst=N.matrici(np.c_[q, h(q[:, 0], q[:, 1])], (.86, 1.06), None, 0, seme + i))
+    return B

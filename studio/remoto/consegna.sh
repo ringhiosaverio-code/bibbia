@@ -11,7 +11,7 @@ git diff --cached --quiet && { echo 'niente di nuovo'; exit 0; }
 git commit -qm "$m"
 git checkout -q -- .                                # questa copia è usa e getta: si consegna solo ciò che è stato chiesto
 for i in $(seq 1 25); do
-  git fetch -q origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD && git push -q origin "HEAD:$GITHUB_REF_NAME" && { echo "consegnato al tentativo $i"; exit 0; }
+  git fetch -q origin "$GITHUB_REF_NAME" && git rebase -X theirs -q FETCH_HEAD && git push -q origin "HEAD:$GITHUB_REF_NAME" && { echo "consegnato al tentativo $i"; exit 0; }
   git rebase --abort 2>/dev/null
   sleep $((RANDOM % 9 + 2))
 done

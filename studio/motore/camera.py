@@ -14,7 +14,7 @@ from .scena import Persona, V
 AL = 20.25                       # altezza del fotogramma 16:9 su un sensore largo 36 mm
 # quanto è grande, e dov'è il centro, ciò che accade a un oggetto
 INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'pietratomba': ((0, 0, 1.1), 1.7), 'altare': ((0, 0, .9), 1.5), 'fuococielo': ((0, 0, 2.6), 3.2), 'acque': ((0, 10, 2.6), 6.4), 'carrifuoco': ((0, 24, 4.6), 9.5), 'pescione': ((-1.5, 0, .15), 4.1), 'porta': ((0, 0, 1.2), 1.5), 'catene': ((0, 0, .5), .7), 'barca': ((0, 0, 1.5), 3.2),
-            'nave': ((0, 0, 3.0), 6.6), 'arcanoe': ((0, 0, 3.5), 9.0), 'carro': ((0, 0, 1.2), 2.4), 'leone': ((0, 0, .7), 1.1), 'pecora': ((0, 0, .45), 1.1), 'montone': ((0, 0, .5), .9), 'maiale': ((0, 0, .4), 1.0), 'pesci': ((0, .8, .4), 1.1), 'colomba': ((0, 0, 0), .7),
+            'nave': ((0, 0, 3.0), 6.6), 'arcanoe': ((0, 0, 3.5), 9.0), 'carro': ((0, 0, 1.2), 2.4), 'leone': ((0, 0, .7), 1.1), 'pecora': ((0, 0, .45), 1.1), 'montone': ((0, 0, .5), .9), 'maiale': ((0, 0, .4), 1.0), 'leonessa': ((0, 0, .7), 1.2), 'cavallo': ((0, 0, .95), 1.6), 'cavaliere': ((0, 0, 1.2), 2.2), 'roveto': ((0, 0, .85), 1.0), 'asino': ((0, 0, .75), 1.2), 'bue': ((0, 0, .8), 1.5), 'cammello': ((0, 0, 1.2), 2.0), 'pesci': ((0, .8, .4), 1.1), 'colomba': ((0, 0, 0), .7),
             'gloria': ((0, 14, 7.5), 8.0), 'nuvola': ((0, 3.2, 3.6), 4.4), 'stella': ((0, 0, 0), 0), 'arca': ((0, 0, .5), 1.4), 'bara': ((0, 0, .2), 1.4), 'calato': ((0, .35, 1.6), 1.7), 'mangiatoia': ((0, 0, .5), .75), 'statua': ((0, 0, 2.6), 3.2),
             'brace': ((0, 0, .3), .75), 'pietre': ((0, .5, .5), 1.2), 'ceste': ((0, .3, .3), 1.9), 'cuore': ((0, .35, 1.9), .5), 'covone': ((0, 0, .5), .9), 'trono': ((0, 0, .9), 1.3), 'lettere': ((0, 3, 1), 3), 'vaso': ((0, 0, .35), .6), 'orcio': ((0, 0, .25), .5)}
 # parole del racconto → persone
@@ -176,6 +176,9 @@ class Operatore:
                 x = sin(P) or P
                 i = s['parte'][0]
                 q.update(tipo=['alto', 'primo', 'basso', 'mezza'][(i + giro) % 4] if x else 'totale', chi=x[:1])
+                rov = next((j for j, c in enumerate(S.cose) if c.q.chi == 'roveto'), None)
+                if rov is not None and i % 2 == 0:            # la voce viene dal pruno: si guarda il pruno, con chi ascolta davanti o da solo
+                    q.update(tipo='evento', chi=x[:1] if (i // 2 + S.i) % 2 == 0 else [], cosa=rov)
             elif fatti:
                 q.update(tipo='evento', chi=(sin(P) or P)[:2], cosa=S.cose.index(fatti[0]))
             elif not P:
@@ -248,7 +251,8 @@ class Operatore:
         if tipo == 'evento' and q.get('cosa') is not None:
             c = S.cose[q['cosa']]
             for lens in (32, 26):
-                for az, el in ((-90 + r.uniform(-14, 14), 5), (-72, 9), (-108, 9), (-90, 16)):
+                fiume = c.q.chi == 'acque' and S.L.nome == 'river'            # il letto asciutto si vede solo dall'alto
+                for az, el in ((-90 + r.uniform(-14, 14), 14), (-66, 19), (-114, 19), (-90, 25)) if fiume else ((-90 + r.uniform(-14, 14), 5), (-72, 9), (-108, 9), (-90, 16)):
                     add('evento', 0, lens, az, el)
             del c
             return out

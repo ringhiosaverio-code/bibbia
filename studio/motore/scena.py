@@ -869,7 +869,7 @@ class Scena:
         if q.chi == 'altare' and L.posti.get('altare') is not None:
             return V(*L.posti['altare'])
         Y = {'trono': 1.5, 'mangiatoia': .55, 'altare': .9, 'legna': .9, 'statua': 4.6, 'covone': 1.1, 'brace': -.15, 'pietre': .3, 'ceste': .1, 'cisterna': .9, 'stele': .8, 'tavola': .95, 'muro': 1.4, 'nuvola': 1.5, 'arca': .4, 'bara': .5,
-             'pecora': .9, 'montone': 1.0, 'maiale': .9, 'leone': 1.0, 'carro': 1.2, 'pescione': .2, 'vaso': .5, 'orcio': .3, 'brocca': -.2, 'sasso': .1, 'cuore': .1, 'ceppi': .35, 'luce': .45, 'pesci': .2, 'gloria': 0, 'lettuccio': 0, 'stuoia': 0}.get(q.chi, .3)
+             'pecora': .9, 'montone': 1.0, 'maiale': .9, 'leone': 1.0, 'leonessa': 1.6, 'cavallo': 1.5, 'cavaliere': 1.5, 'asino': 1.2, 'bue': 1.5, 'cammello': 1.8, 'carro': 1.2, 'pescione': .2, 'vaso': .5, 'orcio': .3, 'brocca': -.2, 'sasso': .1, 'cuore': .1, 'ceppi': .35, 'luce': .45, 'pesci': .2, 'gloria': 0, 'lettuccio': 0, 'stuoia': 0}.get(q.chi, .3)
         if self.area[4]:
             X *= .74
         x0, x1 = self.area[:2]

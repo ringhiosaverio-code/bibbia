@@ -119,6 +119,16 @@ class Luce(Cosa):
             self.L.lampade.remove(self.lamp)
 
 
+class Roveto(Cosa):
+    """il pruno che arde fa già parte del luogo: qui serve alla macchina da presa, che lo inquadra quando la voce viene di là"""
+
+    def fai(self):
+        self.p = V(*self.L.posti.get('fulcro', (2.6, 1.6, 0))[:2], 0)
+
+    def centro(self, t):
+        return self.p
+
+
 class Stella(Luce):
     """una stella sola, o un cielo pieno (n40)"""
 
@@ -142,6 +152,10 @@ class Stella(Luce):
         Cosa.butta(self)
 
 
+LUNGHE = {'cavallo': (2.7, 1.05), 'cammello': (3.1, 1.15), 'bue': (2.5, 1.05), 'asino': (2.0, .85), 'leone': (2.5, .95), 'leonessa': (2.4, .95)}
+PASSO = {'cavallo': 1.1, 'cammello': 1.1, 'bue': .95, 'asino': 1.0}
+
+
 class Bestia(Cosa):
     specie = 'pecora'
 
@@ -153,18 +167,21 @@ class Bestia(Cosa):
         for k in range(n):
             sp = self.specie
             a = O.Animale(self.L, sp, scala=q.s * r.uniform(.92, 1.06), seme=q.i * 5 + k)
-            self.b.append((a, V(r.normal(0, .8), r.uniform(0, 1.6), 0) if k else V(0, 0, 0)))
+            lungo, largo = LUNGHE.get(sp, (1.25, .75))          # in fila per due, mai una dentro l'altra
+            self.b.append((a, V(-(k // 2) * lungo - (k % 2) * lungo * .42 + r.normal(0, .08), (k % 2) * largo + r.normal(0, .06), 0) if k else V(0, 0, 0)))
 
     def muovi(self, t, dt):
         S, q = self.S, self.q
         for a, o in self.b:
-            p, yaw, s, v = S.cammino(q, t, 1.0 if q.posa == 'walk' else 0.0)
-            p = p + o
+            p, yaw, s, v = S.cammino(q, t, PASSO.get(self.specie, 1.0) if q.posa == 'walk' else 0.0)
+            p = p + (V(o[0], o[1], 0) if abs(yaw) < 90 else V(-o[0], o[1], 0))
             z = S.piano(p[0], p[1])
             moving = v > .05
             a.muovi(t, (p[0], p[1], z), yaw, s if moving else None, None if moving else self.posa())
 
     def posa(self):
+        if self.q.posa in ('lie', 'sleep'):
+            return 'giace'
         return 'bruca' if self.q.i % 2 == 0 else 'sta'
 
     def testa(self):
@@ -183,7 +200,7 @@ class Leone(Bestia):
 
 
 def bestia(sp, posa='sta'):
-    return type('Bestia_', (Bestia,), dict(specie=sp, posa=lambda s: posa))
+    return type('Bestia_', (Bestia,), dict(specie=sp, posa=lambda s: 'giace' if s.q.posa in ('lie', 'sleep') else posa))
 
 
 class Carro(Cosa):
@@ -728,11 +745,48 @@ class SassoVolo(Cosa):
         return getattr(self, 'p', V(self.S.X(self.q.x1), 0, 2.0))
 
 
-class Lettere(Cosa):
-    """i messaggeri partono con gli ordini del re: rotoli che si allontanano"""
+class InSella:
+    """un cavallo con chi lo monta: il cavaliere segue il dorso"""
+
+    def __init__(self, L, chi, seme=0, scala=1.0, specie='cavallo', umore='severo'):
+        from .comparse import figura
+        self.b = O.Animale(L, specie, scala=scala, seme=seme)
+        self.p = O.Rigido(L, K.Pezzi().add('panno', figura(L.gl, chi, 'cavalca', .032, seme % 3, umore=umore)))
+
+    def muovi(self, t, at, yaw, passo=None, posa=None):
+        self.b.muovi(t, at, yaw, passo, posa)
+        p, R = self.b.sella
+        self.p.muovi(p - R @ V(0, 0, .52), R)
+
+
+class Cavaliere(Cosa):
+    """uno o più uomini a cavallo: al passo, al galoppo o fermi"""
 
     def fai(self):
-        self.h = [O.Animale(self.L, 'cavallo', scala=1.0, seme=k) for k in range(2)]
+        q = self.q
+        chi = next((x for x in ('siro', 'soldato', 'servo', 'auriga') if x in q.ogg), 'auriga')
+        self.v = 6.0 if q.posa == 'run' else 1.3
+        self.b = [(InSella(self.L, chi, q.i * 5 + k), V(-(k // 2) * 3.0 - (k % 2) * 1.4, (k % 2) * 1.35, 0)) for k in range(max(1, q.n))]
+
+    def centro(self, t):
+        return V(*self.S.cammino(self.q, t, self.v)[0][:2], 0)
+
+    def muovi(self, t, dt):
+        S, q = self.S, self.q
+        p, yaw, s, v = S.cammino(q, t, self.v)
+        for k, (a, o) in enumerate(self.b):
+            x = p + (V(o[0], o[1], 0) if abs(yaw) < 90 else V(-o[0], o[1], 0))
+            a.muovi(t + k * .17, (x[0], x[1], S.piano(x[0], x[1])), yaw, s + k * .41 if v > .1 else None, 'corre' if v > 2.5 else None)
+
+    def testa(self):
+        return self.b[0][0].b.testa_at
+
+
+class Lettere(Cosa):
+    """i messaggeri a cavallo partono con gli ordini del re"""
+
+    def fai(self):
+        self.h = [InSella(self.L, 'servo', k + 1) for k in range(2)]
 
     def muovi(self, t, dt):
         S, q = self.S, self.q
@@ -805,13 +859,31 @@ class Ceste(Cosa):
 
 
 class ArcaNoe(Cosa):
-    """l'arca sulle onde"""
+    """l'arca: sulle onde, oppure ferma a terra con la rampa davanti alla porta"""
 
     def fai(self):
-        self.m = O.Rigido(self.L, Q.scafo_arca(1.25))
-        self.p = V(self.at[0], 9.0)
+        self.terra = self.L.onde is None
+        P = Q.scafo_arca(1.25)
+        if self.terra:
+            self.p = V(self.at[0], 12.5)
+            z = float(self.S.piano(self.p[0], self.p[1]))
+            P.add('scuro', G.scatola(1.70, .10, 2.10, '#060302', .02).move((1.25, -2.72, 1.00)))      # la porta aperta
+            r = G.scatola(1.9, 5.6, .10, '#a5784c', .02).move((1.25, -5.35, .52), G.giro(10.5, 'x'))
+            r.x = r.v[:, [1, 0, 2]]
+            P.add('legno', r)
+            for k in range(10):                                      # i traversi, perché gli animali non scivolino
+                P.add('legno', G.scatola(1.8, .08, .05, '#6b4a30', .01).move((1.25, -2.95 - k * .52, 1.075 - k * .0965), G.giro(10.5, 'x')))
+            for sg in (-1, 1):
+                P.add('legno', G.tubo([[1.25 + sg * .95, -2.75, 1.75], [1.25 + sg * .95, -7.9, .75]], .035, lin('#7a5436'), 7), *[G.tubo([[1.25 + sg * .95, y, .2 + (y + 8) * .18], [1.25 + sg * .95, y, 2.30 + (y - .1) * .195]], .035, lin('#7a5436'), 7) for y in (-2.9, -4.5, -6.1, -7.7)])
+            self.m = O.Rigido(self.L, P)
+            self.m.muovi((self.p[0], self.p[1], z - .22), G.giro(-7))
+        else:
+            self.m = O.Rigido(self.L, P)
+            self.p = V(self.at[0], 9.0)
 
     def muovi(self, t, dt):
+        if self.terra:
+            return
         x, y = self.p
         q = [self.L.quota(x + a, y, t)[0] for a in (-6, 0, 6)]
         be = np.arctan2(q[2] - q[0], 12)
@@ -904,17 +976,27 @@ def _orcio(s):
     return P
 
 
+def _cespuglio(s):
+    P = K.Pezzi()
+    f = N.cespuglio(3, '#6f7c44', 1100, .62)
+    f.v = f.v * [1, 1, 1.35]
+    P.add('foglie', f)
+    P.add('legno', *[N._tronco([[0, 0, 0], [.16 * np.cos(a), .16 * np.sin(a), .35], [.42 * np.cos(a), .42 * np.sin(a), .80]], .030, .010, lin('#5a4230'), a, 6) for a in range(6)])
+    return P
+
+
 def _calce(s):
     return K.pietrone(.30, .55, 2)
 
 
 COSE = {
-    'luce': Luce, 'stella': Stella, 'pecora': Bestia, 'montone': bestia('montone'), 'maiale': bestia('maiale', 'bruca'), 'leone': Leone, 'carro': Carro, 'barca': Imbarcazione, 'nave': Nave,
+    'luce': Luce, 'stella': Stella, 'pecora': Bestia, 'montone': bestia('montone'), 'maiale': bestia('maiale', 'bruca'), 'leone': Leone, 'leonessa': bestia('leonessa'), 'cavallo': bestia('cavallo'), 'cavaliere': Cavaliere, 'asino': bestia('asino'), 'bue': bestia('bue'), 'cammello': bestia('cammello'), 'carro': Carro, 'barca': Imbarcazione, 'nave': Nave,
     'pietratomba': PietraTomba, 'mura': Mura, 'altare': Altare, 'fuococielo': FuocoCielo, 'vento': Vento, 'porta': Porta, 'catene': Catene, 'acque': Acque, 'nuvola': Nuvola, 'gloria': Gloria, 'colomba': Volo, 'cuore': Cuore, 'carrifuoco': CarriDiFuoco, 'pescione': Pescione,
     'pesci': Pesci, 'sasso_volo': SassoVolo, 'lettere': Lettere, 'calato': Calato, 'pietre': Pietre, 'ceste': Ceste, 'arcanoe': ArcaNoe, 'arca': ArcaAlleanza, 'bara': Bara, 'brace': Brace,
     'trono': fissa(lambda s: O.trono(), 0), 'lettuccio': fissa(lambda s: K.stuoia(.95, 2.05, coperta=1).move((0, 0, 0), G.giro(90))), 'stuoia': fissa(lambda s: K.letto(.95, 2.05).move((0, 0, 0), G.giro(90))),
     'sasso': fissa(lambda s: K.pietrone(.20 * (1.9 if s.q.s > 1.2 else 1.0), .42, 5)), 'mangiatoia': fissa(lambda s: O.mangiatoia(), 0), 'legna': fissa(_legna_su_altare, 0, .84), 'ceppi': fissa(lambda s: O.ceppi(), 0),
     'statua': fissa(lambda s: O.statua(), 0), 'cisterna': fissa(lambda s: O.cisterna(), 0), 'covone': fissa(lambda s: O.covone()), 'brocca': fissa(lambda s: K.vaso(.46, 0)), 'stele': fissa(lambda s: O.stele(), 0),
     'vaso': fissa(_vaso), 'orcio': fissa(_orcio), 'tavola': fissa(lambda s: Q.tavolata(s.L, K.Pezzi()) or K.Pezzi(), 0), 'muro': fissa(lambda s: O.pannelli_muro(max(1, s.q.n)), 0),
+    'roveto': Roveto, 'cespuglio': fissa(_cespuglio),
 }
 IGNORA = {'zzz'}

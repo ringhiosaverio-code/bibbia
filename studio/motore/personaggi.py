@@ -70,10 +70,12 @@ DI_SCENA = {
     'giuseppeservo': dict(robe='#b59b74', skin='#d9a77c', hair='#4a3020', head='hair', s=.92, belt='#5a4030'),                       # dopo che i fratelli gli hanno tolto la veste
     'sadrac': dict(robe='#b08a5a', skin='#c98f63', hair='#2e2018', head='hair', beard='short', s=.95, belt='#7a2f2a'),
     'mesac': dict(robe='#5a8a7a', skin='#a86c47', hair='#2a1c14', head='curly', s=.93, belt='#4a3326'),
+    'mosegiovane': dict(robe='#8a6a94', skin='#c98f63', hair='#2e2018', head='hair', beard='short', s=.98, belt='#c49a52', mantle='#c49a52'),                 # quando fugge dall'Egitto
+    'estergiovane': dict(robe='#7f9a86', skin='#d9a77c', hair='#3b2a1e', head='long', dress=True, s=.93, belt='#c9a05a'),                                  # prima di diventare regina
     'auriga': dict(robe='#efe6d0', skin='#a86c47', hair='#2a1c14', head='cloth', headc='#3d78a8', s=.95, belt='#d9a23a'),                                   # l'egiziano sul carro da guerra
     'abednego': dict(robe='#8a5a7a', skin='#d9a77c', hair='#5a3a24', head='turban', headc='#c9b48a', beard='short', s=.90, belt='#3f3a5a'),
 }
-ALIAS = {'giuseppeservo': 'giuseppe', 'giobbemalato': 'giobbe', 'giacobbevecchio': 'giacobbe', 'davideuomo': 'davide', 'davidere': 'davide', 'giuseppere': 'giuseppe', 'figliostracci': 'figlio', 'mardocheosacco': 'mardocheo', 'giacobbezoppo': 'giacobbe',
+ALIAS = {'mosegiovane': 'mose', 'estergiovane': 'ester', 'giuseppeservo': 'giuseppe', 'giobbemalato': 'giobbe', 'giacobbevecchio': 'giacobbe', 'davideuomo': 'davide', 'davidere': 'davide', 'giuseppere': 'giuseppe', 'figliostracci': 'figlio', 'mardocheosacco': 'mardocheo', 'giacobbezoppo': 'giacobbe',
          'mefibambino': 'mefibosheth', 'samuelegiovane': 'samuele', 'isaccogiovane': 'isacco'}
 
 

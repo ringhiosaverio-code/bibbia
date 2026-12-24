@@ -293,7 +293,11 @@
  },
  "natale": {
   "chi": "mariamadre",
-  "con": "giuseppesposo"
+  "con": "giuseppesposo",
+  "cast": {
+   "0": "giuseppesposo walk 40>190 +bastone; mariamadre walk 10>160; asino walk -50>96",
+   "1": "giuseppesposo walk 70>250 +bastone; mariamadre walk 38>218; asino walk -24>152"
+  }
  },
  "cananea": {
   "chi": "cananea",
@@ -392,7 +396,50 @@
  },
  "noe": {
   "chi": "noe",
-  "con": "donna"
+  "con": "donna",
+  "cast": {
+   "1": "noe pray 115; luce stand 115 s.8; soldato fight 290 f; persona fear 345 f",
+   "2": "arcanoe stand 196; noe call 338 f; donna stand 372 f; pecora walk 205>300 n2; cavallo walk 110>215 n2; cammello walk -30>85 n2; leone walk -110>-10; leonessa walk -140>-40",
+   "4": "noe pray 205; donna sit 262 f",
+   "5": "noe sit/sad.62 176; donna sit 244 f; giovane stand 296 f",
+   "6": "noe stand 170; donna stand 236 f",
+   "7": "noe stretch 70; colomba fly 110>420 t.62",
+   "8": "noe stretch 70; colomba fly 110>420 t.35",
+   "9": "noe stand 90",
+   "10": "noe raise 180; donna raise 222; giovane praise 262 f; pecora stand 330 n3; cavallo stand 60 n2"
+  },
+  "luoghi": {
+   "2": "valley",
+   "8": "dove",
+   "9": "dove"
+  },
+  "spezza": {
+   "6": [
+    1,
+    {
+     "luogo": "sea",
+     "luce": "alba",
+     "cast": "arcanoe stand 200 y172"
+    }
+   ],
+   "8": [
+    1,
+    {
+     "luogo": "dove",
+     "luce": "tramonto",
+     "cast": "noe reach 80; colomba fly 380>120 +olivo"
+    }
+   ],
+   "9": [
+    1,
+    {
+     "luogo": "mountain",
+     "luce": "alba",
+     "cast": "arcanoe stand 110; noe walk 128>262; donna walk 98>232; giovane walk 70>204; pecora walk 200>345 n4; cavallo walk 10>150 n2; cammello walk -110>30 n2; leone walk -190>-50; leonessa walk -220>-80",
+     "musica": "gioia"
+    }
+   ]
+  }
  },
  "risurrezione": {
   "chi": "maddalena",
@@ -612,9 +659,10 @@
    "1": "desert"
   },
   "cast": {
-   "1": "folla walk 60>150 n4 h.335; carro run 430>190 t.335; carro run 490>250 t.335",
+   "1": "folla walk 60>150 n5 h.335; carro run 420>180 t.335; carro run 500>260 t.335; cavaliere run 590>350 n2 t.335",
    "6": "acque open 200 y214 t.207; mose stretch 110 y214 +verga; folla fear 320 y200 n4 f h.60; folla walk 205>205 y214>-240 n6 t.60",
-   "7": "carro run 172>172 y214>-330; carro run 236>236 y260>-280; acque close 200 y214 t.52"
+   "7": "carro run 172>172 y214>-330; carro run 236>236 y260>-280; acque close 200 y214 t.52",
+   "2": "folla fear 100 n5; carro run 430>300; carro run 500>370; cavaliere run 580>450 n2"
   },
   "spezza": {
    "7": [
@@ -630,7 +678,12 @@
  },
  "abramo-isacco": {
   "chi": "abramo",
-  "con": "isaccogiovane"
+  "con": "isaccogiovane",
+  "cast": {
+   "2": "abramo walk 90>250 +bastone; isaccogiovane walk 56>216 +legna; servo walk 10>170; giovane walk -22>138; asino walk 0>150",
+   "6": "altare fire 200 t.472; legna stand 200 y178; isaccogiovane stand 120; cespuglio stand 338 y180; montone stand 322 y184; abramo walk/point.202 168>278",
+   "7": "abramo walk 80>290 +bastone; isaccogiovane walk 48>258; servo walk 2>212; giovane walk -30>180; asino walk -10>190"
+  }
  },
  "giacobbe-lotta": {
   "chi": "giacobbezoppo",
@@ -668,7 +721,58 @@
  },
  "mose": {
   "chi": "mose",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "1": "egypt",
+   "2": "mountain",
+   "8": "bush"
+  },
+  "luci": {
+   "1": "tramonto"
+  },
+  "cast": {
+   "0": "mose stand/bow.5 100; roveto stand 320",
+   "1": "mosegiovane run 70>330",
+   "2": "pecora walk 150>290 n5; mose walk 60>200 +bastone",
+   "3": "mose stand/kneel.382 110; roveto stand 320",
+   "4": "mose kneel 110; roveto stand 320",
+   "5": "mose talk 110; roveto stand 320",
+   "6": "mose fear/talk.35 110; roveto stand 320",
+   "7": "mose kneel 110; roveto stand 320",
+   "8": "mose talk 110; roveto stand 320"
+  },
+  "spezza": {
+   "1": [
+    1,
+    {
+     "luogo": "flock",
+     "luce": "giorno",
+     "cast": "pecora walk 160>300 n4; mose walk 70>210 +bastone"
+    }
+   ],
+   "2": [
+    1,
+    {
+     "luogo": "bush",
+     "cast": "mose walk/stand.30 50>120 +bastone; roveto stand 320; pecora stand 40 n3"
+    }
+   ],
+   "8": [
+    1,
+    {
+     "luogo": "desert",
+     "luce": "alba",
+     "cast": "mose walk/hug.46 80>186 +verga; aaronne walk/hug.46 330>214"
+    },
+    2,
+    {
+     "luogo": "desert",
+     "luce": "giorno",
+     "cast": "folla walk -40>120 n6; aaronne walk 60>214; mose walk 100>256 +verga; pecora walk -150>10 n4",
+     "musica": "gioia"
+    }
+   ]
+  }
  },
  "gedeone": {
   "chi": "gedeone",
@@ -697,12 +801,37 @@
   "chi": "abramo",
   "con": "sara",
   "luoghi": {
-   "11": "tent"
+   "11": "tent",
+   "3": "desert"
+  },
+  "cast": {
+   "2": "abramo walk 110>276 +bastone; sara walk 78>244; giovane walk 44>210; cammello walk -30>140 n2; asino walk -110>60; pecora walk -170>0 n4",
+   "3": "abramo walk 100>290 +bastone; sara walk 66>256; cammello walk -20>170 n2"
+  },
+  "luci": {
+   "3": "tramonto"
   }
  },
  "ester": {
   "chi": "ester",
-  "con": "mardocheo"
+  "con": "mardocheo",
+  "cast": {
+   "1": "mardocheo talk 140; estergiovane stand 192 f"
+  },
+  "spezza": {
+   "1": [
+    2,
+    {
+     "luogo": "palace",
+     "cast": "assuero stand 236 f; ester bow/stand.40 168; serva stand 120"
+    }
+   ]
+  },
+  "luoghi": {
+   "10": "garden",
+   "11": "garden",
+   "12": "palace"
+  }
  },
  "tempesta-sedata": {
   "chi": "pietro",
@@ -778,7 +907,34 @@
   "chi": "eliseo",
   "con": "servo",
   "cast": {
-   "6": "eliseo stand 180; servo fear/raise.628 230 f; carrifuoco stand 200 t.41"
+   "6": "eliseo stand 180; servo fear/raise.628 230 f; carrifuoco stand 200 t.41",
+   "0": "servo fear 180; cavaliere stand 330 f n3 +siro",
+   "1": "eliseo talk 150; re stand 214 f",
+   "2": "siro march -30>140 n4 +lancia; cavaliere walk -130>50 n2 +siro",
+   "3": "eliseo stand 130; servo fear 176; siro guard 318 f +lancia; siro guard 346 f +lancia; cavaliere stand 372 f n2 +siro",
+   "7": "siro walk/siteat.572 -10>150; siro walk/siteat.572 20>182; eliseo walk/stand.277 60>222; re talk 320 f"
+  },
+  "luoghi": {
+   "1": "palace"
+  },
+  "spezza": {
+   "1": [
+    2,
+    {
+     "luogo": "valley",
+     "luce": "tramonto",
+     "cast": "cavaliere run 110>330 n4 +siro; carro run -40>180; carro run -150>70",
+     "musica": "pericolo"
+    }
+   ],
+   "2": [
+    1,
+    {
+     "luogo": "city",
+     "luce": "alba",
+     "cast": "servo walk/stand.6 90>180"
+    }
+   ]
   }
  },
  "pietro-acque": {
@@ -799,7 +955,7 @@
   "cast": {
    "0": "stuoia stand 200; samuelegiovane sleep 200",
    "2": "stuoia stand 200; samuelegiovane sleep/sit.903 200",
-   "3": "eli sleep 102 y128; samuelegiovane run/talk.130 260>150 y136",
+   "3": "stuoia stand 102 y128; eli sleep 102 y128; samuelegiovane run/talk.130 260>150 y136",
    "5": "stuoia stand 200; samuelegiovane sleep/kneel.662 200; luce stand 228 s.7 t.15"
   }
  },

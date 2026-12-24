@@ -167,6 +167,49 @@ def occhio(at, r, iride='#2a1a10', lati=True, avanti=(.62, .74, .18), pupilla=No
     return G.unisci(*o)
 
 
+def pelle(C, o, d, lungo=.45):
+    """il punto della pelle più esterno lungo la direzione d a partire da o"""
+    d = np.asarray(d, float) / np.linalg.norm(d)
+    u = np.linspace(0, lungo, 90)
+    f = C.campo(np.asarray(o, float) + u[:, None] * d)
+    i = np.nonzero(f < 0)[0]
+    return np.asarray(o, float) + d * (u[i[-1]] if len(i) else 0.0)
+
+
+def posa(C, P, giri=5):
+    """porta i punti sulla pelle"""
+    P, e = np.array(P, float), .003
+    for _ in range(giri):
+        g = np.stack([C.campo(P + e * np.eye(3)[i]) - C.campo(P - e * np.eye(3)[i]) for i in range(3)], 1) / (2 * e)
+        P -= C.campo(P)[:, None] * g / (np.linalg.norm(g, axis=1, keepdims=True) + 1e-6)
+    return P
+
+
+def linea(C, P, r, col):
+    """una riga scura sul muso: bocca, narici"""
+    from motore import geo as G
+    Q = []
+    for a, b in zip(P[:-1], P[1:]):
+        Q += [np.asarray(a, float) * (1 - u) + np.asarray(b, float) * u for u in np.linspace(0, 1, 6)[:-1]]
+    return G.tubo(posa(C, Q + [np.asarray(P[-1], float)]), r, lin(col), 6)
+
+
+def palpebre(at, r, col, avanti, chiusa=.30):
+    """la palpebra di sopra: dà uno sguardo calmo"""
+    from motore import geo as G
+    o = []
+    for sg in (1, -1):
+        d = V(avanti[0], sg * avanti[1], avanti[2])
+        d /= np.linalg.norm(d)
+        u = V(0, 0, 1) - d * d[2] - d * .25
+        u /= np.linalg.norm(u)
+        f = G.sfera(r * 1.13, lin(col), 18, 26)
+        ok = (f.v @ u) > r * chiusa
+        f.t = f.t[ok[f.t].all(1)]
+        o.append(f.move((at[0], sg * at[1], at[2])))
+    return G.unisci(*o)
+
+
 # --- zampe --------------------------------------------------------------------------------------------------------------
 def zampe_ungulato(C, J, q, c, sotto, zoccolo):
     """q = misure: x davanti e dietro, distanza y, altezze e spessori"""
@@ -207,72 +250,83 @@ def ciocche(C, base, punta, r0, r1, osso, col, k=.012, sy=1.0):
 # --- specie -------------------------------------------------------------------------------------------------------------
 def leone(maschio=True):
     C, J = Creta(), {}
-    c, chiaro, muso = '#cf9c56', '#e3c48e', '#ecd8b4'
+    c, chiaro, muso = '#c2965c', '#dcc090', '#efe0c4'
     J['corpo'], J['collo'], J['testa'] = V(0, 0, .66), V(.46, 0, .76), V(.70, 0, .93)
     J['coda1'], J['coda2'], J['coda3'] = V(-.68, 0, .74), V(-.86, 0, .52), V(-.97, 0, .28)
-    # tronco
-    C.ell((.26, 0, .655), (.36, .185, .225), 'corpo', c, .06)
-    C.ell((-.10, 0, .665), (.38, .155, .175), 'corpo', c, .08)
-    C.ell((-.02, 0, .575), (.40, .115, .105), 'corpo', chiaro, .07)
-    C.ell((-.47, 0, .685), (.25, .165, .190), 'corpo', c, .08)
-    C.ell((.38, 0, .815), (.18, .12, .085), 'corpo', c, .07)
-    C.ell((.52, 0, .665), (.15, .135, .17), 'corpo', chiaro, .06)
-    C.cono((.44, 0, .755), (.68, 0, .905), .175, .145, 'collo', c, .06)
+    # tronco: spalle alte, schiena che scende appena, ventre raccolto
+    C.ell((.27, 0, .650), (.35, .190, .235), 'corpo', c, .06)
+    C.ell((-.10, 0, .660), (.38, .158, .170), 'corpo', c, .08)
+    C.ell((.06, 0, .560), (.40, .120, .100), 'corpo', chiaro, .07)
+    C.ell((-.47, 0, .690), (.25, .168, .190), 'corpo', c, .08)
+    C.ell((.36, 0, .830), (.17, .115, .085), 'corpo', c, .07)
+    C.ell((.52, 0, .650), (.15, .140, .18), 'corpo', chiaro, .06)
+    C.cono((.44, 0, .755), (.68, 0, .905), .180, .148, 'collo', c, .06)
     # zampe davanti
     J['af_s'], J['bf_s'], J['pf_s'] = V(.38, .135, .62), V(.37, .140, .33), V(.385, .140, .085)
-    C.ell((.38, .130, .60), (.125, .062, .19), 'af_', c, .06, lati=True)
-    C.cono((.38, .137, .54), (.37, .140, .33), .084, .060, 'af_', c, .05, lati=True)
-    C.cono((.37, .140, .33), (.385, .140, .10), .060, .049, 'bf_', c, .03, lati=True)
-    C.ell((.425, .140, .050), (.100, .068, .052), 'pf_', chiaro, .03, lati=True)
-    for dy in (-.045, -.015, .015, .045):
-        C.ell((.505, .140 + dy, .036), (.030, .0165, .028), 'pf_', chiaro, .008, lati=True)
+    C.ell((.38, .130, .60), (.130, .066, .20), 'af_', c, .06, lati=True)
+    C.cono((.38, .137, .54), (.37, .140, .33), .088, .064, 'af_', c, .05, lati=True)
+    C.cono((.37, .140, .33), (.385, .140, .10), .064, .052, 'bf_', c, .03, lati=True)
+    C.ell((.425, .140, .050), (.102, .072, .054), 'pf_', chiaro, .03, lati=True)
+    for dy in (-.048, -.016, .016, .048):
+        C.ell((.508, .140 + dy, .037), (.030, .0170, .029), 'pf_', chiaro, .008, lati=True)
     # zampe dietro
     J['ah_s'], J['bh_s'], J['ch_s'], J['ph_s'] = V(-.46, .125, .68), V(-.36, .140, .42), V(-.57, .135, .235), V(-.535, .135, .075)
-    C.ell((-.44, .118, .58), (.175, .082, .205), 'ah_', c, .07, lati=True)
-    C.cono((-.41, .132, .50), (-.37, .140, .42), .100, .080, 'ah_', c, .05, lati=True)
-    C.cono((-.37, .140, .42), (-.56, .135, .245), .078, .046, 'bh_', c, .04, lati=True)
-    C.cono((-.57, .135, .235), (-.535, .135, .09), .045, .043, 'ch_', c, .025, lati=True)
-    C.ell((-.485, .135, .048), (.098, .064, .050), 'ph_', chiaro, .03, lati=True)
-    for dy in (-.042, -.014, .014, .042):
-        C.ell((-.408, .135 + dy, .034), (.028, .0155, .026), 'ph_', chiaro, .008, lati=True)
+    C.ell((-.44, .118, .58), (.178, .086, .210), 'ah_', c, .07, lati=True)
+    C.cono((-.41, .132, .50), (-.37, .140, .42), .102, .082, 'ah_', c, .05, lati=True)
+    C.cono((-.37, .140, .42), (-.56, .135, .245), .080, .048, 'bh_', c, .04, lati=True)
+    C.cono((-.57, .135, .235), (-.535, .135, .09), .047, .045, 'ch_', c, .025, lati=True)
+    C.ell((-.485, .135, .048), (.100, .067, .051), 'ph_', chiaro, .03, lati=True)
+    for dy in (-.044, -.015, .015, .044):
+        C.ell((-.405, .135 + dy, .035), (.028, .0160, .027), 'ph_', chiaro, .008, lati=True)
     # coda
     C.catena([(-.66, 0, .745), (-.78, 0, .66), (-.86, 0, .52), (-.92, 0, .39), (-.97, 0, .28), (-1.03, 0, .20)], [.042, .034, .027, .024, .022, .020], ['coda1', 'coda1', 'coda2', 'coda2', 'coda3'], c, .03)
-    C.cono((-1.02, 0, .21), (-1.12, 0, .135), .034, .046, 'coda3', '#6a3a1c', .02)
-    C.cono((-1.12, 0, .135), (-1.20, 0, .10), .046, .012, 'coda3', '#5a2f16', .02)
-    # testa
-    C.ell((.80, 0, .975), (.140, .122, .125), 'testa', c, .05)
-    C.ell((.845, .072, .935), (.080, .055, .066), 'testa', c, .04, lati=True)
-    C.cono((.88, 0, .945), (1.005, 0, .915), .080, .060, 'testa', c, .035, 1.05)
-    C.ell((.985, .032, .895), (.052, .042, .042), 'testa', muso, .022, lati=True)
-    C.ell((.965, 0, .855), (.052, .040, .032), 'testa', muso, .022)
-    C.cono((.90, 0, 1.01), (1.02, 0, .948), .042, .034, 'testa', c, .03, 1.15)
-    C.ell((1.038, 0, .940), (.024, .036, .022), 'testa', '#4a2a22', .006)
-    C.cono((.868, .030, 1.052), (.905, .084, 1.030), .024, .020, 'testa', '#d9ad6c', .018, lati=True)
-    e = .118 if maschio else .098
-    C.ell((.745, e, 1.075), (.030, .046, .052), 'testa', '#a8743c', .015, lati=True)
-    C.ell((.765, e, 1.075), (.022, .030, .035), 'testa', '#5e3c22', .004, lati=True)
+    C.cono((-1.02, 0, .21), (-1.12, 0, .135), .034, .048, 'coda3', '#5e3820', .02)
+    C.cono((-1.12, 0, .135), (-1.20, 0, .10), .048, .012, 'coda3', '#4e2c18', .02)
+    # testa: fronte larga, canna del naso piatta, muso corto e quadrato
+    C.ell((.800, 0, .975), (.142, .126, .122), 'testa', c, .05)
+    C.ell((.840, .078, .925), (.078, .058, .066), 'testa', c, .04, lati=True)
+    C.cono((.880, 0, .985), (1.000, 0, .935), .060, .040, 'testa', c, .03, 1.15)
+    C.ell((.965, 0, .905), (.066, .062, .050), 'testa', c, .03)
+    C.ell((.990, .030, .893), (.045, .040, .034), 'testa', muso, .016, lati=True)
+    C.ell((.962, 0, .852), (.044, .038, .026), 'testa', muso, .018)
+    C.cono((.900, .028, 1.034), (.918, .092, 1.016), .022, .018, 'testa', '#d2ab72', .018, lati=True)
+    e = .120 if maschio else .098
+    C.ell((.745, e, 1.075), (.030, .048, .054), 'testa', '#a87a48', .015, lati=True)
+    C.ell((.768, e, 1.075), (.020, .032, .037), 'testa', '#6a4830', .004, lati=True)
+    base = [dict(p) for p in C.P]
     if maschio:
         r = np.random.default_rng(4)
-        for giro, (x, z, ry, rz, n, lu, ra) in enumerate(((.80, .955, .120, .130, 15, .125, .042), (.725, .935, .135, .150, 16, .165, .050), (.63, .89, .145, .165, 16, .185, .054), (.53, .83, .150, .170, 14, .185, .054))):
+        giri = ((.805, .950, .112, .122, 19, .120, .034, '#b57838'), (.755, .940, .130, .142, 20, .150, .040, '#a0642f'), (.690, .915, .142, .160, 21, .175, .044, '#875029'),
+                (.610, .875, .152, .176, 21, .195, .047, '#734223'), (.520, .825, .160, .190, 20, .205, .048, '#63381f'), (.440, .760, .160, .200, 17, .190, .046, '#59321c'))
+        for giro, (x, z, ry, rz, n, lu, ra, col) in enumerate(giri):
             for i in range(n):
-                a = (i + .5 * (giro % 2)) / n * 2 * np.pi + r.normal(0, .06)
-                if giro == 0 and abs(np.sin(a / 2 - np.pi * .75)) > .985:
-                    continue
+                a = (i + .5 * (giro % 2)) / n * 2 * np.pi + r.normal(0, .07)
                 y, w = np.cos(a), np.sin(a)
-                p = V(x + r.normal(0, .010), y * ry, z + w * rz)
-                l = lu * r.uniform(.85, 1.25) * (1.30 if w < -.4 else 1.0)
-                d = V(-.62 - .10 * giro, y * .75, w * .72 - .28)
+                if giro == 5 and w > .55:                            # sul dorso la criniera si assottiglia
+                    continue
+                p = V(x + r.normal(0, .012), y * ry, z + w * rz)
+                l = lu * r.uniform(.80, 1.25) * (1.35 if w < -.35 else 1.0)
+                d = V(-.75 - .05 * giro + (.30 if w < -.3 else 0), y * (.62 - .05 * giro), w * .42 - .46)
                 d /= np.linalg.norm(d)
-                k = r.uniform(.72, 1.12)
-                ciocche(C, p, p + d * l, ra, .010, 'testa' if giro < 2 else 'collo', (lin('#b8702e') if giro < 1 else lin('#93522a') if giro < 2 else lin('#74401f')) * k, .012)
-        for i in range(7):                                       # barba sotto il mento
-            y = (i - 3) * .026
-            ciocche(C, V(.915, y, .865), V(.885 - abs(y) * .4, y * 1.3, .74 + abs(y)), .026, .008, 'testa', lin('#a8642c') * r.uniform(.8, 1.1), .010)
-        for i in range(9):                                       # ciuffo sulla fronte
-            y = (i - 4) * .024
-            ciocche(C, V(.835, y, 1.085 - abs(y) * .25), V(.70, y * 1.6, 1.165 - abs(y) * .4), .030, .010, 'testa', lin('#b8702e') * r.uniform(.8, 1.12), .010)
-    ex = [(occhio((.925, .064, .992), .0235, '#d8952a', avanti=(.80, .56, .12), pupilla='#140c08'), 'testa')]
-    return C, specchia(J), ex, dict(passo=.0118, facce=15000 if maschio else 9500)
+                m = p + d * l * .5 + V(0, y * .030, .022)
+                k = r.uniform(.70, 1.16)
+                C.cono(p, m, ra, ra * .80, 'testa' if giro < 2 else 'collo' if giro < 5 else 'corpo', lin(col) * k, .010)
+                C.cono(m, p + d * l + V(0, 0, -.30 * l * (.5 + .5 * abs(y))), ra * .80, .007, 'testa' if giro < 2 else 'collo' if giro < 5 else 'corpo', lin(col) * k * .92, .010)
+        for i in range(9):                                       # barba sotto il mento
+            y = (i - 4) * .022
+            ciocche(C, V(.905, y, .860), V(.868 - abs(y) * .4, y * 1.35, .715 + abs(y) * 1.1), .025, .007, 'testa', lin('#a8703a') * r.uniform(.8, 1.12), .010)
+        for i in range(11):                                      # ciuffo sulla fronte, pettinato all'indietro
+            y = (i - 5) * .021
+            ciocche(C, V(.850, y, 1.078 - abs(y) * .30), V(.690, y * 1.8, 1.160 - abs(y) * .5), .030, .009, 'testa', lin('#b57838') * r.uniform(.8, 1.12), .010)
+    B = Creta()
+    B.P = base
+    at, r_, av = (.928, .066, .982), .0225, (.86, .46, .14)
+    from motore import geo as G
+    naso = G.sfera(1.0, lin('#5a3530'), 12, 18).move((0, 0, 0), None, (.021, .031, .018)).move((1.030, 0, .932))
+    righe = [linea(B, [(1.045, 0, .920), (1.040, 0, .876)], .0030, '#3a2019')] + [linea(B, [(1.038, 0, .876), (1.020, sg * .034, .861), (.978, sg * .068, .866), (.930, sg * .088, .882)], .0032, '#3a2019') for sg in (1, -1)]
+    baffi = [G.sfera(.0034, lin('#4a3020'), 5, 7).move(q) for q in posa(B, [(1.020 - .012 * i, sg * (.040 + .010 * i), .900 - .012 * j) for i in range(3) for j in range(2) for sg in (1, -1)])]
+    ex = [(occhio(at, r_, '#d29a34', avanti=av, pupilla='#140c08'), 'testa'), (palpebre(at, r_, '#a87a48' if maschio else '#b58a54', av, .34), 'testa'), (G.unisci(naso, *righe, *baffi), 'testa')]
+    return C, specchia(J), ex, dict(passo=.0112, facce=17000 if maschio else 10000)
 
 
 def equino(asino=False):
@@ -280,7 +334,7 @@ def equino(asino=False):
     if asino:
         c, sotto, chiaro, crine, muso = '#8f867c', '#a89e92', '#d6cdbf', '#3a322d', '#e2dacd'
     else:
-        c, sotto, chiaro, crine, muso = '#7a4e30', '#3a2519', '#8a5c3a', '#231711', '#5a3826'
+        c, sotto, chiaro, crine, muso = '#7a4e30', '#3a2519', '#8a5c3a', '#2c1910', '#5a3826'
     J['corpo'] = V(0, 0, 1.0)
     C.ell((.24, 0, 1.03), (.44, .225, .290), 'corpo', c, .07)
     C.ell((-.12, 0, 1.005), (.46, .220, .250), 'corpo', c, .10)
@@ -297,7 +351,7 @@ def equino(asino=False):
     else:
         J['collo'], J['testa'] = V(.50, 0, 1.18), V(.88, 0, 1.60)
         nc, nt, tz, dx, dz, k = (.52, 0, 1.14), (.82, 0, 1.55), 0, 0, 0, 1.0
-    C.cono(nc, nt, .205, .125, 'collo', c, .08, .62)
+    C.cono(nc, nt, .225, .130, 'collo', c, .08, .60)
     C.cono((.42, 0, 1.28), (.76 + dx, 0, 1.62 + dz), .085, .062, 'collo', c, .06, .62)
     T = lambda x, y, z: (.88 + dx + (x - .88) * k, y * k, 1.60 + dz + (z - 1.60) * k)
     C.ell(T(.905, 0, 1.655), (.130 * k, .092 * k, .110 * k), 'testa', c, .05)
@@ -307,27 +361,34 @@ def equino(asino=False):
     C.ell(T(1.235, 0, 1.392), (.064 * k, .058 * k, .056 * k), 'testa', muso, .03)
     C.ell(T(1.185, 0, 1.345), (.050 * k, .040 * k, .032 * k), 'testa', muso, .022)
     C.ell(T(1.272, .030, 1.408), (.016 * k, .011 * k, .018 * k), 'testa', '#1c1310', .004, lati=True)
-    C.cono(T(.965, .070, 1.690), T(1.030, .078, 1.668), .019 * k, .016 * k, 'testa', c, .018, lati=True)
+    C.cono(T(.945, .066, 1.706), T(1.018, .072, 1.692), .017 * k, .013 * k, 'testa', c, .020, lati=True)
     if asino:
-        C.cono(T(.845, .055, 1.735), T(.80, .105, 1.900), .034, .046, 'testa', c, .02, .8, lati=True)
-        C.cono(T(.80, .105, 1.900), T(.775, .125, 2.010), .046, .010, 'testa', c, .02, .8, lati=True)
-        C.cono(T(.872, .064, 1.775), T(.822, .116, 1.950), .018, .020, 'testa', '#3c332d', .004, lati=True)
+        C.cono(T(.845, .060, 1.735), T(.800, .125, 1.900), .036, .050, 'testa', c, .02, .7, lati=True)
+        C.cono(T(.800, .125, 1.900), T(.770, .160, 2.040), .050, .008, 'testa', c, .02, .7, lati=True)
+        C.cono(T(.876, .070, 1.780), T(.826, .140, 1.960), .018, .022, 'testa', '#4a4038', .004, lati=True)
     else:
         C.cono(T(.850, .050, 1.735), T(.845, .066, 1.810), .030, .034, 'testa', c, .02, .8, lati=True)
         C.cono(T(.845, .066, 1.810), T(.850, .066, 1.875), .034, .007, 'testa', c, .02, .8, lati=True)
         C.cono(T(.872, .057, 1.760), T(.868, .068, 1.835), .014, .014, 'testa', '#2a1a12', .004, lati=True)
     r = np.random.default_rng(7)
-    a0, a1 = V(.40, 0, 1.36), V(.80 + dx, 0, 1.70 + dz)
-    for i in range(15):                                          # criniera
-        u = i / 14
-        p = a0 * (1 - u) + a1 * u + V(-.01, 0, -.015 + .035 * np.sin(u * np.pi))
-        kk = lin(crine) * r.uniform(.75, 1.5)
+    B = Creta()
+    B.P = list(C.P)
+    a0, a1 = V(.47, 0, 1.22), V(.80 + dx, 0, 1.60 + dz)          # l'asse del collo
+    ax = (a1 - a0) / np.linalg.norm(a1 - a0)
+    su = np.cross(ax, V(0, 1, 0)) * -1                           # verso la cresta
+    su = su * np.sign(su[2])
+    for i in range(19):                                          # criniera: parte dalla cresta e scende stesa sul collo
+        u = i / 18
+        o, kk = a0 * (1 - u) + a1 * u, lin(crine) * r.uniform(.75, 1.7)
         if asino:
-            ciocche(C, p, p + V(-.045, r.normal(0, .010), .075), .026, .012, 'collo', kk, .012)
-        else:
-            for sg in (-1, 1, -1):
-                l = r.uniform(.19, .30)
-                ciocche(C, p + V(r.normal(0, .010), sg * .012, 0), p + V(-.06 + r.normal(0, .025), sg * (.085 + .02 * r.random()), -l), .030, .009, 'collo', kk, .010)
+            p = pelle(B, o, su)
+            ciocche(C, p - su * .010, p + su * .060 + ax * r.normal(0, .010), .024, .011, 'collo', kk, .012)
+            continue
+        for sg, n in ((1, 2), (-1, 1)):
+            for _ in range(n):
+                g = np.radians([0, 38, 72, r.uniform(92, 118)])
+                P = [pelle(B, o + ax * (r.normal(0, .012) - .035 * k), su * np.cos(x) + V(0, sg, 0) * np.sin(x)) + (su * np.cos(x) + V(0, sg, 0) * np.sin(x)) * .010 for k, x in enumerate(g)]
+                C.catena(P, [.026, .028, .022, .007], 'collo' if u < .93 else 'testa', kk, .009)
     if not asino:
         for i in range(5):                                       # ciuffo
             y = (i - 2) * .016
@@ -346,7 +407,8 @@ def equino(asino=False):
             kk = lin(crine) * r.uniform(.75, 1.7)
             C.cono(p, q, .036, .036, 'coda2', kk, .010)
             C.cono(q, z, .036, .008, 'coda3', kk, .010)
-    ex = [(occhio(T(.982, .076, 1.668), .0215 * k, '#1c110b', avanti=(.55, .82, .12)), 'testa')]
+    at, av = T(.980, .074, 1.664), (.50, .86, .10)
+    ex = [(occhio(at, .0225 * k, '#1c110b', avanti=av), 'testa'), (palpebre(at, .0225 * k, c, av, .30), 'testa'), (linea(B, [T(1.225, sg * .046, 1.355) for sg in (1,)] + [T(1.150, .056, 1.372)], .0034 * k, '#20140e'), 'testa'), (linea(B, [T(1.225, -.046, 1.355), T(1.150, -.056, 1.372)], .0034 * k, '#20140e'), 'testa')]
     if asino:                                                    # più piccolo del cavallo
         C, J, ex = scala(C, J, ex, .78)
     return C, specchia(J), ex, dict(passo=.0128, facce=13500 if not asino else 10000)
@@ -402,10 +464,23 @@ def pecora(corna=False):
         P[:, 2] = .770 - .085 * (1 - np.cos(a)) * (1 - a * .06) + .0
         for i in range(len(P) - 1):
             C.cono(P[i], P[i + 1], .039 * (1 - i / 25), .039 * (1 - (i + 1) / 25), 'testa', lin('#b59a6c') * (1.12 if i % 2 else .82), .004, lati=True)
-    ex = [(occhio((.505, .053, .722), .0145, '#1a100b', avanti=(.62, .76, .12)), 'testa')]
+    at, av = (.503, .052, .720), (.58, .80, .10)
+    ex = [(occhio(at, .0155, '#1a100b', avanti=av), 'testa'), (palpebre(at, .0155, pelo, av, .30), 'testa')]
     if corna:
         C, J, ex = scala(C, J, ex, 1.14)
     return C, specchia(J), ex, dict(passo=.0092 if not corna else .0102, facce=12500, tau=.016)
+
+
+def ingrandisci(C, n0, o, k):
+    """le masse da n0 in poi (la testa) crescono attorno a un punto"""
+    for p in C.P[n0:]:
+        for a in ('c', 'a', 'b'):
+            if a in p:
+                p[a] = o + (p[a] - o) * k
+        for a in ('r', 'ra', 'rb'):
+            if a in p:
+                p[a] = p[a] * k
+        p['box'] = tuple(o + (x - o) * k for x in p['box'])
 
 
 def bue():
@@ -420,9 +495,11 @@ def bue():
     C.ell((.57, 0, .84), (.16, .150, .220), 'corpo', c, .07)
     zampe_ungulato(C, J, dict(xf=.44, xh=-.54, y=.150, spalla=.72, ginocchio=.400, nocca=.135, r=.054, z=.062, anca=.86, ginocchio2=.62, garretto=.425, avanti=.10, dietro=.085), c, sotto, '#2a1f18')
     J['collo'], J['testa'] = V(.52, 0, .98), V(.80, 0, 1.12)
+    n0 = 0
     C.cono((.50, 0, .98), (.79, 0, 1.10), .225, .150, 'collo', c, .08, .74)
     C.cono((.56, 0, .80), (.80, 0, .985), .075, .050, 'collo', chiaro, .06, .42)
-    C.ell((.845, 0, 1.145), (.130, .112, .125), 'testa', c, .05)
+    n0 = len(C.P)
+    C.ell((.845, 0, 1.145), (.135, .122, .128), 'testa', c, .05)
     C.cono((.90, 0, 1.125), (1.105, 0, .960), .098, .078, 'testa', c, .05, .92)
     C.ell((1.125, 0, .945), (.066, .078, .062), 'testa', chiaro, .03)
     C.ell((1.075, 0, .885), (.052, .054, .036), 'testa', chiaro, .025)
@@ -435,12 +512,14 @@ def bue():
     for i in range(9):
         y = (i - 4) * .018
         ciocche(C, V(.855, y, 1.262), V(.945 + r.normal(0, .010), y * 1.4, 1.185), .024, .008, 'testa', lin(c) * r.uniform(.75, 1.1), .010)
+    ingrandisci(C, n0, J['testa'], 1.20)
     J['coda1'], J['coda2'], J['coda3'] = V(-.74, 0, 1.06), V(-.84, 0, .84), V(-.86, 0, .58)
     C.catena([(-.72, 0, 1.08), (-.80, 0, 1.00), (-.845, 0, .84), (-.86, 0, .60)], [.034, .026, .021, .018], ['coda1', 'coda1', 'coda2'], c, .03)
     for i in range(6):
         ciocche(C, V(-.86, (i - 2.5) * .009, .61), V(-.88, (i - 2.5) * .022, .36 + r.uniform(0, .05)), .023, .008, 'coda3', lin('#3a2418') * r.uniform(.8, 1.4), .010)
-    ex = [(occhio((.925, .096, 1.178), .0225, '#1c110b', avanti=(.55, .82, .10)), 'testa')]
-    return C, specchia(J), ex, dict(passo=.0128, facce=11500)
+    at, av = J['testa'] + (V(.925, .100, 1.172) - J['testa']) * 1.20, (.52, .85, .08)
+    ex = [(occhio(at, .0265, '#1c110b', avanti=av), 'testa'), (palpebre(at, .0265, c, av, .26), 'testa')]
+    return C, specchia(J), ex, dict(passo=.0128, facce=12000)
 
 
 def cammello():
@@ -450,18 +529,20 @@ def cammello():
     C.ell((.24, 0, 1.33), (.46, .245, .300), 'corpo', c, .09)
     C.ell((-.16, 0, 1.36), (.48, .235, .265), 'corpo', c, .12)
     C.ell((-.52, 0, 1.40), (.24, .190, .215), 'corpo', c, .10)
-    C.cono((-.04, 0, 1.50), (-.10, 0, 1.92), .290, .085, 'corpo', c, .12, .70)
-    C.cono((-.10, 0, 1.86), (-.15, 0, 1.99), .090, .035, 'corpo', scuro, .04, .8)
+    C.ell((-.08, 0, 1.60), (.34, .180, .27), 'corpo', c, .12)
+    C.ell((-.10, 0, 1.79), (.20, .125, .17), 'corpo', c, .10)
+    C.ell((-.12, 0, 1.93), (.095, .070, .070), 'corpo', scuro, .06)
     C.ell((.60, 0, 1.25), (.15, .150, .200), 'corpo', c, .08)
-    zampe_ungulato(C, J, dict(xf=.46, xh=-.54, y=.150, spalla=1.10, ginocchio=.62, nocca=.185, r=.056, z=.070, anca=1.30, ginocchio2=.94, garretto=.62, avanti=.11, dietro=.09), c, sotto, scuro)
+    zampe_ungulato(C, J, dict(xf=.46, xh=-.54, y=.150, spalla=1.10, ginocchio=.62, nocca=.185, r=.062, z=.070, anca=1.30, ginocchio2=.94, garretto=.62, avanti=.11, dietro=.09), c, sotto, scuro)
     J['collo'], J['testa'] = V(.58, 0, 1.30), V(1.14, 0, 2.00)
-    C.catena([(.56, 0, 1.30), (.82, 0, 1.24), (1.02, 0, 1.44), (1.09, 0, 1.74), (1.10, 0, 1.98)], [.180, .135, .110, .092, .090], 'collo', c, .08, .74)
+    C.catena([(.56, 0, 1.30), (.82, 0, 1.24), (1.02, 0, 1.44), (1.09, 0, 1.74), (1.10, 0, 1.98)], [.200, .155, .128, .108, .104], 'collo', c, .08, .76)
     r = np.random.default_rng(5)
     for i in range(12):
         u = i / 11
         p = V(.80 + .22 * u, 0, 1.13 + .20 * u * u)
         ciocche(C, p, p + V(-.02, r.normal(0, .02), -.13), .034, .010, 'collo', lin(scuro) * r.uniform(.8, 1.2), .012)
-    C.ell((1.135, 0, 2.045), (.125, .092, .100), 'testa', c, .05)
+    n0 = len(C.P)
+    C.ell((1.135, 0, 2.045), (.125, .094, .102), 'testa', c, .05)
     C.cono((1.18, 0, 2.030), (1.400, 0, 1.955), .078, .056, 'testa', c, .04, .88)
     C.ell((1.425, 0, 1.945), (.056, .056, .050), 'testa', c, .03)
     C.ell((1.385, 0, 1.895), (.056, .044, .030), 'testa', sotto, .025)
@@ -470,11 +551,13 @@ def cammello():
     C.cono((1.195, .070, 2.082), (1.262, .074, 2.062), .021, .017, 'testa', c, .016, lati=True)
     for i in range(8):
         C.ell((1.09 + r.normal(0, .025), r.normal(0, .030), 2.13 + r.uniform(-.01, .012)), r.uniform(.024, .032), 'testa', lin(scuro) * r.uniform(.85, 1.15), .012)
+    ingrandisci(C, n0, J['testa'], 1.14)
     J['coda1'], J['coda2'], J['coda3'] = V(-.74, 0, 1.44), V(-.80, 0, 1.24), V(-.81, 0, 1.06)
     C.catena([(-.72, 0, 1.45), (-.785, 0, 1.36), (-.805, 0, 1.24), (-.81, 0, 1.06)], [.034, .026, .022, .018], ['coda1', 'coda1', 'coda2'], c, .03)
     for i in range(5):
         ciocche(C, V(-.81, (i - 2) * .009, 1.07), V(-.825, (i - 2) * .020, .88 + r.uniform(0, .04)), .022, .008, 'coda3', lin(scuro) * r.uniform(.7, 1.1), .010)
-    ex = [(occhio((1.215, .080, 2.056), .0205, '#1c110b', avanti=(.55, .82, .10)), 'testa')]
+    at, av = J['testa'] + (V(1.215, .080, 2.052) - J['testa']) * 1.14, (.50, .86, .06)
+    ex = [(occhio(at, .0235, '#1c110b', avanti=av), 'testa'), (palpebre(at, .0235, c, av, .10), 'testa')]
     return C, specchia(J), ex, dict(passo=.0145, facce=11500)
 
 
@@ -484,3 +567,5 @@ if __name__ == '__main__':
     for s in sys.argv[1:] or SPECIE:
         C, J, ex, k = SPECIE[s]()
         cuoci(s, C, J, extra=ex, **k)
+        if s in ('pecora', 'montone'):                           # la versione leggera per le greggi lontane
+            cuoci(s + '_lontana', C, J, extra=ex, **dict(k, passo=k['passo'] * 1.5, facce=2600))

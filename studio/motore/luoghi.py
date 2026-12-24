@@ -468,6 +468,7 @@ def _flock(L):
         L.metti(P.move((2.3, .9, 0)))
         paese(L, h, (-16, 44), 21, s, luci=True)
         L.suoni = ['grilli', 'fuoco']
+        pecore_intorno(L, h, s, True)
     elif n == 'bush':
         L.tinta_luce('tramonto')
         h = campagna(L, 'tramonto', '#a8794e', '#8f6440', '#c99a68', 24, s, (0, 0, 1.4, 0), 0, 0, erba=160, erbac='#a88a4e', sassi=140, muretti=False, cespugli=10, monti=('#7d5a62', 230, 420), piano=(8, 5))
@@ -478,6 +479,28 @@ def _flock(L):
     else:
         h = campagna(L, 'giorno', '#8f9c4c', '#74883e', '#cdb482', 9, s, (0, .1, 1.4, .3), 9, 3, querce=3, erba=1500, erbac='#8ea84c', fiori=90, sassi=40)
         L.suoni = ['uccelli', 'pecore', 'brezza']
+        pecore_intorno(L, h, s)
+
+
+def pecore_intorno(L, h, s, notte=False):
+    """il gregge al pascolo dietro ai personaggi e ai lati; di notte quasi tutte sono accucciate"""
+    from .animali import gregge, occupato
+    r = np.random.default_rng(s + 40)
+    libero = occupato(L, h)
+    vive = []
+    for x, y, yaw, posa in ((-5.2, 4.6, 24, 'bruca'), (-3.3, 5.7, 160, 'giace' if notte else 'sta'), (4.3, 5.0, 200, 'giace' if notte else 'bruca'), (6.0, 5.9, 150, 'giace' if notte else 'sta'), (.9, 6.0, 10, 'giace' if notte else 'bruca'), (-6.9, 2.6, -18, 'giace' if notte else 'bruca')):
+        for k in range(60):                                       # il posto libero più vicino a quello scelto
+            a, q = k * 2.4, .20 * np.sqrt(k)
+            X, Y = x + np.cos(a) * q, y + np.sin(a) * q
+            if libero(X, Y) > .62 and all(np.hypot(X - v[0], Y - v[1]) > 1.5 for v in vive):
+                vive.append((X, Y, yaw, posa))
+                break
+    P = []
+    for _ in range(900):
+        x, y = r.uniform(-15, 15), 6.5 + 17 * r.uniform() ** 1.4
+        if len(P) < 36 and not (abs(x) < 1.5 and r.uniform() < .5) and libero(x, y) > .60 and all(np.hypot(x - a, (y - b) * 1.2) > 1.7 for a, b in P) and all(np.hypot(x - v[0], y - v[1]) > 1.8 for v in vive):
+            P.append((x, y))
+    gregge(L, h, vive, P, s, pose=('giace', 'giace', 'sta') if notte else ('bruca', 'bruca', 'sta'))
 
 
 def roveto(L, at, on=None):
@@ -1652,6 +1675,14 @@ def dentro_arca(L):
     L.raggio((.9, 1.6, 2.2), .9, 4.4, (.75, .86, 1.0), .28, .30)
     L.limiti = (-3.2, 3.2, -5, 2.5)
     L.suoni = ['legno', 'pioggia lontana']
+    from . import oggetti as O                                    # gli animali nei recinti, a due a due
+    B = [O.Animale(L, sp, (x, y, 0), yaw, k, i, posa) for i, (sp, x, y, yaw, k, posa) in enumerate((('pecora', -2.95, 2.25, -62, .95, 'sta'), ('pecora', -3.55, 2.75, -48, .90, 'bruca'), ('asino', 3.05, 2.75, 232, .85, 'sta'), ('asino', 3.75, 3.05, 250, .80, 'bruca'), ('leone', -2.05, 3.35, -40, .80, 'giace'), ('leonessa', 1.55, 3.35, 215, .80, 'giace')))]
+
+    def mv(t, dt):
+        for a in B:
+            a.muovi(t)
+    L.moto.append(mv)
+    mv(0, 0)
 
 
 @luogo('stable')
@@ -1678,6 +1709,14 @@ def _stable(L):
     L.polvere(70, (-2.5, 2.5, -1, 2.5, .2, 2.6), (1.0, .8, .5), .6)
     L.limiti = (-3.6, 3.6, -4.8, 2.0)
     L.suoni = ['grilli', 'stalla']
+    from . import oggetti as O                                    # il bue e l'asinello: tradizione del presepe, dietro alla mangiatoia
+    B = [O.Animale(L, 'bue', (1.55, 3.05, 0), 196, .92, 2, 'giace'), O.Animale(L, 'asino', (-1.55, 2.95, 0), -24, .95, 1, 'sta')]
+
+    def mv(t, dt):
+        for a in B:
+            a.muovi(t)
+    L.moto.append(mv)
+    mv(0, 0)
 
 
 # --------------------------------------------------------------------------------------------------------- luoghi unici
