@@ -3,8 +3,8 @@
  "durata": 143.67,
  "attesa": 143.67,
  "inquadrature": 38,
- "peso": 12.8,
- "kb_video": 648,
+ "peso": 12.7,
+ "kb_video": 646,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
@@ -16,8 +16,8 @@
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  135
+  136
  ],
- "volti": 0.78,
+ "volti": 0.81,
  "errori": []
 }
