@@ -1,2 +1,2 @@
-vedova-sarepta: 14 scene in 88 s
-vedova-sarepta: 43 inquadrature, 185 s, dissolvenze 13, volti poco visibili []
+vedova-sarepta: 14 scene in 100 s
+vedova-sarepta: 43 inquadrature, 185 s, dissolvenze 13, volti poco visibili [33]

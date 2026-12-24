@@ -1,2 +1,2 @@
-pesca-miracolosa: 10 scene in 184 s
-pesca-miracolosa: 36 inquadrature, 152 s, dissolvenze 12, volti poco visibili [10]
+pesca-miracolosa: 10 scene in 158 s
+pesca-miracolosa: 35 inquadrature, 152 s, dissolvenze 12, volti poco visibili [2, 13, 17, 18, 20]
