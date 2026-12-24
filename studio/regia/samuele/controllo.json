@@ -1,0 +1,23 @@
+{
+ "id": "samuele",
+ "durata": 141.71,
+ "attesa": 141.71,
+ "inquadrature": 36,
+ "peso": 11.5,
+ "kb_video": 582,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.1,
+  "voce_su_ambiente": 29.6,
+  "durata": 141.72
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  42,
+  127
+ ],
+ "volti": 0.82,
+ "errori": []
+}
