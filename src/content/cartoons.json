@@ -239,7 +239,41 @@
    "hash": "867e66c3eeb82",
    "bytes": 13380997,
    "duration": 194.4
+  },
+  "noe": {
+   "v": "5c951585",
+   "hash": "122b29de3144e0",
+   "bytes": 13331643,
+   "duration": 190.4
+  },
+  "samuele": {
+   "v": "ff5d9a10",
+   "hash": "d139a35f02a7",
+   "bytes": 12012181,
+   "duration": 141.7
+  },
+  "daniele": {
+   "v": "975c35e6",
+   "hash": "517b086f6e8b2",
+   "bytes": 13420957,
+   "duration": 197.2
+  },
+  "pesca-miracolosa": {
+   "v": "f76cf692",
+   "hash": "14f00c5f83ef72",
+   "bytes": 13314880,
+   "duration": 147.8
+  },
+  "natale": {
+   "v": "07bba35f",
+   "hash": "144fa37ba79b0f",
+   "bytes": 13384417,
+   "duration": 189.8
   }
  },
- "status": {}
+ "status": {
+  "tempesta-sedata": "in-revisione",
+  "eliseo": "in-revisione",
+  "mose": "in-revisione"
+ }
 }

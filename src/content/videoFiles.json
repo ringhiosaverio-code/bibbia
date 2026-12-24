@@ -16,14 +16,6 @@
    "bytes": 4398123,
    "duration": 193.8
   },
-  "daniele": {
-   "engine": 2,
-   "hash": "517b086f6e8b2",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "54356258bf35",
-   "bytes": 4433930,
-   "duration": 195.7
-  },
   "eliseo": {
    "engine": 2,
    "hash": "90057baeda240",
@@ -72,30 +64,6 @@
    "bytes": 3438467,
    "duration": 150
   },
-  "natale": {
-   "engine": 2,
-   "hash": "144fa37ba79b0f",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "abea550b5f9e",
-   "bytes": 4530751,
-   "duration": 187.1
-  },
-  "noe": {
-   "engine": 2,
-   "hash": "122b29de3144e0",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "4dbc85239785",
-   "bytes": 5105416,
-   "duration": 186.8
-  },
-  "pesca-miracolosa": {
-   "engine": 2,
-   "hash": "14f00c5f83ef72",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "e506caf90d45",
-   "bytes": 3317071,
-   "duration": 142.6
-  },
   "pietro-rinnegamento": {
    "engine": 2,
    "hash": "139fd4581a67a5",
@@ -111,14 +79,6 @@
    "audio": "93ffd69f3f63",
    "bytes": 3722300,
    "duration": 163.5
-  },
-  "samuele": {
-   "engine": 2,
-   "hash": "d139a35f02a7",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "9495e875af24",
-   "bytes": 3142397,
-   "duration": 138.7
   },
   "tempesta-sedata": {
    "engine": 2,
