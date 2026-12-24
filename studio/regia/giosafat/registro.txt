@@ -1,2 +1,2 @@
-giosafat: 12 scene in 238 s
-giosafat: 41 inquadrature, 181 s, dissolvenze 12, volti poco visibili []
+giosafat: 12 scene in 262 s
+giosafat: 39 inquadrature, 172 s, dissolvenze 12, volti poco visibili [24, 25]
