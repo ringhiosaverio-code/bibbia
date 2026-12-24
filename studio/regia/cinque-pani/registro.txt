@@ -1,2 +1,2 @@
-cinque-pani: 12 scene in 202 s
-cinque-pani: 36 inquadrature, 156 s, dissolvenze 11, volti poco visibili []
+cinque-pani: 12 scene in 176 s
+cinque-pani: 37 inquadrature, 156 s, dissolvenze 11, volti poco visibili []
