@@ -306,7 +306,8 @@
    "5": "sea"
   },
   "cast": {
-   "5": "gesu stand 165 y156; pietro beg 212 y156 f; andrea fear 250 y156 f; barca stand 200 y166"
+   "5": "gesu stand 165 y156; pietro beg 212 y156 f; andrea fear 250 y156 f; barca stand 200 y166 +novela",
+   "4": "pesci stand 215 y190 n8; barca stand 150 y166 n2 +novela; barca stand 290 y172 n2 t.720 +novela"
   }
  },
  "emmaus": {
@@ -675,7 +676,18 @@
  },
  "giosue": {
   "chi": "giosue",
-  "con": null
+  "con": null,
+  "cast": {
+   "6": "folla stand 70 n4; sacerdote carrywalk 100>178; sacerdote carrywalk 140>218; arca stand 120>198; giosue stand 320 f +lancia"
+  },
+  "spezza": {
+   "6": [
+    1,
+    {
+     "cast": "acque open 200 y214 t.06; sacerdote carrywalk 112>112 y130>-70; sacerdote carrywalk 152>152 y130>-70; arca stand 132>132 y130>-70; folla walk 240>240 y214>-240 n6 t.34; giosue call 320 f +lancia"
+    }
+   ]
+  }
  },
  "davide-e-golia": {
   "chi": "davide",
@@ -742,7 +754,7 @@
    "2": "giovanni tableeat 140; gesu tabletalk 185; pietro tableeat 240 f; andrea tableeat 285 f",
    "3": "giovanni tableeat 140; gesu tableeat 185; pietro tabletalk 240 f; andrea tableeat 285 f",
    "4": "soldato march 60>200 +fiaccola; gesu walk 95>235; soldato march 135>275 +lancia; pietro fear 330 f y160",
-   "7": "pietratomba open 164; luce stand 196 s.9"
+   "7": "pietratomba stand 240; luce stand 196 s.9"
   },
   "spezza": {
    "4": [
@@ -783,7 +795,13 @@
  },
  "samuele": {
   "chi": "samuelegiovane",
-  "con": "eli"
+  "con": "eli",
+  "cast": {
+   "0": "stuoia stand 200; samuelegiovane sleep 200",
+   "2": "stuoia stand 200; samuelegiovane sleep/sit.903 200",
+   "3": "eli sleep 102 y128; samuelegiovane run/talk.130 260>150 y136",
+   "5": "stuoia stand 200; samuelegiovane sleep/kneel.662 200; luce stand 228 s.7 t.15"
+  }
  },
  "centurione": {
   "chi": "centurione",

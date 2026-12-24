@@ -11,7 +11,13 @@ P_ = K.Pezzi
 
 
 # --- animali ------------------------------------------------------------------------------------------------------------
-class Animale:
+def Animale(L, specie, *a, **k):
+    """un animale: quello scolpito se c'è, altrimenti quello semplice"""
+    from . import animali
+    return (animali.Animale if animali.esiste(specie) else AnimaleSemplice)(L, specie, *a, **k)
+
+
+class AnimaleSemplice:
     """corpo con zampe a due segmenti, collo, testa e coda; cammina, bruca, dorme. Guarda verso +x"""
 
     SPECIE = {
@@ -292,13 +298,24 @@ class Barca:
         self.k = scala
         self.m = [(L.forma(f, mat, gruppo='mobile', cull=False), f) for mat, f in P.uniti().items()]
         self.R, self.p = np.eye(3), V(0, 0, 0)
+        L.scafi = getattr(L, 'scafi', []) + [self]
+        self.posto = len(L.scafi) - 1                             # il suo posto fra gli scafi che il mare non deve riempire
 
     def mostra(self, on):
         for m, _ in self.m:
             m.visible = on
+        self.asciutta(on)
+
+    def asciutta(self, on=True):
+        for m in getattr(self.L, 'specchi', []) if self.posto < 3 else []:
+            i = self.posto
+            m.uni['misure'][i] = (6.5, 2.0, 2.2, 0) if on and self.nave else (2.8, .95, 1.05, 0) if on else (0, 0, 0, 0)
+            A = np.linalg.inv(self.R)
+            m.uni['scafi'][i * 3:i * 3 + 3] = np.c_[A, -A @ self.p]
 
     def muovi(self, t, at=(0, 0), yaw=0.0, z=0.0, dondola=1.0):
         self.R, self.p = self.stato(t, at, yaw, z, dondola)
+        self.asciutta(self.m[0][0].visible)
         for m, f in self.m:
             m.update((f.v @ self.R.T + self.p).astype(np.float32), (f.n @ self.R.T / self.k).astype(np.float32))
 

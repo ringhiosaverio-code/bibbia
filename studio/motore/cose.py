@@ -266,17 +266,22 @@ class Imbarcazione(Cosa):
         return R @ V(x, y, self.b.ponte) + p, q[1]
 
     def part(self, t):
-        """spruzzi contro la prua quando il mare è mosso"""
+        """spruzzi contro la prua quando il mare è mosso: gocce che volano, poca bruma"""
         if self.a_riva or self.k < 1.2:
             return None
-        n = 40
+        n, m = 170, 14
         r = np.random.default_rng(4)
-        q = r.uniform(0, 1, (n, 4))
-        a = (t * .55 + q[:, 0]) % 1
-        e = np.maximum(0, np.sin(2 * np.pi * (t * .27) + 1)) ** 2
+        q = r.uniform(0, 1, (n, 5))
+        vel = np.where(np.arange(n) < m, .45, .75 + .5 * q[:, 4])
+        a = (t * vel + q[:, 0]) % 1
+        colpo = np.maximum(0, np.sin(2 * np.pi * (t * .27) + 1 + (q[:, 2] > .5) * .5)) ** 2
         l = 6.4 if self.nave else 2.7
-        p = np.array([self.b.punto(l * (.85 + .2 * q[i, 1]), (q[i, 2] - .5) * 1.8, .3 + 3.2 * a[i] * (1 - a[i]) * (.5 + q[i, 3]) * (1.6 if self.nave else 1.0)) for i in range(n)])
-        return np.c_[p, np.full(n, 2.0)], np.c_[.10 + .42 * a, .10 + .42 * a, q[:, 1] * 6, q[:, 2]], np.c_[np.tile([.74, .84, .90], (n, 1)), .30 * e * np.sin(np.pi * a)]
+        g = 1.6 if self.nave else 1.0
+        p = np.array([self.b.punto(l * (.80 + .26 * q[i, 1]) + .5 * a[i], (np.sign(q[i, 2] - .5) * (.25 + .55 * abs(q[i, 2] - .5) * 2)) * (1 + .9 * a[i]) * (1.5 if self.nave else .8), .35 + 4.2 * a[i] * (1 - a[i]) * (.35 + q[i, 3]) * g) for i in range(n)])
+        neb = np.arange(n) < m
+        s = np.where(neb, (.10 + .38 * a) * g, (.010 + .020 * q[:, 1] ** 2) * g)
+        k = np.where(neb, .10, .85) * colpo * np.sin(np.pi * a) ** .7
+        return np.c_[p, np.where(neb, 2.0, 3.0)], np.c_[s, np.where(neb, s, s * 1.5), q[:, 1] * 6, q[:, 2]], np.c_[np.tile([.74, .84, .90], (n, 1)), k]
 
 
 class Nave(Imbarcazione):

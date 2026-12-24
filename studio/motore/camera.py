@@ -357,6 +357,8 @@ class Operatore:
                         b = V(*k.p, 0)
                     if k.q.chi == 'pietratomba':
                         b = V(k.x + .6, k.y, 0)
+                    if k.q.chi == 'acque' and S.L.nome == 'river':
+                        o, rr = (.5, 6.5, .4), 6.0
                     w = b + V(*o)
                     rr *= k.q.s if k.q.s < 1 else 1
                     pt = [p_ for p_ in pt if np.linalg.norm(p_[:2] - w[:2]) < 5.5] if rr < 5 else pt
@@ -548,6 +550,8 @@ class Operatore:
                 r = max(4, .17 * p.scala * cam['lens'] / 36 * gl.w / max(d0, .2))
                 B = Z[max(0, int(y0 - r)):int(y0 + r) + 1, max(0, int(x0 - r)):int(x0 + r) + 1]
                 out['coperto'] = (float((B < d0 - .27).mean()) if B.size else 1.0) * 1.1 + .7 * max(0, float((Z < d0 * .62).mean()) - (.45 if q['cam']['tipo'] == 'spalla' else .12))
+                if q['cam']['tipo'] != 'spalla':                   # una mano o una spalla sfocata a un palmo dall'obiettivo
+                    out['coperto'] += 2.4 * max(0, float((Z < d0 * .58).mean()) - .035)
         out['visto'] = float(np.mean(voti)) if voti else .15 if P and q['cam']['tipo'] != 'evento' else 1.0
         out['viso'] = float(np.mean(visi)) if visi else None
         return out

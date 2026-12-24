@@ -1,7 +1,23 @@
 #include materia
 uniform vec3 fondo, basso;     // colore profondo e vicino alla riva
 uniform float schiuma, fine;   // schiuma sulle creste, increspature
+uniform vec4 scafi[9];         // tre barche: dal mondo alla barca
+uniform vec4 misure[3];        // mezza lunghezza, mezza larghezza, altezza del bordo
+bool dentro() {
+  for (int i = 0; i < 3; i++) {
+    vec4 m = misure[i];
+    if (m.x <= 0.0) continue;
+    vec4 p = vec4(vP, 1.0);
+    vec3 q = vec3(dot(scafi[i * 3], p), dot(scafi[i * 3 + 1], p), dot(scafi[i * 3 + 2], p));
+    float u = abs(q.x) / m.x;
+    if (u >= 1.0 || q.z < 0.0) continue;
+    float c = pow(clamp(1.0 - q.z / m.z, 0.0, 1.0), 1.18);
+    if (abs(q.y) < pow(1.0 - pow(u, 2.6), .72) * m.y * pow(sqrt(1.0 - c * c), .82) - .012) return true;
+  }
+  return false;
+}
 void main() {
+  if (dentro()) discard;
   vec3 N = normalize(vN);
   float dist = length(eye.xyz - vP);
   float t = eye.w;

@@ -283,8 +283,9 @@ class Luogo:
             a = d0 + r.normal(0, .55)
             W[i] = [np.cos(a), np.sin(a), .030 * l ** .92, l]
         self.onde, self.mare, self.pelo = W, mare, z
-        m = self.gl.mesh('acqua', f.v, f.n, f.t, np.concatenate([np.ones((len(f.v), 3)), d[:, None]], 1), uni=dict(onda=W, mare=mare, fondo=lin(fondo), basso=lin(basso), schiuma=schiuma, fine=fine), group='fermo', shadow=False, vert='onde', name='acqua')
+        m = self.gl.mesh('acqua', f.v, f.n, f.t, np.concatenate([np.ones((len(f.v), 3)), d[:, None]], 1), uni=dict(onda=W, mare=mare, fondo=lin(fondo), basso=lin(basso), schiuma=schiuma, fine=fine, scafi=np.zeros((9, 4)), misure=np.zeros((3, 4))), group='fermo', shadow=False, vert='onde', name='acqua')
         m.sphere = None
+        self.specchi = getattr(self, 'specchi', []) + [m]
         self.maglie.append(m)
         return m
 
@@ -887,7 +888,22 @@ def _river(L):
     ri = lambda x, y: np.abs(y - 8.0 - .8 * np.sin(x * .16))
     h = lambda x, y: h0(x, y) * np.clip(ri(x, y) / 9, 0, 1) - 1.5 * np.exp(-(ri(x, y) / 3.4) ** 4)
     L.terra(h, '#9aa05a', '#7a8a48', '#d3bd8c', pth=(0, 0, 1.6, .5))
-    L.acqua(-.34, (-90, 90, 2.0, 15.0), .14, (1, .1), '#1f5a66', '#6fae98', .5, prof=lambda x, y: np.clip(-.34 - h(x, y), 0, 9), n=140, lung=(.7, 7))
+    q = L.acqua(-.34, (-90, 90, 2.0, 15.0), .14, (1, .1), '#1f5a66', '#6fae98', .5, prof=lambda x, y: np.clip(-.34 - h(x, y), 0, 9), n=140, lung=(.7, 7))
+    b0 = q.dyn[:, :3].copy()                                     # il Giordano si ferma: a monte l'acqua si alza, qui il letto resta asciutto
+    b, giu = b0.copy(), np.clip((b0[:, 0] + 17) / 5.0, 0, 1)
+    giu = giu * giu * (3 - 2 * giu)
+    L.apre = lambda t: 0.0
+    era = [0.0]
+
+    def letto(t, dt):
+        k = float(np.clip(L.apre(t), 0, 1))
+        if k == era[0]:
+            return
+        era[0] = k
+        b[:, 2] = b0[:, 2] + k * (1.1 * (1 - giu) - 1.45 * giu)
+        q.update(b, np.tile(np.array([0, 0, 1], np.float32), (len(b), 1)))
+        q.sphere = None
+    L.moto.append(letto)
     L.alberi(lambda q: [N.quercia(s + k, int(2400 * q), 5.0, '#6f8f48') for k in range(2)], N.sparsi(14, (-36, 36, 14, 40), s, None, h, 4), seed=s)
     L.alberi([N.palma(s + k) for k in range(2)], [[-8, 4.0, 0], [9.5, 3.8, 0], [-13, 14, 0], [15, 15, 0], [5, 16, 0]], seed=s, vento=.1)
     L.forma(N.canna(s), 'foglie', inst=N.matrici(np.concatenate([N.sparsi(70, (-18, -3.6, 3.7, 5.2), s, None, h), N.sparsi(60, (3.8, 18, 3.7, 5.2), s + 1, None, h), N.sparsi(90, (-20, 20, 11, 12.6), s + 2, None, h)]), (.7, 1.15), None, .06, s, None, 1.0))

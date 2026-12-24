@@ -195,10 +195,38 @@ class Stoffa:
         K.distanze(g['v'], c, 0.0, self.cr)
         r = g['rad']
         self.goal = np.clip(.22 - .62 * r, .045, .22).astype(np.float32)
+        self.sotto = None
+        t = next((c for c in a.cloth if c.g.get('name') == 'tunica'), None)
+        manto = g.get('name') == 'manto' and 'corazza' not in a.m['garments'] if hasattr(a, 'm') else False
+        if (g.get('name') == 'mantello' or manto) and t is not None:      # da seduti o distesi il mantello si posa sulla tunica invece di gonfiarsi
+            v, u = np.asarray(g['v']), np.asarray(t.g['v'])
+            J, D = np.empty((n, 4), int), np.empty((n, 4))
+            for i in range(0, n, 512):
+                d = np.linalg.norm(v[i:i + 512, None] - u[None], axis=2)
+                J[i:i + 512] = np.argpartition(d, 4, 1)[:, :4]
+                D[i:i + 512] = np.take_along_axis(d, J[i:i + 512], 1)
+            q = 1 / (D + .006)
+            w = [np.clip(np.where(np.isin(g['B'], [a.h.bi[f'thigh_{s}'], a.h.bi[f'calf_{s}']]), g['W'], 0).sum(1) * 1.7, 0, 1) for s in 'lr']
+            if manto:                                              # sulle spalle il manto resta appoggiato alla tunica anche quando le braccia si muovono
+                w = [np.clip((.050 - D.min(1)) / .030, 0, 1) * np.clip((v[:, 2] - .75 * v[:, 2].max()) / (.12 * v[:, 2].max()), 0, 1), None]
+            self.sotto = (t, J, (q / q.sum(1, keepdims=True)).astype(np.float32), w)
 
     def apply(self, M, pose, t, wind, dt):
         g = self.g
         K.pelle(g['v'], g['B'], g['W'], M, self.T)
+        if self.sotto is not None:
+            t0, J, q, w = self.sotto
+            u = [pose.P[f'calf_{s}'] - pose.P[f'thigh_{s}'] for s in 'lr']
+            giu = pose.R['pelvis'] @ np.array([0, 0, -1.0])       # quanto la coscia è piegata rispetto al bacino, e quanto è orizzontale
+            k = [float(np.clip(min((np.hypot(d[0], d[1]) / (np.linalg.norm(d) + 1e-9) - .62) / .30, (.72 - giu @ d / (np.linalg.norm(d) + 1e-9)) / .45), 0, 1)) for d in u]
+            if w[1] is None:
+                X, N = (t0.x if t0.x is not None else t0.T), t0.N
+                self.T += ((X[J] * q[..., None]).sum(1) + N[J[:, 0]] * .017 - self.T) * w[0][:, None].astype(np.float32)
+            elif max(k) > 0:
+                k = [x * x * (3 - 2 * x) for x in k]
+                X, N = (t0.x if t0.x is not None else t0.T), t0.N
+                f = np.minimum(1, w[0] * k[0] + w[1] * k[1])[:, None].astype(np.float32)
+                self.T += ((X[J] * q[..., None]).sum(1) + N[J[:, 0]] * .016 - self.T) * f
         if self.a.lod >= 2 or g.get('rigid') or BOZZA[0] == 2:
             K.normali(self.T, g['tri'], self.N)
             self.a._su(self.mesh, self.T, self.N)
