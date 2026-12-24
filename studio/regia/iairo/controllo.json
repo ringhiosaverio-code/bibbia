@@ -1,0 +1,23 @@
+{
+ "id": "iairo",
+ "durata": 177.08,
+ "attesa": 177.08,
+ "inquadrature": 45,
+ "peso": 12.8,
+ "kb_video": 511,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.8,
+  "voce_su_ambiente": 22.6,
+  "durata": 177.09
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  40,
+  138
+ ],
+ "volti": 0.78,
+ "errori": []
+}
