@@ -1,2 +1,2 @@
-emmaus: 13 scene in 100 s
-emmaus: 43 inquadrature, 179 s, dissolvenze 12, volti poco visibili []
+emmaus: 13 scene in 175 s
+emmaus: 43 inquadrature, 179 s, dissolvenze 12, volti poco visibili [7, 15, 17]
