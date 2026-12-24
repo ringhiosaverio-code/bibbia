@@ -1,2 +1,2 @@
-mefibosheth: 13 scene in 123 s
-mefibosheth: 51 inquadrature, 194 s, dissolvenze 12, volti poco visibili []
+mefibosheth: 13 scene in 127 s
+mefibosheth: 51 inquadrature, 194 s, dissolvenze 12, volti poco visibili [1, 13, 17, 19, 21, 23, 43]
