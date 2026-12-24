@@ -1,2 +1,2 @@
-vedova-nain: 14 scene in 172 s
-vedova-nain: 39 inquadrature, 153 s, dissolvenze 15, volti poco visibili []
+vedova-nain: 14 scene in 152 s
+vedova-nain: 39 inquadrature, 153 s, dissolvenze 11, volti poco visibili [7, 8, 24]
