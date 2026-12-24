@@ -18,7 +18,7 @@ from . import calcolo as K
 from .gl import lin
 
 CACHE = Path(__file__).resolve().parents[1] / 'out' / 'attori'
-VER = 'a3b'
+VER = 'a3c'
 MANO = ('hand', 'index', 'middle', 'ring', 'pinky', 'thumb')
 
 
@@ -154,7 +154,7 @@ def costruisci(name, spec, fresh=False):
         f = ((v - e) @ ax) / np.linalg.norm(w_ - e)
         hand = sum(W[:, h.bi[b]] for b in h.bones if b.endswith(f'_{s}') and b.split('_')[0] in MANO)
         bare = spec.get('bare', (spec.get('tunic') or {}).get('sleeve', .80) - .12)
-        up = (W[:, h.bi[f'upperarm_{s}']] > .3) & (bare < 0)
+        up = (W[:, h.bi[f'upperarm_{s}']] > .3) & (bare < .12)                     # con la manica corta serve anche il braccio: alzandolo si vede
         arm = np.maximum(arm, np.maximum(hand > .02, np.maximum((W[:, h.bi[f'lowerarm_{s}']] > .3) & (f > min(bare, .04)), up)))
     legs = v[:, 2] < spec.get('legs', .42)
     neck = v[:, 2] > h.head_['neck_01'][2] - .19

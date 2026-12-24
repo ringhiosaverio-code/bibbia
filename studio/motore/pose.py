@@ -630,6 +630,8 @@ def componi(h, H, v, at, piano, yaw, t, seme=0, look=None, look2=None, mani_mond
         hp += np.clip(wp * .80, -27, 34) * seg - v[D['head']][1] * .55 * seg
         gy, gp = verso(look)
         res = np.array([(gy - hy + 180) % 360 - 180, gp - hp]) * min(1, seg * 1.5)
+        su = .85 * max(0.0, res[1] - 9.0)                        # per guardare in alto si alza la testa: gli occhi non spariscono sotto le palpebre
+        hp, res[1] = hp + su, res[1] - su
     hy += .8 * vivo * noise(t, seme + 5, .33)
     hp += .7 * vivo * noise(t, seme + 6, .29)
     hr += .6 * vivo * noise(t, seme + 7, .21)
@@ -637,7 +639,8 @@ def componi(h, H, v, at, piano, yaw, t, seme=0, look=None, look2=None, mani_mond
         p.set(b, rot((0, 0, 1), hy * w) @ rot((1, 0, 0), -hp * w) @ rot((0, 1, 0), hr * w))
     scosta(p, h, H, v)
     p.solve()
-    return p, np.clip(res, [-30, -22], [30, 20])
+    x = float(np.clip(res[0], -22, 22))
+    return p, np.array([x, np.clip(res[1], -22, 13 - 5 * abs(x) / 22)])
 
 
 def scosta(p, h, H, v):

@@ -512,6 +512,14 @@ def nascondi(h, m):
         q = (w > .5) & via
         v += ((a + u[:, None] * (c - a)) - v) * (.16 * np.clip((1 - u) / .4, 0, 1) * q)[:, None]
         via &= ~q
+        # e anche il braccio verso il gomito: con le braccia alzate la manica corta si apre e dentro ci dev'essere un braccio
+        nb = len(h.bones) + 3 * k
+        w = np.where(np.isin(b['B'], [h.bi[f'upperarm_{s}'], h.bi[f'lowerarm_{s}'], nb, nb + 1, nb + 2]), b['W'], 0).sum(1)
+        a, c = h.head_[f'upperarm_{s}'], h.head_[f'lowerarm_{s}']
+        u = (v - a) @ (c - a) / ((c - a) @ (c - a))
+        q = (w > .6) & (u > .42) & via
+        v += ((a + np.clip(u, 0, 1)[:, None] * (c - a)) - v) * (.16 * q)[:, None]
+        via &= ~q
     # lo stinco che resta sotto l'orlo della veste è più magro: camminando non buca la stoffa
     if .03 < orlo < .3:
         for s in 'lr':
@@ -624,7 +632,7 @@ def vesti(name, spec, gl=None, fresh=False):
 
 
 VERV = 'v4'                                   # taglio degli abiti
-VERP = 'p7'                                   # vestizione (pelle nascosta, ombre)
+VERP = 'p8'                                   # vestizione (pelle nascosta, ombre)
 
 
 def _scrivi(fn, x):
