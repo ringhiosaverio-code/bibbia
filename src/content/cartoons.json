@@ -179,6 +179,60 @@
    "hash": "1a8b3051cc387b",
    "bytes": 13324992,
    "duration": 164.8
+  },
+  "agar": {
+   "v": "40541aa8",
+   "hash": "14418d0c9fda5",
+   "bytes": 13394778,
+   "duration": 172.1
+  },
+  "manna": {
+   "v": "12ed6563",
+   "hash": "1e7e53b94fc3f",
+   "bytes": 13381305,
+   "duration": 168.5
+  },
+  "giona": {
+   "v": "085f56c9",
+   "hash": "182e8ff2913328",
+   "bytes": 13356014,
+   "duration": 188.3
+  },
+  "iairo": {
+   "v": "6cfa74ae",
+   "hash": "45e25b3b41587",
+   "bytes": 13386278,
+   "duration": 177.1
+  },
+  "lazzaro": {
+   "v": "84e9593e",
+   "hash": "83be2ca5ae34d",
+   "bytes": 13382376,
+   "duration": 166.6
+  },
+  "giosafat": {
+   "v": "2e23d03a",
+   "hash": "1f26f2a3d7846a",
+   "bytes": 13422776,
+   "duration": 172.1
+  },
+  "pietro-carcere": {
+   "v": "af07284c",
+   "hash": "7f4a06a7f8e34",
+   "bytes": 13379051,
+   "duration": 165.5
+  },
+  "giuseppe": {
+   "v": "404a4a25",
+   "hash": "139f3ce803bfdc",
+   "bytes": 13375247,
+   "duration": 159.1
+  },
+  "ossa-secche": {
+   "v": "3aa67903",
+   "hash": "ea2cfc9d6846b",
+   "bytes": 13411511,
+   "duration": 162.3
   }
  },
  "status": {}

@@ -38,6 +38,7 @@ export function StoryDetail() {
   const next = STORIES[idx + 1];
   const moments = MOMENTS.filter((m) => m.stories.includes(story.id));
   const videoStory = VIDEO_BY_STORY.get(story.id);
+  const cartoon = videoStory && cartoonOf(videoStory);
   const segments = storySegments(story);
   const fav = { key: `story:${story.id}`, type: 'story' as const, title: story.title, subtitle: formatPassage(story.passage), href: `/storie/${story.id}` };
 
@@ -58,7 +59,7 @@ export function StoryDetail() {
             ))}
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            {videoStory && cartoonOf(videoStory) && (
+            {videoStory && cartoon && (
               <Link to={`/video/${videoStory.id}`} className="btn btn-primary">
                 <Play className="size-4 fill-current" /> Guarda il cartone
               </Link>
@@ -142,7 +143,7 @@ export function StoryDetail() {
         </Section>
 
         <Section title="Video e audio">
-          {videoStory && (
+          {videoStory && !cartoon && (
             <div className="mb-4">
               <VideoCard video={videoStory} />
               <p className="mt-2 text-xs text-muted">Video-racconto animato di La Parola: la storia e il suo messaggio spiegati in modo semplice, con voce e sottotitoli.</p>
@@ -175,7 +176,7 @@ export function StoryDetail() {
                   <Video className="size-5" />
                 </div>
                 <div>
-                  <p className="font-medium">{videoStory ? 'Video esterni: nessuno verificato' : 'Nessun video verificato collegato'}</p>
+                  <p className="font-medium">{videoStory ? 'Video di altri siti: nessuno verificato' : 'Nessun video verificato collegato'}</p>
                   <p className="mt-1 text-sm text-muted">
                     Per non inserire collegamenti inventati, La Parola mostra solo video controllati uno per uno. Intanto puoi ascoltare il racconto completo con la voce registrata: il testo qui
                     sopra fa da trascrizione.

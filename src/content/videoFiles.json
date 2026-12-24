@@ -16,14 +16,6 @@
    "bytes": 4398123,
    "duration": 193.8
   },
-  "agar": {
-   "engine": 2,
-   "hash": "14418d0c9fda5",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "63456cf8c3ff",
-   "bytes": 3665149,
-   "duration": 170.9
-  },
   "daniele": {
    "engine": 2,
    "hash": "517b086f6e8b2",
@@ -56,22 +48,6 @@
    "bytes": 4631423,
    "duration": 217.5
   },
-  "giona": {
-   "engine": 2,
-   "hash": "182e8ff2913328",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "b621fb2d1536",
-   "bytes": 4879472,
-   "duration": 189.1
-  },
-  "giosafat": {
-   "engine": 2,
-   "hash": "1f26f2a3d7846a",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "15765f8a67cb",
-   "bytes": 4237360,
-   "duration": 171.4
-  },
   "giosue": {
    "engine": 2,
    "hash": "2fb570469a85a",
@@ -79,38 +55,6 @@
    "audio": "6a052d6215ba",
    "bytes": 2845196,
    "duration": 128.8
-  },
-  "giuseppe": {
-   "engine": 2,
-   "hash": "139f3ce803bfdc",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "5ba2cd0d449b",
-   "bytes": 3710835,
-   "duration": 157.6
-  },
-  "iairo": {
-   "engine": 2,
-   "hash": "45e25b3b41587",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "68b75d3a816a",
-   "bytes": 4050113,
-   "duration": 172
-  },
-  "lazzaro": {
-   "engine": 2,
-   "hash": "83be2ca5ae34d",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "1f998f645e47",
-   "bytes": 3730791,
-   "duration": 161.7
-  },
-  "manna": {
-   "engine": 2,
-   "hash": "1e7e53b94fc3f",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "a9d4d7ac6398",
-   "bytes": 3850226,
-   "duration": 165.4
   },
   "mar-rosso": {
    "engine": 2,
@@ -152,14 +96,6 @@
    "bytes": 5105416,
    "duration": 186.8
   },
-  "ossa-secche": {
-   "engine": 2,
-   "hash": "ea2cfc9d6846b",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "5f956f7b80d5",
-   "bytes": 3666413,
-   "duration": 160.9
-  },
   "pesca-miracolosa": {
    "engine": 2,
    "hash": "14f00c5f83ef72",
@@ -167,14 +103,6 @@
    "audio": "e506caf90d45",
    "bytes": 3317071,
    "duration": 142.6
-  },
-  "pietro-carcere": {
-   "engine": 2,
-   "hash": "7f4a06a7f8e34",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "63a053e73b18",
-   "bytes": 3950925,
-   "duration": 164.2
   },
   "pietro-rinnegamento": {
    "engine": 2,

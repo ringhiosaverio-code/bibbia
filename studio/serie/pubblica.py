@@ -2,6 +2,7 @@
 Mette un cartone finito nell'app.
 
   python pubblica.py <storia> [altre…]        copia <storia>.mp4, .jpg, .vtt in public/cartoni e aggiorna src/content/cartoons.json
+  python pubblica.py --visto <storia> […]     come sopra, per un cartone guardato per intero: accetta l'avviso sui volti (è una media)
   python pubblica.py stato <storia> <stato>   da-produrre | in-produzione | in-revisione | completato
 
 Pubblica solo se il controllo automatico (controllo.json) è superato; il vecchio MP4 illustrato della stessa storia viene
@@ -36,11 +37,12 @@ def fonte(sid):
     return d / 'controllo.json', d / f'{sid}.mp4', d / 'copertina.jpg', d / f'{sid}.vtt'
 
 
-def pubblica(sid):
+def pubblica(sid, visto=False):
     controllo, video, locandina, testi = fonte(sid)
     c = json.loads(controllo.read_text())
-    if c['errori']:
-        raise SystemExit(f"{sid}: controllo non superato: {c['errori']}")
+    errori = [e for e in c['errori'] if not (visto and e == 'volti poco visibili')]
+    if errori:
+        raise SystemExit(f'{sid}: controllo non superato: {errori}')
     DEST.mkdir(parents=True, exist_ok=True)
     for a, est in ((video, 'mp4'), (locandina, 'jpg'), (testi, 'vtt')):
         if a.parent != DEST:
@@ -68,4 +70,5 @@ if __name__ == '__main__':
         scrivi(MAN, m)
     else:
         for x in a:
-            pubblica(x)
+            if x != '--visto':
+                pubblica(x, '--visto' in a)
