@@ -1,0 +1,23 @@
+{
+ "id": "noe",
+ "durata": 190.42,
+ "attesa": 190.42,
+ "inquadrature": 46,
+ "peso": 12.7,
+ "kb_video": 467,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.4,
+  "voce_su_ambiente": 11.3,
+  "durata": 190.41
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  40,
+  110
+ ],
+ "volti": 0.83,
+ "errori": []
+}

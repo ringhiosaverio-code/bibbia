@@ -1,0 +1,23 @@
+{
+ "id": "daniele",
+ "durata": 197.17,
+ "attesa": 197.17,
+ "inquadrature": 43,
+ "peso": 12.8,
+ "kb_video": 452,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.3,
+  "voce_su_ambiente": 28.2,
+  "durata": 197.16
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  38,
+  117
+ ],
+ "volti": 0.83,
+ "errori": []
+}

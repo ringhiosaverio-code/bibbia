@@ -1,0 +1,23 @@
+{
+ "id": "eliseo",
+ "durata": 151.75,
+ "attesa": 151.75,
+ "inquadrature": 37,
+ "peso": 12.8,
+ "kb_video": 609,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 16.8,
+  "voce_su_ambiente": 21.0,
+  "durata": 151.77
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  122
+ ],
+ "volti": 0.86,
+ "errori": []
+}
