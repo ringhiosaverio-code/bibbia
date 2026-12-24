@@ -1,0 +1,23 @@
+{
+ "id": "mefibosheth",
+ "durata": 194.42,
+ "attesa": 194.42,
+ "inquadrature": 50,
+ "peso": 12.8,
+ "kb_video": 458,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 14.8,
+  "voce_su_ambiente": 28.3,
+  "durata": 194.42
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  131
+ ],
+ "volti": 0.81,
+ "errori": []
+}
