@@ -1,0 +1,23 @@
+{
+ "id": "gerico",
+ "durata": 166.21,
+ "attesa": 166.21,
+ "inquadrature": 41,
+ "peso": 12.8,
+ "kb_video": 550,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.9,
+  "voce_su_ambiente": 20.5,
+  "durata": 166.22
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  39,
+  141
+ ],
+ "volti": 0.81,
+ "errori": []
+}
