@@ -1,2 +1,2 @@
-giona: 15 scene in 141 s
-giona: 46 inquadrature, 188 s, dissolvenze 14, volti poco visibili [6, 15, 16]
+giona: 17 scene in 125 s
+giona: 46 inquadrature, 188 s, dissolvenze 16, volti poco visibili []
