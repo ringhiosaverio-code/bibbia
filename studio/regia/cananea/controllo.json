@@ -1,0 +1,23 @@
+{
+ "id": "cananea",
+ "durata": 148.42,
+ "attesa": 148.42,
+ "inquadrature": 39,
+ "peso": 12.8,
+ "kb_video": 624,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.3,
+  "voce_su_ambiente": 26.5,
+  "durata": 148.4
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  42,
+  131
+ ],
+ "volti": 0.85,
+ "errori": []
+}
