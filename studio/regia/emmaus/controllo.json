@@ -1,0 +1,25 @@
+{
+ "id": "emmaus",
+ "durata": 178.62,
+ "attesa": 178.62,
+ "inquadrature": 43,
+ "peso": 12.8,
+ "kb_video": 506,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 14.0,
+  "voce_su_ambiente": 20.3,
+  "durata": 178.62
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  131
+ ],
+ "volti": 0.73,
+ "errori": [
+  "volti poco visibili"
+ ]
+}
