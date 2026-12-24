@@ -1,19 +1,23 @@
 {
  "voci": 0,
  "provini": [
-  "noe",
-  "samuele",
-  "mose",
-  "giosue",
-  "eliseo",
-  "tempesta-sedata",
-  "ester",
-  "pietro-rinnegamento",
+  "mar-rosso"
+ ],
+ "riprese": [
   "natale",
+  "noe",
+  "mose",
+  "eliseo",
+  "pesca-miracolosa",
+  "tempesta-sedata",
+  "pietro-rinnegamento",
+  "daniele",
+  "ester",
   "abramo",
   "abramo-isacco",
-  "mar-rosso",
-  "daniele"
- ],
- "riprese": []
+  "rut",
+  "tsiklag",
+  "samuele",
+  "giosue"
+ ]
 }

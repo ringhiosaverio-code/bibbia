@@ -947,6 +947,12 @@
      "cast": "servo walk/stand.6 90>180"
     }
    ]
+  },
+  "luci": {
+   "0": "tempesta",
+   "4": "tempesta",
+   "5": "tempesta",
+   "6": "tempesta"
   }
  },
  "pietro-acque": {
