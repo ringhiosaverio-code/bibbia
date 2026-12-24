@@ -5,7 +5,26 @@
  },
  "rut": {
   "chi": "rut",
-  "con": "naomi"
+  "con": "naomi",
+  "cast": {
+   "1": "elimelec walk 80>230; naomi walk 55>205; giovane walk 30>180; giovane2 walk 8>158",
+   "5": "naomi walk 50>185; rut walk 82>220"
+  },
+  "spezza": {
+   "1": [
+    2,
+    {
+     "luogo": "dawn",
+     "cast": "giovane stand 130; orpa stand 166 f; rut stand 240; giovane2 stand 276 f"
+    }
+   ],
+   "5": [
+    1,
+    {
+     "cast": "mietitore work 255; mietitore work 315; rut glean 150; boaz walk 420>345 f t.6"
+    }
+   ]
+  }
  },
  "giuseppe": {
   "chi": "giuseppere",
@@ -17,6 +36,41 @@
   "musica": {
    "8": "gioia",
    "9": "pace"
+  },
+  "cast": {
+   "2": "cisterna stand 268; giuseppeservo kneel 205; fratello point 140; fratello2 hold 104 +veste; fratello3 stand 330 f",
+   "3": "potifar point 305 f; giuseppeservo work 215; luce stand 215 s.6 t.721",
+   "4": "giuseppeservo sad 190",
+   "5": "carceriere talk 245 f; giuseppeservo stand 170; luce stand 170 s.6",
+   "6": "giuseppeservo talk 160; coppiere sittalk 235 f",
+   "7": "trono stand 250 f; faraone throne 250 f; mago talk 160; persona stand 118",
+   "8": "fratello bow 150; fratello2 bow 112; fratello3 bow 76; giuseppere stand 240 f"
+  },
+  "spezza": {
+   "2": [
+    1,
+    {
+     "cast": "fratello give 140 +monete; mercante give 196 f +monete; fratello2 stand 96; giuseppeservo walk 262>400; persona walk 232>372"
+    }
+   ],
+   "6": [
+    1,
+    {
+     "cast": "giuseppeservo sad 200"
+    }
+   ],
+   "7": [
+    1,
+    {
+     "cast": "trono stand 300 f; faraone thronetalk 300 f; giuseppeservo talk/bow.70 205"
+    }
+   ],
+   "8": [
+    2,
+    {
+     "cast": "giuseppere hug 214 f; fratello hug 186; fratello2 weep 138; fratello3 weep 102"
+    }
+   ]
   }
  },
  "samaritana": {
@@ -47,21 +101,98 @@
  },
  "giobbe": {
   "chi": "giobbe",
-  "con": null
+  "con": null,
+  "cast": {
+   "2": "giobbe stand 160; servo run 380>232",
+   "4": "giobbemalato sad 205"
+  },
+  "luoghi": {
+   "2": "flock"
+  },
+  "spezza": {
+   "2": [
+    1,
+    {
+     "luogo": "ruins",
+     "cast": "giobbe weep 170; servo kneelweep 240 f"
+    }
+   ],
+   "4": [
+    1,
+    {
+     "cast": "giobbemalato sad 120; amico walk/weep.58 420>270; amico2 walk/weep.58 455>305; amico3 walk/weep.58 490>340"
+    }
+   ],
+   "12": [
+    2,
+    {
+     "luogo": "table",
+     "cast": "folla tableeat 130 n2; giobbe tabletalk 200; folla tableeat 275 n2 f"
+    }
+   ]
+  }
  },
  "agar": {
   "chi": "agar",
-  "con": null
+  "con": null,
+  "cast": {
+   "1": "abramo sit 95; sara talk 150; agar stand 212 f +brocca",
+   "6": "agar kneelraise 220"
+  },
+  "luoghi": {
+   "6": "well"
+  },
+  "spezza": {
+   "1": [
+    2,
+    {
+     "cast": "sara point 145; abramo stand 95; agar fear/run.70 215>430"
+    }
+   ],
+   "6": [
+    1,
+    {
+     "luogo": "desert",
+     "cast": "abramo give 95 +pane; agar walk 150>330 +brocca; giovane walk 125>305"
+    }
+   ]
+  }
  },
  "anna": {
   "chi": "anna",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "3": "house"
+  },
+  "cast": {
+   "3": "elkana sit 250 f; anna sitweep/walk.62 180>20"
+  },
+  "spezza": {
+   "3": [
+    2,
+    {
+     "luogo": "temple",
+     "cast": "anna kneelweep 185"
+    }
+   ]
+  }
  },
  "giacobbe-betel": {
   "chi": "giacobbe",
   "con": null,
   "luoghi": {
    "1": "tent"
+  },
+  "cast": {
+   "1": "isacco sit 240 f; giacobbe kneel 178"
+  },
+  "spezza": {
+   "1": [
+    1,
+    {
+     "cast": "esau shout 340 f h.36; madre talk 150 t.36; giacobbe stand/run.78 205>-30 t.36"
+    }
+   ]
   }
  },
  "getsemani": {
@@ -87,11 +218,15 @@
   "chi": "vedova",
   "con": "giovane",
   "luoghi": {
-   "4": "city",
-   "5": "city",
-   "6": "city",
-   "7": "city",
-   "8": "city"
+   "4": "gate",
+   "5": "gate",
+   "6": "gate",
+   "7": "gate",
+   "8": "gate",
+   "1": "gate",
+   "2": "gate",
+   "3": "gate",
+   "9": "gate"
   },
   "musica": {
    "4": "dolore",
@@ -99,6 +234,16 @@
    "6": "meraviglia",
    "7": "meraviglia",
    "8": "gioia"
+  },
+  "cast": {
+   "2": "gesu stand 100; persona carry 240 f; bara stand 285 y186; persona carry 330 f; vedova weep 300 y228 f; folla stand 410 n4 f",
+   "3": "folla stand 80 n3; persona carry 240 f; bara stand 285 y168; persona carry 330 f; vedova pray/weep.62 215 y206; folla stand 400 n3 f",
+   "4": "gesu stand 140; vedova weep 262 f; persona carry 330 f; bara stand 372 y166; persona carry 420 f",
+   "5": "gesu talk 175; vedova weep/stand.55 232 f; persona carry 330 f; bara stand 372 y166; persona carry 420 f",
+   "6": "gesu touch 215; persona carry 170 f; bara stand 215 y186; persona carry 260 f; vedova pray 330 f",
+   "7": "gesu bless 215; persona carry 170 f; bara stand 215 y186; persona carry 260 f; vedova pray 330 f",
+   "8": "gesu stand 150; persona carry 170 f h.55; bara open 215 y186 h.55; persona carry 260 f h.55; giovane sittalk 215 y186 h.55; vedova raise 320 f h.55; giovane hug 236 t.55; vedova hug 264 f t.55",
+   "0": "vedova sad 200"
   }
  },
  "maria-maddalena": {
@@ -117,7 +262,33 @@
   "chi": "mefibosheth",
   "con": null,
   "luoghi": {
-   "2": "house"
+   "2": "house",
+   "1": "palace",
+   "6": "palace"
+  },
+  "cast": {
+   "1": "gionata stand 184; mefibambino stand 226 f",
+   "4": "trono stand 290 f; davidere throne 290 f; tsiba talk 215",
+   "6": "trono stand 300 f; davidere stand 262 f; mefibosheth bow 190"
+  },
+  "spezza": {
+   "1": [
+    1,
+    {
+     "cast": "balia fear 190; mefibambino stand 150; servo run 390>262"
+    },
+    2,
+    {
+     "luogo": "path",
+     "cast": "balia carrywalk 380>175 h.58 +bimbo; balia kneel 132 t.58; mefibambino sitweep 172 t.58"
+    }
+   ],
+   "4": [
+    1,
+    {
+     "cast": "trono stand 290 f; davidere throne 290 f; mefibosheth limp/prostrate.50 110>222"
+    }
+   ]
   }
  },
  "natale": {
@@ -130,7 +301,13 @@
  },
  "pesca-miracolosa": {
   "chi": "pietro",
-  "con": "gesu"
+  "con": "gesu",
+  "luoghi": {
+   "5": "sea"
+  },
+  "cast": {
+   "5": "gesu stand 165 y156; pietro beg 212 y156 f; andrea fear 250 y156 f; barca stand 200 y166"
+  }
  },
  "emmaus": {
   "chi": "cleopa",
@@ -147,7 +324,11 @@
  },
  "neemia": {
   "chi": "neemia",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "9": "gate",
+   "10": "gate"
+  }
  },
  "ossa-secche": {
   "chi": "ezechiele",
@@ -167,11 +348,46 @@
  },
  "tsiklag": {
   "chi": "davideuomo",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "5": "ruins",
+   "6": "ruins"
+  },
+  "luci": {
+   "5": "notte",
+   "6": "notte"
+  }
  },
  "giona": {
   "chi": "giona",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "5": "belly",
+   "6": "belly",
+   "7": "belly",
+   "2": "city"
+  },
+  "cast": {
+   "4": "giona swim 300 y150 h.40; pescione stand 300 y150 t.374",
+   "0": "giona sit 232 y148; nave stand 220 y166",
+   "2": "siro march 40>170 +lancia; siro march 0>130 +lancia; siro guard 305 f +lancia",
+   "10": "giona call 130; folla stand 255 f n5"
+  },
+  "spezza": {
+   "2": [
+    2,
+    {
+     "luogo": "sea",
+     "cast": "giona sit 252 y148; nave stand 240 y168"
+    }
+   ],
+   "10": [
+    1,
+    {
+     "cast": "giona stand 110; folla kneel 232 f n4; re kneel 330 f"
+    }
+   ]
+  }
  },
  "noe": {
   "chi": "noe",
@@ -197,23 +413,67 @@
   "chi": "daniele",
   "con": null,
   "luoghi": {
-   "8": "lions"
+   "8": "lions",
+   "5": "lamp",
+   "7": "path"
   },
   "cast": {
-   "8": "daniele raise 180; angelo stand 232 f"
+   "8": "daniele raise 180; angelo stand 232 f",
+   "5": "daniele pray 262 f; nemico point 120; nemico2 stand 78",
+   "7": "cisterna stand 212; nemico point 140; soldato guard 285 f +lancia"
   },
   "musica": {
    "8": "meraviglia"
+  },
+  "luci": {
+   "7": "tramonto"
+  },
+  "spezza": {
+   "5": [
+    1,
+    {
+     "luogo": "palace",
+     "luce": "tramonto",
+     "cast": "dario sad 205"
+    },
+    2,
+    {
+     "luogo": "lions",
+     "cast": "daniele stand/pray.35 200"
+    }
+   ],
+   "7": [
+    1,
+    {
+     "luogo": "palace",
+     "luce": "notte",
+     "cast": "dario sad 205"
+    },
+    2,
+    {
+     "luogo": "path",
+     "luce": "alba",
+     "cast": "cisterna stand 236; dario run/call.52 40>176"
+    }
+   ]
   }
  },
  "fornace": {
-  "chi": "giovane",
-  "con": "giovane2",
+  "chi": "sadrac",
+  "con": "mesac",
   "luoghi": {
    "6": "city"
   },
   "musica": {
    "6": "gioia"
+  },
+  "cast": {
+   "0": "sadrac stand 165 y210; mesac stand 200 y210; abednego stand 235 y210; quarto stand 270 y210",
+   "2": "statua stand 110; sadrac stand 200; mesac stand 230; abednego stand 260; nebucadnetsar shout 340 f",
+   "3": "sadrac talk 200; mesac stand 230; abednego stand 260; nebucadnetsar stand 335 f",
+   "4": "sadrac lie 160 y210; mesac lie 215 y210; abednego lie 270 y210",
+   "5": "sadrac walk 140>170 y210; mesac walk 170>200 y210; abednego walk 200>230 y210; quarto walk 230>262 y210; nebucadnetsar fear 360 f y210",
+   "6": "abednego walk 140>200; mesac walk 170>230; sadrac walk 200>260; nebucadnetsar praise 340 f"
   }
  },
  "naufragio": {
@@ -222,26 +482,53 @@
   "luoghi": {
    "6": "sea",
    "7": "sea",
-   "8": "sea"
+   "8": "sea",
+   "9": "waves"
   },
   "luci": {
    "6": "notte",
    "7": "coperto",
-   "8": "alba"
+   "8": "alba",
+   "9": "alba"
   },
   "cast": {
    "6": "nave stand 200 y168; paolo kneel 180 y144; angelo talk 246 y144 f t.274",
    "7": "nave stand 200 y168 n4; paolo raise 200 y144",
-   "8": "nave stand 200 y168 n5; paolo talk 200 y144 +pane"
+   "8": "nave stand 200 y168 n5; paolo talk 200 y144 +pane",
+   "9": "nave storm 200 y150 n2; persona swim 130 y200; marinaio swim 262 y204"
   },
   "musica": {
    "6": "meraviglia",
    "8": "pace"
+  },
+  "spezza": {
+   "9": [
+    2,
+    {
+     "luogo": "shore",
+     "luce": "coperto",
+     "cast": "marinaio walk 60>150; paolo walk 90>196; brace stand 245; folla stand 300 n4 f"
+    }
+   ]
   }
  },
  "lazzaro": {
   "chi": "marta",
-  "con": "gesu"
+  "con": "gesu",
+  "cast": {
+   "2": "discepolo stand 130; gesu stand 190; discepolo2 stand 235 f"
+  },
+  "spezza": {
+   "2": [
+    1,
+    {
+     "cast": "gesu walk 40>165; discepolo walk 5>118; folla weep 330 n4 f"
+    }
+   ]
+  },
+  "luoghi": {
+   "5": "path"
+  }
  },
  "giosafat": {
   "chi": "giosafat",
@@ -254,10 +541,31 @@
   "chi": "paolo",
   "con": "sila",
   "luoghi": {
-   "7": "prison"
+   "7": "prison",
+   "2": "city",
+   "8": "prison"
   },
   "cast": {
-   "7": "porta open 330; paolo call 160; sila stand 120; carceriere hold 252 f +spada"
+   "7": "porta open 330; paolo call 160; sila stand 120; carceriere hold 252 f +spada",
+   "2": "paolo kneel 165; sila kneel 200; soldato shout 262 f +bastone; folla stand 335 n3 f",
+   "8": "sila stand 122; paolo stand 158; carceriere prostrate 228 f"
+  },
+  "spezza": {
+   "2": [
+    1,
+    {
+     "luogo": "prison",
+     "cast": "paolo sit 172; sila sit 228 f; ceppi stand 200; carceriere walk 262>420"
+    }
+   ],
+   "8": [
+    2,
+    {
+     "luogo": "table",
+     "luce": "lucerna",
+     "cast": "sila tableeat 118; paolo tabletalk 160; carceriere tabletalk 240 f; donna tableeat 284 f"
+    }
+   ]
   }
  },
  "vedova-sarepta": {
@@ -269,16 +577,55 @@
   "con": "ragazza",
   "luoghi": {
    "9": "house",
-   "10": "house"
+   "10": "house",
+   "7": "city"
   },
   "musica": {
    "9": "meraviglia",
    "10": "gioia"
+  },
+  "cast": {
+   "2": "folla walk 0>150 n4; gesu walk 60>200; iairo walk 90>232",
+   "7": "gesu talk 160; iairo weep 222 f; servo stand 285 f",
+   "8": "pietro walk 0>120; iairo walk 30>160; gesu walk 60>200; folla weep 325 n4 f"
+  },
+  "spezza": {
+   "2": [
+    1,
+    {
+     "cast": "emorroissa sad 205; folla walk 40>330 n3"
+    }
+   ],
+   "8": [
+    2,
+    {
+     "cast": "stuoia stand 250; ragazza lie 250; madre weep 300 f; iairo stand 330 f; gesu walk 40>190; pietro walk 0>125"
+    }
+   ]
   }
  },
  "mar-rosso": {
   "chi": "mose",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "1": "desert"
+  },
+  "cast": {
+   "1": "folla walk 60>150 n4 h.335; carro run 430>190 t.335; carro run 490>250 t.335",
+   "6": "acque open 200 y214 t.207; mose stretch 110 y214 +verga; folla fear 320 y200 n4 f h.60; folla walk 205>205 y214>-240 n6 t.60",
+   "7": "carro run 172>172 y214>-330; carro run 236>236 y260>-280; acque close 200 y214 t.52"
+  },
+  "spezza": {
+   "7": [
+    1,
+    {
+     "luogo": "redshore",
+     "luce": "alba",
+     "cast": "folla praise 100 n4; mose raise 205 +verga; folla praise 310 n4 f",
+     "musica": "gioia"
+    }
+   ]
+  }
  },
  "abramo-isacco": {
   "chi": "abramo",
@@ -294,7 +641,29 @@
  },
  "pietro-carcere": {
   "chi": "pietro",
-  "con": null
+  "con": null,
+  "luoghi": {
+   "5": "jar",
+   "6": "jar",
+   "7": "jar"
+  },
+  "luci": {
+   "5": "notte",
+   "6": "notte",
+   "7": "notte"
+  },
+  "cast": {
+   "7": "porta stand 246; pietro walk/touch.45 60>206"
+  },
+  "spezza": {
+   "7": [
+    1,
+    {
+     "luogo": "upperroom",
+     "cast": "rode run 60>214; donna pray 262 f; folla pray 315 n3 f"
+    }
+   ]
+  }
  },
  "mose": {
   "chi": "mose",
@@ -327,7 +696,7 @@
   "chi": "pietro",
   "con": "gesu",
   "cast": {
-   "1": "barca stand 340 y150 s.6; barca stand 200 y168 n2 +gesu +pietro",
+   "1": "folla sit 120 n5; gesu sittalk 290 y156 f; barca stand 290 y172",
    "2": "barca storm 200 y172 n3 +gesu +pietro",
    "3": "barca storm 200 y172 n3 +gesu +pietro",
    "4": "gesu stretch 190 y150; barca stand 200 y168 n2 +novela +pietro",
@@ -335,16 +704,70 @@
   },
   "luci": {
    "4": "alba",
-   "5": "alba"
+   "5": "alba",
+   "1": "meriggio"
+  },
+  "luoghi": {
+   "1": "shore"
+  },
+  "spezza": {
+   "1": [
+    1,
+    {
+     "luogo": "sea",
+     "luce": "tramonto",
+     "cast": "barca stand 340 y150 s.6; barca stand 200 y168 n2 +gesu +pietro"
+    }
+   ]
   }
  },
  "pietro-rinnegamento": {
   "chi": "pietro",
-  "con": "gesu"
+  "con": "gesu",
+  "luoghi": {
+   "1": "table",
+   "2": "table",
+   "3": "table",
+   "4": "gethsemane",
+   "7": "tomb"
+  },
+  "luci": {
+   "1": "lucerna",
+   "2": "lucerna",
+   "3": "lucerna",
+   "7": "alba"
+  },
+  "cast": {
+   "1": "giovanni tableeat 140; gesu tabletalk 185; pietro tableeat 240 f; andrea tableeat 285 f",
+   "2": "giovanni tableeat 140; gesu tabletalk 185; pietro tableeat 240 f; andrea tableeat 285 f",
+   "3": "giovanni tableeat 140; gesu tableeat 185; pietro tabletalk 240 f; andrea tableeat 285 f",
+   "4": "soldato march 60>200 +fiaccola; gesu walk 95>235; soldato march 135>275 +lancia; pietro fear 330 f y160",
+   "7": "pietratomba open 164; luce stand 196 s.9"
+  },
+  "spezza": {
+   "4": [
+    1,
+    {
+     "luogo": "courtyard",
+     "cast": "folla sit 272 n3 f; pietro walk/sit.45 40>172"
+    }
+   ],
+   "7": [
+    1,
+    {
+     "luogo": "sea",
+     "luce": "notte",
+     "cast": "barca stand 200 y170 n3 +pietro"
+    }
+   ]
+  }
  },
  "eliseo": {
   "chi": "eliseo",
-  "con": "servo"
+  "con": "servo",
+  "cast": {
+   "6": "eliseo stand 180; servo fear/raise.628 230 f; carrifuoco stand 200 t.41"
+  }
  },
  "pietro-acque": {
   "chi": "pietro",
@@ -352,7 +775,11 @@
  },
  "cinque-pani": {
   "chi": "ragazzo",
-  "con": "gesu"
+  "con": "gesu",
+  "luoghi": {
+   "1": "path",
+   "7": "loaves"
+  }
  },
  "samuele": {
   "chi": "samuelegiovane",

@@ -25,7 +25,7 @@ RIF = STUDIO / 'audio' / 'riferimenti'
 SR = 24000
 
 # chi parla con la voce di chi (stessa persona in età diverse o ruoli di passaggio)
-STESSO = {'giobbemalato': 'giobbe', 'davidere': 'davideuomo', 'giuseppere': 'giuseppe'}
+STESSO = {'giobbemalato': 'giobbe', 'davidere': 'davideuomo', 'giuseppere': 'giuseppe', 'giuseppeservo': 'giuseppe', 'sadrac': 'giovane', 'mesac': 'giovane2', 'abednego': 'giovane3'}
 UOMO = ['im_nicola', 'am_michael', 'am_echo', 'am_eric', 'am_fenrir', 'am_liam', 'am_onyx', 'am_puck', 'bm_daniel', 'bm_fable', 'bm_george', 'bm_lewis', 'em_alex', 'pm_alex', 'hm_omega', 'hm_psi']
 DONNA = ['if_sara', 'af_heart', 'af_bella', 'af_sarah', 'af_kore', 'af_aoede', 'bf_emma', 'bf_isabella', 'bf_alice', 'ef_dora', 'ff_siwis', 'hf_alpha', 'pf_dora']
 A_MANO = {

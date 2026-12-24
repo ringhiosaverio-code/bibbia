@@ -24,7 +24,7 @@ LUCI = {
     'notte': dict(cielo=dict(top='#060d24', mid='#122250', low='#35518a', glo='#7f9ad0', cl='#4a6296', cd='#121c3e', nad='#16203a', cover=.26, stars=1.0, band=1.2), astro=(.45, .70, .50),
                   sole=(.42, -.48, .72), col=('#9ab8ff', 1.05), su=('#3f5fa8', .52), giu=('#26304e', .40), aria=('#24386a', .0060, 22), alone=('#5f7ec0', .22), orlo=('#a8c4ff', 1.25, (-.40, .82, .42)), look=dict(sat=1.06, contrast=1.06, exposure=.42)),
     'tempesta': dict(cielo=dict(top='#101a28', mid='#25364a', low='#4a6274', glo='#6a7f8e', cl='#5f7484', cd='#101824', nad='#141e28', cover=.95), astro=(.35, .70, .55),
-                     sole=(.30, -.60, .70), col=('#a8c4e6', .85), su=('#5f7e9e', .55), giu=('#24323e', .45), aria=('#3a4e5e', .0130, 40), alone=('#5a6e7e', .1), orlo=('#b8d0ec', 1.0, (.35, .85, .40)), look=dict(sat=1.02, contrast=1.08, exposure=.30)),
+                     sole=(.30, -.60, .70), col=('#b4cdea', 1.45), su=('#6a8bac', .85), giu=('#2f4250', .60), aria=('#3f5566', .0110, 40), alone=('#5a6e7e', .1), orlo=('#b8d0ec', 1.1, (.35, .85, .40)), look=dict(sat=1.04, contrast=1.07, exposure=.42)),
     'coperto': dict(cielo=dict(top='#5a7088', mid='#8a9aa8', low='#c4bfb2', glo='#e0d4bc', cl='#b8bcc0', cd='#5f6a78', nad='#7a7064', cover=.85), astro=(-.50, .75, .35),
                     sole=(-.55, -.50, .62), col=('#e8dcc8', 1.75), su=('#8a9ab0', .74), giu=('#7a6a58', .42), aria=('#b0aca2', .0110, 26), alone=('#d8c8a8', .1), orlo=('#e8dcc8', .7, (.4, .8, .4)), look=dict(sat=1.0, contrast=1.08, exposure=.0)),
     # interni: la luce principale è una lampada (o una finestra) in un punto
@@ -123,7 +123,7 @@ class Luogo:
         n = 4
         fill = []
         if schiarita is not None:
-            fill = [dict(at=V(*schiarita[0]), color=(lin(c) * .7 + .3) * schiarita[1], r=5.0)]
+            fill = [dict(at=V(*schiarita[0]), color=(lin(c) * .7 + .3) * schiarita[1], r=schiarita[2] if len(schiarita) > 2 else 5.0)]
             n = 3
         q['points'] = sorted(pts, key=lambda p: np.linalg.norm(p['at'] - V(*fuoco)) - .25 * np.sum(p['color']))[:n] + fill
         return q
@@ -258,7 +258,7 @@ class Luogo:
         self.part.append(lambda t: (np.array([[*a, 4]]), np.array([[larg, lung, rot, a[0]]]), np.array([[*(np.array(c) * k * (1 if on is None else on(t))), 1.0]])))
         return self
 
-    def acqua(self, z=0.0, area=(-120, 120, -30, 200), mare=.35, vento_=(.6, .8), fondo='#123f5e', basso='#4a9aa0', schiuma=.8, fine=1.0, prof=None, n=150, lung=(1.2, 26.0), y_near=None, seed=3):
+    def acqua(self, z=0.0, area=(-120, 120, -30, 200), mare=.35, vento_=(.6, .8), fondo='#123f5e', basso='#4a9aa0', schiuma=.8, fine=1.0, prof=None, n=150, lung=(1.2, 26.0), y_near=None, seed=3, varco=False):
         """specchio d'acqua vivo; prof(x, y) = profondità in metri (0 = riva)"""
         x0, x1, y0, y1 = area
         u = np.linspace(-1, 1, n)
@@ -269,6 +269,10 @@ class Luogo:
         x, y = np.meshgrid(X, Y, indexing='ij')
         f = G.telo(np.stack([x, y, 0 * x + z], -1))
         f.t = f.t[:, ::-1]
+        if varco:                                    # due metà che si toccano in mezzo: il mare può aprirsi
+            q = np.sign(f.v[:, 0])
+            f.v[np.abs(f.v[:, 0]) < np.abs(X).min() * 1.01, 0] *= 1e-4
+            f.t = f.t[q[f.t].min(1) == q[f.t].max(1)]
         f.n = np.tile([0, 0, 1.0], (len(f.v), 1))
         d = np.ones(len(f.v)) if prof is None else np.clip(prof(f.v[:, 0], f.v[:, 1]) / 1.6, 0, 1)
         r = np.random.default_rng(seed)
@@ -468,6 +472,7 @@ def _flock(L):
         h = campagna(L, 'tramonto', '#a8794e', '#8f6440', '#c99a68', 24, s, (0, 0, 1.4, 0), 0, 0, erba=160, erbac='#a88a4e', sassi=140, muretti=False, cespugli=10, monti=('#7d5a62', 230, 420), piano=(8, 5))
         L.sassi(26, (-22, 22, 6, 30), '#a87e5c', (.6, 2.4), s + 3)
         roveto(L, (2.6, 1.6, 0))
+        L.posti['fulcro'] = (2.6, 1.6, .85, 1.0)
         L.suoni = ['vento']
     else:
         h = campagna(L, 'giorno', '#8f9c4c', '#74883e', '#cdb482', 9, s, (0, .1, 1.4, .3), 9, 3, querce=3, erba=1500, erbac='#8ea84c', fiori=90, sassi=40)
@@ -739,7 +744,7 @@ def riva(L, luce='giorno', mare=.16, reti=True, barche=1):
     L.acqua(-.02, (-190, 190, 1.8, 330), mare, (-.25, -.95), '#1c5674', '#5fb0ae', .8, prof=lambda x, y: np.clip(-.02 - h(x, y), 0, 9), n=140, lung=(.9, 14))
     L.sassi(150, (-14, 14, -5, 4.2), '#a89a84', (.02, .12), s, [(0, -1.2, 4.2, 2.6)])
     L.sassi(26, (-20, 20, 2.0, 6.5), '#9a8e7c', (.15, .6), s + 5, [(0, 3, 5, 3)])
-    L.forma(N.canna(s), 'foglie', inst=N.matrici(np.concatenate([N.sparsi(40, (-13, -6.5, 1.6, 4.4), s, None, h), N.sparsi(30, (7, 13, 1.6, 4.4), s + 1, None, h)]), (.7, 1.1), None, .06, s, None, 1.0))
+    L.forma(N.canna(s), 'foglie', inst=N.matrici(np.concatenate([N.sparsi(34, (-15, -8.2, 3.3, 5.6), s, None, h), N.sparsi(26, (8.8, 15, 3.3, 5.6), s + 1, None, h)]), (.7, 1.05), None, .06, s, None, 1.0))
     f = N.monti(270, 40, s + 5, {'alba': '#8a86ac', 'tramonto': '#7a5f82'}.get(luce, '#8f9cb4'), 2, -2)
     L.forma(f, 'liscio', uni=dict(rough=.97, grain=.25, relief=.0, scale=.05), ombra=False)
     L.erba(260, (-14, 14, -7, .5), '#a8a060', .22, s, [(0, -1.2, 5.0, 2.8)])
@@ -794,50 +799,79 @@ def pioggia(L, n=400, k=.42, area=9.0):
     L.part.append(p)
 
 
-def mar_rosso(L, on=None):
-    """il mare aperto in due: fondo asciutto e muraglie d'acqua ai lati"""
+def mar_rosso(L):
+    """il mare davanti alla riva (y > 3): quando si apre resta un corridoio di fondo asciutto fra due muraglie d'acqua"""
     s = L.seme
     L.tinta_luce('alba')
-    h = lambda x, y: .02 * G.rumore2(x, y, s, 3, .7) * np.clip((np.abs(x) - 3) / 3, 0, 1)
-    L.terra(h, '#b59a72', '#9a8060', '#c9b088', pth=(0, 0, 2.6, .8), ripple=1.0)
-    L.sassi(120, (-7, 7, -8, 40), '#8f8a7c', (.03, .20), s, [(0, -1, 3.6, 2.6)])
-    L.apre = on or (lambda t: 1.0)
-    n, m = 34, 90
+    Y0, Y1 = 3.0, 118.0
+    S = lambda x: np.clip(x, 0, 1) ** 2 * (3 - 2 * np.clip(x, 0, 1))
+    h = lambda x, y: -1.5 * S((np.asarray(y, float) - Y0) / 9.0) + .03 * G.rumore2(x, y, s, 3, .7) * np.clip((np.abs(x) - 1.5) / 3, 0, 1) + np.clip(np.abs(x) - 16, 0, 60) * .05 * np.clip((4 - np.asarray(y, float)) / 6, 0, 1)
+    L.terra(h, '#cbb084', '#b39a6e', '#ddc79c', pth=(0, 0, 1, 0), ripple=.55)
+    L.sassi(150, (-14, 14, -5, 3.4), '#a89a84', (.02, .12), s, [(0, -1.2, 4.2, 2.6)])
+    L.sassi(150, (-4.6, 4.6, 4, 46), '#8f8a7c', (.03, .22), s + 2, [(0, 10, 1.6, 40)])
+    L.apre = lambda t: 1.0
+    # le due muraglie: dal fondo asciutto fino al pelo dell'acqua alta, più basse dove il corridoio tocca la riva
+    n, m = 30, 110
     v, u = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, m), indexing='ij')
+    y = Y0 - .6 + (Y1 - Y0) * u ** 1.7
+    ALTO = 5.8
+    sale = S((y - Y0 + .6) / 5.0)
+    fo = h(5.0 + 0 * y, y)
     ms = []
     for sg in (-1, 1):
-        f = G.telo(np.stack([sg * (5.2 + 0 * u), -14 + 110 * u ** 1.5, v * 6], -1))
+        f = G.telo(np.stack([sg * (5.2 + 0 * u), y, v * 6], -1))
         if sg < 0:
             f.t = f.t[:, ::-1]
         g = L.gl.mesh('acqua', f.v, f.n, f.t, (1, 1, 1, .9), uni=dict(onda=np.zeros((10, 4)), mare=0.0, fondo=lin('#1d6a80'), basso=lin('#6fc4c4'), schiuma=.7, fine=2.2), group='fermo', shadow=False, vert='onde', cull=False, name='muraglia')
         L.maglie.append(g)
         ms.append((g, sg, f.t))
+    largo = lambda k, y_: (3.2 * k) * (1 + .50 * (1 - S((y_ - Y0) / 7.0)))          # verso la riva il varco si allarga
 
     def mv(t, dt):
         k = float(np.clip(L.apre(t), 0, 1))
+        H = ALTO * k * sale - fo - .06                              # altezza della muraglia sopra il fondo
+        c = np.sin(v * 2.0) * 1.1 * k
         for g, sg, tri in ms:
-            H = 6.4 * k + .25
-            c = np.sin(v * 2.0) * 1.3 * k
-            x = sg * ((.4 + 4.6 * k) + .9 * v * v * k - c * .5 + (.16 * np.sin(u * 60 + t * 2.1 + v * 5) + .10 * np.sin(u * 130 - t * 3 + v * 9)) * (.4 + v))
-            z = v * H + .20 * np.sin(u * 48 + t * 1.7) * v + .10 * np.sin(u * 110 - t * 2.6) * v
-            y = -14 + 110 * u ** 1.5
-            p = np.stack([x, y, z], -1).reshape(-1, 3).astype(np.float32)
+            x = sg * (largo(k, y) + .9 * v * v * k - c * .5 + (.15 * np.sin(u * 70 + t * 2.1 + v * 5) + .09 * np.sin(u * 150 - t * 3 + v * 9)) * (.3 + v) * k)
+            z = fo + v * H + (.18 * np.sin(u * 56 + t * 1.7) + .09 * np.sin(u * 130 - t * 2.6)) * v * k * sale
+            p = np.stack([x, y, z if k > .01 else fo - 1.0], -1).reshape(-1, 3).astype(np.float32)
             g.update(p, G.normali(p, tri).astype(np.float32))
     L.moto.append(mv)
     mv(0, 0)
-    # il mare in alto, dietro le muraglie
-    q = L.acqua(6.0, (-160, 160, -20, 260), .3, (.2, 1), '#1d5f7a', '#5fb0b8', .6, n=80)
-    b = q.dyn[:, :3].copy()
-    b0 = b.copy()
+    # il mare: calmo a riva, alto ai lati quando si apre
+    q = L.acqua(-.05, (-170, 170, Y0 - .75, 330), .26, (.2, 1), '#1c5674', '#5fb0ae', .8, .55, prof=lambda x, y_: np.clip((y_ - Y0) * .75 - .02, 0, 9), n=110, lung=(.9, 14), varco=True)
+    L.onde = None                                                           # la gente e la macchina stanno sulla riva e sul fondo, non sull'acqua
+    b0 = q.dyn[:, :3].copy()
+    b = b0.copy()
+    su_ = S((b0[:, 1] - Y0 + .6) / 5.0)
 
     def su(t, dt):
         k = float(np.clip(L.apre(t), 0, 1))
         w = np.abs(b0[:, 0])
-        b[:, 0] = np.sign(b0[:, 0] + 1e-9) * np.maximum(w, 5.4 * k + .3)
-        b[:, 2] = 6.2 * k + .2
+        lim = largo(k, b0[:, 1]) + .9 * k
+        b[:, 0] = np.sign(b0[:, 0] + 1e-9) * np.maximum(w, lim)
+        b[:, 2] = -.05 + ALTO * k * su_
         q.update(b, np.tile(np.array([0, 0, 1], np.float32), (len(b), 1)))
         q.sphere = None
     L.moto.append(su)
+
+    def schiuma(t):                                                         # spruzzi lungo il varco mentre l'acqua si muove
+        k0, k1 = float(np.clip(L.apre(t - .25), 0, 1)), float(np.clip(L.apre(t), 0, 1))
+        f = min(1.0, abs(k1 - k0) * 9)
+        if f < .03:
+            return None
+        r = np.random.default_rng(6)
+        q_ = r.uniform(0, 1, (90, 5))
+        a_ = (t * (.7 + .5 * q_[:, 0]) + q_[:, 1]) % 1
+        yy = Y0 + 2 + 42 * q_[:, 2] ** 1.6
+        x = np.where(q_[:, 3] > .5, 1, -1) * (largo(k1, yy) + .3)
+        z = -1.0 + (ALTO * k1 + .6) * q_[:, 4] + 1.6 * a_ * (1 - a_)
+        return np.stack([x, yy, z, np.full(90, 2.0)], 1), np.stack([.5 + 1.6 * a_, .4 + 1.3 * a_, q_[:, 1] * 6, q_[:, 2]], 1), np.concatenate([np.tile([.86, .93, .96], (90, 1)), (.42 * f * np.sin(np.pi * a_))[:, None]], 1)
+    L.part.append(schiuma)
+    f = N.monti(300, 40, s + 5, '#8a86ac', 2, -3)
+    L.forma(f, 'liscio', uni=dict(rough=.97, grain=.25, relief=.0, scale=.05), ombra=False)
+    L.limiti = (-4.4, 4.4, -13, 24)
+    L.tondo = True                                                          # si può guardare anche verso la riva
     L.vento = .9
     L.suoni = ['onde forti', 'vento forte']
 
@@ -952,10 +986,10 @@ def _courtyard(L):
     L.suoni = ['fuoco', 'grilli', 'brusio']
 
 
-@luogo('jericho', 'walls', 'chariots')
+@luogo('jericho', 'walls', 'gate', 'chariots')
 def _walls(L):
     s, n = L.seme, L.nome
-    ora = {'jericho': 'giorno', 'walls': 'giorno', 'chariots': 'alba'}[n]
+    ora = {'jericho': 'giorno', 'walls': 'giorno', 'gate': 'meriggio', 'chariots': 'alba'}[n]
     if n == 'chariots':
         h = campagna(L, ora, '#a89058', '#86884a', '#d8bd88', 15, s, (0, .1, 1.6, .7), 10, 6, erba=700, valle=9.0, monti=('#9a86a0', 120, 460), muretti=False)
         P = K.mura((-15, 4.2), (15, 4.2), 1.05, .7, torri=0, merli=False)
@@ -971,6 +1005,12 @@ def _walls(L):
         n0 = len(L.maglie)
         L.metti(K.mura((-15.5, 11), (-2.4, 11), 6.2, torri=2) + K.mura((2.4, 11), (15.5, 11), 6.2, torri=2) + K.arco(2.8, 3.0, 2.0, 1.0, '#d3b68a', 2.0, 'conci', True).move((0, 11, 0)))
         L.muri = L.maglie[n0:]
+    elif n == 'gate':                                                       # la porta della città, vista da fuori: la strada ci passa in mezzo
+        P += K.mura((-32, 7.5), (-2.5, 7.5), 4.6, torri=4)
+        P += K.mura((2.5, 7.5), (32, 7.5), 4.6, torri=4)
+        P += K.arco(3.0, 3.0, 2.0, 1.2, '#d3b68a', 1.6, 'conci', True).move((0, 7.5, 0))
+        for x, y, g in ((-5.2, 6.2, 0), (5.6, 6.3, 1), (6.3, 6.0, 2)):
+            P += K.vaso((.55, .7, .45)[g], g, '#b8693e').move((x, y, 0))
     else:
         P += K.mura((-30, 7.5), (30, 7.5), 5.0, torri=7)
         P += K.gradini(6, 3.0).move((-6.2, 4.4, 0))
@@ -983,26 +1023,71 @@ def _walls(L):
     L.suoni = ['uccelli', 'brezza']
 
 
+def cocchio_di_fuoco(L):
+    """due cavalli al galoppo e un carro, tutto di luce"""
+    from . import oggetti as O
+    n0, F = len(L.maglie), []
+    for k, sg in enumerate((-1, 1)):
+        a = O.Animale(L, 'cavallo', seme=k)
+        a.muovi(.3, (1.95, sg * .36, 0), 0, .55 + k * .62, 'corre')
+        F += [G.Forma(m.dyn[:, :3].copy(), f.t, m.dyn[:, 3:].copy(), f.c) for m, f in a.m.values()]
+    for m in L.maglie[n0:]:
+        L.gl.drop(m)
+    del L.maglie[n0:]
+    for P in (O.carro(), O.ruota().move((-.1, -.82, .50)), O.ruota().move((-.1, .82, .50))):
+        F += list(P.uniti().values())
+    f = G.unisci(*F)
+    w = np.clip(.5 + .5 * (f.n @ norm(V(-.25, -.65, .70))), 0, 1)[:, None] ** 1.4
+    f.c = lin('#f07a1e') * (1 - w) + lin('#fff0b4') * w
+    return f
+
+
 def carri_di_fuoco(L, h):
-    """i monti pieni di cavalli e di carri di fuoco"""
+    """i monti pieni di cavalli e di carri di fuoco: L.carri(t) = quanto si vedono, da 0 a 1"""
     r = np.random.default_rng(3)
     P = []
-    for i in range(34):
-        x, y = r.uniform(-34, 34), r.uniform(17, 46)
-        P.append((x, y, float(h(np.array(x), np.array(y))) + .2, r.uniform(1.6, 3.0)))
-    L.carri = 1.0
+    for riga, (y, n) in enumerate(((13.5, 5), (19, 7), (26, 8), (35, 9), (46, 10))):
+        d = 1 if riga % 2 else -1
+        for i in range(n):
+            x = (i - (n - 1) / 2) * (5.6 + riga * .9) + r.uniform(-1.2, 1.2)
+            P.append((x, y + r.uniform(-1.2, 1.2), d, r.uniform(1.15, 1.45) + .10 * riga, r.uniform(0, 1)))
+    P = np.array(P)
+    L.carri = 0.0
+    M0 = N.matrici(np.c_[P[:, :2], 0 * P[:, 0]], P[:, 3], np.where(P[:, 2] > 0, 0, 180), 0, 3)
+    M0[:, 12:15] = 1.0
+    g = L.forma(cocchio_di_fuoco(L), 'luce', gruppo='mobile', inst=M0, ombra=False, cull=False)
+    quanto = lambda t: float(L.carri(t) if callable(L.carri) else L.carri)
+    dove = lambda t: np.c_[P[:, 0] + P[:, 2] * .55 * (t % 60 - 30) * .35, P[:, 1]]
+
+    def mv(t, dt):
+        k = quanto(t)
+        q = dove(t)
+        e = np.clip(k * 1.7 - .7 * P[:, 4], 0, 1)                         # non tutti insieme: si accendono uno dopo l'altro
+        M = M0.copy()
+        M[:, 0:3], M[:, 4:7], M[:, 8:11] = M0[:, 0:3] * (.6 + .4 * e[:, None]), M0[:, 4:7] * (.6 + .4 * e[:, None]), M0[:, 8:11] * (.6 + .4 * e[:, None])
+        M[:, 3], M[:, 7], M[:, 11] = q[:, 0], q[:, 1], h(q[:, 0], q[:, 1]) + .05 + .10 * np.abs(np.sin(t * 4.4 + P[:, 4] * 9)) - 60 * (e < .02)
+        M[:, 12:15] = (e * (.62 + .10 * np.sin(t * 7 + P[:, 4] * 20)))[:, None]
+        g.sposta(M)
+    L.moto.append(mv)
 
     def p(t):
-        k = L.carri if not callable(L.carri) else L.carri(t)
+        k = quanto(t)
         if k < .01:
             return None
-        c, s, q = [], [], []
-        for i, (x, y, z, d) in enumerate(P):
-            for j in range(3):
-                c.append([x + (j - 1) * d * .35, y, z, 1]), s.append([d * .7, d * (1.1 + .2 * np.sin(t * 6 + i + j)), 0, i * .31 + j]), q.append([2.6 * k, 1.9 * k, 1.4 * k, 1])
-            c.append([x, y, z + d * .4, 0]), s.append([d * 4, d * 3, 0, 0]), q.append([.45 * k, .20 * k, .06 * k, .6])
-        return np.array(c), np.array(s), np.array(q)
+        q = dove(t)
+        z = h(q[:, 0], q[:, 1])
+        e = np.clip(k * 1.7 - .7 * P[:, 4], 0, 1)
+        c, s_, o = [], [], []
+        for i, (x, y) in enumerate(q):
+            d, K_, v_ = P[i, 3], e[i], P[i, 2]
+            for j, (dx, dz, l, a_) in enumerate(((2.55, 1.55, .75, 1.0), (1.75, 1.25, 1.15, 1.35), (.95, 1.15, 1.10, 1.25), (-.15, .95, 1.15, 1.75), (-.95, .10, 1.35, 1.55))):
+                tr = np.sin(t * (6 + j) + i * 2.1 + j)
+                c.append([x + v_ * dx * d, y + (.25 if j % 2 else -.25), z[i] + (dz - .12) * d, 1]), s_.append([d * l * (1 + .08 * tr), d * a_ * (1 + .16 * tr), .38 * v_, i * .31 + j * .7]), o.append([1.7 * K_, 1.25 * K_, .8 * K_, .8])
+            c.append([x, y, z[i] + d * .8, 0]), s_.append([d * 6.5, d * 4.4, 0, 0]), o.append([.34 * K_, .15 * K_, .045 * K_, .55])
+        return np.array(c), np.array(s_), np.array(o)
     L.part.append(p)
+    L.lampade.append(dict(at=(-1.5, -3.5, 3.6), c='#ffb468', f=9.0, r=12, trema=.16, fase=0, k=quanto))      # il bagliore arriva fino ai due che guardano
+    L.lampade.append(dict(at=(2.5, 7.0, 3.6), c='#ff9a48', f=16.0, r=14, trema=.16, fase=2, k=quanto))
 
 
 @luogo('ruins')
@@ -1300,7 +1385,7 @@ def _temple(L):
     L.metti(A, una=True, ombra=False)
     P = B
     for x in (-3.6, 3.6):
-        for y in (.2, 2.6):
+        for y in (1.75, 3.35):
             P += K.colonna(4.8, .34).move((x, y, 0))
     P += K.gradini(3, 5.4, .15, .40, '#d6c096', 'marmo').move((0, 2.3, 0))
     P.add('marmo', G.scatola(5.4, 1.4, .45, '#d6c096', .02).move((0, 4.0, 0)))
@@ -1339,13 +1424,15 @@ def menora(h=1.4):
     return P
 
 
-@luogo('prison', 'cave', 'lions', 'furnace', 'deep', 'ark')
+@luogo('prison', 'cave', 'lions', 'furnace', 'deep', 'belly', 'ark')
 def _prison(L):
     s, n = L.seme, L.nome
     if n == 'furnace':
         return fornace(L)
     if n == 'deep':
         return abisso(L)
+    if n == 'belly':
+        return ventre(L)
     if n == 'ark':
         return dentro_arca(L)
     if n in ('cave', 'lions'):
@@ -1408,6 +1495,9 @@ def grotta(L):
     L.polvere(90, (-1.4, 1.4, .3, 2.2, .1, 4), (1, .85, .6) if leoni else (.75, .87, 1.0), .9)
     if leoni:
         L.lampade.append(dict(at=(0, -.6, 3.0), c='#ffd9a0', f=5.0, r=8))
+        from . import oggetti as O                       # i leoni ci sono sempre: sdraiati intorno, tranquilli
+        B = [O.Animale(L, sp, (x, y, 0), yaw, 1.0, 3 + i, posa) for i, (sp, x, y, yaw, posa) in enumerate((('leone', -2.35, 1.15, -28, 'giace'), ('leonessa', 2.45, 1.05, 205, 'giace'), ('leonessa', -1.05, 2.45, -62, 'giace'), ('leone', 1.35, 2.35, 236, 'sta')))]
+        L.moto.append(lambda t, dt: [a.muovi(t) for a in B])
     else:
         P, f = K.falo(.34, s)
         L.metti(P.move((-2.1, 1.0, 0)))
@@ -1442,19 +1532,11 @@ def fornace(L):
 def abisso(L):
     """nel fondo del mare: buio azzurro, raggi, bolle, il ventre del pesce"""
     s = L.seme
-    L.tinta_luce('carcere', col=('#7fd0e0', 4.0), faro=((-.6, .6, 4.2), 130), raggio=4.4, su=('#2f7f94', .60), giu=('#12384a', .50), aria=('#0e4358', .085, 60), orlo=('#a8ecf4', 1.6, (.2, .8, .6)))
+    L.tinta_luce('carcere', col=('#7fd0e0', 4.0), faro=((-.6, .6, 4.2), 130), raggio=4.4, su=('#2f7f94', .60), giu=('#12384a', .50), aria=('#0e4a60', .070, 60), orlo=('#a8ecf4', 1.6, (.2, .8, .6)), fuori=dict(top='#48b4c8', mid='#1f7d98', low='#0e4a60', nad='#0e4a60', glo='#0e4a60', cl='#2a8ca4', cd='#17647c'))
     h = lambda x, y: .12 * G.rumore2(x, y, s, 3, .7) * np.clip((np.abs(x) - 2) / 2, 0, 1)
     L.terra(h, '#4a6a68', '#3a5658', '#5f7a74', n=70, far=40, y0=-9)
     L.sassi(40, (-7, 7, 1, 9), '#4f6a68', (.15, .9), s)
     L.forma(N.ciuffo(2, 12, 1.7, '#3f8a62', .028), 'foglie', inst=N.matrici(N.sparsi(46, (-7, 7, .8, 8), s, [(0, 0, 2.2, 1.5)]), (.6, 1.4), None, .1, s, None, .35))
-    # le costole del grande pesce che lo custodisce
-    P = K.Pezzi()
-    for i in range(8):
-        y = -2.0 + i * .95
-        a = np.linspace(-.12, np.pi + .12, 24)
-        R = 3.3 * np.sin(np.pi * (.22 + .66 * i / 7))
-        P.add('liscio', G.tubo(np.stack([-np.cos(a) * R * 1.12, 0 * a + y + .5 * np.sin(a), np.sin(a) * R - .1], 1), .10 + .03 * np.sin(i), lin('#9ac0b8') * .6, 8))
-    L.ventre = P
     L.raggio((-.8, 2, 3.0), 2.2, 8, (.45, .9, 1.0), .22, -.2)
     L.raggio((1.4, 3, 3.0), 1.4, 8, (.45, .9, 1.0), .15, -.12)
     r = np.random.default_rng(s)
@@ -1467,6 +1549,46 @@ def abisso(L):
     L.limiti = (-3.5, 3.5, -5, 3)
     L.vento = .25
     L.suoni = ['sotto acqua']
+
+
+def ventre(L):
+    """dentro il grande pesce: una volta di carne e costole nella penombra, un poco d'acqua, la luce che filtra dal mare"""
+    s = L.seme
+    L.tinta_luce('carcere', col=('#ffcf9e', 4.6), faro=((-1.3, -1.7, 3.0), 116), raggio=2.7, su=('#4f4668', .50), giu=('#4a2430', .42), aria=('#1c1420', .045, 40), orlo=('#7fdcec', 2.6, (.25, .85, .45)), look=dict(sat=1.05, contrast=1.10, exposure=.18))
+    f = volta(8.4, 12, 4.1, '#6e343c', s, avanti=6.0, n=80)
+    a = np.arctan2(f.v[:, 2] + .15, f.v[:, 0])
+    pieghe = np.sin(f.v[:, 1] * 6.2 + .8 * np.sin(a * 3))
+    f.v[:, :3] += -f.n * (.07 * pieghe)[:, None]                             # la parete è a pieghe
+    f = G.Forma(f.v, f.t, None, f.c * (1 + .30 * pieghe)[:, None] * (1 + .25 * G.rumore2(a * 4, f.v[:, 1] * 2, s, 3, 1.5))[:, None])
+    if (f.n @ V(0, 0, 1) * (f.v[:, 2] > 2.5)).sum() > 0:
+        f.n = -f.n
+    L.metti(K.Pezzi().add('cuoio', f), una=True, ombra=False)
+    P = K.Pezzi()
+    for i in range(9):                                                      # le costole: larghe in alto, sottili a terra
+        y = -4.2 + i * 1.05
+        th = np.linspace(.06, np.pi - .06, 30)
+        k = np.sqrt(np.clip((5.6 - y) / 2.4, .05, 1))
+        P.add('liscio', G.tubo(np.stack([-np.cos(th) * 3.98 * k, y + .5 * np.sin(th), np.sin(th) ** .75 * 3.92 * (.10 + .90 * k) - .10], 1), .055 + .085 * np.sin(th) ** .6, lin('#a98274'), 9))
+    L.metti(P)
+    h = lambda x, y: .05 * G.rumore2(x, y, s, 3, 1.2) * np.clip((np.abs(x) - .9) / 1.2, 0, 1) + .10 * np.clip(np.abs(x) - 1.4, 0, 3) ** 1.5 - .22 * np.exp(-((np.asarray(x, float) - .2) / 1.9) ** 2 - ((np.asarray(y, float) - 2.3) / .95) ** 2)
+    L.terra(h, '#5e2e36', '#472128', '#784044', n=80, far=22, y0=-9, rough=.45)
+    L.acqua(-.075, (-3.4, 3.8, .9, 4.4), .05, (.3, 1), '#12343e', '#2a5f68', 0, .5, n=60, lung=(.4, 3), prof=lambda x, y: np.clip((-.075 - h(x, y)) * 9, 0, 1))
+    L.onde = None
+    L.forma(N.ciuffo(2, 12, .8, '#2f6a4c', .024), 'foglie', inst=N.matrici(N.sparsi(26, (-3.0, 3.0, 1.1, 3.6), s, None, h), (.5, 1.1), None, .35, s, None, .25))        # le alghe
+    from . import oggetti as O
+    P = K.Pezzi()
+    r = np.random.default_rng(s)
+    for i in range(9):
+        x, y = r.uniform(-2.4, 2.4), r.uniform(.8, 1.4)
+        P += O.pesce(['#9ab4bc', '#b8a07a', '#8fb0a0'][i % 3], .22, i).move((x, y, float(h(x, y)) + .03), G.giro(r.uniform(0, 360)) @ G.giro(80, 'x'))
+    L.metti(P)
+    L.raggio((-1.3, 2.6, 2.2), 1.5, 5.5, (.45, .9, 1.0), .16, -.28)
+    L.raggio((1.1, 3.2, 2.1), 1.0, 5.0, (.45, .9, 1.0), .11, .16)
+    L.lampade.append(dict(at=(-1.2, 3.0, 2.2), c='#7fdcec', f=4.2, r=6, trema=.10, fase=1))
+    L.polvere(60, (-2.4, 2.4, -1, 3.4, .2, 3), (.6, .95, 1.0), .7)
+    L.limiti = (-2.9, 2.9, -5.4, 2.6)
+    L.vento = .15
+    L.suoni = ['sotto acqua', 'grotta']
 
 
 def dentro_arca(L):
@@ -1626,25 +1748,23 @@ def sicomoro(x=2.6, y=2.1):
 def _loaves(L):
     s = L.seme
     h = campagna(L, 'giorno', '#7f9a46', '#6a883c', '#c9b484', 9, s, (0, .1, 1.4, .3), 5, 3, querce=2, erba=1800, erbac='#86a848', fiori=170, sassi=30, muretti=False, piano=(16, 12))
-    folla_lontana(L, h, s, 260, (-22, 22, 7, 26), seduti=True)
+    folla_lontana(L, h, s, 230, (-20, 20, 6.5, 27), seduti=True)
     L.suoni = ['brezza', 'uccelli', 'brusio']
 
 
-def folla_lontana(L, h, s, n=200, area=(-20, 20, 8, 26), seduti=False, tinte=None):
-    """gente lontana, come macchie di colore vive"""
+def folla_lontana(L, h, s, n=200, area=(-20, 20, 8, 26), seduti=False):
+    """gente lontana: gli stessi personaggi della folla, fermi in posa e semplificati, rivolti verso chi parla"""
+    from .comparse import figura
     r = np.random.default_rng(s)
-    k = .62 if seduti else 1.0
-    P = K.Pezzi().add('panno', G.tornito([(0, 0), (.36 if seduti else .23, 0), (.24 if seduti else .17, .5 * k), (.21, 1.15 * k), (.08, 1.34 * k)], (1, 1, 1), 9))
-    q = K.Pezzi().add('panno', G.sfera(1, (1, 1, 1), 6, 9).move((0, .02, 1.50 * k + .03), None, (.125, .135, .15)))
-    v = K.Pezzi().add('liscio', G.sfera(1, '#a87850', 6, 9).move((0, -.05, 1.47 * k + .02), None, (.09, .10, .12)))
-    p = N.sparsi(n, area, s, None, h, .55)
-    pal = [lin(c) for c in tinte or ('#b5533c', '#3f6f8a', '#c08a2e', '#efe2c0', '#7a5a8a', '#6b8a4a', '#8a6a48', '#d9b98a')]
-    a = np.stack([pal[i] for i in r.integers(0, len(pal), len(p))])
-    b = np.stack([pal[i] for i in r.integers(0, len(pal), len(p))])
-    g = r.uniform(-35, 35, len(p))
-    L.copie(P, N.matrici(p, (.88, 1.08), g, .03, s, a), ombra=False)
-    L.copie(q, N.matrici(p, (.88, 1.08), g, .03, s, b), ombra=False)
-    L.copie(v, N.matrici(p, (.88, 1.08), g, .03, s), ombra=False)
+    p = N.sparsi(n, area, s, None, h, .95 if seduti else .75)
+    g = np.degrees(np.arctan2(-p[:, 1] - 1, -p[:, 0])) + r.normal(0, 16, len(p))
+    pose_ = (['sit', 'sittalk', 'siteat', 'sit'] if seduti else ['stand', 'talk', 'stand', 'praise'])
+    for k in range(8):
+        for vicino, cella in ((True, .042), (False, .075)):
+            i = np.flatnonzero((np.arange(len(p)) % 8 == k) & ((p[:, 1] < area[2] + 5) == vicino))
+            if len(i):
+                f = figura(L.gl, f'folla{k}', pose_[k % 4], cella, k, **(dict(terra=1) if seduti else {}))
+                L.forma(f, 'panno', inst=N.matrici(p[i], (.94, 1.05), g[i], 0, s + k), ombra=vicino)
 
 
 def betesda(L):

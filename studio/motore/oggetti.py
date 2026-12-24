@@ -381,8 +381,13 @@ def ruota(R=.50):
     return P
 
 
-def bara():
-    P = P_().add('legno', *[G.tubo([[-1.35, sg * .30, .02], [1.35, sg * .30, .02]], .035, lin('#6b4a30'), 7) for sg in (-1, 1)], *[G.tubo([[x, -.30, .02], [x, .30, .02]], .025, lin('#6b4a30'), 6) for x in np.linspace(-.8, .8, 5)])
+def bara(pieno=True):
+    """la barella funebre con il corpo avvolto nel lenzuolo; vuota quando lui si leva a sedere"""
+    P = P_().add('legno', *[G.tubo([[-1.72, sg * .30, .02], [1.72, sg * .30, .02]], .032, lin('#6b4a30'), 8) for sg in (-1, 1)], *[G.tubo([[x, -.30, .02], [x, .30, .02]], .025, lin('#6b4a30'), 6) for x in np.linspace(-.8, .8, 5)])
+    if not pieno:
+        f = G.scatola(1.70, .56, .035, '#efe6d2', .015).move((0, 0, .03))
+        P.add('panno', f, G.sfera(1, '#e6dac0', 8, 14).move((-.55, .05, .07), None, (.26, .20, .06)), G.sfera(1, '#efe6d2', 8, 12).move((-.72, -.10, .06), None, (.14, .18, .05)))
+        return P
     u = np.linspace(0, 1, 18)
     pr = .06 + .12 * np.interp(u, [0, .08, .14, .22, .34, .55, .8, .93, 1], [.3, 1.0, .75, 1.35, 1.35, 1.2, .8, 1.1, .3])
     f = G.tubo(np.stack([.88 - u * 1.76, 0 * u, .10 + pr * .75], 1), pr, '#efe6d2', 14, 1.0)
@@ -455,6 +460,93 @@ def macina(R=1.05, s=.30):
     return P
 
 
+def neonato(giro=0.0):
+    """un bimbo in fasce che dorme: testa nell'origine, corpo verso -x, viso verso l'alto; giro = gradi di cui il viso si volta verso +y"""
+    P = P_()
+    c, scuro, rosa = '#dba57e', '#5a3626', '#cf8468'
+    te = G.sfera(1, c, 16, 22).move((0, 0, 0), None, (.066, .058, .060))
+    gu = [G.sfera(1, c, 9, 12).move((-.026, sg * .024, .030), None, (.026, .024, .020)) for sg in (-1, 1)]
+    P.add('liscio', te, *gu, G.sfera(1, lin(c) * 1.02, 8, 11).move((-.013, 0, .060), None, (.010, .009, .009)), G.sfera(1, c, 8, 11).move((-.052, 0, .028), None, (.018, .022, .018)))
+    for sg in (-1, 1):                                                  # occhi chiusi, ciglia, sopracciglia
+        a = np.linspace(-1, 1, 7)
+        P.add('liscio', G.tubo(np.stack([.004 - .0055 * (1 - a ** 2), sg * .024 + a * .0105, .0575 - .0035 * np.abs(a)], 1), .0019, lin(scuro), 5))
+        P.add('liscio', G.tubo(np.stack([.021 + .0025 * (1 - a ** 2), sg * .024 + a * .010, .0535 - .003 * np.abs(a)], 1), .0013, lin(scuro) * 1.5, 5))
+        P.add('liscio', G.sfera(1, lin(rosa), 7, 10).move((-.024, sg * .031, .0475), None, (.011, .010, .0035)))
+    a = np.linspace(-1, 1, 7)
+    P.add('liscio', G.tubo(np.stack([-.0355 - .003 * (1 - a ** 2), a * .0105, .0525 - .003 * np.abs(a)], 1), .0030, lin('#b8604e'), 6))
+    # cuffia: lascia scoperto il viso
+    f = G.sfera(1, '#f4ecdc', 44, 60).move((.006, 0, -.005), None, (.074, .068, .068))
+    t = f.v[f.t].mean(1)
+    f.t = f.t[~(((t[:, 0] + .012) / .058) ** 2 + (t[:, 1] / .050) ** 2 < 1) | (t[:, 2] < 0)]
+    P.add('panno', f)
+    a = np.linspace(0, 2 * np.pi, 34)                                   # l'orlo della cuffia intorno al viso
+    ox, oy = -.012 + .058 * np.cos(a), .050 * np.sin(a)
+    oz = -.005 + .068 * np.sqrt(np.clip(1 - ((ox - .006) / .074) ** 2 - (oy / .068) ** 2, 0, 1))
+    P.add('panno', G.tubo(np.stack([ox, oy, oz], 1), .0055, lin('#e4d6b8'), 7))
+    # corpo fasciato
+    u = np.linspace(0, 1, 13)
+    q = G.tubo(np.stack([-.045 - u * .34, 0 * u, -.012 - .012 * u], 1), np.interp(u, [0, .10, .35, .75, 1], [.052, .080, .090, .066, .022]), '#f1e8d6', 16, .88)
+    for k, x_ in enumerate((-.10, -.15, -.20, -.25, -.30, -.345)):       # le fasce seguono il corpo
+        w = (-.045 - x_) / .34
+        R_ = float(np.interp(w, [0, .10, .35, .75, 1], [.052, .080, .090, .066, .022])) + .0005
+        a = np.linspace(0, 2 * np.pi, 26)
+        P.add('panno', G.tubo(np.stack([x_ + .016 * (-1) ** k * np.cos(a), R_ * .92 * np.cos(a), -.012 - .012 * w + R_ * 1.0 * np.sin(a)], 1), .0050, lin('#ddcfae'), 6))
+    P.add('panno', q)
+    return P.move((0, 0, 0), G.giro(-giro, 'x')) if giro else P
+
+
+def pescione():
+    """il grande pesce di Giona: muso verso +x, lungo otto metri. Restituisce (corpo, mandibola, coda, pinne)"""
+    c, pa = lin('#4a7f92'), lin('#cfe0d8')
+    u = np.concatenate([[0, .002, .006, .013, .023, .036], np.linspace(.052, 1, 34)])
+    r = np.interp(u, [0, .002, .006, .013, .023, .04, .08, .12, .26, .42, .60, .78, .92, 1], [.03, .30, .52, .74, .90, 1.04, 1.20, 1.30, 1.45, 1.38, 1.02, .56, .24, .14])
+    x = 3.6 - u * 7.0
+    f = G.tubo(np.stack([x, 0 * u, .10 * np.sin(u * 3)], 1), r, c, 48, .92)
+    vic = (f.v[:, 0] > 1.2) & (np.abs(f.v[:, 2] + .18) < .105)          # i punti vicini al taglio della bocca si allineano: bordo netto
+    f.v[vic, 2] = -.18
+    def tinta(f, k=.0):
+        z = f.v[:, 2] - k
+        w = np.clip(.5 - z / 1.1, 0, 1)[:, None]
+        w = w * w * (3 - 2 * w)
+        n_ = G.rumore2(f.v[:, 0] * 1.3, f.v[:, 1] * 2 + f.v[:, 2], 4, 4, 1.4)[:, None]
+        f.c = (c * (1 - w) + pa * w) * (1 + .16 * n_)
+        return f
+    # la bocca: si toglie il davanti in basso, che diventa la mandibola mobile
+    t = f.v[f.t].mean(1)
+    sotto = (t[:, 0] > 1.35) & (t[:, 2] < -.18)
+    corpo = G.Forma(f.v, f.t[~sotto], f.n, f.c)
+    corpo = tinta(corpo)
+    P = P_().add('cuoio', corpo)
+    g = G.Forma(f.v, f.t[~sotto][:, ::-1], -f.n, np.tile(lin('#7a2f38'), (len(f.v), 1))).move((-.05, 0, 0), None, (.985, .955, .955))
+    P.add('panno', g)                                                   # dentro la bocca
+    for sg in (-1, 1):
+        P.add('liscio', G.sfera(.21, '#f0ead8', 16, 20).move((2.30, sg * 1.20, .40)), G.sfera(.145, '#17212a', 14, 18).move((2.36, sg * 1.29, .41)), G.sfera(.042, '#ffffff', 8, 10).move((2.42, sg * 1.415, .50)))
+        P.add('cuoio', G.anello(.235, .055, c * .7, 26, 8).move((2.28, sg * 1.25, .40), G.giro(90, 'x') @ G.giro(sg * 12, 'y')), G.scatola(.44, .10, .07, c * .62, .03).move((2.30, sg * 1.30, .60), G.giro(-10, 'y')))
+        for k in range(5):                                              # branchie
+            a = np.linspace(-.9, .9, 9)
+            P.add('cuoio', G.tubo(np.stack([.95 - k * .16 - .10 * np.cos(a * 1.5), sg * (1.36 - .22 * a ** 2 + .01), a * .55], 1), .025, c * .55, 5))
+    xl = np.concatenate([np.linspace(1.36, 3.585, 26), np.linspace(3.585, 1.36, 26)])     # labbra: lungo il taglio della bocca
+    rl = np.interp((3.6 - xl) / 7.0, u, r)
+    lab = np.stack([xl, np.sqrt(np.clip(rl ** 2 - .19 ** 2, 0, 9)) * np.r_[np.ones(26), -np.ones(26)], 0 * xl - .17], 1)
+    P.add('cuoio', G.tubo(lab, .055, c * .62, 7))
+    M = P_().add('cuoio', G.tubo(lab, .050, lin('#a8c4c0'), 7).move((-1.35, 0, .10)))
+    j = G.Forma(f.v, f.t[sotto], f.n, f.c)
+    j = tinta(j)
+    j2 = G.Forma(f.v, f.t[sotto][:, ::-1], -f.n, np.tile(lin('#8a3a42'), (len(f.v), 1))).move((0, 0, .06), None, (.985, .955, .955))
+    M.add('cuoio', j.move((-1.35, 0, .18))).add('panno', j2.move((-1.35, 0, .18)))
+    def pinna(p, sp=.035, cc=.8):
+        p = np.asarray(p, float)
+        n = len(p)
+        v = np.concatenate([p + [0, sp, 0], p - [0, sp, 0]])
+        t1 = np.array([[0, i, i + 1] for i in range(1, n - 1)])
+        o = np.array([[i, (i + 1) % n, n + i] for i in range(n)] + [[(i + 1) % n, n + (i + 1) % n, n + i] for i in range(n)])
+        return G.Forma(v, np.concatenate([t1, t1[:, ::-1] + n, o]), None, np.tile(c * cc, (2 * n, 1)))
+    P.add('cuoio', pinna([(.9, 0, 1.30), (.2, 0, 2.05), (-.35, 0, 2.15), (-.75, 0, 1.75), (-1.1, 0, .95)]))
+    T = P_().add('cuoio', pinna([(.25, 0, 0), (-.5, 0, .75), (-1.25, 0, 1.55), (-1.0, 0, .55), (-.85, 0, 0), (-1.0, 0, -.55), (-1.25, 0, -1.45), (-.5, 0, -.70)], .05, .85))
+    F_ = P_().add('cuoio', pinna([(.35, 0, 0), (-.10, 0, -.75), (-.65, 0, -1.25), (-.80, 0, -1.10), (-.35, 0, 0)], .035, .75))
+    return P, M, T, F_
+
+
 def mangiatoia():
     P = P_()
     for sg in (-1, 1):
@@ -468,12 +560,7 @@ def mangiatoia():
     for i in range(16):
         P.add('paglia', G.Forma(f.v, f.t, f.n, f.c).move((r.uniform(-.44, .44), r.uniform(-.20, .20), .52), G.giro(r.uniform(0, 360)) @ G.giro(r.uniform(-60, 60), 'x')))
     # il bambino in fasce
-    P.add('panno', G.sfera(1, '#f4ecdc', 11, 16).move((-.06, 0, .66), None, (.23, .115, .095)))
-    P.add('liscio', G.sfera(1, '#d9a077', 12, 16).move((.20, 0, .71), None, (.080, .074, .078)))
-    P.add('panno', G.sfera(1, '#f4ecdc', 10, 14).move((.235, 0, .70), None, (.080, .088, .088)))
-    P.add('panno', *[G.anello(.105, .009, lin('#e0d2b6'), 18, 5, Ry=.09).move((x, 0, .67), G.giro(90, 'y')) for x in (-.18, -.08, .02, .11)])
-    for sg in (-1, 1):
-        P.add('liscio', G.tubo([[.262, sg * .018, .752], [.262, sg * .034, .754], [.262, sg * .046, .748]], .0035, lin('#5a3a2a'), 5))
+    P += neonato(-38).move((.20, -.02, .735), G.giro(-9, 'y'), 1.16)                     # il viso un poco verso di noi
     return P
 
 
@@ -675,11 +762,7 @@ def in_mano(nome):
         P.add('panno', *[G.anello(.118, .010, lin('#7a5a38'), 18, 6).move((x, 0, 0), G.giro(90, 'y')) for x in (-.25, .25)])
         return P, 'sulla spalla'
     if nome == 'bimbo':
-        P.add('panno', G.sfera(1, '#efe6d2', 11, 16).move((-.05, 0, .02), None, (.20, .10, .095)), G.sfera(1, '#efe6d2', 10, 14).move((.165, .01, .06), None, (.076, .080, .080)))
-        P.add('liscio', G.sfera(1, '#d9a077', 12, 16).move((.165, -.028, .070), None, (.066, .062, .068)))
-        P.add('panno', *[G.anello(.098, .008, lin('#d8c8a8'), 18, 5, Ry=.092).move((x, 0, .02), G.giro(90, 'y')) for x in (-.15, -.06, .03)])
-        for sg in (-1, 1):
-            P.add('liscio', G.tubo([[.165 + sg * .018, -.087, .078], [.165 + sg * .028, -.086, .076], [.165 + sg * .036, -.082, .079]], .003, lin('#5a3a2a'), 5))
+        P += neonato(34).move((.17, 0, .085), G.giro(-16, 'y'), 1.12)                    # in braccio: il viso verso l'alto e un poco in fuori
         return P, 'cullare'
     if nome == 'olivo':
         P.add('legno', G.tubo([[0, 0, -.1], [.02, 0, .15], [.0, 0, .32]], .006, lin('#6a5a38'), 5))

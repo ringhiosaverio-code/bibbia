@@ -58,7 +58,7 @@ def clima(sc, cast, luogo, tipo):
         return 'gioia'
     if n & {'weep', 'kneelweep', 'sitweep', 'sad', 'fallen', 'bara', 'emorroissa'} or luogo in ('cross', 'ashes', 'ruins', 'bones'):
         return 'dolore'
-    if luogo in ('lions', 'furnace', 'deep', 'prison', 'courtyard', 'moriah', 'jericho', 'redshore', 'valley') or n & {'fear', 'sink', 'soldato', 'nemico'}:
+    if luogo in ('lions', 'furnace', 'deep', 'belly', 'prison', 'courtyard', 'moriah', 'jericho', 'redshore', 'valley') or n & {'fear', 'sink', 'soldato', 'nemico'}:
         return 'attesa'
     if luogo in ('night', 'cave', 'gethsemane', 'tomb', 'jabbok', 'sanctuary') or 'notte' in t and luogo not in ('stable', 'shepherds', 'star'):
         return 'notte'
@@ -75,8 +75,8 @@ def clima(sc, cast, luogo, tipo):
 
 def musiche(S, r):
     """un brano per gruppi di scene: cambia solo quando cambia davvero l'aria, e mai per meno di 16 secondi"""
-    m = [r.get('musica', {}).get(str(s['i'])) or clima(s, s['cast'], s['luogo'], s['tipo']) for s in S]
-    fisse = {int(k) for k in r.get('musica', {})}
+    m = [r.get('musica', {}).get(s['k']) or clima(s, s['cast'], s['luogo'], s['tipo']) for s in S]
+    fisse = {s['i'] for s in S if s['k'] in r.get('musica', {})}
     g = []
     for s, x in zip(S, m):
         if g and (x == g[-1]['brano'] or s['tipo'] == 'word' and s['i'] not in fisse and x in ('pace', 'cammino', 'piazza', 'notte')):
@@ -135,12 +135,54 @@ def ricordi(S, i, n):
     return out
 
 
+def spezza(S, r):
+    """una scena che racconta due momenti diversi diventa due scene, senza toccare la voce:
+    regia.json: "spezza": {"7": [2, {"luogo": "…", "luce": "…", "cast": "…"}]} = dalla frase 2 in poi si cambia posto; anche più tagli in fila"""
+    out = []
+    for s in S:
+        s['k'] = str(s['i'])
+        out.append(s)
+        z = r.get('spezza', {}).get(s['k'], [])
+        for n, (f, nuovo) in enumerate(zip(z[::2], z[1::2])):
+            a = out[-1]
+            q = f - (len(s['cues0']) - len(a['cues']) if 'cues0' in s else 0)
+            s.setdefault('cues0', list(a['cues']))
+            t = round(a['cues'][q] - .20, 3)
+            b = dict(a, k=s['k'] + 'bcd'[n], rif=None, t0=t, frasi=a['frasi'][q:], cues=a['cues'][q:])
+            ea, eb = [], []
+            for e in a['eventi']:
+                if e['t1'] <= t + .05:
+                    ea.append(e)
+                elif e['t0'] >= t - .05:
+                    eb.append(e)
+                else:                                                  # il racconto continua: si divide nella pausa fra due frasi
+                    assert e['tipo'] == 'narra', (s['k'], f, 'si può dividere solo il racconto')
+                    m = e['da'] + t - e['t0']
+                    ea.append(dict(e, t1=t, a=m))
+                    eb.append(dict(e, t0=t, da=m))
+            a.update(t1=t, frasi=a['frasi'][:q], cues=a['cues'][:q], eventi=ea)
+            b['eventi'] = eb
+            for x in (a, b):
+                x['vecchi'], x['punti'] = [x['t0'], x['t1']], [[x['t0'], x['t0']], [x['t1'], x['t1']]]
+            for c in ('luogo', 'luce', 'cast'):
+                if c in nuovo:
+                    r.setdefault({'luogo': 'luoghi', 'luce': 'luci', 'cast': 'cast'}[c], {})[b['k']] = nuovo[c]
+            if 'musica' in nuovo:
+                r.setdefault('musica', {})[b['k']] = nuovo['musica']
+            out.append(b)
+        s.pop('cues0', None)
+    for i, s in enumerate(out):
+        s['i'] = i
+    return out
+
+
 def adatta(sid, linea):
     r = json.loads((HERE / 'regia.json').read_text()).get(sid, {})
-    S = linea['scene']
+    linea['intere'] = [dict(i=s['i'], eventi=[dict(e) for e in s['eventi']]) for s in linea['scene']]      # per i sottotitoli
+    S = linea['scene'] = spezza(linea['scene'], r)
     n = {}
     for s in S:
-        k = str(s['i'])
+        k = s['k']
         s['luogo'] = r.get('luoghi', {}).get(k, s['luogo'])
         s['luce'] = r.get('luci', {}).get(k)
         c = r.get('cast', {}).get(k)

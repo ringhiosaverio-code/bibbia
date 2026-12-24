@@ -60,9 +60,20 @@ CANON = {   # volti pensati uno per uno per i protagonisti
     'giona': dict(body='uomo', face={'head/head-triangular': .3, 'nose/nose-scale-vert-incr': .3, **both('eyes/eye-scale-incr', .4)}, eyes='#5a4a34'),
     'daniele': dict(body='uomo', face={'head/head-oval': .5, 'nose/nose-hump-incr': .3}, eyes='#4a3522'),
     'giobbe': dict(body='vecchio', face={'head/head-rectangular': .3, **both('cheek/cheek-volume-decr', .5), 'eyebrows/eyebrows-angle-up': .3}, eyes='#5a4a3a'),
+    'sadrac': dict(body='robusto', face={'head/head-square': .55, 'nose/nose-hump-incr': .4, 'eyebrows/eyebrows-trans-forward': .7, 'chin/chin-width-incr': .4}, eyes='#4a3420'),
+    'mesac': dict(body='giovane', face={'head/head-round': .7, 'nose/nose-volume-incr': .35, **both('cheek/cheek-volume-incr', .4), **both('eyes/eye-scale-incr', .3)}, eyes='#3a281a'),
+    'abednego': dict(body='uomo', face={'head/head-rectangular': .6, 'nose/nose-scale-vert-incr': .5, **both('cheek/cheek-bones-incr', .5)}, eyes='#6a5030', beard=.045),
     'angelo': dict(body='giovane', face={'head/head-oval': .7, **both('eyes/eye-scale-incr', .6), 'nose/nose-scale-horiz-decr': .2}, eyes='#5a7a94'),
 }
-ALIAS = {'giobbemalato': 'giobbe', 'giacobbevecchio': 'giacobbe', 'davideuomo': 'davide', 'davidere': 'davide', 'giuseppere': 'giuseppe', 'figliostracci': 'figlio', 'mardocheosacco': 'mardocheo', 'giacobbezoppo': 'giacobbe',
+# personaggi che esistono solo nei cartoni: stessa persona vestita diversamente, o comparse che nel disegno dell'app erano uguali fra loro
+DI_SCENA = {
+    'giuseppeservo': dict(robe='#b59b74', skin='#d9a77c', hair='#4a3020', head='hair', s=.92, belt='#5a4030'),                       # dopo che i fratelli gli hanno tolto la veste
+    'sadrac': dict(robe='#b08a5a', skin='#c98f63', hair='#2e2018', head='hair', beard='short', s=.95, belt='#7a2f2a'),
+    'mesac': dict(robe='#5a8a7a', skin='#a86c47', hair='#2a1c14', head='curly', s=.93, belt='#4a3326'),
+    'auriga': dict(robe='#efe6d0', skin='#a86c47', hair='#2a1c14', head='cloth', headc='#3d78a8', s=.95, belt='#d9a23a'),                                   # l'egiziano sul carro da guerra
+    'abednego': dict(robe='#8a5a7a', skin='#d9a77c', hair='#5a3a24', head='turban', headc='#c9b48a', beard='short', s=.90, belt='#3f3a5a'),
+}
+ALIAS = {'giuseppeservo': 'giuseppe', 'giobbemalato': 'giobbe', 'giacobbevecchio': 'giacobbe', 'davideuomo': 'davide', 'davidere': 'davide', 'giuseppere': 'giuseppe', 'figliostracci': 'figlio', 'mardocheosacco': 'mardocheo', 'giacobbezoppo': 'giacobbe',
          'mefibambino': 'mefibosheth', 'samuelegiovane': 'samuele', 'isaccogiovane': 'isacco'}
 
 
@@ -81,7 +92,9 @@ def vivo(h, sat=.98, val=.84):
 
 @lru_cache(None)
 def app():
-    return json.loads(APP.read_text())
+    A = json.loads(APP.read_text())
+    A['looks'].update(DI_SCENA)
+    return A
 
 
 def corpo_di(name, L):

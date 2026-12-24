@@ -170,7 +170,7 @@ def sottotitoli(L):
     v = A['v'][L['id']]
     ts = lambda t: f'{int(t // 3600):02d}:{int(t % 3600 // 60):02d}:{t % 60:06.3f}'
     out = ['WEBVTT', '']
-    for s in L['scene']:
+    for s in L.get('intere', L['scene']):
         testo = tempi.testo(v, s['i'])
         cur, blocchi = 0, []
         for l in sorted((b for b in B.values() if b['scene'] == s['i'] and b['id'] in T), key=lambda b: b['a']):

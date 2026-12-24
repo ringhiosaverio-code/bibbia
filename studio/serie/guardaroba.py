@@ -15,10 +15,10 @@ sys.path[:0] = [str(HERE), str(HERE.parent)]
 
 def personaggi():
     """tutti i nomi che compaiono nelle scene, più i volti della folla"""
-    from motore.personaggi import FOLLA
+    from motore.personaggi import DI_SCENA, FOLLA
     A = json.loads((HERE.parent / 'out' / 'app.json').read_text())
     N = {e.split()[0] for v in A['videos'] for c in v['cast'] for e in c.split(';') if e.strip()}
-    return [f'folla{k}' for k in range(len(FOLLA))] + sorted(x for x in N if x in A['looks'])
+    return [f'folla{k}' for k in range(len(FOLLA))] + sorted({x for x in N if x in A['looks']} | set(DI_SCENA))
 
 
 def capi():

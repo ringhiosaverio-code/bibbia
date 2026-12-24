@@ -29,12 +29,12 @@ from .personaggi import FOLLA, app, scheda  # noqa: E402
 
 V = lambda *a: np.array(a, float)
 PX = .0215                                      # metri per punto del vecchio disegno
-PROPRIO = re.compile(r'^(sasso_volo|fuococielo|luce|altare|porta|acque|mura|catene|pietratomba)$')
+PROPRIO = re.compile(r'^(sasso_volo|fuococielo|luce|altare|porta|acque|mura|catene|pietratomba|carrifuoco|pescione)$')
 VEL = {'walk': 1.02, 'run': 2.75, 'limp': .50, 'march': .95, 'carrywalk': .82, 'holdwalk': .95}
 # dove si può camminare: x0, x1, y0, y1, strada che va verso il fondo
 AREE = {'city': (-2.3, 2.3, -4, 11, 1), 'jar': (-2.1, 2.1, -4, 9, 1), 'courtyard': (-2.7, 2.7, -3, 7, 1), 'house': (-3.0, 3.0, -2.4, 1.9, 0), 'lamp': (-2.9, 2.9, -2.4, 1.9, 0), 'upperroom': (-3.0, 3.0, -2.4, 1.9, 0),
         'table': (-3.4, 3.4, -2.4, 1.9, 0), 'roof': (-3.4, 3.4, -2.4, 1.9, 0), 'palace': (-4.6, 4.6, -3.4, 3.0, 0), 'egypt': (-4.6, 4.6, -3.4, 3.0, 0), 'temple': (-4.0, 4.0, -3, 2.4, 0), 'sanctuary': (-4.0, 4.0, -3, 2.4, 0),
-        'prison': (-2.9, 2.9, -2.4, 1.9, 0), 'cave': (-3.2, 3.2, -2.4, 1.9, 0), 'lions': (-3.2, 3.2, -2.4, 1.9, 0), 'furnace': (-3.8, 3.8, -2.4, .7, 0), 'deep': (-2.6, 2.6, -2, 1.5, 0), 'ark': (-2.7, 2.7, -2, 1.7, 0),
+        'prison': (-2.9, 2.9, -2.4, 1.9, 0), 'cave': (-3.2, 3.2, -2.4, 1.9, 0), 'lions': (-3.2, 3.2, -2.4, 1.9, 0), 'furnace': (-3.8, 3.8, -2.4, .7, 0), 'deep': (-2.6, 2.6, -2, 1.5, 0), 'belly': (-2.4, 2.4, -2, .7, 0), 'ark': (-2.7, 2.7, -2, 1.7, 0),
         'stable': (-3.1, 3.1, -2.4, 1.7, 0), 'tent': (-2.6, 2.6, -2.6, 1.6, 0)}
 APERTO = (-8.5, 8.5, -3.2, 5, 0)
 MARE = {'sea', 'storm', 'waves'}
@@ -53,6 +53,7 @@ class Voce:
         w = testo.split()
         self.i, self.testo, self.chi = i, testo, w[0]
         self.f, self.s, self.y, self.t, self.h, self.n, self.ogg = False, 1.0, None, None, None, 1, []
+        self.y1 = None                                              # y214>-180: cammina in profondità, verso il fondo della scena
         self.pose = []
         for k, p in enumerate(w[1].split('/')):
             m = re.match(r'^([a-z]+)(?:\.(\d+))?$', p)
@@ -66,12 +67,14 @@ class Voce:
                 self.ogg.append(q[1:])
             elif q[0] == 'n':
                 self.n = int(q[1:])
+            elif q[0] == 'y' and '>' in q:
+                self.y, self.y1 = (float(z) for z in q[1:].split('>'))
             else:
                 v = float(q[1:])
                 setattr(self, q[0], v if q[0] in 'sy' else S.tempo(v))
         self.t_proprio = bool(PROPRIO.match(self.chi))
         self.posa = self.pose[0][0]
-        self.mosso = self.x != self.x1
+        self.mosso = self.x != self.x1 or self.y1 is not None
 
 
 class Percorso:
@@ -150,6 +153,7 @@ class Persona:
         self.battute = []
         self.appoggio = None
         self.misure = {}
+        self.bara = self.tocca = None
 
     # --- dove sta ------------------------------------------------------------------------------------------------
     def colloca(self, at, rot):
@@ -178,6 +182,24 @@ class Persona:
             ar = S.area
             strada = ar[4]
             L = v * (tb - ta)
+            if q.y1 is not None:                                      # cammina in profondità
+                A = np.asarray(S.dove(q, q.x, self.k), float)[:2]
+                d = V((S.X(q.x1) - S.X(q.x)) * (.74 if strada else 1), (q.y - q.y1) / 40)
+                Lb = float(np.linalg.norm(d))
+                L = min(L, Lb)
+                self.path = Percorso(A, A + d / max(Lb, 1e-6) * L, ta, ta + L / v + (.4 if L == Lb else 0), parte=k > 0, arriva=L == Lb)
+                self.casa = V(*(A + d / max(Lb, 1e-6) * min(L, 5) * .5), 0)
+                return
+            if k > 0 and not esce:                                    # prima sta qui, poi si muove: parte da dov'era
+                A = np.asarray(S.dove(q, q.x, self.k), float)[:2]
+                lx = abs(S.X(q.x1) - S.X(q.x))
+                if strada and L > lx + 2.0 and not fine:              # scappa lungo la strada
+                    dr, L, arr = V(.22 * d, .975), min(L, 10.5), False
+                else:
+                    dr, L, arr = P.norm(V(d, -.04)), min(L, lx), True
+                self.path = Percorso(A, A + dr * L, ta, min(tb, ta + L / v + (.6 if arr else 0)), parte=True, arriva=arr)
+                self.casa = V(*A, 0)
+                return
             if esce:
                 A = S.dove(q, q.x, self.k)
                 dr = V(.22 * d, .975) if strada else V(d, .10)
@@ -213,6 +235,9 @@ class Persona:
             c, lx, ly, r = self.barca
             p, yaw = c.bordo(t, lx, ly)
             return p[0], p[1], p[2], r + yaw, 0.0, 0.0
+        if self.bara is not None:                                     # porta la bara: cammina con lei, fra le stanghe
+            x, y, yaw, s, v = self.bara[0].capo(t, self.bara[1])
+            return x, y, S.piano(x, y, t, self), yaw, s, v
         if self.path is not None:
             p, yaw, s, v = self.path(t)
             yaw = gira_verso(yaw, -90, 0.0 if not S.area[4] else 0.0)
@@ -300,7 +325,7 @@ class Persona:
             if self.mani_occ:
                 br = self.mani_occ
             elif n == 'carrywalk':
-                br = ('regge', 'regge')
+                br = ('stanga', 'stanga')
             elif n == 'march':
                 br = None
             w = float(np.clip(v / (.55 * VEL.get(n, 1)), 0, 1))
@@ -556,6 +581,20 @@ class Persona:
     def contatti(self, t, n):
         """le mani che toccano davvero"""
         S = self.S
+        U = V(0, 0, 1)
+        if self.bara is not None:                                     # i pugni chiusi sulle stanghe
+            x, y, yaw, _, _ = self.bara[0].capo(t, self.bara[1])
+            c, s = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
+            F, Lf = V(c, s, 0), V(-s, c, 0)
+            o = V(x, y, self.bara[0].quota(t) + .02 + .085) + F * .03
+            return {'l': (o + Lf * .33, 1.0, (F * .05 - U, -Lf)), 'r': (o - Lf * .33, 1.0, (F * .05 - U, Lf))}
+        if n == 'touch' and self.tocca is not None:                   # la mano posata sulla bara
+            b = self.tocca
+            p = b.dove(t)[0]
+            i = max(k for k, e in enumerate(self.stati) if e[0] <= t)
+            w = float(ease((t - self.stati[i][0]) / max(1.4, self.stati[i][2]), 'io'))
+            me = self.at if self.pose is not None else self.casa
+            return {'r': (V(me[0] - .10, p[1] + .30, b.quota(t) + .30), .95 * w, (V(-.05, -1, -.28), V(0, -.1, -1)))}
         if n not in ('touch', 'hug', 'reach', 'give'):
             return None
         i = max(k for k, e in enumerate(self.stati) if e[0] <= t)
@@ -601,7 +640,8 @@ class Presa:
         self.fiamma = None
         self.lamp = None
         if nome == 'fiaccola':
-            self.lamp = dict(at=V(0, 0, -50), c='#ff9a4a', f=4.6, r=8.0, trema=.14, fase=1.0)
+            buio = S.L.interno or S.L.ora in ('notte', 'tempesta')
+            self.lamp = dict(at=V(0, 0, -50), c='#ff9a4a', f=4.6 if buio else .7, r=8.0 if buio else 3.0, trema=.14, fase=1.0)          # di giorno la fiamma rischiara appena
             S.L.lampade.append(self.lamp)
 
     def mostra(self, on):
@@ -640,11 +680,10 @@ class Presa:
             self.m.muovi(g + V(0, 0, -.02), M(F, P.norm(np.cross(z, F)), z), k)
             return
         if mo == 'lama':
-            z = P.norm(np.cross(d, n) * -1.0 + d * .35)
-            if z[2] < 0 and posa not in ('stand', 'walk', 'guard', 'run', 'idle'):
-                z = -z
-            if posa in ('stand', 'walk', 'idle', 'guard', 'talk'):
-                z = P.norm(F * .85 - U * .45)
+            z = P.norm(F * .80 - U * .50 - Lf * .25)
+            if posa in ('fight', 'shout', 'raise', 'praise', 'stretch', 'point'):
+                z = P.norm(np.cross(d, n) * -1.0 + d * .35)
+                z = P.norm((z if z[2] > 0 else -z) - Lf * .45)               # dritta verso l'alto ma di lato, mai davanti al volto
             self.m.muovi(g, M(np.cross(np.cross(z, F + U * .01), z), np.cross(z, F + U * .01), z), k)
             return
         if mo == 'tromba':
@@ -776,6 +815,8 @@ class Scena:
                 d = fondo[p.q.pose[0][0]] * p.alta / 1.62 * (1 - w)
             return float(z + d)
         z = float(np.asarray(L.suolo(np.array(float(x)), np.array(float(y)))))
+        if L.nome == 'deep' and p is not None and p.q.posa in ('swim', 'sink'):              # sott'acqua si sta sospesi, non sul fondo
+            return 1.30 + .10 * np.sin((t or 0) * .9)
         if L.onde is not None and L.pelo > z + .05 and p is not None and p.q.posa in ('swim', 'sink'):
             z = L.pelo - .80 * p.alta / 1.62
         return z
@@ -800,7 +841,10 @@ class Scena:
             per = 2 if q.n <= 4 else 3
             row, col = k // per, k % per
             lato = np.sign(self.X(x) - self.cx) or 1.0
-            if q.mosso:
+            if q.y1 is not None:
+                X += (col - (per - 1) / 2) * .95 + .10 * r.normal()
+                Y -= np.sign(q.y - q.y1) * (row * 1.05 + .15 * r.normal())
+            elif q.mosso:
                 X += -np.sign(q.x1 - q.x) * (row * .85 + .10 * r.normal())
                 Y += .10 + (col - (per - 1) / 2) * .82 + .12 * r.normal() + .2
             else:
@@ -825,7 +869,7 @@ class Scena:
         if q.chi == 'altare' and L.posti.get('altare') is not None:
             return V(*L.posti['altare'])
         Y = {'trono': 1.5, 'mangiatoia': .55, 'altare': .9, 'legna': .9, 'statua': 4.6, 'covone': 1.1, 'brace': -.15, 'pietre': .3, 'ceste': .1, 'cisterna': .9, 'stele': .8, 'tavola': .95, 'muro': 1.4, 'nuvola': 1.5, 'arca': .4, 'bara': .5,
-             'pecora': .9, 'montone': 1.0, 'maiale': .9, 'leone': 1.0, 'carro': 1.2, 'vaso': .5, 'orcio': .3, 'brocca': -.2, 'sasso': .1, 'cuore': .1, 'ceppi': .35, 'luce': .45, 'pesci': .2, 'gloria': 0, 'lettuccio': 0, 'stuoia': 0}.get(q.chi, .3)
+             'pecora': .9, 'montone': 1.0, 'maiale': .9, 'leone': 1.0, 'carro': 1.2, 'pescione': .2, 'vaso': .5, 'orcio': .3, 'brocca': -.2, 'sasso': .1, 'cuore': .1, 'ceppi': .35, 'luce': .45, 'pesci': .2, 'gloria': 0, 'lettuccio': 0, 'stuoia': 0}.get(q.chi, .3)
         if self.area[4]:
             X *= .74
         x0, x1 = self.area[:2]
@@ -844,6 +888,13 @@ class Scena:
                 q.casa = B
             else:
                 ta, tb = q.t if q.t is not None else self.t0, q.h if q.h is not None else self.t1
+                if q.y1 is not None:                                  # in profondità: dentro il mare aperto, lungo una strada
+                    A = V(self.X(q.x), (196 - q.y) / 40)
+                    e = V(self.X(q.x1), (196 - q.y1) / 40) - A
+                    Lb = float(np.linalg.norm(e))
+                    L = min(v * (tb - ta), Lb)
+                    q.path = Percorso(A, A + e / Lb * L, ta, ta + L / v, False, L == Lb)
+                    return q.path(t)
                 d = np.sign(q.x1 - q.x)
                 X1 = self.X(q.x1) if -15 <= q.x1 <= 415 else self.X(q.x1) * 1.6
                 L = v * (tb - ta)
@@ -927,6 +978,23 @@ class Scena:
             p.appoggio = .38 if not c.nave else .42
             return
         at = self.dove(q, q.x1, p.k)
+        b = next((c for c in self.cose if isinstance(c, C.Bara)), None)
+        if b is not None:
+            pose_ = {x for x, _ in q.pose}
+            if any(x.startswith('carry') for x in pose_):
+                k = sum(o.bara is not None for o in self.persone)
+                p.bara = (b, (1.36, -1.36)[k % 2])
+                x, y, yaw, _, _ = b.capo(self.t1, p.bara[1])
+                p.casa, p.rot, p.path, p.fisso = V(x, y, 0), yaw, None, True
+                return
+            c = b.dove(self.t1)[0]
+            if b.q.posa == 'open' and pose_ & P.SEDUTE:                   # si è levato a sedere sulla bara
+                p.casa, p.rot, p.path, p.fisso, p.sulletto = V(c[0] + .12, c[1], b.ALTA + .07), -52.0, None, True, True
+                return
+            if q.chi == 'gesu' and not q.mosso and abs(q.x - b.q.x) < 75:  # dietro la bara, con il volto verso di noi
+                p.casa, p.rot, p.path, p.fisso = V(c[0] - .38, c[1] + .66, 0), -76.0, None, True
+                p.tocca = b
+                return
         if n == 'sycamore' and q.y is not None and q.y < 150:
             x, y, z = L.posti['ramo']
             at, verso = V(x, y, z), 205.0
@@ -950,14 +1018,14 @@ class Scena:
         elif n == 'tomb' and q.y is not None and q.y < 192:
             at = V(L.posti['tomba'][0] + (self.X(q.x) - self.X(200)) * .5 - .2, L.posti['tomba'][1] - .75, 0)
         if any(x in P.TRONO and x.startswith('throne') for x, _ in q.pose) and L.posti.get('trono'):
-            at = V(*L.posti['trono'])
+            at = V(*L.posti['trono']) + V(0, -.36, 0)              # seduto il bacino sta .41 m dietro ai piedi: così la schiena tocca appena lo schienale
             verso = -90.0
             p.appoggio = .52
         p.colloca(at, verso)
 
     def _coppie(self):
         """distanze giuste fra chi si tocca, e corpi rivolti l'uno verso l'altro, un poco aperti verso di noi"""
-        T = [p for p in self.persone if p.barca is None and p.casa[2] < .4]
+        T = [p for p in self.persone if p.barca is None and p.casa[2] < .4 and not getattr(p, 'fisso', False)]
         for p in T:
             n = {x for x, _ in p.q.pose}
             d0 = .43 if 'hug' in n else .62 if n & {'touch', 'reach'} else .86 if 'give' in n else None
@@ -1069,7 +1137,7 @@ class Scena:
         n = [x for x, _ in q.pose]
         if p.barca is None and not getattr(p, 'ramo', False) and p.appoggio is None and any(x in P.SEDUTE or x in P.TRONO for x in n):
             tavola = any(x.startswith('table') for x in n)
-            if p.folla and not L.interno or q.n > 1 and not L.interno or L.nome in ('ashes', 'bones', 'jabbok'):
+            if getattr(p, 'sulletto', False) or p.folla and not L.interno or q.n > 1 and not L.interno or L.nome in ('ashes', 'bones', 'jabbok') or {'sleep', 'lie'} & set(n):
                 pass                                                        # per terra
             else:
                 h = .42

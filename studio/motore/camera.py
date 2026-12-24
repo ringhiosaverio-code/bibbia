@@ -13,7 +13,7 @@ from .scena import Persona, V
 
 AL = 20.25                       # altezza del fotogramma 16:9 su un sensore largo 36 mm
 # quanto è grande, e dov'è il centro, ciò che accade a un oggetto
-INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'pietratomba': ((0, 0, 1.1), 1.7), 'altare': ((0, 0, .9), 1.5), 'fuococielo': ((0, 0, 2.6), 3.2), 'acque': ((0, 14, 2.4), 7.0), 'porta': ((0, 0, 1.2), 1.5), 'catene': ((0, 0, .5), .7), 'barca': ((0, 0, 1.5), 3.2),
+INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'pietratomba': ((0, 0, 1.1), 1.7), 'altare': ((0, 0, .9), 1.5), 'fuococielo': ((0, 0, 2.6), 3.2), 'acque': ((0, 10, 2.6), 6.4), 'carrifuoco': ((0, 24, 4.6), 9.5), 'pescione': ((-1.5, 0, .15), 4.1), 'porta': ((0, 0, 1.2), 1.5), 'catene': ((0, 0, .5), .7), 'barca': ((0, 0, 1.5), 3.2),
             'nave': ((0, 0, 3.0), 6.6), 'arcanoe': ((0, 0, 3.5), 9.0), 'carro': ((0, 0, 1.2), 2.4), 'leone': ((0, 0, .7), 1.1), 'pecora': ((0, 0, .45), 1.1), 'montone': ((0, 0, .5), .9), 'maiale': ((0, 0, .4), 1.0), 'pesci': ((0, .8, .4), 1.1), 'colomba': ((0, 0, 0), .7),
             'gloria': ((0, 14, 7.5), 8.0), 'nuvola': ((0, 3.2, 3.6), 4.4), 'stella': ((0, 0, 0), 0), 'arca': ((0, 0, .5), 1.4), 'bara': ((0, 0, .2), 1.4), 'calato': ((0, .35, 1.6), 1.7), 'mangiatoia': ((0, 0, .5), .75), 'statua': ((0, 0, 2.6), 3.2),
             'brace': ((0, 0, .3), .75), 'pietre': ((0, .5, .5), 1.2), 'ceste': ((0, .3, .3), 1.9), 'cuore': ((0, .35, 1.9), .5), 'covone': ((0, 0, .5), .9), 'trono': ((0, 0, .9), 1.3), 'lettere': ((0, 3, 1), 3), 'vaso': ((0, 0, .35), .6), 'orcio': ((0, 0, .25), .5)}
@@ -21,9 +21,14 @@ INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'pietratomba': ((0, 0, 1.1), 1.7), 'alt
 NOMI = {'gesu': 'gesù|signore|maestro|cristo', 'samaritana': 'donna|samaritana', 'folla': 'folla|gente|tutti|popolo|folle|uomini|città|compaesani', 'discepolo': 'discepoli', 'discepolo2': 'discepoli', 'pietro': 'pietro|simone', 'mariamadre': 'maria', 'giuseppesposo': 'giuseppe',
         'maddalena': 'maria|maddalena', 'vedova': 'vedova|madre|donna', 'figlio': 'figlio|ragazzo|giovane', 'figliostracci': 'figlio', 'padre': 'padre', 'maggiore': 'maggiore|fratello', 'davideuomo': 'davide', 'davidere': 'davide|re', 'giuseppere': 'giuseppe', 'isaccogiovane': 'isacco|figlio|ragazzo',
         'samuelegiovane': 'samuele|ragazzo|bambino', 'eli': 'eli|sacerdote', 'angelo': 'angelo|angeli', 'soldato': 'soldati|guardie|soldato', 'nemico': 'nemici', 'servo': 'servo|servi', 'faraone': 'faraone', 'golia': 'golia|gigante|filisteo', 'saul': 'saul|re', 'ragazza': 'figlia|ragazza|fanciulla|bambina',
-        'emorroissa': 'donna', 'quarto': 'quarto', 'giovane': 'giovani|tre', 'giovane2': 'giovani|tre', 'giovane3': 'giovani|tre', 'mefibambino': 'mefibosheth|bambino', 'giacobbezoppo': 'giacobbe', 'giacobbevecchio': 'giacobbe', 'giobbemalato': 'giobbe', 'lottatore': 'uomo|lotta', 'mardocheosacco': 'mardocheo'}
+        'emorroissa': 'donna', 'quarto': 'quarto', 'giovane': 'giovani|tre', 'giovane2': 'giovani|tre', 'giovane3': 'giovani|tre', 'sadrac': 'sadrac|giovani|tre', 'mesac': 'mesac|meshac|giovani|tre', 'abednego': 'abed|giovani|tre', 'giuseppeservo': 'giuseppe', 'mefibambino': 'mefibosheth|bambino', 'giacobbezoppo': 'giacobbe', 'giacobbevecchio': 'giacobbe', 'giobbemalato': 'giobbe', 'lottatore': 'uomo|lotta', 'mardocheosacco': 'mardocheo'}
 
 
+# cose che, quando il racconto le nomina, meritano un'inquadratura
+CHIAMATE = {'carro': 'carr|cavalier|esercito|egizian', 'mangiatoia': 'mangiatoia|bambino|fanciullo|figlio', 'statua': 'statua|immagine|oro', 'montone': 'montone', 'pecora': 'pecor|gregg', 'maiale': 'porci|maiali', 'ceste': 'cest|panier|pezzi',
+            'altare': 'altare', 'arca': 'arca', 'arcanoe': 'arca', 'nave': 'nave', 'stele': 'pietra', 'cisterna': 'cisterna|fossa', 'bara': 'bara|morto', 'colomba': 'colomba', 'pesci': 'pesci', 'brace': 'brace|fuoco'}
+STESI = {'lie', 'sleep', 'fallen', 'full'}
+alato = lambda p: bool(p.att.spec.get('clothes', {}).get('wings'))                 # di spalle le ali coprirebbero tutto
 # pose che, viste di spalle, coprono chi parla
 BRACCIA = {'raise', 'praise', 'dance', 'kneelraise', 'sitraise', 'fear', 'call', 'hug', 'touch', 'reach', 'bow', 'prostrate', 'lie', 'sleep', 'fallen', 'kneelweep', 'sitweep', 'weep', 'bless', 'fight', 'shout', 'sling', 'throw'}
 PIANTO = {'weep', 'kneelweep', 'sitweep'}
@@ -71,7 +76,7 @@ class Operatore:
                         continue
                     forti.add(round(x, 3))
         cues = [c for c in S.sc['cues'] if S.t0 + 1.2 < c < S.t1 - 1.2]
-        fatti = [c.q.t for c in S.cose if c.q.t is not None and c.q.t_proprio and S.t0 + 1.0 < c.q.t < S.t1 - 1.0]
+        fatti = [c.q.t for c in S.cose if c.q.t is not None and c.q.t_proprio and c.q.chi != 'pescione' and S.t0 + 1.0 < c.q.t < S.t1 - 1.0]
         out = []
         for s in T:
             p = {s['a'], s['b']}
@@ -137,12 +142,20 @@ class Operatore:
         sin = lambda P_: [p for p in P_ if not p.folla]
         out = []
         detti = {}
+        viste = {id(c) for c in S.cose if c.q.t_proprio}
+        mostrati = set()
         giro = int(self.r.integers(0, 4))
         for k, s in enumerate(T):
             a, b, e = s['a'], s['b'], s['e']
             m = (a + b) / 2
             P = viv(a, b)
-            fatti = [c for c in S.cose if c.q.t is not None and a - .2 < c.q.t < b - .6 and c.q.chi in INGOMBRO and c.q.chi != 'stella']
+            prima = .9 if k and T[k - 1]['e']['tipo'] == 'dice' else .2             # ciò che accade mentre qualcuno finisce di parlare si vede subito dopo
+            fatti = [c for c in S.cose if c.q.t is not None and id(c) not in mostrati and a - prima < c.q.t < b - .6 and c.q.chi in INGOMBRO and c.q.chi != 'stella'] if e['tipo'] == 'narra' else []
+            mostrati |= {id(c) for c in fatti}
+            if not fatti and e['tipo'] == 'narra' and b - a > 1.9 and not (k == 0 and nuovo and len(T) > 1 and not any(c.q.chi == 'carro' for c in S.cose)):
+                txt = ' '.join(f for f, c0, c1 in zip(S.sc['frasi'], S.sc['cues'], S.sc['cues'][1:] + [S.t1]) if c0 < b - .3 and c1 > a + .3).lower()
+                fatti = [c for c in S.cose if c.q.chi in CHIAMATE and c.q.chi in INGOMBRO and id(c) not in viste and (c.q.t is None or c.q.t < a + .3) and (c.q.h is None or c.q.h > b - .3) and re.search(r'\b(' + CHIAMATE[c.q.chi] + ')', txt)][:1]
+                viste |= {id(c) for x in fatti for c in S.cose if c.q.chi == x.q.chi}
             q = dict(scena=S.i, a=a, b=b)
             if e['tipo'] == 'dice' and e.get('persone'):
                 c = e['persone'][0]
@@ -202,6 +215,8 @@ class Operatore:
                         q['chi'] = [x] + [p for p in P if p is not x]
                     if t == 'spalla' and len(q['chi']) < 2:
                         q['tipo'] = 'mezza'
+                    if t == 'dietro' and alato(x) or t == 'spalla' and len(q['chi']) > 1 and alato(q['chi'][1]):
+                        t = q['tipo'] = 'mezza'
                     if t == 'dietro' and len(P) > 1 and x not in cam:             # di spalle solo se davanti c'è qualcuno da vedere
                         w = V(np.cos(np.radians(v['rot'])), np.sin(np.radians(v['rot'])))
                         if not any(p is not x and np.dot(p.casa[:2] - x.casa[:2], w) > .4 for p in P):
@@ -244,6 +259,11 @@ class Operatore:
         x = P[0]
         m = x.misura(t)
         phi, _ = az_el(m['verso'])
+        steso = m['posa'] in STESI
+        if steso:
+            c = m['viso'] - m['bacino']
+            a = np.degrees(np.arctan2(c[1], c[0]))
+            phi = float(min((a + 90, a - 90), key=lambda z: abs((z - verso_noi + 180) % 360 - 180)))
         if x.att.spec['body'] in ('bambino', 'ragazzo', 'ragazza'):
             fatt = .84
         else:
@@ -257,6 +277,14 @@ class Operatore:
             for az, el in base:
                 add(tipo, 0, 29 if tipo == 'totale' else 38, az, el + (10 if barca and tipo == 'gruppo' else 0))
             return out
+        if steso:
+            tipo = {'basso': 'alto', 'dietro': 'mezza', 'spalla': 'mezza', 'carrellata': 'mezza', 'primissimo': 'primo'}.get(tipo, tipo)
+            h, lens, el = {'alto': (1.95, 40, 33 if inter else 38), 'mezza': (1.30, 50, 20)}.get(tipo, (.78, 68, 17))
+            for i, dz in enumerate((0, 20, -20, 34, -34, 10)):
+                add(tipo, h * fatt, lens, phi + dz, el + (0, 5, -4, 8, 2, 12)[(i + c0) % 6])
+            for az, e_ in ((phi, 26), (-90, 16), (-70, 22)):
+                add('gruppo', 0, 40, az, e_)
+            return out
         if tipo == 'carrellata':
             d = float(m['rot'])
             a0 = ruota(d, verso_noi, 34)
@@ -265,6 +293,8 @@ class Operatore:
             for az, el in ((-72, 8), (-108, 8)):
                 add('gruppo', 0, 38, az, el)
             return out
+        if tipo == 'dietro' and alato(x):
+            tipo = 'mezza'
         if tipo == 'dietro':
             for dz in (18, -18, 32, -32, 45, -45):
                 add(tipo, 1.75 * fatt, 34, phi + 180 + dz, 7)
@@ -272,7 +302,7 @@ class Operatore:
             return out
         if tipo == 'spalla' and len(P) > 1:
             m1 = P[1].misura(t)
-            if np.linalg.norm(m1['viso'] - m['viso']) > 3.7 or abs(m1['viso'][2] - m['viso'][2]) > .36 or m1['posa'] in BRACCIA:
+            if np.linalg.norm(m1['viso'] - m['viso']) > 3.7 or abs(m1['viso'][2] - m['viso'][2]) > .36 or m1['posa'] in BRACCIA or alato(P[1]):
                 tipo = 'mezza'
         if tipo == 'spalla' and len(P) > 1:
             for sg in (1, -1):
@@ -322,7 +352,7 @@ class Operatore:
                 if q.get('cosa') is not None and c['tipo'] == 'evento':
                     k = S.cose[q['cosa']]
                     o, rr = INGOMBRO[k.q.chi]
-                    b = np.asarray(getattr(k, 'p', None) if getattr(k, 'p', None) is not None and len(k.p) == 3 and k.q.chi != 'altare' else k.at, float) * (1 if k.q.chi not in ('mura', 'acque', 'gloria') else 0)
+                    b = k.centro(float(np.clip(t, S.t0, S.t1))) * (1 if k.q.chi not in ('mura', 'acque', 'gloria', 'carrifuoco') else 0)
                     if isinstance(k, C.Imbarcazione):
                         b = V(*k.p, 0)
                     if k.q.chi == 'pietratomba':
@@ -331,6 +361,10 @@ class Operatore:
                     rr *= k.q.s if k.q.s < 1 else 1
                     pt = [p_ for p_ in pt if np.linalg.norm(p_[:2] - w[:2]) < 5.5] if rr < 5 else pt
                     pt += [w + V(rr, 0, 0), w - V(rr, 0, 0), w + V(0, 0, rr * .8), w - V(0, 0, min(rr * .6, w[2]))]
+                fu = S.L.posti.get('fulcro')
+                if fu is not None and len(P) <= 2 and c['tipo'] in ('totale', 'gruppo') and all(np.hypot(p.casa[0] - fu[0], p.casa[1] - fu[1]) < 5 for p in P):
+                    w, rr = V(*fu[:3]), fu[3]
+                    pt += [w + V(rr, 0, 0), w - V(rr, 0, 0), w + V(0, 0, rr), w - V(0, 0, min(rr, w[2]))]
                 if not pt:
                     pt = [V(-2.6, 1, 0), V(2.6, 1, 0), V(0, 1, 3.2)]
                 C_.append(pt)
@@ -457,7 +491,8 @@ class Operatore:
         k = q.get('chiave')
         f = None
         if k is not None or q.get('fill', .5) > .6:
-            f = (cam['at'] + V(0, 0, .45), q.get('fill', .5) * (np.linalg.norm(cam['at'] - cen) / 2.0) ** 1.2)
+            d = float(np.linalg.norm(cam['at'] - cen))
+            f = (cam['at'] + V(0, 0, .45), q.get('fill', .5) * (d / 2.0) ** 1.2, max(5.0, 1.7 * d))
         return S.L.luce(t, cen, 3.2 if '_p' in q else 1.9, S.lampo, k, f)
 
     def _chiave(self, S, q, t):
@@ -465,6 +500,8 @@ class Operatore:
             return None
         m = q['chi'][0].misura(t)
         phi, _ = az_el(m['verso'])
+        if m['posa'] in STESI:
+            phi = q['cam']['az']
         L = S.L.L
         if S.L.interno:
             s = V(*L['faro'][0]) - m['viso']
@@ -511,7 +548,7 @@ class Operatore:
                 r = max(4, .17 * p.scala * cam['lens'] / 36 * gl.w / max(d0, .2))
                 B = Z[max(0, int(y0 - r)):int(y0 + r) + 1, max(0, int(x0 - r)):int(x0 + r) + 1]
                 out['coperto'] = (float((B < d0 - .27).mean()) if B.size else 1.0) * 1.1 + .7 * max(0, float((Z < d0 * .62).mean()) - (.45 if q['cam']['tipo'] == 'spalla' else .12))
-        out['visto'] = float(np.mean(voti)) if voti else 1.0
+        out['visto'] = float(np.mean(voti)) if voti else .15 if P and q['cam']['tipo'] != 'evento' else 1.0
         out['viso'] = float(np.mean(visi)) if visi else None
         return out
 
@@ -579,14 +616,14 @@ class Operatore:
 
     def vuoto(self, S, q):
         """i luoghi all'aperto sono costruiti davanti a noi: guardando dalla parte opposta non c'è quasi nulla"""
-        if S.L.interno:
+        if S.L.interno or getattr(S.L, 'tondo', False):
             return 0.0
         c = self.camera(S, q, (q['a'] + q['b']) / 2)[0]
         D = c['to'] - c['at']
         k = float(np.clip(-D[1] / (np.hypot(D[0], D[1]) + 1e-6), 0, 1))
         return k * {'dietro': .36, 'totale': .36, 'gruppo': .30, 'vista': .36, 'evento': .30, 'carrellata': .20, 'mezza': .14, 'spalla': .14, 'basso': .10}.get(q['cam']['tipo'], .06)
 
-    def scegli(self, S, q):
+    def scegli(self, S, q, sos=0):
         """prova le posizioni proposte finché una funziona"""
         q['ci'] = [S.persone.index(p) for p in q['chi']]
         if q['chi']:
@@ -639,7 +676,7 @@ class Operatore:
                     break
                 v, c['m'] = guarda(c, t, j > 0)
                 for ch, fi in ((None, .5), (c['chiave'], 1.5), (None, 2.6)):       # volto in ombra: luce del luogo, poi un pannello che rischiara
-                    if (c['m']['viso'] or 99) >= (40 if buio else 78) or c['cam']['tipo'] in ('totale', 'vista', 'evento', 'dietro', 'gruppo'):
+                    if (c['m']['viso'] or 99) >= (40 if buio else 78) or c['cam']['tipo'] in ('totale', 'vista', 'evento', 'dietro') or c['cam']['tipo'] == 'gruppo' and not buio:
                         break
                     v2, m2 = guarda(dict(c, chiave=ch, fill=fi), t, True)
                     if v2 > v + .02 or abs(v2 - v) <= .02 and (m2['viso'] or 0) > c['m']['viso'] + 6:
@@ -667,7 +704,7 @@ class Operatore:
         for k in [k for k in q if k[0] == '_']:
             del q[k]
         # luce giusta: volti leggibili, niente bianchi bruciati
-        lv, lm = (92, 58) if buio else (132, 112)
+        lv, lm = (116, 86) if L.ora == 'tempesta' else (92, 58) if buio else (132, 112)
         w = 0.0
         if mis['viso'] is not None and q['tipo'] not in ('totale', 'vista', 'evento', 'dietro'):
             w = np.log2(lv / max(mis['viso'], 12)) * .55
@@ -675,7 +712,14 @@ class Operatore:
         w = w * .62 + w2 * .38 if w else w2
         q['luce'] = float(np.clip(w - 2.2 * max(0, mis['bianco'] - .06), -.75, .75))
         q['_im'] = mis['im']
-        q['voto'] = [round(c['vm'], 2), round(mis['media']), None if mis['viso'] is None else round(mis['viso']), round(mis['bianco'], 3)]
+        q['voto'] = [round(c['vm'], 2), round(mis['media']), None if mis['viso'] is None else round(mis['viso']), round(mis['bianco'], 3), round(mis['visto'], 2)]
+        if c['vm'] < .22 and sos < 3 and q['chi']:                  # non si vede quasi nulla (un muro, un campo vuoto): si riprova da vicino, poi su un altro
+            viv = [p for p in S.persone if p.a < q['b'] - .4 and p.b > q['a'] + .4]
+            n = [x for x in q['chi'][:1] + viv if x in viv] or q['chi'][:1]
+            r2 = self.scegli(S, dict(q, tipo='mezza', chi=[n[0] if sos == 0 else n[sos % len(n)]], cosa=None), sos + 1)
+            if r2['voto'][0] > q['voto'][0] + .1:
+                q.clear()
+                q.update(r2)
         return q
 
     def pianifica(self, S, nuovo=True):

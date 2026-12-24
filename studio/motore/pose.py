@@ -47,6 +47,7 @@ def metti(v, **k):
 MANI = {
     'giu': ((.17, .10, -.94), (0, .12, -1), (-1, 0, 0), .30),
     'giu2': ((.15, .18, -.90), (-.1, .3, -1), (-1, -.2, 0), .34),
+    'stanga': ((.10, .04, -.95), (0, .05, -1), (-1, 0, 0), .92),
     'ventre': ((-.20, .47, -.60), (-.85, .45, -.15), (0, -1, -.1), .32),
     'vita': ((.02, .50, -.55), (-.35, .9, -.1), (-1, 0, -.1), .38),
     'aperta': ((.20, .58, -.40), (.18, .92, .28), (-.35, -.25, .9), .14),
@@ -325,7 +326,9 @@ def posa(nome, b, t, seme=0, **o):
         v = mani(metti(dritto(avanti=-.12, giu=.09), lean=(-7, 0, 8), head=(0, -3, 0)), 'paura', 'paura')
         return tremito(v, t, seme)
     if nome in ('carry', 'carrywalk'):
-        v = mani(dritto(), dict(mano('regge'), hand=(-.26, .44, -.34)), dict(mano('regge'), hand=(-.16, .52, -.48)))
+        return mani(metti(dritto(), head=(0, -6, 0)), 'stanga', 'stanga')
+    if nome == 'redini':
+        v = mani(metti(dritto(avanti=.10, giu=.05), lean=(9, 0, 0)), dict(mano('regge'), hand=(-.26, .44, -.34)), dict(mano('regge'), hand=(-.16, .52, -.48)))
         return v
     if nome == 'hug':
         v = mani(metti(dritto(giu=.04), lean=(7, 0, 0), head=(0, -6, 14)), 'abbraccia', 'abbraccia')

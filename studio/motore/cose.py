@@ -38,6 +38,11 @@ class Cosa:
     def part(self, t):
         return None
 
+    def centro(self, t):
+        """dov'è al tempo t, per la macchina da presa"""
+        p = getattr(self, 'p', None)
+        return V(*(p if p is not None and len(p) == 3 and self.q.chi != 'altare' else self.at))
+
     def visto(self, t):
         """compare a t e scompare ad h"""
         q = self.q
@@ -189,6 +194,11 @@ class Carro(Cosa):
         self.w = [O.Rigido(self.L, O.ruota()) for _ in range(2)]
         self.h = [O.Animale(self.L, 'cavallo', scala=.98, seme=k + self.q.i) for k in range(2)]
         self.corpo = 'carro'
+        from .comparse import figura
+        self.a = O.Rigido(self.L, K.Pezzi().add('panno', figura(self.L.gl, 'auriga', 'redini', .034, self.q.i % 3, umore='severo')))      # l'auriga con le redini
+
+    def centro(self, t):
+        return V(*self.S.cammino(self.q, t, 6.0)[0][:2], 0)
 
     def muovi(self, t, dt):
         S, q = self.S, self.q
@@ -198,7 +208,9 @@ class Carro(Cosa):
         b = .03 * noise(t, q.i, 3.0) * min(1, v / 3)
         o = V(p[0], p[1], z)
         self.o, self.W, self.v = o, W, v
-        self.c.muovi(o + V(0, 0, b), W @ G.giro(1.2 * noise(t, q.i + 2, 2.6) * min(1, v / 3), 'y'))
+        B = W @ G.giro(1.2 * noise(t, q.i + 2, 2.6) * min(1, v / 3), 'y')
+        self.c.muovi(o + V(0, 0, b), B)
+        self.a.muovi(o + V(0, 0, b) + B @ V(.02, 0, .53), B @ G.giro(1.5 * noise(t, q.i + 5, 1.7), 'x'))
         for k, sg in enumerate((-1, 1)):
             self.w[k].muovi(o + W @ V(-.1, sg * .82, .50), W @ G.giro(np.degrees(s / .5), 'y'))
             self.h[k].muovi(t + k * .13, o + W @ V(1.95, sg * .34, 0), yaw, s + k * .3 if v > .1 else None, 'corre' if v > .1 else None)
@@ -489,6 +501,71 @@ class Acque(Cosa):
         self.L.apre = (lambda t: float(ease((t - ev) / 4.5, 'io'))) if apre else (lambda t: 1 - float(ease((t - ev) / 3.2, 'in')))
 
 
+class CarriDiFuoco(Cosa):
+    """il monte pieno di cavalli e di carri di fuoco: si mostra al suo momento"""
+
+    def fai(self):
+        ev = self.q.t if self.q.t is not None else self.S.t0 - 9
+        self.prima = getattr(self.L, 'carri', 0.0)
+        self.L.carri = lambda t: float(ease((t - ev) / 2.4, 'io'))
+
+    def testa(self):
+        return V(-1.0, -3.6, 2.6)                # si guarda in alto e intorno, il volto resta verso di noi
+
+    def butta(self):
+        super().butta()
+        self.L.carri = self.prima
+
+
+class Pescione(Cosa):
+    """il grande pesce: arriva a bocca aperta, inghiotte Giona al suo momento, la richiude e se ne va nel blu"""
+    VEL = 2.3
+
+    def fai(self):
+        A, B, C, D = O.pescione()
+        self.c, self.j, self.k, self.f = O.Rigido(self.L, A), O.Rigido(self.L, B), O.Rigido(self.L, C), [O.Rigido(self.L, D) for _ in range(2)]
+        self.ev = self.q.t if self.q.t is not None else .5 * (self.S.t0 + self.S.t1)
+        self.p = V(self.at[0], .2, 1.55)                                 # dove nuota Giona
+        u = np.arange(0, 12, .05)                                        # dopo aver inghiottito curva verso il fondo
+        self.gu, y = u, np.radians(64) * ease(u / 4.2, 'io')
+        self.gy, self.gx = np.r_[0, np.cumsum(np.sin(y) * .05)][:-1], np.r_[0, np.cumsum(np.cos(y) * .05)][:-1]
+        self.ga = np.degrees(y)
+
+    def posto(self, t):
+        u = t - self.ev
+        c = self.p - V(2.72, 0, .16)
+        if u < 0:
+            return c + V(self.VEL * u, 0, -.10 * u), 0.0
+        x, y, a = (np.interp(u, self.gu, k) for k in (self.gx, self.gy, self.ga))
+        return c + V(x, y, .16 * u) * V(self.VEL, self.VEL, 1), float(a)
+
+    def testa(self):
+        return self.c.at + self.c.R @ V(2.3, -1.2, .4)
+
+    def muovi(self, t, dt):
+        p, yaw = self.posto(t)
+        u = t - self.ev
+        on = 2 * np.pi * .62 * t
+        R = G.giro(yaw + 2.6 * np.sin(on)) @ G.giro(-2.5 * np.cos(t * .8), 'y')
+        apre = float(ease((u + 3.4) / 1.1, 'io') * (1 - ease((u + .06) / .42, 'io')))
+        self.c.muovi(p, R)
+        self.j.muovi(p + R @ V(1.35, 0, -.18), R @ G.giro(34 * apre + 1.2 * np.sin(t * 1.3), 'y'))
+        self.k.muovi(p + R @ V(-3.3, 0, 0), R @ G.giro(-24 * np.sin(on - .9)))
+        for k, sg in zip(self.f, (-1, 1)):
+            k.muovi(p + R @ V(.6, sg * 1.20, -.5), R @ G.giro(sg * (-34 + 13 * np.sin(on * .8)), 'x'))
+
+    def part(self, t):
+        u = t - self.ev
+        if not -.6 < u < 3.2:
+            return None
+        n = 46
+        r = np.random.default_rng(4).uniform(0, 1, (n, 5))
+        a = np.clip((u + .5 - r[:, 0] * 1.1) / (1.4 + r[:, 1]), 0, 1)
+        q = self.p + np.stack([(r[:, 2] - .5) * 1.5, (r[:, 3] - .5) * 1.2 - .7, -.5 + a * 3.2 + r[:, 4] * .6], 1)
+        d = .05 + .13 * r[:, 4] ** 2
+        return np.c_[q, np.full(n, 3.0)], np.c_[d, d, 0 * a, 0 * a], np.c_[np.tile([.6, 1.05, 1.15], (n, 1)) * (.9 * np.sin(np.pi * a))[:, None], np.ones(n)]
+
+
 class Nuvola(Cosa):
     """la colonna di fuoco o di nuvola"""
 
@@ -749,14 +826,34 @@ class ArcaAlleanza(Cosa):
 
 
 class Bara(Cosa):
-    """la bara del figlio della vedova: portata a spalla, o ferma davanti a Gesù"""
+    """la bara del figlio della vedova: la portano in due, uno davanti e uno dietro, fra le stanghe; 'open' = lui si è levato a sedere"""
+    ALTA = .80
 
     def fai(self):
-        self.m = O.Rigido(self.L, O.bara())
+        self.verso = 180.0 if self.q.f or any(v.f for v in self.S.voci if v.posa.startswith('carry')) else 0.0
+        self.m = O.Rigido(self.L, O.bara(self.q.posa != 'open'))
+
+    def dove(self, t):
+        """posto, direzione, strada fatta, velocità"""
+        p, yaw, s, v = self.S.cammino(self.q, t, .52)
+        return p, yaw if self.q.path is not None else self.verso, s, v
+
+    def centro(self, t):
+        return V(*self.dove(t)[0][:2], 0)
+
+    def quota(self, t):
+        p, _, s, _ = self.dove(t)
+        return self.S.piano(p[0], p[1]) + self.ALTA + .010 * np.sin(s * 9)
+
+    def capo(self, t, lx):
+        """dove cammina chi la porta: lx = metri dal centro, in avanti"""
+        p, yaw, s, v = self.dove(t)
+        a = np.radians(yaw)
+        return p[0] + np.cos(a) * lx, p[1] + np.sin(a) * lx, yaw, s, v
 
     def muovi(self, t, dt):
-        p, yaw, s, v = self.S.cammino(self.q, t, .7)
-        self.m.muovi((p[0], p[1], self.S.piano(p[0], p[1]) + .92 + .01 * np.sin(s * 8)), G.giro(yaw))
+        p, yaw, s, v = self.dove(t)
+        self.m.muovi((p[0], p[1], self.quota(t)), G.giro(yaw))
 
 
 def _legna_su_altare(s):
@@ -808,7 +905,7 @@ def _calce(s):
 
 COSE = {
     'luce': Luce, 'stella': Stella, 'pecora': Bestia, 'montone': bestia('montone'), 'maiale': bestia('maiale', 'bruca'), 'leone': Leone, 'carro': Carro, 'barca': Imbarcazione, 'nave': Nave,
-    'pietratomba': PietraTomba, 'mura': Mura, 'altare': Altare, 'fuococielo': FuocoCielo, 'vento': Vento, 'porta': Porta, 'catene': Catene, 'acque': Acque, 'nuvola': Nuvola, 'gloria': Gloria, 'colomba': Volo, 'cuore': Cuore,
+    'pietratomba': PietraTomba, 'mura': Mura, 'altare': Altare, 'fuococielo': FuocoCielo, 'vento': Vento, 'porta': Porta, 'catene': Catene, 'acque': Acque, 'nuvola': Nuvola, 'gloria': Gloria, 'colomba': Volo, 'cuore': Cuore, 'carrifuoco': CarriDiFuoco, 'pescione': Pescione,
     'pesci': Pesci, 'sasso_volo': SassoVolo, 'lettere': Lettere, 'calato': Calato, 'pietre': Pietre, 'ceste': Ceste, 'arcanoe': ArcaNoe, 'arca': ArcaAlleanza, 'bara': Bara, 'brace': Brace,
     'trono': fissa(lambda s: O.trono(), 0), 'lettuccio': fissa(lambda s: K.stuoia(.95, 2.05, coperta=1).move((0, 0, 0), G.giro(90))), 'stuoia': fissa(lambda s: K.letto(.95, 2.05).move((0, 0, 0), G.giro(90))),
     'sasso': fissa(lambda s: K.pietrone(.20 * (1.9 if s.q.s > 1.2 else 1.0), .42, 5)), 'mangiatoia': fissa(lambda s: O.mangiatoia(), 0), 'legna': fissa(_legna_su_altare, 0, .84), 'ceppi': fissa(lambda s: O.ceppi(), 0),
