@@ -1,2 +1,2 @@
-agar: 13 scene in 71 s
-agar: 40 inquadrature, 166 s, dissolvenze 12, volti poco visibili [26]
+agar: 13 scene in 178 s
+agar: 40 inquadrature, 166 s, dissolvenze 12, volti poco visibili [22]

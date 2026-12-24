@@ -1,2 +1,2 @@
-centurione: 11 scene in 90 s
-centurione: 31 inquadrature, 124 s, dissolvenze 12, volti poco visibili [1, 2]
+centurione: 11 scene in 174 s
+centurione: 31 inquadrature, 124 s, dissolvenze 12, volti poco visibili [9, 10, 12, 19]
