@@ -13,7 +13,10 @@ python serie/gira.py monta "$s" || exit 1
 python serie/controllo_finale.py "$s" || exit 1
 mkdir -p ../public/cartoni "$r"
 cp "$d/$s.mp4" "$d/$s.vtt" ../public/cartoni/
-cp "$d/copertina.jpg" "../public/cartoni/$s.jpg"
+# la locandina scelta a mano (locandine.py) non si sostituisce
+git cat-file -e "HEAD:public/cartoni/$s.jpg" 2>/dev/null || cp "$d/copertina.jpg" "../public/cartoni/$s.jpg"
 cp "$d/controllo.json" "$d/finale.jpg" "$r/"
 echo "$s: montaggio in $(($(date +%s) - t0)) s"
-remoto/consegna.sh "Cartone girato: $s" "public/cartoni/$s.mp4" "public/cartoni/$s.vtt" "public/cartoni/$s.jpg" "studio/$r"
+f=("public/cartoni/$s.mp4" "public/cartoni/$s.vtt" "studio/$r")
+[ -e "../public/cartoni/$s.jpg" ] && f+=("public/cartoni/$s.jpg")
+remoto/consegna.sh "Cartone girato: $s" "${f[@]}"

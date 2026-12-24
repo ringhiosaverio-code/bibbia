@@ -593,7 +593,7 @@ describe('Regia dei video (personaggi)', () => {
   it('ogni scena di racconto, citazione o apertura ha i suoi personaggi, scritti correttamente', async () => {
     const { VIDEO_CAST } = await import('@/content/videoCast');
     const { castProblems } = await import('@/components/Figures');
-    const { VIDEOS } = await import('@/content');
+    const { VIDEOS } = await import('@/content/videos');
     const problems: string[] = [];
     for (const v of VIDEOS) {
       const cast = VIDEO_CAST[v.id];
