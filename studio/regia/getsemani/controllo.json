@@ -1,0 +1,23 @@
+{
+ "id": "getsemani",
+ "durata": 149.54,
+ "attesa": 149.54,
+ "inquadrature": 38,
+ "peso": 12.8,
+ "kb_video": 619,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 14.0,
+  "voce_su_ambiente": 19.6,
+  "durata": 149.52
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  40,
+  94
+ ],
+ "volti": 0.76,
+ "errori": []
+}
