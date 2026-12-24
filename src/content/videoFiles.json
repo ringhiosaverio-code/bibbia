@@ -64,14 +64,6 @@
    "bytes": 4383276,
    "duration": 170.7
   },
-  "mefibosheth": {
-   "engine": 2,
-   "hash": "867e66c3eeb82",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "46cca2125fbb",
-   "bytes": 4399743,
-   "duration": 190.9
-  },
   "mose": {
    "engine": 2,
    "hash": "9fd42834f8e8d",

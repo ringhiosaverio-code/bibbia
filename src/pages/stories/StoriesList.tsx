@@ -69,20 +69,24 @@ export function StoriesList() {
         </div>
 
         <div className="fila mt-4">
-          {[
-            [null, 'Tutte'],
-            ['AT', 'Antico Testamento'],
-            ['NT', 'Nuovo Testamento'],
-          ].map(([t, label]) => (
-            <button key={label} onClick={() => set({ t: t })} className={`chip shrink-0 ${testament === t ? 'chip-active' : ''}`} aria-pressed={testament === t}>
-              {label}
-            </button>
-          ))}
+          <button onClick={() => set({ t: null, cartone: null })} className={`chip shrink-0 ${!testament && !cartoon ? 'chip-active' : ''}`} aria-pressed={!testament && !cartoon}>
+            Tutte
+          </button>
           {WITH_CARTOON.size > 0 && (
             <button onClick={() => set({ cartone: cartoon ? null : '1' })} className={`chip shrink-0 ${cartoon ? 'chip-active' : ''}`} aria-pressed={cartoon}>
               <Play className="size-3 fill-current" /> Con il cartone
             </button>
           )}
+          {(
+            [
+              ['AT', 'Antico Testamento'],
+              ['NT', 'Nuovo Testamento'],
+            ] as const
+          ).map(([t, label]) => (
+            <button key={t} onClick={() => set({ t: testament === t ? null : t })} className={`chip shrink-0 ${testament === t ? 'chip-active' : ''}`} aria-pressed={testament === t}>
+              {label}
+            </button>
+          ))}
         </div>
 
         <div className="mt-4 flex items-center gap-1 text-[0.93rem]">
