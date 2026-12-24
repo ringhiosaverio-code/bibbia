@@ -229,6 +229,10 @@ class Carro(Cosa):
         z = S.piano(p[0], p[1])
         W = G.giro(yaw)
         b = .03 * noise(t, q.i, 3.0) * min(1, v / 3)
+        if S.L.nome == 'redsea' and any(c.q.chi == 'acque' and c.q.posa != 'open' for c in S.cose):
+            k = float(np.clip((.34 - S.L.apre(t)) / .22, 0, 1))                  # le acque ricoprono carri e cavalieri
+            z, v = z - 3.6 * k * k, v * (1 - k)
+            b *= 1 - k
         o = V(p[0], p[1], z)
         self.o, self.W, self.v = o, W, v
         B = W @ G.giro(1.2 * noise(t, q.i + 2, 2.6) * min(1, v / 3), 'y')

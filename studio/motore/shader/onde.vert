@@ -10,6 +10,7 @@ void main() {
   float crest = 0.0;
   for (int i = 0; i < 10; i++) {
     vec2 d = onda[i].xy; float A = onda[i].z * k0, l = onda[i].w;
+    if (l <= 0.0) continue;
     float k = 6.28318 / l, w = sqrt(9.81 * k);
     float f = dot(d, in_pos.xy) * k - w * eye.w * .82 + float(i) * 1.7;
     float s = sin(f), c = cos(f), q = .78;
@@ -18,6 +19,6 @@ void main() {
     ty += vec3(-d.x * d.y * q * k * A * s, -d.y * d.y * q * k * A * s, d.y * k * A * c);
     crest += k * A * s;
   }
-  vP = p; vN = normalize(cross(tx, ty)); vC = vec4(in_col.rgb, in_col.a); vT = in_pos; vQ = vec4(crest, 0, 0, 0);
+  vP = p; vN = normalize(cross(tx, ty) + in_nrm - vec3(0, 0, 1)); vC = vec4(in_col.rgb, in_col.a); vT = in_pos; vQ = vec4(crest, 0, 0, 0);
   gl_Position = VP * vec4(p, 1.0);
 }

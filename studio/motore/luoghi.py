@@ -836,29 +836,39 @@ def mar_rosso(L):
     L.sassi(150, (-4.6, 4.6, 4, 46), '#8f8a7c', (.03, .22), s + 2, [(0, 10, 1.6, 40)])
     L.apre = lambda t: 1.0
     # le due muraglie: dal fondo asciutto fino al pelo dell'acqua alta, più basse dove il corridoio tocca la riva
-    n, m = 30, 110
+    n, m = 44, 230
     v, u = np.meshgrid(np.linspace(0, 1, n), np.linspace(0, 1, m), indexing='ij')
     y = Y0 - .6 + (Y1 - Y0) * u ** 1.7
-    ALTO = 5.8
+    ALTO = 6.4
     sale = S((y - Y0 + .6) / 5.0)
     fo = h(5.0 + 0 * y, y)
+    # il profilo: piede largo, ventre, cresta che si sporge sul corridoio e ricade all'indietro sul mare alto
+    w = np.linspace(0, 1, 201)
+    liscio = lambda q: np.convolve(np.pad(q, 9, 'edge'), np.hanning(21)[1:-1] / np.hanning(21).sum(), 'valid')
+    K = np.array([0, .10, .30, .55, .75, .87, .94, 1.0])
+    PX = liscio(np.interp(w, K, [.30, -.05, -.22, .05, -.14, -.55, -.10, 1.7]))
+    PZ = liscio(np.interp(w, K, [0, .08, .30, .58, .82, .97, 1.06, .93]))
+    fx, fz = np.interp(v, w, PX), np.interp(v, w, PZ)
     ms = []
     for sg in (-1, 1):
         f = G.telo(np.stack([sg * (5.2 + 0 * u), y, v * 6], -1))
         if sg < 0:
             f.t = f.t[:, ::-1]
-        g = L.gl.mesh('acqua', f.v, f.n, f.t, (1, 1, 1, .9), uni=dict(onda=np.zeros((10, 4)), mare=0.0, fondo=lin('#1d6a80'), basso=lin('#6fc4c4'), schiuma=.7, fine=2.2), group='fermo', shadow=False, vert='onde', cull=False, name='muraglia')
+        tx = np.stack([y, v, 0 * y + (.0 if sg < 0 else .37)], -1).reshape(-1, 3)
+        g = L.gl.mesh('muraglia', f.v, f.n, f.t, (1, 1, 1), tex=tx, uni=dict(fondo=lin('#0f5872'), basso=lin('#2b93a4'), chiaro=lin('#8fdccf')), group='mobile', shadow=False, cull=False, name='muraglia')
         L.maglie.append(g)
         ms.append((g, sg, f.t))
-    largo = lambda k, y_: (3.2 * k) * (1 + .50 * (1 - S((y_ - Y0) / 7.0)))          # verso la riva il varco si allarga
+    largo = lambda k, y_: (3.4 * k) * (1 + .50 * (1 - S((y_ - Y0) / 7.0)))          # verso la riva il varco si allarga
 
     def mv(t, dt):
         k = float(np.clip(L.apre(t), 0, 1))
-        H = ALTO * k * sale - fo - .06                              # altezza della muraglia sopra il fondo
-        c = np.sin(v * 2.0) * 1.1 * k
         for g, sg, tri in ms:
-            x = sg * (largo(k, y) + .9 * v * v * k - c * .5 + (.15 * np.sin(u * 70 + t * 2.1 + v * 5) + .09 * np.sin(u * 150 - t * 3 + v * 9)) * (.3 + v) * k)
-            z = fo + v * H + (.18 * np.sin(u * 56 + t * 1.7) + .09 * np.sin(u * 130 - t * 2.6)) * v * k * sale
+            q = sg * .9
+            ventre = .24 * np.sin(y * .83 + t * 1.0 + v * 2.2 + q) + .13 * np.sin(y * 2.05 - t * 1.6 + v * 4 + 2 * q) + .06 * np.sin(y * 4.3 + t * 2.4 - v * 6)
+            cresta = .24 * np.sin(y * .66 + t * .8 + 3 * q) + .14 * np.sin(y * 1.85 - t * 1.3) + .08 * np.sin(y * 3.9 + t * 2.2 + q)
+            x = sg * (largo(k, y) + fx * k + ventre * (.35 + .65 * v) * np.clip((1 - v) * 6, 0, 1) * k)
+            H = ALTO * k * sale - fo - .06                          # altezza della muraglia sopra il fondo
+            z = fo + fz * H + cresta * np.clip((v - .5) / .4, 0, 1) ** 2 * np.clip((1 - v) / .07, 0, 1) * k * sale
             p = np.stack([x, y, z if k > .01 else fo - 1.0], -1).reshape(-1, 3).astype(np.float32)
             g.update(p, G.normali(p, tri).astype(np.float32))
     L.moto.append(mv)
@@ -869,6 +879,8 @@ def mar_rosso(L):
     b0 = q.dyn[:, :3].copy()
     b = b0.copy()
     su_ = S((b0[:, 1] - Y0 + .6) / 5.0)
+    e_ = np.clip((b0[:, 1] - Y0 + .6) / 5.0, 0, 1)
+    pend = 6 * e_ * (1 - e_) / 5.0
 
     def su(t, dt):
         k = float(np.clip(L.apre(t), 0, 1))
@@ -876,22 +888,26 @@ def mar_rosso(L):
         lim = largo(k, b0[:, 1]) + .9 * k
         b[:, 0] = np.sign(b0[:, 0] + 1e-9) * np.maximum(w, lim)
         b[:, 2] = -.05 + ALTO * k * su_
-        q.update(b, np.tile(np.array([0, 0, 1], np.float32), (len(b), 1)))
+        nr = np.stack([0 * w, -ALTO * k * pend, 1 + 0 * w], 1)                # il fronte che sale davanti alla riva
+        q.update(b, (nr / np.linalg.norm(nr, axis=1)[:, None]).astype(np.float32))
         q.sphere = None
     L.moto.append(su)
 
     def schiuma(t):                                                         # spruzzi lungo il varco mentre l'acqua si muove
         k0, k1 = float(np.clip(L.apre(t - .25), 0, 1)), float(np.clip(L.apre(t), 0, 1))
-        f = min(1.0, abs(k1 - k0) * 9)
+        f = max(min(1.0, abs(k1 - k0) * 9), .20 * k1)                       # a mare aperto resta un velo di spruzzi
+        urto = float(np.clip((L.apre(t - 1.6) - k1) * 2.2, 0, 1)) * float(np.clip((.5 - k1) / .3, 0, 1))      # le due muraglie che si scontrano
+        f = max(f, urto)
         if f < .03:
             return None
         r = np.random.default_rng(6)
-        q_ = r.uniform(0, 1, (90, 5))
+        q_ = r.uniform(0, 1, (120, 5))
         a_ = (t * (.7 + .5 * q_[:, 0]) + q_[:, 1]) % 1
         yy = Y0 + 2 + 42 * q_[:, 2] ** 1.6
-        x = np.where(q_[:, 3] > .5, 1, -1) * (largo(k1, yy) + .3)
-        z = -1.0 + (ALTO * k1 + .6) * q_[:, 4] + 1.6 * a_ * (1 - a_)
-        return np.stack([x, yy, z, np.full(90, 2.0)], 1), np.stack([.5 + 1.6 * a_, .4 + 1.3 * a_, q_[:, 1] * 6, q_[:, 2]], 1), np.concatenate([np.tile([.86, .93, .96], (90, 1)), (.42 * f * np.sin(np.pi * a_))[:, None]], 1)
+        x = np.where(q_[:, 3] > .5, 1, -1) * (largo(k1, yy) + .3 * (1 - urto) + urto * 1.2 * (q_[:, 4] - .3) * a_)
+        z = -1.0 * (1 - urto) + (ALTO * k1 + .6 * (1 - .4 * urto)) * q_[:, 4] + (1.6 + 2.2 * urto * q_[:, 0]) * a_ * (1 - a_)
+        g = 1 + .15 * urto
+        return np.stack([x, yy, z, np.full(120, 2.0)], 1), np.stack([(.5 + 1.6 * a_) * g, (.4 + 1.3 * a_) * g, q_[:, 1] * 6, q_[:, 2]], 1), np.concatenate([np.tile(np.array([.86, .93, .96]) * (1 + .35 * urto), (120, 1)), ((.42 - .20 * urto) * f * np.sin(np.pi * a_))[:, None]], 1)
     L.part.append(schiuma)
     f = N.monti(300, 40, s + 5, '#8a86ac', 2, -3)
     L.forma(f, 'liscio', uni=dict(rough=.97, grain=.25, relief=.0, scale=.05), ombra=False)

@@ -53,7 +53,7 @@ void main() {
     body += alb * sunC.rgb * .55 * pow(max(0.0, dot(normalize(vec3(-L.xy, .15)), V)), 3.0) * sat1(1.0 - N.z) * 3.0;
     col = mix(body, sky(normalize(R), 1.5), fr * (1.0 - foam * .8));
     vec3 H = normalize(L + V);
-    col += sunC.rgb * pow(max(0.0, dot(N, H)), 380.0) * 5.0 * sh * (1.0 - foam);
+    col += sunC.rgb * pow(max(0.0, dot(N, H)), 380.0) * 5.0 * sh * (1.0 - foam) * mix(.06, 1.0, smoothstep(.55, .90, N.z));      // non sui fronti ripidi
     for (int i = 0; i < int(glowC.w); i++) {
       vec3 v = lp[i].xyz - P; float l = max(length(v), .02); v /= l;
       col += lc[i].rgb * (pow(max(0.0, dot(N, normalize(v + V))), 90.0) * 2.2 + alb * max(0.0, v.z) * .8) / (.3 + l * l) * smoothstep(lp[i].w, lp[i].w * .25, l);
