@@ -1,0 +1,23 @@
+{
+ "id": "mose",
+ "durata": 156.12,
+ "attesa": 156.12,
+ "inquadrature": 41,
+ "peso": 12.8,
+ "kb_video": 589,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.5,
+  "voce_su_ambiente": 18.8,
+  "durata": 156.14
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  128
+ ],
+ "volti": 0.87,
+ "errori": []
+}
