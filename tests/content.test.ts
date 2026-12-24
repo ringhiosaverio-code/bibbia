@@ -363,7 +363,7 @@ describe('Video-racconti', () => {
   it('i file MP4 da scaricare e condividere corrispondono al copione, alla voce e alla narrazione registrata', () => {
     // un video senza file resta condivisibile con il link (VideoShare); un file elencato deve essere quello giusto
     const listed = (videoFiles as unknown as { videos: Record<string, { bytes: number; duration: number; audio: string }> }).videos;
-    expect(Object.keys(listed).length, 'nessun file MP4 nel manifesto').toBeGreaterThan(0);
+    expect(VIDEOS.filter((v) => !cartoonOf(v) && !listed[v.id]).map((v) => v.id), 'video senza cartone e senza file MP4').toEqual([]);
     for (const [id, f] of Object.entries(listed)) {
       const v = VIDEO_BY_ID.get(id);
       expect(v, `${id}: video inesistente nel manifesto dei file MP4`).toBeDefined();

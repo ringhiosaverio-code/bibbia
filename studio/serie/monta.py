@@ -198,7 +198,7 @@ def sottotitoli(L):
 
 # --- montaggio ----------------------------------------------------------------------------------------------------------------
 def leggi(f):
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', str(f), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3 * 2)
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-threads', '1', '-i', str(f), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=W * H * 3 * 2)
     while True:
         b = p.stdout.read(W * H * 3)
         if len(b) < W * H * 3:
@@ -208,34 +208,20 @@ def leggi(f):
     p.wait()
 
 
-def monta(sid, solo_audio=False):
-    import cv2
+COL = ['-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']
 
-    import suono
-    t0 = time.time()
-    d = OUT / sid
-    P = json.loads((d / 'piano.json').read_text())
-    L, Q = P['linea'], P['q']
-    au = suono.mix(sid, L, P['suoni'], d / 'suono.wav')
-    t1 = time.time()
-    print(f'{sid}: suono in {t1 - t0:.0f} s', au, flush=True)
-    if solo_audio:
-        return au
-    SC = scritte(L)
-    fine = P['fine']
-    grezzo = d / 'video.mp4'
-    # una sola passata: il cartone finito e, insieme, una copia quasi senza perdite che serve solo se il peso è troppo
-    dur = fine / FPS
-    kb = MB * 8192 / dur - 84
-    col = ['-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']
-    x264 = ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-profile:v', 'high', '-level', '4.0', '-g', '120', *col]
-    fine_ = ['-c:a', 'aac', '-b:a', '80k', '-ar', '48000', '-movflags', '+faststart', '-metadata', f"title={L['titolo']}", '-metadata', 'artist=LA PAROLA – Ogni giorno con Dio', str(d / f'{sid}.mp4')]
-    en = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', str(d / 'suono.wav'), '-filter_complex', '[0:v]scale=out_color_matrix=bt709,format=yuv420p,split[u][g];[u]hqdn3d=1.5:1.5:4:4[v]',
-                           '-map', '[v]', '-map', '1:a', *x264, '-crf', '27', '-maxrate', f'{kb * 2.6:.0f}k', '-bufsize', f'{kb * 6:.0f}k', *fine_, '-map', '[g]', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '10', *col, str(grezzo)], stdin=subprocess.PIPE)
-    coda, n = [], 0
-    prec, fermi, neri, lung_ferma = None, 0, 0, 0
-    lum = []
-    for q in Q:
+
+def brano(d, P, a, b, file):
+    """le inquadrature da a a b: dissolvenze, scritte, apertura e chiusura, in una copia quasi senza perdite già ripulita dal rumore;
+    restituisce ciò che serve al controllo: luminosità e immobilità di ogni fotogramma"""
+    import cv2
+    cv2.setNumThreads(1)
+    Q, SC, fine = P['q'], scritte(P['linea']), P['fine']
+    en = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709,format=yuv420p,hqdn3d=1.5:1.5:4:4',
+                           '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '8', '-threads', '1', *COL, str(file)], stdin=subprocess.PIPE)
+    coda = [im for f, im in enumerate(leggi(d / 'q' / f"{Q[a - 1]['k']:03d}.mp4")) if f >= Q[a - 1]['n']] if a and Q[a]['sfuma'] else []
+    prec, lum, ferma, n = None, [], [], Q[a]['f0']
+    for q in Q[a:b]:
         nuova = []
         for f, im in enumerate(leggi(d / 'q' / f"{q['k']:03d}.mp4")):
             if f >= q['n']:
@@ -247,9 +233,9 @@ def monta(sid, solo_audio=False):
                 w = w * w * (3 - 2 * w)
                 x = im.astype(np.float32) * w + coda[f].astype(np.float32) * (1 - w)
             t = n / FPS
-            for a, b, e, u, col, cop, buio in SC:
-                if a <= t < b:
-                    k = min(1, (t - a) / e if e else 1, (b - t) / u if u else 1)
+            for a_, b_, e, u, col, cop, buio in SC:
+                if a_ <= t < b_:
+                    k = min(1, (t - a_) / e if e else 1, (b_ - t) / u if u else 1)
                     k = k * k * (3 - 2 * k)
                     x = poggia(x.astype(np.float32) * (1 - buio * k), col, cop, k)
             g = min(1, (n + 1) / 16, (fine - n) / 20)
@@ -260,52 +246,79 @@ def monta(sid, solo_audio=False):
             en.stdin.write(np.ascontiguousarray(x).tobytes())
             z = cv2.resize(x, (80, 45), interpolation=cv2.INTER_AREA).astype(np.float32)
             lum.append(float(z.mean()))
-            if 20 < n < fine - 24:
-                neri += z.mean() < 6
-                if prec is not None and np.abs(z - prec).max() < .5:
-                    lung_ferma += 1
-                    fermi = max(fermi, lung_ferma)
-                else:
-                    lung_ferma = 0
+            ferma.append(bool(prec is not None and np.abs(z - prec).max() < .5))
             prec = z
             n += 1
         coda = nuova
     en.stdin.close()
     if en.wait():
         raise RuntimeError('ffmpeg')
-    t2 = time.time()
-    dur = n / FPS
+    return lum, ferma
+
+
+def monta(sid, solo_audio=False):
+    """il suono e quattro tratti di film insieme, poi la codifica in due passate con il peso esatto"""
+    from concurrent.futures import ProcessPoolExecutor
+
+    import suono
+    t0 = time.time()
+    d = OUT / sid
+    P = json.loads((d / 'piano.json').read_text())
+    L, Q, fine = P['linea'], P['q'], P['fine']
+    if solo_audio:
+        au = suono.mix(sid, L, P['suoni'], d / 'suono.wav')
+        print(f'{sid}: suono in {time.time() - t0:.0f} s', au, flush=True)
+        return au
+    tagli = [0] + [min(range(1, len(Q)), key=lambda k: abs(Q[k]['f0'] - fine * i / 4)) for i in (1, 2, 3)] + [len(Q)]
+    tagli = sorted(set(tagli))
+    pezzi_ = [d / f'brano-{i}.mp4' for i in range(len(tagli) - 1)]
+    with ProcessPoolExecutor(4) as ex:
+        F = [ex.submit(brano, d, P, a, b, f) for a, b, f in zip(tagli, tagli[1:], pezzi_)]
+        au = suono.mix(sid, L, P['suoni'], d / 'suono.wav')
+        V = [f.result() for f in F]
+    lum, ferma = [x for v in V for x in v[0]], [x for v in V for x in v[1]]
+    t1 = time.time()
+    fermi = lung = 0
+    for x in ferma[21:fine - 24]:
+        lung = lung + 1 if x else 0
+        fermi = max(fermi, lung)
+    neri = sum(x < 6 for x in lum[21:fine - 24])
+    dur = len(lum) / FPS
+    kb = MB * 8192 / dur - 84
+    (d / 'brani.txt').write_text(''.join(f"file '{f.name}'\n" for f in pezzi_))
+    base = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(d / 'brani.txt'), '-i', str(d / 'suono.wav'), '-map', '0:v', '-map', '1:a',
+            '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-profile:v', 'high', '-level', '4.0', '-g', '120', *COL, '-b:v', f'{kb:.0f}k', '-passlogfile', str(d / 'passata')]
+    subprocess.run([*base, '-an', '-pass', '1', '-f', 'null', '-'], check=True)
+    subprocess.run([*base, '-maxrate', f'{kb * 2.6:.0f}k', '-bufsize', f'{kb * 6:.0f}k', '-pass', '2', '-c:a', 'aac', '-b:a', '80k', '-ar', '48000', '-movflags', '+faststart', '-metadata', f"title={L['titolo']}",
+                    '-metadata', 'artist=LA PAROLA – Ogni giorno con Dio', str(d / f'{sid}.mp4')], check=True)
+    for f in [*d.glob('passata*'), *pezzi_, d / 'brani.txt']:
+        f.unlink()
     peso = (d / f'{sid}.mp4').stat().st_size / 1048576
-    if peso > MB:                                       # troppo grande: due passate con il peso esatto
-        lg = str(d / 'passata')
-        base = ['ffmpeg', '-v', 'error', '-y', '-i', str(grezzo), '-i', str(d / 'suono.wav'), '-map', '0:v', '-map', '1:a', '-vf', 'hqdn3d=1.5:1.5:4:4', *x264, '-b:v', f'{kb:.0f}k', '-passlogfile', lg]
-        subprocess.run([*base, '-an', '-pass', '1', '-f', 'null', '-'], check=True)
-        subprocess.run([*base, '-maxrate', f'{kb * 2.6:.0f}k', '-bufsize', f'{kb * 6:.0f}k', '-pass', '2', *fine_], check=True)
-        for f in d.glob('passata*'):
-            f.unlink()
-        peso = (d / f'{sid}.mp4').stat().st_size / 1048576
     (d / f'{sid}.vtt').write_text(sottotitoli(L))
     copertina(sid, P)
     r = dict(id=sid, durata=round(dur, 2), attesa=round(fine / FPS, 2), inquadrature=len(Q), peso=round(peso, 1), kb_video=round(peso * 8192 / dur - 80), suono=au, fotogrammi_neri=int(neri), ferma_piu_lunga=round(fermi / FPS, 2), luce=[round(min(lum[20:-24])), round(float(np.mean(lum)))],
              volti=round(float(np.mean([q['voto'][4] if len(q['voto']) > 4 else q['voto'][0] for q in Q if q['tipo'] not in ('totale', 'vista', 'evento', 'dietro', 'dettaglio')] or [1])), 2))
     r['errori'] = [m for ok, m in ((abs(dur - fine / FPS) < .1, 'durata'), (neri == 0, 'fotogrammi neri'), (fermi / FPS < 1.2, 'immagine ferma'), (r['volti'] > .75, 'volti poco visibili'), (abs(au['volume'] + 16) < 1, 'volume'), (au['voce_su_musica'] > 9, 'musica troppo forte'), (peso <= MB + .3, 'peso')) if not ok]
     (d / 'controllo.json').write_text(json.dumps(r, ensure_ascii=False, indent=1))
-    grezzo.unlink()
-    print(f'{sid}: suono {t1 - t0:.0f} s, montaggio {t2 - t1:.0f} s, codifica {time.time() - t2:.0f} s', json.dumps(r, ensure_ascii=False), flush=True)
+    print(f'{sid}: suono e montaggio {t1 - t0:.0f} s, codifica {time.time() - t1:.0f} s', json.dumps(r, ensure_ascii=False), flush=True)
     return r
 
 
 def copertina(sid, P):
-    """l'immagine del cartone: un'inquadratura ben riuscita con il protagonista"""
+    """la locandina: il momento scelto a mano (locandine.json); se non c'è, un'inquadratura ben riuscita con il protagonista"""
     import cv2
+    from locandine import SCELTE, ritaglia
     d = OUT / sid
     Q = P['q']
-    p = {'gruppo': 1.0, 'spalla': .8, 'mezza': 1.05, 'primo': .7, 'carrellata': .9, 'totale': .35, 'evento': .6}
-    v = lambda q: p.get(q['tipo'], .2) + q['voto'][0] * .8 - 2 * q['voto'][3] + (.15 if q['film'] > 1 else 0) - (.5 if q.get('ricordo') else 0) - (1 if P['linea']['scene'][q['film']].get('vuota') else 0)
-    q = max(Q, key=v)
+    s, *r = SCELTE['cartoni'].get(sid) or (None, 0, 0, 1)
+    if s is not None:
+        q = next(q for q in Q if q['f0'] / FPS <= s < (q['f0'] + q['n']) / FPS)
+    else:
+        p = {'gruppo': 1.0, 'spalla': .8, 'mezza': 1.05, 'primo': .7, 'carrellata': .9, 'totale': .35, 'evento': .6}
+        q = max(Q, key=lambda q: p.get(q['tipo'], .2) + q['voto'][0] * .8 - 2 * q['voto'][3] + (.15 if q['film'] > 1 else 0) - (.5 if q.get('ricordo') else 0) - (1 if P['linea']['scene'][q['film']].get('vuota') else 0))
     ims = list(leggi(d / 'q' / f"{q['k']:03d}.mp4"))
-    im = ims[len(ims) // 2]
-    cv2.imwrite(str(d / 'copertina.jpg'), cv2.resize(im, (960, 540), interpolation=cv2.INTER_AREA)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 82])
+    im = ims[len(ims) // 2 if s is None else min(len(ims) - 1, round(s * FPS) - q['f0'])]
+    cv2.imwrite(str(d / 'copertina.jpg'), ritaglia(im, *r, 960)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 84, cv2.IMWRITE_JPEG_PROGRESSIVE, 1])
 
 
 if __name__ == '__main__':

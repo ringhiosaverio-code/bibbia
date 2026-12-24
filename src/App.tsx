@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, type ComponentType } from 'react';
-import { HashRouter, Outlet, Route, Routes, useLocation } from 'react-router';
+import { lazy, Suspense, useEffect, useRef, type ComponentType } from 'react';
+import { HashRouter, Outlet, Route, Routes, useLocation, useNavigationType } from 'react-router';
 import { BottomNav } from '@/components/layout/BottomNav';
 import { MiniPlayer } from '@/components/layout/MiniPlayer';
 import { Toaster } from '@/components/ui/toast';
@@ -19,6 +19,8 @@ const BookPage = page(() => import('@/pages/bible/BookPage'), 'BookPage');
 const Reader = page(() => import('@/pages/bible/Reader'), 'Reader');
 const StoriesList = page(() => import('@/pages/stories/StoriesList'), 'StoriesList');
 const StoryDetail = page(() => import('@/pages/stories/StoryDetail'), 'StoryDetail');
+const CharactersList = page(() => import('@/pages/characters/CharactersList'), 'CharactersList');
+const CharacterDetail = page(() => import('@/pages/characters/CharacterDetail'), 'CharacterDetail');
 const PsalmsList = page(() => import('@/pages/psalms/PsalmsList'), 'PsalmsList');
 const PsalmDetail = page(() => import('@/pages/psalms/PsalmDetail'), 'PsalmDetail');
 const Psalm91Study = page(() => import('@/pages/psalms/Psalm91Study'), 'Psalm91Study');
@@ -51,9 +53,25 @@ const SettingsPage = page(() => import('@/pages/profile/Settings'), 'SettingsPag
 const About = page(() => import('@/pages/About'), 'AboutPage');
 const NotFound = page(() => import('@/pages/About'), 'NotFoundPage');
 
-/** Riporta in cima a ogni cambio pagina; se c'è un'ancora (#preghiera) scorre fino a quella. */
+/** Dove si era arrivati in ogni pagina visitata (voce della cronologia e pagina → altezza). */
+const POSITIONS = new Map<string, number>();
+
+/** Una pagina nuova comincia dall'alto; con «indietro» si ritrova il punto in cui si era. */
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const type = useNavigationType();
+  const last = useRef('');
+  useEffect(() => {
+    window.history.scrollRestoration = 'manual';
+  }, []);
+  useEffect(() => {
+    const save = () => POSITIONS.set(key + pathname, window.scrollY);
+    // stessa pagina, indirizzo cambiato (filtri, schede): la posizione resta quella
+    if (last.current === pathname) save();
+    last.current = pathname;
+    window.addEventListener('scroll', save, { passive: true });
+    return () => window.removeEventListener('scroll', save);
+  }, [key, pathname]);
   useEffect(() => {
     if (hash) {
       const id = decodeURIComponent(hash.slice(1));
@@ -67,7 +85,18 @@ function ScrollManager() {
       }, 80);
       return () => window.clearInterval(t);
     }
-    window.scrollTo(0, 0);
+    const y = type === 'POP' ? (POSITIONS.get(key + pathname) ?? 0) : 0;
+    window.scrollTo(0, y);
+    if (!y) return;
+    // la pagina può arrivare un attimo dopo: si riprova finché è abbastanza lunga
+    let tries = 0;
+    const t = window.setInterval(() => {
+      const ready = document.documentElement.scrollHeight >= y + window.innerHeight;
+      if (ready) window.scrollTo(0, y);
+      if (ready || ++tries > 20) window.clearInterval(t);
+    }, 50);
+    return () => window.clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, hash]);
   return null;
 }
@@ -120,6 +149,8 @@ export function App() {
           <Route path="bibbia/:book/:chapter" element={<Reader />} />
           <Route path="storie" element={<StoriesList />} />
           <Route path="storie/:id" element={<StoryDetail />} />
+          <Route path="personaggi" element={<CharactersList />} />
+          <Route path="personaggi/:id" element={<CharacterDetail />} />
           <Route path="salmi" element={<PsalmsList />} />
           <Route path="salmi/91/approfondimento" element={<Psalm91Study />} />
           <Route path="salmi/:number" element={<PsalmDetail />} />

@@ -1,6 +1,8 @@
 import MiniSearch from 'minisearch';
 import { MOMENTS, PATHS, PRAYERS, PRAYER_GROUPS, PSALMS, STORIES, THEMES, VERSES, VIDEOS } from '@/content';
+import { EMOTION_BY_ID } from '@/content/emotions';
 import { FEELING_LABEL } from '@/content/prayerTags';
+import { LISTED_CHARACTERS, charactersOf, storiesOfCharacter } from '@/lib/characters';
 import { sceneText } from '@/lib/video';
 import { quotedText } from '@/lib/bible/quoted';
 import { formatRef, readerHref } from '@/lib/bible/reference';
@@ -12,18 +14,19 @@ import { gospelInfo, massDate, TIME_NAME } from '@/lib/massInfo';
 
 /** Ricerca globale: contenuti dell'app (indice locale) e testo completo della Bibbia. */
 
-export type ResultType = 'moment' | 'story' | 'video' | 'psalm' | 'prayer' | 'mass' | 'theme' | 'path' | 'verse';
+export type ResultType = 'character' | 'moment' | 'story' | 'video' | 'psalm' | 'prayer' | 'mass' | 'theme' | 'path' | 'verse';
 
 export const RESULT_LABEL: Record<ResultType, string> = {
-  moment: 'Momento',
-  story: 'Storia',
-  video: 'Video-racconto',
-  psalm: 'Salmo',
-  prayer: 'Preghiera',
+  character: 'Personaggi',
+  moment: 'Momenti',
+  story: 'Storie',
+  video: 'Cartoni',
+  psalm: 'Salmi',
+  prayer: 'Preghiere',
   mass: 'Santa Messa',
   theme: 'Motivazione e fede',
-  path: 'Percorso',
-  verse: 'Versetto spiegato',
+  path: 'Percorsi',
+  verse: 'Versetti spiegati',
 };
 
 interface Doc {
@@ -49,6 +52,8 @@ const GROUP_TITLE = new Map(PRAYER_GROUPS.map((g) => [g.id, g.title]));
 
 function docs(): Doc[] {
   const out: Doc[] = [];
+  for (const c of LISTED_CHARACTERS)
+    out.push({ id: `character:${c.id}`, type: 'character', title: c.name, subtitle: c.role, href: `/personaggi/${c.id}`, tags: ['personaggio', ...(c.aliases ?? [])].join(' '), body: `${c.role} ${storiesOfCharacter(c.id).map((s) => s.title).join(' ')}` });
   for (const m of MOMENTS)
     out.push({ id: `moment:${m.id}`, type: 'moment', title: m.title, subtitle: m.intro, href: `/momenti/${m.id}`, tags: m.keywords.join(' '), body: [m.intro, ...m.reflection, m.encouragement].join(' ') });
   for (const s of STORIES)
@@ -58,8 +63,8 @@ function docs(): Doc[] {
       title: s.title,
       subtitle: s.summary,
       href: `/storie/${s.id}`,
-      tags: [...s.characters, ...s.teachings, s.period].join(' '),
-      body: [s.summary, ...s.context, ...s.narrative.filter((b): b is string => typeof b === 'string'), ...s.meaning].join(' '),
+      tags: [...s.characters, ...charactersOf(s).map((c) => c.name), ...s.teachings, ...(s.emotions ?? []).map((e) => EMOTION_BY_ID.get(e)?.label ?? ''), s.period].join(' '),
+      body: [s.summary, ...(s.simple ?? []), ...s.context, ...s.narrative.filter((b): b is string => typeof b === 'string'), ...s.meaning].join(' '),
     });
   for (const v of VIDEOS)
     out.push({
@@ -102,9 +107,10 @@ function docs(): Doc[] {
 const STOP = new Set('il lo la i gli le un uno una di a da in con su per tra fra e o ma che chi non mi ti si ci del della dei delle al alla ai nel nella sul sulla come piu'.split(' '));
 
 let index: MiniSearch<Doc> | null = null;
-function getIndex(): MiniSearch<Doc> {
-  if (index) return index;
-  index = new MiniSearch<Doc>({
+let building: Promise<void> | null = null;
+
+const newIndex = () =>
+  new MiniSearch<Doc>({
     fields: ['title', 'tags', 'body'],
     storeFields: ['type', 'title', 'subtitle', 'href'],
     processTerm: (term) => {
@@ -114,9 +120,27 @@ function getIndex(): MiniSearch<Doc> {
     tokenize: (text) => normalize(text).split(' '),
     searchOptions: { boost: { title: 4, tags: 2 }, prefix: (t) => t.length > 2, fuzzy: (t) => (t.length > 5 ? 0.2 : false), combineWith: 'AND' },
   });
-  index.addAll(docs());
+
+function getIndex(): MiniSearch<Doc> {
+  if (!index) {
+    index = newIndex();
+    index.addAll(docs());
+  }
   return index;
 }
+
+/** Prepara l'indice a piccoli passi: intanto la pagina risponde e si può già scrivere, anche su un telefono lento. */
+export function prepareContentSearch(): Promise<void> {
+  if (index) return Promise.resolve();
+  building ??= (async () => {
+    const ix = newIndex();
+    await ix.addAllAsync(docs(), { chunkSize: 10 });
+    index ??= ix;
+  })();
+  return building;
+}
+
+export const contentSearchReady = () => index !== null;
 
 export function searchContent(query: string, limit = 40): ContentResult[] {
   const q = query.trim();

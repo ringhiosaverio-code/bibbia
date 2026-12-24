@@ -30,7 +30,7 @@ export const CARTOON_STATUS_LABEL: Record<CartoonStatus, string> = {
   pubblicato: 'Pubblicato',
 };
 
-const DATA = manifest as unknown as { episodes: Record<string, Episode>; status: Record<string, CartoonStatus> };
+const DATA = manifest as unknown as { episodes: Record<string, Episode>; status: Record<string, CartoonStatus>; posters: Record<string, string> };
 
 export interface Cartoon {
   src: string;
@@ -55,6 +55,13 @@ export function cartoonOf(video: VideoStory): Cartoon | null {
       : null;
   cache.set(video.id, c);
   return c;
+}
+
+/** L'immagine di una storia: un fotogramma suo, quando più storie si guardano nello stesso cartone (studio/serie/locandine.py). */
+export function posterOf(video: VideoStory, storyId?: string): string | undefined {
+  const own = storyId ? DATA.posters[storyId] : undefined;
+  const c = cartoonOf(video);
+  return c && own ? `${import.meta.env.BASE_URL}cartoni/storie/${storyId}.jpg?v=${own}` : c?.poster;
 }
 
 /** A che punto è la produzione del cartone. */

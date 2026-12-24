@@ -710,7 +710,11 @@
  },
  "paralitico": {
   "chi": "paralitico",
-  "con": "gesu"
+  "con": "gesu",
+  "cast": {
+   "0": "calato stand 200 t.15; giovane3 cala 140 y60; giovane cala 140 y40; persona cala 277 y60 f; giovane2 cala 277 y40 f; paralitico lie 200 t.15; gesu stand 142; folla stand 300 n4 f",
+   "3": "calato stand 200 t.42; giovane3 cala 140 y60; giovane cala 140 y40; persona cala 277 y60 f; giovane2 cala 277 y40 f; paralitico lie 200 t.42; gesu stand 142; folla stand 300 n4 f"
+  }
  },
  "pietro-carcere": {
   "chi": "pietro",

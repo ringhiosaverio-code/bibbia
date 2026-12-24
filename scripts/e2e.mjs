@@ -24,6 +24,7 @@ mkdirSync(OUT, { recursive: true });
 // ——— ID dei contenuti, letti dai sorgenti (senza importare TypeScript) ———
 const ids = (file, re) => [...readFileSync(file, 'utf8').matchAll(re)].map((m) => m[1]);
 const momentIds = [...ids('src/content/moments/part1.ts', /^    id: '([a-z-]+)'/gm), ...ids('src/content/moments/part2.ts', /^    id: '([a-z-]+)'/gm)];
+const characterIds = [...readFileSync('src/content/characters.ts', 'utf8').matchAll(/^  \{ id: '([a-z0-9-]+)'/gm)].map((m) => m[1]);
 const storyIds = readdirSync('src/content/stories')
   .filter((f) => /^[on]t\d+\.ts$/.test(f))
   .flatMap((f) => ids(`src/content/stories/${f}`, /^    id: '([a-z0-9-]+)'/gm));
@@ -101,6 +102,8 @@ async function main() {
     ...videoIds.map((id) => `/video/${id}`),
     ...momentIds.map((id) => `/momenti/${id}`),
     ...storyIds.map((id) => `/storie/${id}`),
+    '/storie/davide-e-golia?parte=significato', '/storie/davide-e-golia?parte=per-te', '/storie?emozione=paura', '/storie?epoca=patriarchi&formato=cartone', '/personaggi', '/personaggi?gruppo=parabole',
+    ...characterIds.map((id) => `/personaggi/${id}`),
     ...psalmNums.map((n) => `/salmi/${n}`),
     ...prayerIds.map((id) => `/preghiere/${id}`),
     ...themeIds.map((id) => `/motivazione/${id}`),
@@ -124,7 +127,7 @@ async function main() {
   await Promise.all(tabs.map(visit));
   await Promise.all(tabs.map((p) => p.close()));
   if (videoIds.length !== 57) fail(`video-racconti attesi: 57, trovati ${videoIds.length}`);
-  ok(`${routes.length} pagine aperte (${videoIds.length} video, ${momentIds.length} momenti, ${storyIds.length} storie, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
+  ok(`${routes.length} pagine aperte (${videoIds.length} video, ${momentIds.length} momenti, ${storyIds.length} storie, ${characterIds.length} personaggi, ${psalmNums.length} salmi, ${prayerIds.length} preghiere, ${themeIds.length} temi, ${pathIds.length} percorsi)`);
 
   }
 
@@ -231,6 +234,48 @@ async function main() {
   await go('/cerca?q=Giovanni 3:16');
   await page.waitForSelector('text=ha tanto amato il mondo');
   ok('Ricerca per riferimento («Giovanni 3:16»)');
+  // il volto del personaggio, il filtro per tipo, la ricerca ricordata
+  await go('/cerca?q=pietro');
+  await page.locator('main a[href="#/personaggi/pietro"] img').waitFor({ timeout: 15000 });
+  await page.getByRole('group', { name: 'Mostra solo' }).getByRole('button', { name: /^Storie/ }).click();
+  if (await page.locator('main a[href="#/personaggi/pietro"]').count()) fail('Ricerca: il filtro «Storie» mostra anche i personaggi');
+  await page.locator('main a[href="#/storie/pietro-rinnegamento"], main a[href^="#/storie/"]').first().click();
+  await page.waitForSelector('role=tab[name="Il racconto"]');
+  await go('/cerca');
+  if (!(await page.getByRole('button', { name: 'pietro' }).count())) fail('Ricerca: manca la ricerca recente «pietro»');
+  await page.getByRole('button', { name: 'Cancella' }).click();
+  if (await page.getByText('Ricerche recenti').count()) fail('Ricerca: «Cancella» non toglie le ricerche recenti');
+  ok('Ricerca: personaggi con il volto, filtro per tipo, ricerche recenti');
+
+  // 6b. Storie: si sfoglia, si filtra, la scheda in tre parti, «indietro» ritrova il punto
+  await go('/storie');
+  if ((await page.locator('main section').count()) < 12) fail('Storie: mancano i gruppi del catalogo');
+  await page.locator('#mose-esodo').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const before = await page.evaluate(() => window.scrollY);
+  await page.locator('#mose-esodo a[href="#/storie/nascita-di-mose"]').click();
+  await page.getByRole('tab', { name: 'Per te' }).click();
+  await page.waitForSelector('text=Domande per riflettere');
+  if (!page.url().includes('parte=per-te')) fail('Storia: la parte scelta non è nell\'indirizzo');
+  await page.getByRole('tab', { name: 'Il significato' }).click();
+  await page.waitForSelector('text=Versetti collegati');
+  await page.goBack();
+  await page.waitForSelector('#mose-esodo');
+  await page.waitForTimeout(900);
+  const after = await page.evaluate(() => window.scrollY);
+  if (before < 500 || Math.abs(after - before) > 60) fail(`Storie: «indietro» non ritrova il punto (${before} → ${after})`);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.getByRole('button', { name: 'Filtri' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Solitudine' }).click();
+  await page.getByRole('dialog').getByLabel('Personaggio').selectOption('gesu');
+  await page.getByRole('dialog').getByRole('button', { name: /^Mostra \d+ stori/ }).click();
+  const found = await page.locator('main a[href^="#/storie/"]').count();
+  if (found < 2) fail(`Storie: i filtri «Solitudine» + «Gesù» trovano ${found} storie`);
+  await page.getByRole('button', { name: 'Togli il filtro Solitudine' }).click();
+  await page.waitForFunction((n) => document.querySelectorAll('main a[href^="#/storie/"]').length > n, found, { timeout: 4000 }).catch(() => fail('Storie: togliere un filtro non allarga i risultati'));
+  await go('/personaggi/rut');
+  if (!(await page.locator('main a[href="#/storie/rut"]').count())) fail('Personaggio Rut: manca la sua storia');
+  ok(`Storie e personaggi: catalogo, filtri (${found} storie), scheda in tre parti, «indietro» al punto giusto`);
 
   // 7. Percorso: completa il giorno 1
   await go('/percorsi/fede-7/1');

@@ -16,13 +16,13 @@ import { toast } from './ui/toast';
 import type { IconName, SceneName, Story, VideoStory } from '@/types/content';
 
 /** Intestazione illustrata delle pagine di dettaglio. */
-export function Hero({ scene, video, eyebrow, title, subtitle, children }: { scene: SceneName; video?: VideoStory; eyebrow?: string; title: string; subtitle?: string; children?: ReactNode }) {
+export function Hero({ scene, video, story, eyebrow, title, subtitle, children }: { scene: SceneName; video?: VideoStory; story?: string; eyebrow?: string; title: string; subtitle?: string; children?: ReactNode }) {
   const cartoon = video && cartoonOf(video);
   return (
     <header>
       {cartoon ? (
         <Link to={`/video/${video.id}`} aria-label={`Guarda il cartone: ${video.title}`} className="group relative block aspect-[16/9] w-full overflow-hidden rounded-[1.75rem] shadow-soft transition active:scale-[0.99]">
-          <Cover video={video} eager className="transition duration-700 group-hover:scale-105" />
+          <Cover video={video} story={story} eager className="transition duration-700 group-hover:scale-105" />
           <span className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent to-55%" />
           <span className="absolute inset-0 grid place-items-center">
             <PlayDot />
@@ -118,7 +118,7 @@ export function StoryCard({ story, compact = false }: { story: Story; compact?: 
     <Link to={`/storie/${story.id}`} className="card-tap flex items-center gap-3.5 p-2.5 pr-3">
       {cartoon ? (
         <span className={`relative block ${compact ? 'size-20' : 'size-[6.25rem]'} shrink-0 overflow-hidden rounded-2xl`}>
-          <Cover video={video} />
+          <Cover video={video} story={story.id} />
           <span className="absolute right-1.5 bottom-1.5 grid size-7 place-items-center rounded-full bg-white/95 text-night shadow-lift" role="img" aria-label="Con il cartone animato">
             <Play className="ml-0.5 size-3 fill-current" />
           </span>
@@ -132,6 +132,37 @@ export function StoryCard({ story, compact = false }: { story: Story; compact?: 
         {!compact && <span className="mt-1 line-clamp-2 text-[0.87rem] leading-snug text-muted">{story.summary}</span>}
       </span>
       <ChevronRight className="size-5 shrink-0 text-muted" />
+    </Link>
+  );
+}
+
+/** Anteprima di una storia per le file che scorrono: immagine, passo biblico e titolo. */
+export function StoryTile({ story, title, seen = false, className = '' }: { story: Story; title?: string; seen?: boolean; className?: string }) {
+  const video = VIDEO_BY_STORY.get(story.id);
+  const cartoon = video && cartoonOf(video);
+  return (
+    <Link to={`/storie/${story.id}`} className={`group block transition active:scale-[0.98] ${className}`}>
+      <span className="relative block aspect-[4/3] overflow-hidden rounded-[1.35rem] bg-bg-soft shadow-soft">
+        {cartoon ? (
+          <Cover video={video} story={story.id} className="transition duration-700 group-hover:scale-105" />
+        ) : (
+          <SceneImage scene={story.scene} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105" />
+        )}
+        {cartoon && (
+          <span className="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-white/95 text-night shadow-lift" role="img" aria-label="Con il cartone animato">
+            <Play className="ml-0.5 size-3.5 fill-current" />
+          </span>
+        )}
+        {seen && (
+          <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-night/70 px-2 py-1 text-[0.68rem] leading-none font-semibold text-white">
+            <Check className="size-3" strokeWidth={3} /> Letta
+          </span>
+        )}
+      </span>
+      <span className="mt-2 block px-1">
+        <span className="tinta-storie block truncate text-[0.76rem] font-semibold text-tinta">{formatPassage(story.passage)}</span>
+        <span className="mt-0.5 line-clamp-2 text-[0.95rem] leading-snug font-semibold">{title ?? story.title}</span>
+      </span>
     </Link>
   );
 }

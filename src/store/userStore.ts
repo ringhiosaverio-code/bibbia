@@ -108,6 +108,8 @@ export interface UserData {
   history: HistoryItem[];
   /** contenuti già aperti (chiave → quando): serve al filtro «già letti», non ha il limite della cronologia */
   seen: Record<string, number>;
+  /** ultime parole cercate (restano solo sul dispositivo) */
+  searches: string[];
   journal: JournalEntry[];
   notes: Record<string, { text: string; updatedAt: number }>;
   highlights: Record<string, HighlightColor>;
@@ -134,6 +136,8 @@ interface Actions {
   removeFavorite: (key: string) => void;
   addHistory: (h: Omit<HistoryItem, 'at'>) => void;
   markSeen: (key: string) => void;
+  addSearch: (q: string) => void;
+  clearSearches: () => void;
   clearHistory: () => void;
   saveJournal: (e: Omit<JournalEntry, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }) => string;
   deleteJournal: (id: string) => void;
@@ -155,6 +159,7 @@ const initial: UserData = {
   favorites: [],
   history: [],
   seen: {},
+  searches: [],
   journal: [],
   notes: {},
   highlights: {},
@@ -187,7 +192,14 @@ export const useUser = create<UserData & Actions>()(
           return { history: [{ ...h, at: Date.now() }, ...rest].slice(0, 150) };
         }),
       markSeen: (key) => set((s) => (s.seen[key] ? s : { seen: { ...s.seen, [key]: Date.now() } })),
-      clearHistory: () => set({ history: [] }),
+      addSearch: (q) =>
+        set((s) => {
+          const w = q.trim();
+          if (w.length < 2) return s;
+          return { searches: [w, ...s.searches.filter((x) => x.toLowerCase() !== w.toLowerCase())].slice(0, 8) };
+        }),
+      clearSearches: () => set({ searches: [] }),
+      clearHistory: () => set({ history: [], searches: [] }),
       saveJournal: (e) => {
         const now = Date.now();
         const id = e.id ?? uid();
@@ -260,6 +272,7 @@ export const useUser = create<UserData & Actions>()(
           favorites: data.favorites ?? s.favorites,
           history: data.history ?? s.history,
           seen: data.seen ?? s.seen,
+          searches: data.searches ?? s.searches,
           journal: data.journal ?? s.journal,
           notes: data.notes ?? s.notes,
           highlights: data.highlights ?? s.highlights,
@@ -294,6 +307,7 @@ export function exportUserData(): string {
     favorites: s.favorites,
     history: s.history,
     seen: s.seen,
+    searches: s.searches,
     journal: s.journal,
     notes: s.notes,
     highlights: s.highlights,

@@ -280,8 +280,9 @@ class Operatore:
             tipo = 'mezza'
         if tipo in ('totale', 'gruppo'):
             base = [[(-90 + r.uniform(-12, 12), r.uniform(5, 9)), (-66, 8), (-114, 8), (-78, 15)][(i + c0) % 4] for i in range(4)] + [(-60, 12), (-120, 12), (-90, 24)]
+            su = 20 if S.L.nome == 'roof' and x.casa[2] > 2 else 10 if barca and tipo == 'gruppo' else 0        # chi sta sul tetto si guarda da sopra il tetto
             for az, el in base:
-                add(tipo, 0, 29 if tipo == 'totale' else 38, az, el + (10 if barca and tipo == 'gruppo' else 0))
+                add(tipo, 0, 29 if tipo == 'totale' else 38, az, el + su)
             return out
         if steso:
             tipo = {'basso': 'alto', 'dietro': 'mezza', 'spalla': 'mezza', 'carrellata': 'mezza', 'primissimo': 'primo'}.get(tipo, tipo)
@@ -512,7 +513,7 @@ class Operatore:
         # dentro i limiti del luogo: se la macchina non può arretrare si usa un'ottica più larga
         p = at.copy()
         p[0], p[1] = np.clip(p[0], lim[0], lim[1]), np.clip(p[1], lim[2], lim[3])
-        if L.interno:
+        if L.interno and not (L.nome == 'roof' and to[2] > 2.6):                # sotto il soffitto, tranne che per guardare chi sta sul tetto
             p[2] = min(p[2], getattr(L, 'alto', 2.75))
         g = S.piano(p[0], p[1])
         if L.onde is not None and getattr(L, 'riva', None) is None or L.onde is not None and L.pelo > g:

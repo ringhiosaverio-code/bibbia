@@ -3,7 +3,7 @@ import { BookOpen, Clapperboard, HandHeart, HeartHandshake, SunMedium } from 'lu
 
 const ITEMS = [
   { to: '/', label: 'Oggi', Icon: SunMedium, match: (p: string) => p === '/' || p.startsWith('/giorno') },
-  { to: '/bibbia', label: 'Bibbia', Icon: BookOpen, match: (p: string) => /^\/(bibbia|storie|salmi)/.test(p) },
+  { to: '/bibbia', label: 'Bibbia', Icon: BookOpen, match: (p: string) => /^\/(bibbia|storie|salmi|personaggi)/.test(p) },
   { to: '/video', label: 'Cartoni', Icon: Clapperboard, match: (p: string) => p.startsWith('/video') },
   { to: '/momenti', label: 'Momenti', Icon: HeartHandshake, match: (p: string) => /^\/(momenti|motivazione|parla)/.test(p) },
   { to: '/preghiere', label: 'Preghiere', Icon: HandHeart, match: (p: string) => /^\/(preghiere|percorsi|messa)/.test(p) },

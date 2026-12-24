@@ -33,3 +33,20 @@ export const LISTED_CHARACTERS: Character[] = (() => {
 })();
 
 export const storiesOfCharacter = (id: string): Story[] => STORIES_OF_CHARACTER.get(id) ?? [];
+
+/** I volti da cui si comincia: i personaggi più presenti e più cercati. */
+const FIRST = ['gesu', 'maria-madre-di-gesu', 'pietro', 'mose', 'davide', 'abramo', 'maria-maddalena', 'giuseppe', 'ester', 'elia', 'rut', 'daniele', 'giovanni', 'noe', 'paolo', 'giobbe', 'eva', 'samuele', 'giona', 'marta'];
+export const FEATURED_CHARACTERS: Character[] = FIRST.flatMap((id) => (STORIES_OF_CHARACTER.has(id) ? [CHARACTER_BY_ID.get(id)!] : []));
+
+/** Chi compare più spesso nelle stesse storie. */
+export function companionsOf(id: string, limit = 12): Character[] {
+  const n = new Map<string, number>();
+  for (const s of storiesOfCharacter(id)) for (const c of characterIdsOf(s)) if (c !== id) n.set(c, (n.get(c) ?? 0) + 1);
+  return [...n]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .flatMap(([k]) => {
+      const c = CHARACTER_BY_ID.get(k);
+      return c ? [c] : [];
+    });
+}

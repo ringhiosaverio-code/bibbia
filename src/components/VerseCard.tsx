@@ -46,6 +46,17 @@ export function plainVerse(lines: VerseLine[] | undefined): string {
   return (lines ?? []).map((l) => l[1]).join(' ').replace(/\s*\n\s*/g, ' ');
 }
 
+/** Un versetto in una riga d'elenco: riferimento e testo, tocca per aprirlo nella Bibbia. */
+export function VerseRow({ refId }: { refId: Ref }) {
+  const lines = useVerses(refId);
+  return (
+    <Link to={readerHref(refId)} className="block px-5 py-4 transition hover:bg-card-2 active:bg-card-2">
+      <span className="block text-[0.88rem] font-semibold text-accent">{formatRef(refId)}</span>
+      {lines ? <span className="scripture mt-1 block">{plainVerse(lines)}</span> : <span className="mt-2 block h-4 w-full animate-pulse rounded bg-card-2" />}
+    </Link>
+  );
+}
+
 interface Props {
   refId: Ref;
   label?: string;

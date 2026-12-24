@@ -476,6 +476,14 @@ def posa(nome, b, t, seme=0, **o):
             v[D['pole' + s]] = (1, g * .85, .35)
             v[D['toe' + s]] = (1, g * .22, .1)
         return mani(metti(v, lean=(8, 0, 0), head=(0, 4, 0)), dict(mano('regge'), hand=(-.24, .46, -.30)), dict(mano('regge'), hand=(-.16, .50, -.34)))
+    if nome == 'cala':                                       # sull'orlo del tetto: lascia scorrere la corda, una mano dopo l'altra
+        v = mani(metti(gambe_ginocchio(b, sedute=.20), lean=(15, 0, 0), head=(0, -24, 0), segue=.25), 'pugno', 'pugno')
+        for s, g in (('l', 0), ('r', .5)):
+            k, su = OND(t, .40 * lento, g + seme * .07), max(0, OND(t, .40 * lento, g + .25 + seme * .07))
+            v[D['hand' + s]] = (-.30 + .16 * su, .62 - .06 * su, -.36 + .15 * k)
+            v[D['dir' + s]], v[D['palm' + s]] = (-.35, 1, .10), (-1, -.35, 0)
+        v[D['lean']] += (2.5 * OND(t, .40 * lento, seme * .07), 0, 0)
+        return v
     if nome == 'row':
         v = metti(gs(), lean=(10, 0, 0))
         k, q = OND(t, .5, seme * .02), OND(t, .5, seme * .02 + .25)
@@ -502,7 +510,7 @@ def posa(nome, b, t, seme=0, **o):
 FERME = {'sleep', 'lie', 'fallen'}
 SEDUTE = {'sit', 'sittalk', 'sad', 'sitweep', 'sitraise', 'sitpray', 'sitbeg', 'siteat', 'row'}
 TRONO = {'throne', 'thronetalk', 'thronepoint', 'tableeat', 'tabletalk'}
-GINOCCHIO = {'kneel', 'beg', 'kneelraise', 'kneelweep', 'kneelwork', 'bow', 'prostrate'}
+GINOCCHIO = {'kneel', 'beg', 'cala', 'kneelraise', 'kneelweep', 'kneelwork', 'bow', 'prostrate'}
 CAMMINO = {'walk', 'run', 'limp', 'march', 'carrywalk', 'holdwalk'}
 
 
@@ -695,7 +703,7 @@ UMORE = {
     'give': 'tenerezza', 'bless': 'tenerezza', 'raise': 'supplica', 'praise': 'gioia', 'dance': 'gioia', 'pray': 'raccolto', 'weep': 'pianto', 'fear': 'paura', 'hug': 'commosso', 'sling': 'sforzo', 'throw': 'sforzo', 'fight': 'sforzo', 'guard': 'serio',
     'march': 'serio', 'work': 'serio', 'build': 'serio', 'thresh': 'sforzo', 'swim': 'sofferenza', 'sink': 'paura', 'kneel': 'raccolto', 'beg': 'smarrito', 'kneelraise': 'supplica', 'kneelweep': 'pianto', 'bow': 'raccolto', 'prostrate': 'raccolto',
     'sad': 'triste', 'sitweep': 'pianto', 'sitraise': 'supplica', 'sitpray': 'raccolto', 'sitbeg': 'smarrito', 'sleep': 'sonno', 'lie': 'stanco', 'fallen': 'sonno', 'run': 'sforzo', 'limp': 'sofferenza', 'siteat': 'calmo', 'tableeat': 'sorriso', 'carry': 'tenerezza',
-    'throne': 'serio', 'walk': 'calmo', 'glean': 'calmo', 'row': 'sforzo',
+    'throne': 'serio', 'walk': 'calmo', 'glean': 'calmo', 'row': 'sforzo', 'cala': 'serio',
 }
 FACE['supplica'] = {'browInnerUp': .75, **both('eyeWide', .12), **both('mouthSmile', .12), 'jawOpen': .06}
 FACE['commosso'] = {**both('mouthSmile', .55), **both('cheekSquint', .5), 'browInnerUp': .75, **both('eyeBlink', .55), **both('eyeSquint', .3)}

@@ -852,12 +852,14 @@ class Lettere(Cosa):
 
 
 class Calato(Cosa):
-    """il paralitico calato dal tetto sul suo lettuccio, con quattro corde"""
+    """il paralitico calato dal tetto sul suo lettuccio, con quattro corde: le reggono gli amici inginocchiati sull'orlo (posa «cala»)"""
+    ANGOLI = [(x, y) for x in (-.95, .95) for y in (-.40, .40)]
 
     def fai(self):
         self.m = O.Rigido(self.L, K.stuoia(.9, 2.0).move((0, 0, 0), G.giro(90)))
-        self.c = O.Rigido(self.L, K.Pezzi().add('panno', *[G.tubo([[x, y, .04], [x * .9, y, 3.6]], .014, lin('#c9ae7c'), 6) for x in (-.95, .95) for y in (-.40, .40)]))
+        self.c = [O.Rigido(self.L, K.Pezzi().add('panno', G.tubo([[0, 0, 0], [0, 0, 1]], .014, lin('#c9ae7c'), 6))) for _ in self.ANGOLI]
         self.corpo = 'calato'
+        self.sopra = None
 
     def alt(self, t):
         S, q = self.S, self.q
@@ -867,14 +869,36 @@ class Calato(Cosa):
             return .05 + 1.4 * (1 - ease((t - S.t0) / max(2.0, ev - S.t0)))
         return 3.1 - 3.0 * float(ease((t - ev) / d, 'io'))
 
+    def capi(self):
+        """dove finiscono in alto le quattro corde: nelle mani degli amici, o fuori dal vano se nel copione non ci sono"""
+        A = [p for p in self.S.persone if any(x == 'cala' for x, _ in p.q.pose)]
+        out = []
+        for x, y in self.ANGOLI:
+            b = V(self.at[0] + .2 + x * .9, self.at[1] + .35 + y, 6.7)
+            if A:
+                p = min(A, key=lambda p: np.hypot(p.casa[0] - b[0], p.casa[1] - b[1]))
+                r = np.radians(p.rot)
+                b = p.casa + V(np.cos(r) * .46, np.sin(r) * .46, .74 * p.mis.k * p.scala)
+            out.append(b)
+        return out
+
     def muovi(self, t, dt):
         z = self.alt(t)
         x, y = self.at[0] + .2, self.at[1] + .35
         a = 2.5 * np.sin(t * 1.1) * min(1, z)
         self.p = V(x + .04 * np.sin(t * .9) * z, y, z)
         self.a = a
-        self.m.muovi(self.p, G.giro(a, 'y'))
-        self.c.muovi(self.p, G.giro(a, 'y'))
+        R = G.giro(a, 'y')
+        self.m.muovi(self.p, R)
+        if self.sopra is None:
+            self.sopra = self.capi()
+        for c, (u, v), b in zip(self.c, self.ANGOLI, self.sopra):
+            o = self.p + R @ V(u, v, .04)
+            w = b - o
+            n = np.linalg.norm(w) + 1e-6
+            e = np.cross(V(0, 1, 0), w / n)
+            e /= np.linalg.norm(e) + 1e-9
+            c.muovi(o, np.stack([e, np.cross(w / n, e), w], 1))
 
 
 class Ossa(Cosa):

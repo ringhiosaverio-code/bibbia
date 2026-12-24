@@ -1,43 +1,43 @@
 {
  "episodes": {
   "samaritana": {
-   "v": "36b07b73",
+   "v": "162c0397",
    "hash": "1a343cab4cb441",
    "bytes": 13388159,
    "duration": 151.6
   },
   "davide-e-golia": {
-   "v": "899a7d1f",
+   "v": "ec718d97",
    "hash": "1fcf10bcac8b8c",
    "bytes": 13404410,
    "duration": 174.3
   },
   "elia": {
-   "v": "7975ed14",
+   "v": "b5aee773",
    "hash": "1c7db6333acc49",
    "bytes": 13458601,
    "duration": 169.9
   },
   "figliol-prodigo": {
-   "v": "b6605247",
+   "v": "524a7cf5",
    "hash": "4dfee52262bce",
    "bytes": 13407342,
    "duration": 173.6
   },
   "pietro-acque": {
-   "v": "90c3e0f5",
+   "v": "9234c536",
    "hash": "13bd410cbdfbd3",
    "bytes": 13267727,
    "duration": 137.6
   },
   "zaccheo": {
-   "v": "cc5404dd",
+   "v": "35fa3a59",
    "hash": "e529f34be9136",
    "bytes": 13357554,
    "duration": 149.8
   },
   "gedeone": {
-   "v": "cf03f9cb",
+   "v": "04b18256",
    "hash": "1203e72da0fa78",
    "bytes": 13372283,
    "duration": 152.3
@@ -49,25 +49,25 @@
    "duration": 135.2
   },
   "getsemani": {
-   "v": "cf591517",
+   "v": "3b086b60",
    "hash": "16483cda3d6537",
    "bytes": 13373432,
    "duration": 149.5
   },
   "lebbroso": {
-   "v": "29d05934",
+   "v": "be8486fe",
    "hash": "166679d2606be5",
    "bytes": 13373435,
    "duration": 158.6
   },
   "emmaus": {
-   "v": "2de1ef8c",
+   "v": "81acff9a",
    "hash": "2a3e8a92a0b15",
    "bytes": 13396805,
    "duration": 178.6
   },
   "maria-maddalena": {
-   "v": "97eddb01",
+   "v": "d3b85cdb",
    "hash": "599375bcdb8f0",
    "bytes": 13374849,
    "duration": 175.6
@@ -79,67 +79,67 @@
    "duration": 124.3
   },
   "giacobbe-lotta": {
-   "v": "6bab7b9f",
+   "v": "66888e74",
    "hash": "ac6e6e7d39f4b",
    "bytes": 13387613,
    "duration": 173.4
   },
   "betesda": {
-   "v": "5a28451e",
+   "v": "478f21cf",
    "hash": "17819b97a30203",
    "bytes": 11906593,
    "duration": 131.7
   },
   "paralitico": {
-   "v": "4937c399",
+   "v": "fb0f2767",
    "hash": "1f46c4abab13ab",
    "bytes": 13387990,
    "duration": 143.7
   },
   "braccia-alzate": {
-   "v": "ddcee3ba",
+   "v": "33a33d1c",
    "hash": "bdb3ee770a557",
    "bytes": 13376909,
    "duration": 147.2
   },
   "risurrezione": {
-   "v": "3121b56c",
+   "v": "0a58f7ac",
    "hash": "12fcc106ad6200",
    "bytes": 13359187,
    "duration": 169.3
   },
   "paolo-e-sila": {
-   "v": "94dc41de",
+   "v": "0dc564c9",
    "hash": "f77b5b8d8596",
    "bytes": 13400610,
    "duration": 174.0
   },
   "vedova-sarepta": {
-   "v": "fe7c9f7a",
+   "v": "b4193649",
    "hash": "1990e1d50f7f38",
    "bytes": 13392740,
    "duration": 174.0
   },
   "tommaso": {
-   "v": "d738fbd1",
+   "v": "2f4b52df",
    "hash": "1e3830478e174e",
    "bytes": 13406297,
    "duration": 152.8
   },
   "vedova-nain": {
-   "v": "2a22a659",
+   "v": "5d50a552",
    "hash": "a71d840c6bcf6",
    "bytes": 13366911,
    "duration": 153.4
   },
   "cananea": {
-   "v": "6a394c60",
+   "v": "f07e922d",
    "hash": "a9404b917ec70",
    "bytes": 13375342,
    "duration": 148.4
   },
   "neemia": {
-   "v": "ebc0e7f2",
+   "v": "a10284ef",
    "hash": "1991e46750333e",
    "bytes": 13465979,
    "duration": 223.7
@@ -151,31 +151,31 @@
    "duration": 162.9
   },
   "cinque-pani": {
-   "v": "7c6c3e89",
+   "v": "69055cc8",
    "hash": "2ab8981cc5ebf",
    "bytes": 13364956,
    "duration": 155.9
   },
   "gerico": {
-   "v": "36cf98f3",
+   "v": "a37d2f23",
    "hash": "11bdeac031e6b4",
    "bytes": 13403055,
    "duration": 166.2
   },
   "giacobbe-betel": {
-   "v": "3d7598eb",
+   "v": "b2442429",
    "hash": "19b9f8fa49268b",
    "bytes": 13394413,
    "duration": 154.6
   },
   "fornace": {
-   "v": "34d1b79a",
+   "v": "aeab2743",
    "hash": "496f521a778a",
    "bytes": 13389352,
    "duration": 170.4
   },
   "naufragio": {
-   "v": "43fee53a",
+   "v": "2d612790",
    "hash": "1a8b3051cc387b",
    "bytes": 13324992,
    "duration": 164.8
@@ -193,19 +193,19 @@
    "duration": 168.5
   },
   "giona": {
-   "v": "085f56c9",
+   "v": "ab2a5040",
    "hash": "182e8ff2913328",
    "bytes": 13356014,
    "duration": 188.3
   },
   "iairo": {
-   "v": "6cfa74ae",
+   "v": "9d7daf50",
    "hash": "45e25b3b41587",
    "bytes": 13386278,
    "duration": 177.1
   },
   "lazzaro": {
-   "v": "84e9593e",
+   "v": "e6add2ce",
    "hash": "83be2ca5ae34d",
    "bytes": 13382376,
    "duration": 166.6
@@ -217,13 +217,13 @@
    "duration": 172.1
   },
   "pietro-carcere": {
-   "v": "af07284c",
+   "v": "645bff69",
    "hash": "7f4a06a7f8e34",
    "bytes": 13379051,
    "duration": 165.5
   },
   "giuseppe": {
-   "v": "404a4a25",
+   "v": "dbfcfe91",
    "hash": "139f3ce803bfdc",
    "bytes": 13375247,
    "duration": 159.1
@@ -235,13 +235,13 @@
    "duration": 162.3
   },
   "mefibosheth": {
-   "v": "b75d2d2e",
+   "v": "e922fbb3",
    "hash": "867e66c3eeb82",
    "bytes": 13380997,
    "duration": 194.4
   },
   "noe": {
-   "v": "5c951585",
+   "v": "a41f51eb",
    "hash": "122b29de3144e0",
    "bytes": 13331643,
    "duration": 190.4
@@ -253,25 +253,25 @@
    "duration": 141.7
   },
   "daniele": {
-   "v": "975c35e6",
+   "v": "45ba4813",
    "hash": "517b086f6e8b2",
    "bytes": 13420957,
    "duration": 197.2
   },
   "pesca-miracolosa": {
-   "v": "f76cf692",
+   "v": "7a51563a",
    "hash": "14f00c5f83ef72",
    "bytes": 13314880,
    "duration": 147.8
   },
   "natale": {
-   "v": "07bba35f",
+   "v": "81d22b0d",
    "hash": "144fa37ba79b0f",
    "bytes": 13384417,
    "duration": 189.8
   },
   "tempesta-sedata": {
-   "v": "421874f2",
+   "v": "328a2a89",
    "hash": "77c764d032bfa",
    "bytes": 13323105,
    "duration": 135.6
@@ -283,51 +283,78 @@
    "duration": 198.2
   },
   "abramo-isacco": {
-   "v": "c220f19c",
+   "v": "dc97abd8",
    "hash": "1cb5ccc0f3a31b",
    "bytes": 13381285,
    "duration": 193.9
   },
   "ester": {
-   "v": "40640469",
+   "v": "13941c99",
    "hash": "181bab26d577e5",
    "bytes": 13392712,
    "duration": 213.8
   },
   "rut": {
-   "v": "fb185c86",
+   "v": "907bf230",
    "hash": "1decca856ed132",
    "bytes": 13347895,
    "duration": 163.8
   },
   "mar-rosso": {
-   "v": "de528f92",
+   "v": "0b5f0611",
    "hash": "1e75c8fdef797a",
    "bytes": 13348510,
    "duration": 170.4
   },
   "giobbe": {
-   "v": "b2fdb3ff",
+   "v": "50e9165c",
    "hash": "51ba200c3ad7b",
    "bytes": 13423650,
    "duration": 217.4
   },
   "mose": {
-   "v": "d7cac389",
+   "v": "9da80877",
    "hash": "9fd42834f8e8d",
    "bytes": 13366821,
    "duration": 156.1
   },
   "eliseo": {
-   "v": "71aba111",
+   "v": "95254cb1",
    "hash": "90057baeda240",
    "bytes": 13394991,
    "duration": 151.8
+  },
+  "giosue": {
+   "v": "74fb7567",
+   "hash": "2fb570469a85a",
+   "bytes": 13355984,
+   "duration": 131.8
+  },
+  "tsiklag": {
+   "v": "940dbb3b",
+   "hash": "7bd8ecb2d8429",
+   "bytes": 13407424,
+   "duration": 191.6
+  },
+  "pietro-rinnegamento": {
+   "v": "ffb3e546",
+   "hash": "139fd4581a67a5",
+   "bytes": 13401939,
+   "duration": 204.9
   }
  },
- "status": {
-  "giosue": "in-revisione",
-  "tsiklag": "in-revisione",
-  "pietro-rinnegamento": "in-revisione"
+ "status": {},
+ "posters": {
+  "abramo-e-la-promessa": "97c2bca5",
+  "annuncio-ai-pastori": "9977172f",
+  "chiamata-di-abramo": "5d806286",
+  "donna-che-tocca-il-mantello": "462ede4b",
+  "elia-sul-monte-oreb": "05f37047",
+  "giuseppe-in-egitto": "f5dda21b",
+  "giuseppe-interpreta-i-sogni": "bd1f5c5e",
+  "giuseppe-perdona-i-fratelli": "28e29a21",
+  "giuseppe-venduto": "aa6a3489",
+  "pesca-dopo-la-risurrezione": "46b5336b",
+  "roveto-ardente": "486bab58"
  }
 }

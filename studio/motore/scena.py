@@ -1012,6 +1012,9 @@ class Scena:
                 at = V(self.X(q.x) * (1 + d * .16), d, .9 + (196 - q.y) / 40 / max(q.s, .35) * .62)
             p.casa, p.rot, p.path = at, (-90 + (25 if q.x < 200 else -25)), None
             return
+        if n == 'roof' and q.y is not None and q.y < 120:                                                    # sul tetto, attorno al vano
+            p.casa, p.rot, p.path = V(self.X(q.x), .80 - (q.y - 40) * .044, 3.16), verso, None
+            return
         if n == 'tomb' and q.y is not None and q.y < 150:
             at = V(L.posti['tomba'][0] + 1.7, L.posti['tomba'][1] - .75, 0)
             p.appoggio = .55

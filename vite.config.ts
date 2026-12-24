@@ -58,12 +58,12 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
           {
-            // paesaggi e locandine: salvati la prima volta che si vedono
-            urlPattern: ({ url }) => /\/(scene\/[a-z-]+\.webp|cartoni\/[a-z-]+\.jpg)$/.test(url.pathname),
+            // paesaggi, locandine e volti: salvati la prima volta che si vedono
+            urlPattern: ({ url }) => /\/(scene\/[a-z-]+\.webp|cartoni\/(storie\/)?[a-z-]+\.jpg|personaggi\/[a-z-]+\.jpg)$/.test(url.pathname),
             handler: 'CacheFirst',
             options: {
               cacheName: 'immagini-v1',
-              expiration: { maxEntries: 150 },
+              expiration: { maxEntries: 320 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },
