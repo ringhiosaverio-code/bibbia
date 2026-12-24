@@ -1,0 +1,23 @@
+{
+ "id": "lazzaro",
+ "durata": 166.58,
+ "attesa": 166.58,
+ "inquadrature": 44,
+ "peso": 12.8,
+ "kb_video": 548,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.6,
+  "voce_su_ambiente": 25.2,
+  "durata": 166.59
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  42,
+  139
+ ],
+ "volti": 0.86,
+ "errori": []
+}
