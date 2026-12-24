@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { ArrowRight, NotebookPen, Shuffle, SlidersHorizontal, Sparkles } from 'lucide-react';
-import { TopBar, Page } from '@/components/layout/TopBar';
+import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { PrayerBlock } from '@/components/blocks';
 import { PrayerRow } from '@/components/PrayerRow';
 import { VerseCard } from '@/components/VerseCard';
@@ -97,10 +97,9 @@ export function PrayersForYou() {
     <>
       <TopBar title="Preghiere per te" back="/preghiere" />
       <Page>
-        <h1 className="title-display px-1 text-[2.2rem] leading-tight">Preghiere per te</h1>
-        <p className="reading mt-1 px-1">Scegli il momento e come stai: trovi prima le preghiere scritte per chi si sente così. Le tue scelte restano su questo dispositivo.</p>
+        <PageTitle title="Preghiere per te" text="Scegli il momento e come stai: trovi prima le preghiere scritte per chi si sente così. Le tue scelte restano su questo dispositivo." />
 
-        <div className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4" role="group" aria-label="Momento">
+        <div className="fila pb-1" role="group" aria-label="Momento">
           {MOMENTS_OF_DAY.map((m) => (
             <button key={m.id} onClick={() => setMoment(m.id)} className={`chip shrink-0 ${moment === m.id ? 'chip-active' : ''}`} aria-pressed={moment === m.id}>
               {m.label}
@@ -111,7 +110,7 @@ export function PrayersForYou() {
         <section className="card mt-4 p-4" aria-label="Le tue scelte">
           <div className="flex items-center justify-between gap-3">
             <p className="eyebrow">Tenendo conto di</p>
-            <button onClick={() => setEditing(!editing)} className="flex items-center gap-1.5 text-sm font-medium text-gold" aria-expanded={editing}>
+            <button onClick={() => setEditing(!editing)} className="flex items-center gap-1.5 text-sm font-medium text-accent" aria-expanded={editing}>
               <SlidersHorizontal className="size-4" />
               {editing ? 'Chiudi' : 'Modifica'}
             </button>
@@ -124,18 +123,18 @@ export function PrayersForYou() {
         </section>
 
         <Section eyebrow={`Per te · ${(index % matches.length) + 1} di ${matches.length}`} title="Da pregare adesso" action={
-          <button onClick={() => setIndex((i) => i + 1)} className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-gold">
+          <button onClick={() => setIndex((i) => i + 1)} className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent">
             <Shuffle className="size-4" />
             Un'altra
           </button>
         }>
-          {why.length > 0 && <p className="mb-3 px-1 text-sm text-muted">Te la propongo per: {why.join(' · ').toLowerCase()}.</p>}
+          {why.length > 0 && <p className="mb-3 text-sm text-muted">Te la propongo per: {why.join(' · ').toLowerCase()}.</p>}
           <PrayerBlock key={p.id} id={p.id} title={p.title} paragraphs={p.text} fav={{ key: `prayer:${p.id}`, type: 'prayer', title: p.title, subtitle: p.intro, href: `/preghiere/${p.id}` }} />
           <div className="mt-3">
             <VerseCard refId={p.verses[0]} label="La Parola che la ispira" />
           </div>
           <div className="mt-3 flex justify-end">
-            <Link to={`/preghiere/${p.id}`} className="flex items-center gap-1 text-sm font-medium text-gold">
+            <Link to={`/preghiere/${p.id}`} className="flex items-center gap-1 text-sm font-medium text-accent">
               Apri la pagina della preghiera
               <ArrowRight className="size-4" />
             </Link>
@@ -143,7 +142,7 @@ export function PrayersForYou() {
         </Section>
 
         <Section id="su-misura" eyebrow="Composta sulle tue scelte" title="Su misura" action={
-          <button onClick={() => setTurn((t) => t + 1)} className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-gold">
+          <button onClick={() => setTurn((t) => t + 1)} className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent">
             <Sparkles className="size-4" />
             Componine un'altra
           </button>
@@ -170,7 +169,7 @@ export function PrayersForYou() {
               ))}
             </div>
           )}
-          <p className="mt-3 px-1 text-xs text-muted">
+          <p className="mt-3 text-xs text-muted">
             È composta qui, sul tuo dispositivo, unendo frasi originali scritte per l'app: non è un testo biblico e non è scritta da un'intelligenza artificiale. Cambiala pure con parole tue.
           </p>
         </Section>

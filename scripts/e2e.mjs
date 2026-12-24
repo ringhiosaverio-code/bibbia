@@ -94,7 +94,7 @@ async function main() {
   if (parte === 1) {
   // 1. Tutte le pagine si aprono senza errori e con contenuto
   const routes = [
-    '/', '/giorno/2026-12-25', '/bibbia', '/bibbia/GEN', '/bibbia/PSA/23', '/storie', '/salmi', '/salmi/91/approfondimento', '/momenti', '/motivazione', '/preghiere',
+    '/', '/oggi', '/oggi?passo=preghiera', '/oggi?passo=fine', '/video?categoria=parabole', '/preghiere?categoria=mattino', '/giorno/2026-12-25', '/bibbia', '/bibbia/GEN', '/bibbia/PSA/23', '/storie', '/salmi', '/salmi/91/approfondimento', '/momenti', '/motivazione', '/preghiere',
     '/percorsi', '/parla', '/cerca', '/profilo', '/profilo/preferiti', '/profilo/cronologia', '/profilo/diario', '/profilo/diario/nuovo', '/profilo/note',
     '/profilo/calendario', '/profilo/impostazioni', '/info', '/pagina-inesistente', '/video', '/preghiere/per-te', '/preghiere/per-te?momento=partita',
     '/messa', '/messa/anno', '/messa/anno/2028', '/messa/2026-12-25', '/messa/2027-01-03', '/messa/2027-02-10', '/messa/2027-03-21', '/messa/2027-03-25', '/messa/2027-03-26', '/messa/2027-03-27', '/messa/2027-03-28', '/messa/2027-05-16',
@@ -111,8 +111,12 @@ async function main() {
   const visit = async (p) => {
     for (let r = todo.shift(); r; r = todo.shift()) {
       await open(p, r);
+      // i contenuti che si caricano a parte (Bibbia, letture) hanno qualche secondo per comparire
+      await p.waitForFunction(() => (document.querySelector('main')?.textContent.trim().length ?? 0) >= 40, null, { timeout: 8000 }).catch(() => fail(`pagina vuota: ${r}`));
       const text = (await p.textContent('main'))?.trim() ?? '';
-      if (text.length < 40) fail(`pagina vuota: ${r}`);
+      // nessuna pagina deve essere più larga dello schermo del telefono
+      const wide = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (wide > 0) fail(`pagina più larga dello schermo (+${wide}px): ${r}`);
       if (/non trovat/i.test(text) && r !== '/pagina-inesistente') fail(`contenuto non trovato: ${r}`);
     }
   };
@@ -130,9 +134,31 @@ async function main() {
   await page.waitForSelector('blockquote');
   const verse = await page.textContent('blockquote');
   if (!verse || verse.length < 20) fail('versetto del giorno vuoto');
-  for (const t of ['La Parola per te', 'Preghiera di oggi', 'Storia di oggi', 'Pensiero di oggi']) if (!(await page.getByText(t, { exact: false }).count())) fail(`Home: manca «${t}»`);
+  for (const t of ['Versetto di oggi', 'I tuoi passi di oggi', 'Come ti senti oggi?', 'Cartoni della Bibbia', 'Una preghiera per te', 'Santa Messa', 'Esplora']) if (!(await page.getByText(t, { exact: false }).count())) fail(`Home: manca «${t}»`);
+  for (const l of ['/storie', '/salmi', '/percorsi', '/motivazione', '/messa', '/video', '/momenti', '/preghiere', '/profilo', '/cerca', '/bibbia']) if (!(await page.locator(`a[href="#${l}"]`).count())) fail(`Home: manca il collegamento a ${l}`);
   await shot('01-home');
-  ok('Home con versetto, preghiera, storia e pensiero del giorno');
+  ok('Home con versetto, passi del giorno, stati d’animo, cartoni, preghiera, Messa e collegamenti');
+
+  // 2a. Il momento di oggi: quattro passi guidati, che restano segnati
+  await page.getByRole('link', { name: /Inizia il momento di oggi/ }).click();
+  for (const [t, next] of [['Versetto · 1 di 4', 'Avanti'], ['Storia · 2 di 4', 'Avanti'], ['Pensiero · 3 di 4', 'Avanti'], ['Preghiera · 4 di 4', 'Amen']]) {
+    await page.getByText(t).waitFor({ timeout: 5000 }).catch(() => fail(`Momento di oggi: manca il passo «${t}»`));
+    await page.getByRole('button', { name: next, exact: true }).click();
+  }
+  await page.getByText('Oggi hai fatto spazio a Dio').waitFor({ timeout: 5000 }).catch(() => fail('Momento di oggi: manca la conclusione'));
+  await shot('01a-oggi');
+  await page.getByRole('link', { name: 'Torna alla Home' }).click();
+  await page.getByText('Il momento di oggi è completo').waitFor({ timeout: 5000 }).catch(() => fail('Home: i passi fatti non restano segnati'));
+  if ((await page.getByRole('img', { name: 'Fatto' }).count()) !== 4) fail('Home: i quattro passi non risultano fatti');
+  // dalla Home si scrive come si sta e si riceve subito una risposta
+  await page.getByRole('textbox', { name: 'Scrivi con parole tue come stai' }).fill('Ho paura di fallire');
+  await page.getByRole('button', { name: 'Invia' }).click();
+  await page.getByText('Versetti per te').waitFor({ timeout: 8000 }).catch(() => fail('Home → «Parla con la Parola»: nessuna risposta'));
+  if (!page.url().endsWith('#/parla')) fail(`Il testo scritto non deve comparire nell'indirizzo (${page.url()})`);
+  await go('/preghiere?categoria=ansia');
+  if ((await page.locator('main a[href^="#/preghiere/"]').count()) < 5) fail('Preghiere: la categoria «ansia» non mostra le sue preghiere');
+  await go('/');
+  ok('Momento di oggi guidato, scrittura dalla Home e categorie delle preghiere');
 
   // 2b. Condivisione del versetto: WhatsApp e immagine in formato Storia (9:16) o post (4:5)
   await page.locator('article').filter({ has: page.locator('blockquote') }).first().getByRole('button', { name: 'Condividi', exact: true }).click();
@@ -285,15 +311,15 @@ async function main() {
   if (await page.locator('a[href^="#/storie/"]').count()) fail('Video di Agar: collegamento a una storia che non esiste');
   await go('/');
   if (!(await page.locator('a[href="#/video"]').count())) fail('Home: manca il collegamento ai video-racconti');
-  // sezione dedicata in Home e scheda «Video» nella barra in basso
-  if (!(await page.getByText('Il video di oggi').count())) fail('Home: manca la sezione dei video-racconti');
-  const navVideo = page.getByRole('navigation', { name: 'Navigazione principale' }).getByRole('link', { name: 'Video' });
-  if (!(await navVideo.count())) fail('Barra in basso: manca la scheda «Video»');
-  await page.locator('a[href="#/video#tema-difficolta"]').click();
+  // fila dei cartoni in Home e scheda «Cartoni» nella barra in basso
+  if (!(await page.locator('a[href^="#/video/"]').count())) fail('Home: manca la fila dei cartoni');
+  const navVideo = page.getByRole('navigation', { name: 'Navigazione principale' }).getByRole('link', { name: 'Cartoni' });
+  if (!(await navVideo.count())) fail('Barra in basso: manca la scheda «Cartoni»');
+  await go('/video#tema-difficolta');
   await page.waitForTimeout(1200);
   const themeTop = await page.locator('#tema-difficolta').evaluate((el) => el.getBoundingClientRect().top);
-  if (themeTop < 0 || themeTop > 200) fail(`Home → «Nei momenti difficili»: la pagina non scorre al gruppo (top ${themeTop})`);
-  if ((await navVideo.getAttribute('aria-current')) !== 'page') fail('Barra in basso: la scheda «Video» non risulta attiva');
+  if (themeTop < 0 || themeTop > 200) fail(`«Nei momenti difficili»: la pagina non scorre al gruppo (top ${themeTop})`);
+  if ((await navVideo.getAttribute('aria-current')) !== 'page') fail('Barra in basso: la scheda «Cartoni» non risulta attiva');
 
   // il lettore illustrato: da solo, oppure sotto al cartone animato quando la storia ne ha uno
   const goIllustrated = async (id) => {
@@ -460,7 +486,11 @@ async function main() {
   }
   if (cartoonIds.length) {
     await go('/video');
-    if (!(await page.locator(`#cartoni a[href="#/video/${cartoonIds[0]}"]`).count())) fail('Video: il cartone pubblicato non è nella sezione dei cartoni');
+    const shown = await page.locator('main a[href^="#/video/"]').evaluateAll((l) => l.map((a) => a.getAttribute('href').slice(8)));
+    if (shown[0] !== cartoonIds.at(-1)) fail(`Cartoni: in cima non c'è l'ultimo episodio (${shown[0]})`);
+    for (const id of cartoonIds) if (!shown.includes(id)) fail(`Cartoni: manca l'episodio pubblicato ${id}`);
+    await go('/video?categoria=antico-testamento');
+    if ((await page.locator('main a[href^="#/video/"]').count()) < 15) fail("Cartoni: la categoria «L'Antico Testamento» non mostra le sue storie");
     ok(`Cartoni animati: ${cartoonIds.length} pubblicati, riproduzione, locandina, sottotitoli, scheda e sezione dedicata`);
   }
   const noFile = videoIds.find((id) => !withFile.includes(id));

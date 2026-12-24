@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Highlighter, NotebookPen, Trash2 } from 'lucide-react';
-import { TopBar, Page } from '@/components/layout/TopBar';
+import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { useVerses, plainVerse } from '@/components/VerseCard';
 import { EmptyState } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/toast';
@@ -24,7 +24,7 @@ function refOrder(a: string, b: string): number {
 function VersePreview({ refId }: { refId: string }) {
   const lines = useVerses(refId);
   const text = plainVerse(lines);
-  return <p className="line-clamp-2 font-serif text-sm text-ink-soft italic">{lines ? text : '…'}</p>;
+  return <p className="line-clamp-2 font-serif text-[1.05rem] leading-snug text-ink-soft">{lines ? text : '…'}</p>;
 }
 
 export function NotesPage() {
@@ -41,14 +41,15 @@ export function NotesPage() {
     <>
       <TopBar title="Note ed evidenziazioni" back="/profilo" />
       <Page>
-        <div className="grid grid-cols-2 rounded-full border border-line bg-card p-1" role="tablist">
+        <PageTitle title="Note ed evidenziazioni" />
+        <div className="grid grid-cols-2 rounded-full bg-card-2 p-1" role="tablist">
           {(['note', 'evidenziati'] as const).map((t) => (
             <button
               key={t}
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`rounded-full py-2 text-sm font-medium capitalize transition ${tab === t ? 'bg-night text-[#f3ebdd] dark:bg-gold dark:text-night' : 'text-muted'}`}
+              className={`min-h-11 rounded-full text-[0.92rem] font-semibold capitalize transition ${tab === t ? 'bg-card text-ink shadow-soft' : 'text-muted'}`}
             >
               {t} · {t === 'note' ? noteKeys.length : hlKeys.length}
             </button>
@@ -74,7 +75,7 @@ export function NotesPage() {
               {noteKeys.map((k) => (
                 <li key={k} className="card p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <Link to={readerHref(k)} className="font-display text-lg font-semibold text-gold hover:underline">
+                    <Link to={readerHref(k)} className="font-semibold text-accent hover:underline">
                       {formatRef(k)}
                     </Link>
                     <button
@@ -91,8 +92,8 @@ export function NotesPage() {
                     </button>
                   </div>
                   <VersePreview refId={k} />
-                  <p className="mt-2 rounded-xl bg-card-2 p-3 text-sm whitespace-pre-line">{notes[k].text}</p>
-                  <p className="mt-1 text-[0.7rem] text-muted">{formatShortDate(notes[k].updatedAt)}</p>
+                  <p className="mt-2.5 rounded-2xl bg-card-2 p-3.5 text-[0.93rem] leading-relaxed whitespace-pre-line">{notes[k].text}</p>
+                  <p className="mt-1.5 text-[0.76rem] text-muted">{formatShortDate(notes[k].updatedAt)}</p>
                 </li>
               ))}
             </ul>
@@ -109,7 +110,7 @@ export function NotesPage() {
                 <li key={k} className="flex items-start gap-3 px-4 py-3">
                   <span className="mt-1.5 size-3 shrink-0 rounded-full" style={{ background: SWATCH[highlights[k]] }} />
                   <Link to={readerHref(k)} className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-gold">{formatRef(k)}</p>
+                    <p className="text-sm font-semibold text-accent">{formatRef(k)}</p>
                     <VersePreview refId={k} />
                   </Link>
                   <button onClick={() => setHighlight(k, null)} className="rounded-full p-1.5 text-muted hover:bg-card-2 hover:text-rose" aria-label={`Rimuovi evidenziazione ${formatRef(k)}`}>

@@ -32,14 +32,6 @@
    "bytes": 3608775,
    "duration": 161.9
   },
-  "bartimeo": {
-   "engine": 2,
-   "hash": "17766adf2901e6",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "2e23d6322947",
-   "bytes": 2964844,
-   "duration": 131.5
-  },
   "betesda": {
    "engine": 2,
    "hash": "17819b97a30203",
@@ -88,22 +80,6 @@
    "bytes": 4433930,
    "duration": 195.7
   },
-  "davide-e-golia": {
-   "engine": 2,
-   "hash": "1fcf10bcac8b8c",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "fc7dfd86325c",
-   "bytes": 4626347,
-   "duration": 174
-  },
-  "elia": {
-   "engine": 2,
-   "hash": "1c7db6333acc49",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "cf1b4ef36b5e",
-   "bytes": 3843048,
-   "duration": 168.3
-  },
   "eliseo": {
    "engine": 2,
    "hash": "90057baeda240",
@@ -128,14 +104,6 @@
    "bytes": 4781417,
    "duration": 211
   },
-  "figliol-prodigo": {
-   "engine": 2,
-   "hash": "4dfee52262bce",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "a03c63178a43",
-   "bytes": 3839525,
-   "duration": 170.2
-  },
   "fornace": {
    "engine": 2,
    "hash": "496f521a778a",
@@ -143,14 +111,6 @@
    "audio": "694df4d64f30",
    "bytes": 3798491,
    "duration": 169.6
-  },
-  "gedeone": {
-   "engine": 2,
-   "hash": "1203e72da0fa78",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "3759b73b6b4b",
-   "bytes": 3529919,
-   "duration": 147.6
   },
   "gerico": {
    "engine": 2,
@@ -352,14 +312,6 @@
    "bytes": 3317071,
    "duration": 142.6
   },
-  "pietro-acque": {
-   "engine": 2,
-   "hash": "13bd410cbdfbd3",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "26aaf7cef7c0",
-   "bytes": 3586301,
-   "duration": 133.1
-  },
   "pietro-carcere": {
    "engine": 2,
    "hash": "7f4a06a7f8e34",
@@ -439,14 +391,6 @@
    "audio": "e385009fe3c2",
    "bytes": 3807999,
    "duration": 174
-  },
-  "zaccheo": {
-   "engine": 2,
-   "hash": "e529f34be9136",
-   "voice": "chatterbox-it-narratrice-v1",
-   "audio": "387639b0b8d0",
-   "bytes": 3573377,
-   "duration": 146.8
   }
  }
 }

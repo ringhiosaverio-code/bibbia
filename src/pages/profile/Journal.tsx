@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { PenLine, Plus, Trash2 } from 'lucide-react';
-import { TopBar, Page } from '@/components/layout/TopBar';
+import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { EmptyState } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/toast';
 import { useTitle } from '@/lib/hooks';
@@ -32,12 +32,13 @@ export function JournalPage() {
         title="Diario spirituale"
         back="/profilo"
         actions={
-          <Link to="/profilo/diario/nuovo" className="rounded-full p-2 text-gold hover:bg-card-2" aria-label="Nuova pagina">
+          <Link to="/profilo/diario/nuovo" className="grid size-10 place-items-center rounded-full text-accent hover:bg-card-2" aria-label="Nuova pagina">
             <Plus className="size-6" />
           </Link>
         }
       />
       <Page>
+        <PageTitle title="Diario spirituale" />
         {sorted.length === 0 ? (
           <EmptyState
             icon={<PenLine className="size-6" />}
@@ -59,14 +60,14 @@ export function JournalPage() {
             <ul className="mt-5 space-y-3">
               {sorted.map((j) => (
                 <li key={j.id}>
-                  <Link to={`/profilo/diario/${j.id}`} className="card block p-4 transition hover:border-gold-soft">
+                  <Link to={`/profilo/diario/${j.id}`} className="card-tap block p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs text-muted capitalize">{formatFullDate(new Date(j.createdAt))}</p>
-                      {j.mood && <span className="label-badge bg-gold-bg text-gold">{j.mood}</span>}
+                      <p className="text-[0.8rem] text-muted first-letter:uppercase">{formatFullDate(new Date(j.createdAt))}</p>
+                      {j.mood && <span className="label-badge bg-accent-bg text-accent">{j.mood}</span>}
                     </div>
-                    <p className="mt-1 font-display text-xl font-semibold">{j.title || 'Senza titolo'}</p>
-                    <p className="mt-1 line-clamp-3 text-sm whitespace-pre-line text-ink-soft">{j.text}</p>
-                    {j.ref && <p className="mt-2 text-xs font-semibold text-gold">{formatRef(j.ref)}</p>}
+                    <p className="title-display mt-1 text-[1.1rem]">{j.title || 'Senza titolo'}</p>
+                    <p className="mt-1 line-clamp-3 text-[0.93rem] leading-relaxed whitespace-pre-line text-ink-soft">{j.text}</p>
+                    {j.ref && <p className="mt-2 text-[0.85rem] font-semibold text-accent">{formatRef(j.ref)}</p>}
                   </Link>
                 </li>
               ))}
@@ -137,12 +138,12 @@ export function JournalEditPage() {
     <>
       <TopBar title={isNew ? 'Nuova pagina' : 'Modifica pagina'} back="/profilo/diario" search={false} />
       <Page>
-        {entry && <p className="mb-3 px-1 text-xs text-muted">Scritta il {formatShortDate(entry.createdAt)}{entry.updatedAt !== entry.createdAt ? ` · modificata il ${formatShortDate(entry.updatedAt)}` : ''}</p>}
-        <input className="input font-display text-xl" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Titolo" aria-label="Titolo" />
-        <p className="mt-4 mb-1 px-1 text-sm text-muted italic">{prompt}</p>
+        {entry && <p className="mb-3 text-xs text-muted">Scritta il {formatShortDate(entry.createdAt)}{entry.updatedAt !== entry.createdAt ? ` · modificata il ${formatShortDate(entry.updatedAt)}` : ''}</p>}
+        <input className="input text-[1.15rem] font-bold tracking-tight" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Titolo" aria-label="Titolo" />
+        <p className="mt-5 mb-2 font-serif text-[1.1rem] text-ink-soft italic">{prompt}</p>
         <textarea className="input min-h-64 resize-y leading-relaxed" value={text} onChange={(e) => setText(e.target.value)} placeholder="Scrivi qui…" aria-label="Testo" />
 
-        <p className="eyebrow mt-5 mb-2 px-1">Come ti senti?</p>
+        <h2 className="title-display mt-6 mb-2.5 text-[1.1rem]">Come ti senti?</h2>
         <div className="flex flex-wrap gap-2">
           {MOODS.map((m) => (
             <button key={m} onClick={() => setMood(mood === m ? undefined : m)} className={`chip ${mood === m ? 'chip-active' : ''}`}>
@@ -152,7 +153,7 @@ export function JournalEditPage() {
         </div>
 
         <label className="mt-5 block">
-          <span className="eyebrow mb-2 block px-1">Versetto collegato (facoltativo)</span>
+          <span className="title-display mb-2.5 block text-[1.1rem]">Versetto collegato (facoltativo)</span>
           <input
             className="input"
             value={refInput}
@@ -165,13 +166,13 @@ export function JournalEditPage() {
         </label>
         {refError && <p className="mt-1 px-1 text-sm text-rose">{refError}</p>}
         {!refError && refInput && toCanonical(refInput) && (
-          <Link to={readerHref(toCanonical(refInput)!)} className="mt-1 inline-block px-1 text-sm font-medium text-gold">
+          <Link to={readerHref(toCanonical(refInput)!)} className="mt-1 inline-block px-1 text-sm font-medium text-accent">
             Apri {formatRef(toCanonical(refInput)!)}
           </Link>
         )}
 
         <div className="mt-8 flex gap-2">
-          <button onClick={save} className="btn-primary flex-1 py-3">
+          <button onClick={save} className="btn-primary min-h-12 flex-1">
             Salva
           </button>
           {!isNew && (

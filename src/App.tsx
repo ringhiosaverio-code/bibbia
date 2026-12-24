@@ -13,6 +13,7 @@ function page(loader: () => Promise<Record<string, ComponentType>>, name: string
 
 const Home = page(() => import('@/pages/Home'), 'HomePage');
 const DayPage = page(() => import('@/pages/Home'), 'DayPage');
+const TodayPage = page(() => import('@/pages/Today'), 'TodayPage');
 const BibleHome = page(() => import('@/pages/bible/BibleHome'), 'BibleHome');
 const BookPage = page(() => import('@/pages/bible/BookPage'), 'BookPage');
 const Reader = page(() => import('@/pages/bible/Reader'), 'Reader');
@@ -74,7 +75,7 @@ function ScrollManager() {
 function Loading() {
   return (
     <div className="grid min-h-[60vh] place-items-center" role="status" aria-label="Caricamento">
-      <div className="size-8 animate-spin rounded-full border-2 border-gold-soft border-t-transparent" />
+      <div className="size-8 animate-spin rounded-full border-[3px] border-accent-bg border-t-accent" />
     </div>
   );
 }
@@ -112,6 +113,7 @@ export function App() {
         />
         <Route element={<Shell />}>
           <Route index element={<Home />} />
+          <Route path="oggi" element={<TodayPage />} />
           <Route path="giorno/:date" element={<DayPage />} />
           <Route path="bibbia" element={<BibleHome />} />
           <Route path="bibbia/:book" element={<BookPage />} />

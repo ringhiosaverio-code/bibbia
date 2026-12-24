@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { BookOpen, ChevronRight, Search as SearchIcon, X } from 'lucide-react';
-import { TopBar, Page } from '@/components/layout/TopBar';
+import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { VerseCard } from '@/components/VerseCard';
 import { EmptyState, Section } from '@/components/ui/primitives';
 import { RESULT_LABEL, bibleSearchReady, highlightTerms, prepareBibleSearch, searchBible, searchContent, type BibleHit, type ResultType } from '@/services/search';
@@ -78,6 +78,7 @@ export function SearchPage() {
     <>
       <TopBar title="Cerca" search={false} />
       <Page>
+        <PageTitle title="Cerca" />
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" />
           <input
@@ -98,7 +99,7 @@ export function SearchPage() {
 
         {dq.length < 2 && (
           <div className="mt-6">
-            <p className="eyebrow mb-2 px-1">Prova con</p>
+            <h2 className="title-display mb-3 text-[1.15rem]">Prova con</h2>
             <div className="flex flex-wrap gap-2">
               {EXAMPLES.map((e) => (
                 <button key={e} className="chip" onClick={() => setQ(e)}>
@@ -106,7 +107,7 @@ export function SearchPage() {
                 </button>
               ))}
             </div>
-            <p className="mt-6 px-1 text-sm text-muted">
+            <p className="mt-6 text-sm text-muted">
               Cerca tra momenti, storie, salmi, preghiere, Messe, temi, percorsi e versetti spiegati. Puoi anche cercare una parola in tutto il testo della Bibbia, oppure scrivere un riferimento come
               «Isaia 41:10» o «gv 3,16».
             </p>
@@ -114,13 +115,13 @@ export function SearchPage() {
         )}
 
         {ref && (
-          <Section eyebrow="Riferimento">
+          <Section title="Riferimento">
             {canonical ? (
               <VerseCard refId={canonical} />
             ) : (
-              <Link to={queryRefHref(ref)} className="card flex items-center gap-3 p-4 transition hover:border-gold-soft">
-                <BookOpen className="size-5 text-gold" />
-                <span className="flex-1 font-display text-xl font-semibold">Apri {queryRefLabel(ref)}</span>
+              <Link to={queryRefHref(ref)} className="card-tap flex items-center gap-3 p-4">
+                <BookOpen className="size-5 text-accent" />
+                <span className="flex-1 font-display text-[1.05rem] font-semibold">Apri {queryRefLabel(ref)}</span>
                 <ChevronRight className="size-5 text-muted" />
               </Link>
             )}
@@ -129,13 +130,13 @@ export function SearchPage() {
 
         {dq.length > 1 &&
           grouped.map((g) => (
-            <Section key={g.type} eyebrow={RESULT_LABEL[g.type]}>
+            <Section key={g.type} title={RESULT_LABEL[g.type]}>
               <div className="card divide-y divide-line overflow-hidden">
                 {g.items.map((r) => (
                   <Link key={r.id} to={r.href} className="flex items-center gap-3 px-4 py-3 transition hover:bg-card-2">
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-medium">{r.title}</span>
-                      {r.subtitle && <span className="line-clamp-2 text-sm text-muted">{r.subtitle}</span>}
+                      <span className="block truncate font-semibold">{r.title}</span>
+                      {r.subtitle && <span className="line-clamp-2 text-[0.87rem] leading-snug text-muted">{r.subtitle}</span>}
                     </span>
                     <ChevronRight className="size-4 shrink-0 text-muted" />
                   </Link>
@@ -151,7 +152,7 @@ export function SearchPage() {
         )}
 
         {dq.length > 1 && (
-          <Section eyebrow="Tutta la Bibbia" title="Nel testo biblico">
+          <Section title="Nel testo della Bibbia">
             {!bibleOn ? (
               <button className="btn-primary w-full" onClick={() => setBibleOn(true)}>
                 <BookOpen className="size-4" />
@@ -161,7 +162,7 @@ export function SearchPage() {
               <div className="card p-5">
                 <p className="text-sm">Preparo la ricerca nel testo completo (la prima volta scarica circa 4 MB, poi resta disponibile offline)…</p>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-card-2">
-                  <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${progress}%` }} />
+                  <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${progress}%` }} />
                 </div>
               </div>
             ) : error ? (
@@ -187,11 +188,11 @@ export function SearchPage() {
                       </button>
                     ))}
                     <label className="chip cursor-pointer">
-                      <input type="checkbox" checked={wholeWord} onChange={(e) => setWholeWord(e.target.checked)} className="accent-[var(--gold)]" />
+                      <input type="checkbox" checked={wholeWord} onChange={(e) => setWholeWord(e.target.checked)} className="accent-[var(--accent)]" />
                       Parola intera
                     </label>
                   </div>
-                  <p className="mb-3 px-1 text-sm text-muted">
+                  <p className="mb-3 text-sm text-muted">
                     {bible.total === 0
                       ? 'Nessun versetto trovato. Prova senza «Parola intera» o con una forma diversa (es. «temere» invece di «temi»).'
                       : `${bible.total} ${bible.total === 1 ? 'versetto' : 'versetti'}${bible.total > bible.hits.length ? ` · mostrati i primi ${bible.hits.length}` : ''}`}
@@ -201,7 +202,7 @@ export function SearchPage() {
                       <BibleResult key={`${h.book}-${h.chapter}-${h.verse}`} hit={h} query={dq} />
                     ))}
                   </div>
-                  <p className="mt-3 px-1 text-xs text-muted">Suggerimento: metti una frase tra virgolette per cercarla esattamente, es. "non temere".</p>
+                  <p className="mt-3 text-xs text-muted">Suggerimento: metti una frase tra virgolette per cercarla esattamente, es. "non temere".</p>
                 </>
               )
             )}
@@ -216,10 +217,10 @@ function BibleResult({ hit, query }: { hit: BibleHit; query: string }) {
   const parts = highlightTerms(hit.text.replace(/\s*\n\s*/g, ' '), query);
   return (
     <Link to={`/bibbia/${hit.book}/${hit.chapter}?v=${hit.verse}`} className="block px-4 py-3 transition hover:bg-card-2">
-      <p className="text-xs font-semibold text-gold">
+      <p className="text-[0.87rem] font-semibold text-accent">
         {chapterName(hit.book)} {hit.chapter}:{hit.verse}
       </p>
-      <p className="mt-0.5 font-serif text-[0.95rem] leading-relaxed text-ink-soft">
+      <p className="mt-0.5 font-serif text-[1.08rem] leading-relaxed text-ink-soft">
         {parts.map((p, i) =>
           p.hit ? (
             <mark key={i} className="rounded bg-gold-soft/35 px-0.5 text-ink">

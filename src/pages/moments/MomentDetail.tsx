@@ -38,7 +38,7 @@ export function MomentDetail() {
         <Hero scene={m.scene} eyebrow="Momenti" title={m.title}>
           <p className="reading mt-2">{m.intro}</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href={`#/momenti/${m.id}#preghiera`} onClick={(e) => (e.preventDefault(), document.getElementById('preghiera')?.scrollIntoView({ behavior: 'smooth' }))} className="btn-gold">
+            <a href={`#/momenti/${m.id}#preghiera`} onClick={(e) => (e.preventDefault(), document.getElementById('preghiera')?.scrollIntoView({ behavior: 'smooth' }))} className="btn-soft">
               Vai alla preghiera
             </a>
             <Link to={`/parla?momento=${m.id}`} className="btn-ghost">
@@ -75,9 +75,9 @@ export function MomentDetail() {
         </Section>
 
         <Section title="Incoraggiamento">
-          <div className="card relative overflow-hidden bg-gold-bg/70 p-6">
-            <HeartHandshake className="absolute top-5 right-5 size-6 text-gold/50" />
-            <p className="pr-8 font-display text-[1.45rem] leading-snug text-ink">{m.encouragement}</p>
+          <div className="card relative overflow-hidden bg-accent-bg/70 p-6">
+            <HeartHandshake className="absolute top-5 right-5 size-6 text-accent/50" />
+            <p className="pr-8 font-display text-[1.2rem] leading-snug text-ink">{m.encouragement}</p>
           </div>
         </Section>
 
@@ -97,7 +97,7 @@ export function MomentDetail() {
             <div className="card divide-y divide-line overflow-hidden">
               {psalms.map((p) => (
                 <Link key={p.number} to={`/salmi/${p.number}`} className="flex items-center gap-3 px-4 py-3 hover:bg-card-2">
-                  <span className="grid size-10 place-items-center rounded-xl bg-gold-bg font-display text-lg font-semibold text-gold">{p.number}</span>
+                  <span className="grid size-10 place-items-center rounded-xl bg-accent-bg font-display text-base font-semibold text-accent">{p.number}</span>
                   <span className="flex-1">
                     <span className="block text-xs text-muted">Salmo</span>
                     <span className="font-medium">{p.title}</span>
@@ -107,7 +107,7 @@ export function MomentDetail() {
               ))}
               {prayers.map((p) => (
                 <Link key={p.id} to={`/preghiere/${p.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-card-2">
-                  <span className="grid size-10 place-items-center rounded-xl bg-gold-bg text-gold">
+                  <span className="grid size-10 place-items-center rounded-xl bg-accent-bg text-accent">
                     <ContentIcon name={p.icon} />
                   </span>
                   <span className="flex-1">
@@ -122,7 +122,7 @@ export function MomentDetail() {
         )}
 
         <Section title="Altri momenti">
-          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+          <div className="fila pb-1">
             {others.map((o) => (
               <Link key={o.id} to={`/momenti/${o.id}`} className="chip shrink-0">
                 <ContentIcon name={o.icon} className="size-3.5" />

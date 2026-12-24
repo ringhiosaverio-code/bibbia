@@ -34,7 +34,7 @@ export function VerseText({ lines, className = 'scripture' }: { lines: VerseLine
     <p className={className}>
       {lines.map(([n, t]) => (
         <span key={n}>
-          <sup className="mr-1 font-sans text-[0.65em] font-semibold text-gold">{n}</sup>
+          <sup className="mr-1 font-sans text-[0.65em] font-semibold text-accent">{n}</sup>
           {t}{' '}
         </span>
       ))}
@@ -63,14 +63,13 @@ export function VerseCard({ refId, label, variant = 'card', actions = true, chil
   const hero = variant === 'hero';
   return (
     <article className={`card relative overflow-hidden ${hero ? 'p-6' : 'p-5'} ${className}`}>
-      {hero && <div className="pointer-events-none absolute -top-24 -right-16 size-56 rounded-full bg-gold-soft/15 blur-2xl" />}
-      <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         {label && <span className="eyebrow">{label}</span>}
         <SourceBadge kind="bibbia" />
       </div>
       {lines ? (
         <blockquote>
-          <VerseText lines={lines} className={hero ? 'scripture font-serif text-[calc(1.22rem*var(--reading-scale))] leading-relaxed italic' : 'scripture italic'} />
+          <VerseText lines={lines} className={hero ? 'scripture text-[calc(1.5rem*var(--reading-scale))] leading-[1.42]!' : 'scripture'} />
         </blockquote>
       ) : (
         <div className="space-y-2">
@@ -79,7 +78,7 @@ export function VerseCard({ refId, label, variant = 'card', actions = true, chil
         </div>
       )}
       <div className="mt-3 flex items-center justify-between gap-2">
-        <Link to={readerHref(refId)} className="font-display text-lg font-semibold text-gold hover:underline">
+        <Link to={readerHref(refId)} className="font-semibold text-accent hover:underline">
           {reference}
         </Link>
         {actions && (
@@ -110,16 +109,16 @@ export function ExplainedVerse({ refId, label, open: initialOpen = false, varian
           {open ? (
             <div className="mt-4 space-y-4">
               <div>
-                <h4 className="eyebrow mb-1">Significato spirituale</h4>
+                <h4 className="title-display mb-1 text-[1.02rem]">Significato spirituale</h4>
                 <p className="reading">{entry.meaning}</p>
               </div>
               <div>
-                <h4 className="eyebrow mb-1">Nella vita di ogni giorno</h4>
+                <h4 className="title-display mb-1 text-[1.02rem]">Nella vita di ogni giorno</h4>
                 <p className="reading">{entry.application}</p>
               </div>
             </div>
           ) : (
-            <button onClick={() => setOpen(true)} className="mt-3 flex items-center gap-1 text-sm font-medium text-gold">
+            <button onClick={() => setOpen(true)} className="-mb-1 mt-3 flex min-h-10 items-center gap-1 text-[0.93rem] font-semibold text-accent">
               Significato e applicazione <ChevronDown className="size-4" />
             </button>
           )}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { Search } from 'lucide-react';
-import { TopBar, Page } from '@/components/layout/TopBar';
+import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { StoryCard } from '@/components/blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { STORIES } from '@/content';
@@ -56,36 +56,34 @@ export function StoriesList() {
     <>
       <TopBar title="Storie bibliche" back="/bibbia" />
       <Page>
-        <p className="reading px-1">
-          {STORIES.length} racconti dell'Antico e del Nuovo Testamento, narrati per intero con le parole chiave della Scrittura, il contesto, il significato e una preghiera.
-        </p>
+        <PageTitle title="Storie bibliche" text={`${STORIES.length} racconti dell'Antico e del Nuovo Testamento, con le parole della Scrittura, il contesto, il significato e una preghiera.`} />
 
-        <div className="relative mt-4">
+        <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" />
           <input className="input pl-12" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca una storia o un personaggio" aria-label="Filtra le storie" />
         </div>
 
-        <div className="mt-4 flex gap-2">
+        <div className="fila mt-4">
           {[
             [null, 'Tutte'],
             ['AT', 'Antico Testamento'],
             ['NT', 'Nuovo Testamento'],
           ].map(([t, label]) => (
-            <button key={label} onClick={() => set({ t: t })} className={`chip ${testament === t ? 'chip-active' : ''}`}>
+            <button key={label} onClick={() => set({ t: t })} className={`chip shrink-0 ${testament === t ? 'chip-active' : ''}`} aria-pressed={testament === t}>
               {label}
             </button>
           ))}
         </div>
 
-        <div className="mt-4 flex items-center gap-2 text-sm">
-          <span className="text-muted">Sfoglia per</span>
+        <div className="mt-4 flex items-center gap-1 text-[0.93rem]">
+          <span className="mr-0.5 text-muted">Per</span>
           {(['periodo', 'personaggio', 'insegnamento'] as Facet[]).map((f) => (
-            <button key={f} onClick={() => set({ per: f, val: null })} className={`font-medium capitalize ${facet === f ? 'text-gold underline underline-offset-4' : 'text-ink-soft'}`}>
+            <button key={f} onClick={() => set({ per: f, val: null })} className={`min-h-10 rounded-full px-2.5 font-semibold ${facet === f ? 'bg-accent-bg text-accent' : 'text-ink-soft'}`} aria-pressed={facet === f}>
               {f}
             </button>
           ))}
         </div>
-        <div className="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1">
+        <div className="fila mt-2.5 pb-1">
           <button onClick={() => set({ val: null })} className={`chip shrink-0 ${!value ? 'chip-active' : ''}`}>
             Tutti
           </button>

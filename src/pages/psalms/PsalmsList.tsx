@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Check, ChevronRight, Search } from 'lucide-react';
-import { TopBar, Page } from '@/components/layout/TopBar';
+import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { ContentIcon } from '@/components/ContentIcon';
-import { SceneArt } from '@/components/SceneArt';
+import { SceneImage } from '@/components/SceneImage';
 import { EmptyState, Section } from '@/components/ui/primitives';
 import { PSALMS, PSALM_TOPICS } from '@/content';
 import { useTitle } from '@/lib/hooks';
@@ -24,12 +24,12 @@ const HAY = new Map(PSALMS.map((p) => [p.number, haystack(p)]));
 function PsalmRow({ p, seen }: { p: Psalm; seen: boolean }) {
   const g = greekPsalmNumber(p.number);
   return (
-    <Link to={`/salmi/${p.number}`} className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-card-2">
-      <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gold-bg font-display text-xl font-semibold text-gold">{p.number}</span>
+    <Link to={`/salmi/${p.number}`} className="tinta-salmi flex items-center gap-3.5 px-4 py-3 transition hover:bg-card-2 active:bg-card-2">
+      <span className="ico text-[1.02rem] font-bold tabular-nums">{p.number}</span>
       <div className="min-w-0 flex-1">
-        <p className="font-medium">{p.title}</p>
-        <p className="line-clamp-1 text-sm text-muted">{p.summary}</p>
-        <p className="mt-0.5 text-[0.7rem] text-muted">
+        <p className="leading-snug font-semibold">{p.title}</p>
+        <p className="line-clamp-1 text-[0.87rem] text-muted">{p.summary}</p>
+        <p className="mt-0.5 text-[0.75rem] text-muted">
           {p.topics.map((t) => TOPIC_TITLE.get(t)).join(' · ')}
           {g ? ` · greco-latino ${g}` : ''}
         </p>
@@ -77,23 +77,21 @@ export function PsalmsList() {
     <>
       <TopBar title="Salmi" back="/bibbia" />
       <Page>
-        <p className="reading px-1">
-          I Salmi sono le preghiere della Bibbia: canti di gioia, grida di dolore, parole di fiducia. Qui trovi tutti e {PSALMS.length} i Salmi, raccolti per argomento, con il testo integrale, una spiegazione semplice, un approfondimento e una preghiera ispirata.
-        </p>
-        <p className="mt-3 px-1 text-sm text-muted">Non sono formule magiche: sono parole con cui affidarsi a Dio, in ogni situazione.</p>
+        <PageTitle title="Salmi" text={`Le preghiere della Bibbia: gioia, dolore, fiducia. Tutti e ${PSALMS.length} i Salmi per argomento, con il testo intero, una spiegazione semplice e una preghiera. Non sono formule magiche: sono parole con cui affidarsi a Dio.`} />
 
-        <details className="card mt-4 px-4 py-3 text-sm">
-          <summary className="cursor-pointer font-medium">Quale numerazione usiamo?</summary>
+        <details className="rounded-3xl bg-card-2 px-4 py-3 text-[0.9rem] leading-relaxed">
+          <summary className="cursor-pointer font-semibold">Quale numerazione usiamo?</summary>
           <p className="mt-2 text-muted">{PSALM_NUMBERING_INTRO}</p>
         </details>
 
-        <Link to="/salmi/91/approfondimento" className="card relative mt-4 block overflow-hidden bg-night text-[#f3ebdd]">
-          <SceneArt scene="night" className="absolute inset-0 h-full w-full opacity-60" />
-          <div className="relative p-5">
+        <Link to="/salmi/91/approfondimento" className="relative isolate mt-4 block overflow-hidden rounded-[1.75rem] bg-night text-white shadow-soft transition active:scale-[0.99]">
+          <SceneImage scene="night" className="absolute inset-0 -z-20 h-full w-full" />
+          <span className="absolute inset-0 -z-10 bg-night/55" />
+          <div className="su-foto p-5">
             <p className="eyebrow text-gold-soft">Approfondimento</p>
-            <h2 className="font-display text-[1.8rem] leading-tight font-semibold">Salmo 91: la protezione di Dio</h2>
-            <p className="mt-1 text-sm text-[#d8cfbf]">Che cosa promette davvero, e che cosa no. Una lettura onesta e piena di speranza.</p>
-            <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-gold-soft">
+            <h2 className="mt-0.5 font-display text-[1.45rem] leading-tight font-bold tracking-[-0.028em]">Salmo 91: la protezione di Dio</h2>
+            <p className="mt-1.5 text-[0.93rem] leading-relaxed text-white/90">Che cosa promette davvero, e che cosa no. Una lettura onesta e piena di speranza.</p>
+            <span className="mt-3 inline-flex items-center gap-1 text-[0.93rem] font-semibold text-gold-soft">
               Leggi <ChevronRight className="size-4" />
             </span>
           </div>
@@ -105,7 +103,7 @@ export function PsalmsList() {
         </div>
 
         <div className="mt-4">
-          <p className="eyebrow mb-2 px-1">Argomenti</p>
+          <h2 className="title-display mb-2.5 text-[1.15rem]">Argomenti</h2>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Argomenti dei salmi">
             <button onClick={() => set({ argomento: null })} className={`chip ${!topic ? 'chip-active' : ''}`}>
               Tutti ({PSALMS.length})
@@ -119,7 +117,7 @@ export function PsalmsList() {
           </div>
         </div>
 
-        <div className="mt-3 flex gap-2 text-sm" role="group" aria-label="Stato di lettura">
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Stato di lettura">
           {[
             ['tutti', 'Tutti'],
             ['nuovi', 'Da leggere'],
@@ -131,11 +129,11 @@ export function PsalmsList() {
           ))}
         </div>
 
-        {activeTopic && <p className="mt-4 px-1 text-sm text-muted">{activeTopic.description}</p>}
+        {activeTopic && <p className="mt-4 text-sm text-muted">{activeTopic.description}</p>}
 
         {filtering ? (
           <div className="mt-4">
-            <p className="mb-2 px-1 text-sm text-muted">
+            <p className="mb-2 text-sm text-muted">
               {list.length} {list.length === 1 ? 'salmo' : 'salmi'}
             </p>
             {list.length ? (
@@ -153,8 +151,8 @@ export function PsalmsList() {
             const items = PSALMS.filter((p) => p.topics[0] === t.id);
             if (!items.length) return null;
             return (
-              <Section key={t.id} eyebrow="Argomento" title={t.title} className="scroll-mt-20">
-                <p className="mb-3 px-1 text-sm text-muted">{t.description}</p>
+              <Section key={t.id} title={t.title}>
+                <p className="-mt-2.5 mb-3.5 text-[0.93rem] text-muted">{t.description}</p>
                 <div className="card divide-y divide-line overflow-hidden">
                   {items.map((p) => (
                     <PsalmRow key={p.number} p={p} seen={isSeen(p.number)} />
@@ -165,9 +163,9 @@ export function PsalmsList() {
           })
         )}
 
-        <p className="mt-8 px-1 text-sm text-muted">
+        <p className="mt-8 text-sm text-muted">
           Preferisci leggerli di seguito?{' '}
-          <Link to="/bibbia/PSA" className="font-medium text-gold">
+          <Link to="/bibbia/PSA" className="font-medium text-accent">
             Apri il libro dei Salmi
           </Link>
         </p>

@@ -4,7 +4,7 @@ import { BookOpen, CalendarDays, Check, ChevronLeft, ChevronRight, Church, Headp
 import { GuidedMass } from '@/components/mass/GuidedMass';
 import { MassStepBlocks } from '@/components/mass/MassBlocks';
 import { NotFoundBlock } from '@/components/blocks';
-import { SceneArt } from '@/components/SceneArt';
+import { SceneImage } from '@/components/SceneImage';
 import { ShareButton } from '@/components/ShareSheet';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { toast } from '@/components/ui/toast';
@@ -172,7 +172,7 @@ function Mass({ c, today }: { c: Celebration; today: Date }) {
   useEffect(() => {
     // la celebrazione aperta è sempre visibile nella fila delle prossime
     const el = chips.current?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (el && chips.current) chips.current.scrollLeft = el.offsetLeft - 16;
+    if (el && chips.current) chips.current.scrollLeft = el.offsetLeft - 20;
   }, []);
   const when = whenLabel(c.date, today);
   const list = [
@@ -197,7 +197,7 @@ function Mass({ c, today }: { c: Celebration; today: Date }) {
         }
       />
       <Page>
-        <nav ref={chips} className="no-scrollbar relative -mx-4 mb-4 flex gap-2 overflow-x-auto px-4" aria-label="Prossime celebrazioni">
+        <nav ref={chips} className="fila relative mb-4 pb-1" aria-label="Prossime celebrazioni">
           {upcoming.map((u) => (
             <Link key={u.key} to={`/messa/${u.key}`} className={`chip shrink-0 ${u.key === c.key ? 'chip-active' : ''}`} aria-current={u.key === c.key ? 'page' : undefined}>
               <span className={`lit-${u.color} size-2 rounded-full bg-[var(--lit-band)]`} />
@@ -208,16 +208,16 @@ function Mass({ c, today }: { c: Celebration; today: Date }) {
         </nav>
 
         <article className="card overflow-hidden">
-          <div className="relative h-44 w-full overflow-hidden">
-            <SceneArt scene={gospel.scene} className="absolute inset-0 h-full w-full" />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, color-mix(in srgb, var(--lit-band) 30%, transparent), color-mix(in srgb, var(--lit-band) 88%, #000 12%))' }} />
-            <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-              <p className="mb-1 text-[0.72rem] font-semibold tracking-[0.12em] uppercase opacity-95">
+          <div className="relative h-60 w-full overflow-hidden">
+            <SceneImage scene={gospel.scene} eager className="absolute inset-0 h-full w-full" />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_srgb,var(--lit-band)_12%,transparent)_25%,color-mix(in_srgb,var(--lit-band)_90%,#000_10%))]" />
+            <div className="su-foto absolute inset-x-0 bottom-0 p-5 text-white">
+              <p className="mb-1 text-[0.85rem] font-semibold">
                 {massDate(c.date, true)}
-                {when && ` · ${when}`}
+                {when && ` · ${when.charAt(0).toLowerCase()}${when.slice(1)}`}
               </p>
-              <h2 className="font-display text-[1.75rem] leading-[1.1] font-semibold text-balance">{c.name}</h2>
-              {c.detail && <p className="mt-0.5 font-display text-lg italic opacity-95">{c.detail}</p>}
+              <h1 className="font-display text-[1.7rem] leading-[1.12] font-bold tracking-[-0.028em] text-balance">{c.name}</h1>
+              {c.detail && <p className="mt-0.5 text-base text-white/95">{c.detail}</p>}
             </div>
           </div>
           <div className="space-y-4 p-5">
@@ -227,8 +227,8 @@ function Mass({ c, today }: { c: Celebration; today: Date }) {
             </p>
             <div>
               <p className="eyebrow !text-[var(--lit)]">Il Vangelo</p>
-              <p className="font-display text-[1.45rem] leading-snug font-semibold">{gospel.title}</p>
-              <p className="reading mt-1 italic">{proper.theme}</p>
+              <p className="title-display text-[1.25rem] leading-snug">{gospel.title}</p>
+              <p className="reading mt-1">{proper.theme}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <button onClick={open} disabled={!verses} className="btn-primary">
@@ -253,7 +253,7 @@ function Mass({ c, today }: { c: Celebration; today: Date }) {
                 <button onClick={() => scrollTo(r.id)} className="flex w-full items-center gap-3 px-5 py-3 text-left transition hover:bg-card-2">
                   <BookOpen className="size-4 shrink-0 text-[var(--lit)]" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-medium text-ink">{r.label}</span>
+                    <span className="block font-semibold text-ink">{r.label}</span>
                     <span className="block text-sm text-muted">{r.text}</span>
                   </span>
                   <ChevronRight className="size-4 shrink-0 text-muted" />
@@ -290,7 +290,7 @@ function Mass({ c, today }: { c: Celebration; today: Date }) {
               {(i === 0 || steps[i - 1].part !== s.part) && (
                 <div className="mt-10 mb-4 flex items-center gap-3">
                   <span className="h-px flex-1 bg-[var(--lit)] opacity-40" />
-                  <h2 className="font-display text-xl font-semibold text-[var(--lit)] italic">{PART_TITLE[s.part]}</h2>
+                  <h2 className="font-display text-[1.05rem] font-bold tracking-tight text-[var(--lit)]">{PART_TITLE[s.part]}</h2>
                   <span className="h-px flex-1 bg-[var(--lit)] opacity-40" />
                 </div>
               )}
@@ -300,21 +300,21 @@ function Mass({ c, today }: { c: Celebration; today: Date }) {
 
         <nav className="mt-10 grid grid-cols-2 gap-3" aria-label="Altre celebrazioni">
           {prev ? (
-            <Link to={`/messa/${prev.key}`} className="card flex items-center gap-2 p-4 transition hover:border-gold-soft">
+            <Link to={`/messa/${prev.key}`} className="card-tap flex items-center gap-2 p-4">
               <ChevronLeft className="size-5 shrink-0 text-muted" />
               <span className="min-w-0">
                 <span className="block text-xs text-muted">{massChip(prev.date)}</span>
-                <span className="block text-sm leading-tight font-medium text-ink">{prev.name}</span>
+                <span className="block text-[0.93rem] leading-tight font-semibold text-ink">{prev.name}</span>
               </span>
             </Link>
           ) : (
             <span />
           )}
           {next && (
-            <Link to={`/messa/${next.key}`} className="card flex items-center justify-end gap-2 p-4 text-right transition hover:border-gold-soft">
+            <Link to={`/messa/${next.key}`} className="card-tap flex items-center justify-end gap-2 p-4 text-right">
               <span className="min-w-0">
                 <span className="block text-xs text-muted">{massChip(next.date)}</span>
-                <span className="block text-sm leading-tight font-medium text-ink">{next.name}</span>
+                <span className="block text-[0.93rem] leading-tight font-semibold text-ink">{next.name}</span>
               </span>
               <ChevronRight className="size-5 shrink-0 text-muted" />
             </Link>
@@ -358,7 +358,7 @@ const StepCard = memo(function StepCard({
       <header className="mb-4 flex items-start justify-between gap-3">
         <div>
           {step.posture && <p className="text-[0.68rem] font-semibold tracking-[0.12em] text-[var(--lit)] uppercase">{step.posture}</p>}
-          <h3 className={`title-display text-[1.45rem] leading-tight ${active === 'titolo' ? 'tts-active' : ''}`}>{title}</h3>
+          <h3 className={`title-display text-[1.2rem] leading-tight ${active === 'titolo' ? 'tts-active' : ''}`}>{title}</h3>
         </div>
         <button onClick={() => onListen(index)} className={`-mt-1 -mr-1 rounded-full p-2 hover:bg-card-2 ${active ? 'text-[var(--lit)]' : 'text-muted'}`} aria-label={playing ? 'Pausa' : `Ascolta da: ${step.title}`}>
           {playing ? <Pause className="size-5" /> : <Headphones className="size-5" />}

@@ -61,6 +61,9 @@ export interface DayActivity {
   path?: number;
 }
 
+/** I quattro passi del momento quotidiano (pagina «Oggi»). */
+export type DailyStep = 'versetto' | 'storia' | 'pensiero' | 'preghiera';
+
 export interface Settings {
   theme: 'system' | 'light' | 'dark';
   fontScale: number;
@@ -111,6 +114,8 @@ export interface UserData {
   bookmark?: Bookmark;
   paths: Record<string, PathProgress>;
   activity: Record<string, DayActivity>;
+  /** momento quotidiano: i passi già fatti, giorno per giorno */
+  daily: Record<string, DailyStep[]>;
   /** stati d'animo e carattere scelti per le preghiere su misura */
   prayerProfile: PrayerProfile;
   /** Messa della domenica: intenzione personale e celebrazioni già pregate (chiave = giorno) */
@@ -138,6 +143,7 @@ interface Actions {
   togglePathDay: (pathId: string, day: number) => void;
   resetPath: (pathId: string) => void;
   logActivity: (kind: keyof DayActivity) => void;
+  markDaily: (step: DailyStep) => void;
   setMassNote: (key: string, patch: MassNote) => void;
   setPrayerProfile: (p: Partial<PrayerProfile>) => void;
   updateSettings: (s: Partial<Settings>) => void;
@@ -155,6 +161,7 @@ const initial: UserData = {
   bookmark: undefined,
   paths: {},
   activity: {},
+  daily: {},
   prayerProfile: DEFAULT_PROFILE,
   mass: {},
   settings: DEFAULT_SETTINGS,
@@ -238,6 +245,13 @@ export const useUser = create<UserData & Actions>()(
           day[kind] = (day[kind] ?? 0) + 1;
           return { activity: { ...s.activity, [k]: day } };
         }),
+      markDaily: (step) => {
+        const k = dayKey();
+        const done = get().daily[k] ?? [];
+        if (done.includes(step)) return;
+        set((s) => ({ daily: { ...s.daily, [k]: [...done, step] } }));
+        get().logActivity(step === 'preghiera' ? 'prayed' : 'read');
+      },
       setMassNote: (key, patch) => set((s) => ({ mass: { ...s.mass, [key]: { ...s.mass[key], ...patch } } })),
       setPrayerProfile: (patch) => set((s) => ({ prayerProfile: { ...s.prayerProfile, ...patch } })),
       updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
@@ -252,6 +266,7 @@ export const useUser = create<UserData & Actions>()(
           bookmark: data.bookmark ?? s.bookmark,
           paths: data.paths ?? s.paths,
           activity: data.activity ?? s.activity,
+          daily: data.daily ?? s.daily,
           prayerProfile: { ...DEFAULT_PROFILE, ...(data.prayerProfile ?? s.prayerProfile) },
           mass: data.mass ?? s.mass,
           settings: { ...DEFAULT_SETTINGS, ...(data.settings ?? s.settings) },
@@ -285,6 +300,7 @@ export function exportUserData(): string {
     bookmark: s.bookmark,
     paths: s.paths,
     activity: s.activity,
+    daily: s.daily,
     prayerProfile: s.prayerProfile,
     mass: s.mass,
     settings: s.settings,

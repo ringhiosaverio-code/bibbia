@@ -1,8 +1,10 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { BookMarked, BookOpen, ChevronRight, Info, Music2, Search } from 'lucide-react';
+import { BookMarked, ChevronRight, Info, Search } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
+import { Tile } from '@/components/blocks';
 import { Section } from '@/components/ui/primitives';
+import { STORIES } from '@/content';
 import { BOOKS, CATEGORIES_ORDER, chapterCount, chapterName, getBook } from '@/lib/bible/books';
 import { parseUserReference, queryRefHref, queryRefLabel } from '@/lib/bible/reference';
 import { useTitle } from '@/lib/hooks';
@@ -51,13 +53,13 @@ export function BibleHome() {
           />
         </form>
         {q.trim().length > 1 && (
-          <div className="mt-2 px-1 text-sm">
+          <div className="mt-2 px-1 text-[0.93rem]">
             {parsed ? (
-              <Link to={queryRefHref(parsed)} className="flex items-center gap-1 font-medium text-gold">
+              <Link to={queryRefHref(parsed)} className="flex min-h-10 items-center gap-1 font-semibold text-accent">
                 Apri {queryRefLabel(parsed)} <ChevronRight className="size-4" />
               </Link>
             ) : (
-              <Link to={`/cerca?q=${encodeURIComponent(q.trim())}&bibbia=1`} className="flex items-center gap-1 font-medium text-gold">
+              <Link to={`/cerca?q=${encodeURIComponent(q.trim())}&bibbia=1`} className="flex min-h-10 items-center gap-1 font-semibold text-accent">
                 Cerca «{q.trim()}» nel testo della Bibbia <ChevronRight className="size-4" />
               </Link>
             )}
@@ -66,56 +68,54 @@ export function BibleHome() {
         {error && <p className="mt-2 px-1 text-sm text-rose">{error}</p>}
 
         {bookmarkBook && bookmark && (
-          <Link to={`/bibbia/${bookmark.book}/${bookmark.chapter}${bookmark.verse ? `?v=${bookmark.verse}` : ''}`} className="card mt-5 flex items-center gap-3 p-4 transition hover:border-gold-soft">
-            <div className="grid size-11 place-items-center rounded-xl bg-gold-bg text-gold">
-              <BookMarked className="size-5" />
-            </div>
-            <div className="flex-1">
-              <p className="text-xs text-muted">Riprendi la lettura</p>
-              <p className="font-display text-xl font-semibold">
+          <Link
+            to={`/bibbia/${bookmark.book}/${bookmark.chapter}${bookmark.verse ? `?v=${bookmark.verse}` : ''}`}
+            className="mt-5 flex items-center gap-4 rounded-[var(--radius-card)] bg-brand p-4 text-white shadow-lift transition active:scale-[0.98] dark:bg-card"
+          >
+            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white/15">
+              <BookMarked className="size-[1.35rem]" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[0.82rem] text-white/80">Riprendi la lettura</span>
+              <span className="block truncate font-display text-[1.25rem] leading-tight font-bold tracking-tight">
                 {chapterName(bookmarkBook.id)} {bookmark.chapter}
                 {bookmark.verse ? `:${bookmark.verse}` : ''}
-              </p>
-            </div>
-            <ChevronRight className="size-5 text-muted" />
+              </span>
+            </span>
+            <ChevronRight className="size-5 text-white/80" />
           </Link>
         )}
 
         <div className="mt-5 grid grid-cols-2 gap-3">
-          <Link to="/storie" className="card flex items-center gap-3 p-4 transition hover:border-gold-soft">
-            <BookOpen className="size-5 text-gold" />
-            <span className="text-sm font-semibold">Storie bibliche</span>
-          </Link>
-          <Link to="/salmi" className="card flex items-center gap-3 p-4 transition hover:border-gold-soft">
-            <Music2 className="size-5 text-gold" />
-            <span className="text-sm font-semibold">Salmi per tema</span>
-          </Link>
+          <Tile to="/storie" icon="book-open" scene="tent" title="Storie bibliche" subtitle={`${STORIES.length} racconti spiegati`} />
+          <Tile to="/salmi" icon="feather" scene="valley" title="Salmi per tema" subtitle="Le preghiere della Bibbia" />
         </div>
 
         <Section title="Libri">
-          <div className="mb-4 grid grid-cols-2 rounded-full border border-line bg-card p-1" role="tablist">
+          <div className="mb-6 grid grid-cols-2 rounded-full bg-card-2 p-1" role="tablist">
             {(['AT', 'NT'] as const).map((t) => (
               <button
                 key={t}
                 role="tab"
                 aria-selected={tab === t}
                 onClick={() => setTab(t)}
-                className={`rounded-full py-2 text-sm font-medium transition ${tab === t ? 'bg-night text-[#f3ebdd] dark:bg-gold dark:text-night' : 'text-muted'}`}
+                className={`min-h-11 rounded-full text-[0.92rem] font-semibold transition ${tab === t ? 'bg-card text-ink shadow-soft' : 'text-muted'}`}
               >
                 {t === 'AT' ? 'Antico Testamento' : 'Nuovo Testamento'}
               </button>
             ))}
           </div>
-          <div className="space-y-5">
+          <div className="space-y-7">
             {groups.map((g) => (
               <div key={g.cat}>
-                <h3 className="eyebrow mb-2 px-1">{g.cat}</h3>
-                <div className="card divide-y divide-line overflow-hidden">
+                <h3 className="title-display mb-2.5 text-[1.05rem]">{g.cat}</h3>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {g.books.map((b) => (
-                    <Link key={b.id} to={`/bibbia/${b.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-card-2">
-                      <span className="w-10 text-xs font-semibold text-gold">{b.abbr}</span>
-                      <span className="flex-1 font-medium">{b.name}</span>
-                      <span className="text-xs text-muted">{chapterCount(b.id)} cap.</span>
+                    <Link key={b.id} to={`/bibbia/${b.id}`} className="card-tap flex min-h-13 items-center justify-between gap-2 rounded-2xl! px-4 py-2.5">
+                      <span className="min-w-0 text-[0.95rem] leading-tight font-semibold">{b.name}</span>
+                      <span className="shrink-0 text-[0.8rem] font-medium text-muted" aria-label={`${chapterCount(b.id)} capitoli`}>
+                        {chapterCount(b.id)}
+                      </span>
                     </Link>
                   ))}
                 </div>
@@ -124,7 +124,7 @@ export function BibleHome() {
           </div>
         </Section>
 
-        <Link to="/info#bibbia" className="mt-8 flex items-start gap-2 px-1 text-xs text-muted">
+        <Link to="/info#bibbia" className="mt-9 flex items-start gap-2.5 text-[0.82rem] leading-relaxed text-muted">
           <Info className="mt-0.5 size-4 shrink-0" />
           <span>
             Testo: La Sacra Bibbia, versione Riveduta di Giovanni Luzzi (1924), di pubblico dominio. Tocca per sapere di più sulla traduzione e sulle sue caratteristiche.

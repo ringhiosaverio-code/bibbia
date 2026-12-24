@@ -30,15 +30,15 @@ export function BookPage() {
     <>
       <TopBar title={book.name} back="/bibbia" />
       <Page>
-        <p className="eyebrow px-1">
+        <p className="eyebrow">
           {book.t === 'AT' ? 'Antico Testamento' : 'Nuovo Testamento'} · {book.cat}
         </p>
-        <h1 className="title-display mt-1 px-1 text-4xl">{book.name}</h1>
-        <p className="mt-1 px-1 text-sm text-muted">
+        <h1 className="title-display mt-1 text-[1.85rem]">{book.name}</h1>
+        <p className="mt-1 text-sm text-muted">
           {chapters.length} {isPsalms ? 'salmi' : chapters.length === 1 ? 'capitolo' : 'capitoli'} · {chapters.reduce((a, b) => a + b, 0)} versetti
         </p>
         {isPsalms && (
-          <Link to="/salmi" className="btn-gold mt-4">
+          <Link to="/salmi" className="btn-soft mt-4">
             Salmi spiegati per tema
           </Link>
         )}
@@ -51,7 +51,7 @@ export function BookPage() {
                 key={n}
                 to={`/bibbia/${book.id}/${n}`}
                 className={`grid aspect-square place-items-center rounded-2xl border text-[0.95rem] font-medium transition active:scale-95 ${
-                  here ? 'border-gold bg-gold-bg text-gold' : 'border-line bg-card text-ink hover:border-gold-soft'
+                  here ? 'border-accent bg-accent-bg text-accent' : 'border-line bg-card-tap text-ink'
                 }`}
                 aria-label={`${isPsalms ? 'Salmo' : 'Capitolo'} ${n}${here ? ' (segnalibro)' : ''}`}
               >

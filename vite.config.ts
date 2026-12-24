@@ -36,8 +36,8 @@ export default defineConfig({
         scope: base,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#FAF6EE',
-        theme_color: '#141B33',
+        background_color: '#faf8f4',
+        theme_color: '#12163a',
         categories: ['books', 'lifestyle', 'education'],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -49,13 +49,24 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt}'],
         // I libri della Bibbia (4 MB) non sono pre-scaricati: vengono salvati alla prima lettura
         // oppure tutti insieme dal pulsante "Scarica la Bibbia per l'offline" nelle Impostazioni.
-        globIgnores: ['bible/*.json'],
+        // Dei caratteri serve solo l'alfabeto latino.
+        globIgnores: ['bible/*.json', '**/*-{cyrillic,cyrillic-ext,vietnamese,greek}-*.woff2'],
         // il libro dei Salmi è usato in molte pagine: sempre disponibile offline
         additionalManifestEntries: [{ url: 'bible/PSA.json', revision: 'riveduta-1' }],
         importScripts: ['sw-notifications.js'],
         navigateFallback: `${base}index.html`,
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         runtimeCaching: [
+          {
+            // paesaggi e locandine: salvati la prima volta che si vedono
+            urlPattern: ({ url }) => /\/(scene\/[a-z-]+\.webp|cartoni\/[a-z-]+\.jpg)$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'immagini-v1',
+              expiration: { maxEntries: 150 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
           {
             urlPattern: ({ url }) => /\/bible\/[0-9A-Z]{3}\.json$/.test(url.pathname),
             handler: 'CacheFirst',

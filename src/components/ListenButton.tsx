@@ -19,12 +19,12 @@ export function ListenButton({ sourceId, title, segments, label = 'Ascolta', com
   const text = isThis ? (status === 'playing' ? 'Pausa' : 'Riprendi') : label;
   if (compact)
     return (
-      <button onClick={onClick} className={`rounded-full p-2 hover:bg-card-2 ${isThis ? 'text-gold' : 'text-muted'}`} aria-label={text}>
+      <button onClick={onClick} className={`rounded-full p-2 hover:bg-card-2 ${isThis ? 'text-accent' : 'text-muted'}`} aria-label={text}>
         <Icon className="size-5" />
       </button>
     );
   return (
-    <button onClick={onClick} className={isThis ? 'btn-gold' : 'btn-ghost'}>
+    <button onClick={onClick} className={isThis ? 'btn-soft' : 'btn-ghost'}>
       <Icon className="size-4" />
       {text}
     </button>

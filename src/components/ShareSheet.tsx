@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Copy, Image as ImageIcon, MessageCircle, Share2 } from 'lucide-react';
 import { Sheet } from '@/components/ui/Sheet';
 import { toast } from '@/components/ui/toast';
+import { skyNow } from '@/components/SceneImage';
 import { IMAGE_FORMATS, IMAGE_THEMES, renderVerseImage, shareImage, shareText, whatsappUrl, type ImageFormat, type ImageTheme } from '@/lib/share';
 
 const RESULT_MSG = {
@@ -34,7 +35,7 @@ export function ShareButton({ title, text, verseImage, compact = true }: { title
 
 export function ShareSheet({ open, onClose, title, text, verseImage }: { open: boolean; onClose: () => void; title: string; text: string; verseImage?: { text: string; reference: string } }) {
   const [mode, setMode] = useState<'menu' | 'image'>('menu');
-  const [theme, setTheme] = useState<ImageTheme>('notte');
+  const [theme, setTheme] = useState<ImageTheme>(() => skyNow());
   const [format, setFormat] = useState<ImageFormat>('story');
   const [preview, setPreview] = useState<string | null>(null);
   const [blob, setBlob] = useState<Blob | null>(null);
@@ -75,7 +76,7 @@ export function ShareSheet({ open, onClose, title, text, verseImage }: { open: b
   };
   const doShareImage = async () => {
     if (!blob || !verseImage) return;
-    const name = `${verseImage.reference.replace(/[^\w]+/g, '-')}${format === 'story' ? '-storia' : ''}.png`;
+    const name = `${verseImage.reference.replace(/[^\w]+/g, '-')}${format === 'story' ? '-storia' : ''}.jpg`;
     const r = await shareImage(blob, name, verseImage.reference);
     if (RESULT_MSG[r]) toast(RESULT_MSG[r]);
     if (r !== 'cancelled') onClose();
@@ -86,33 +87,33 @@ export function ShareSheet({ open, onClose, title, text, verseImage }: { open: b
       {mode === 'menu' ? (
         <div className="grid gap-2">
           {verseImage && (
-            <button onClick={() => setMode('image')} className="card flex items-center gap-3 p-4 text-left">
-              <ImageIcon className="size-5 text-gold" />
+            <button onClick={() => setMode('image')} className="card-tap flex items-center gap-3.5 p-3 pr-4 text-left">
+              <span className="ico tinta"><ImageIcon className="size-5" /></span>
               <div>
-                <p className="font-medium">Crea un'immagine</p>
-                <p className="text-sm text-muted">Versetto su sfondo elegante, anche in formato Storia per Instagram e WhatsApp</p>
+                <p className="font-semibold">Crea un'immagine</p>
+                <p className="text-[0.87rem] leading-snug text-muted">Il versetto su un paesaggio, anche in formato Storia per Instagram e WhatsApp</p>
               </div>
             </button>
           )}
-          <a href={whatsappUrl(text)} target="_blank" rel="noopener noreferrer" onClick={onClose} className="card flex items-center gap-3 p-4 text-left">
-            <MessageCircle className="size-5 text-gold" />
+          <a href={whatsappUrl(text)} target="_blank" rel="noopener noreferrer" onClick={onClose} className="card-tap flex items-center gap-3.5 p-3 pr-4 text-left">
+            <span className="ico tinta-fede"><MessageCircle className="size-5" /></span>
             <div>
-              <p className="font-medium">Invia su WhatsApp</p>
-              <p className="text-sm text-muted">Apre WhatsApp con il testo pronto</p>
+              <p className="font-semibold">Invia su WhatsApp</p>
+              <p className="text-[0.87rem] text-muted">Apre WhatsApp con il testo pronto</p>
             </div>
           </a>
-          <button onClick={doShareText} className="card flex items-center gap-3 p-4 text-left">
-            <Share2 className="size-5 text-gold" />
+          <button onClick={doShareText} className="card-tap flex items-center gap-3.5 p-3 pr-4 text-left">
+            <span className="ico tinta"><Share2 className="size-5" /></span>
             <div>
-              <p className="font-medium">Condividi il testo</p>
-              <p className="text-sm text-muted">Messaggi, email, social</p>
+              <p className="font-semibold">Condividi il testo</p>
+              <p className="text-[0.87rem] text-muted">Messaggi, email, social</p>
             </div>
           </button>
-          <button onClick={doCopy} className="card flex items-center gap-3 p-4 text-left">
-            <Copy className="size-5 text-gold" />
+          <button onClick={doCopy} className="card-tap flex items-center gap-3.5 p-3 pr-4 text-left">
+            <span className="ico tinta-cammino"><Copy className="size-5" /></span>
             <div>
-              <p className="font-medium">Copia</p>
-              <p className="text-sm text-muted">Copia il testo negli appunti</p>
+              <p className="font-semibold">Copia</p>
+              <p className="text-[0.87rem] text-muted">Copia il testo negli appunti</p>
             </div>
           </button>
         </div>
@@ -128,10 +129,10 @@ export function ShareSheet({ open, onClose, title, text, verseImage }: { open: b
           <div className={`mx-auto w-full overflow-hidden rounded-2xl border border-line bg-card-2 ${format === 'story' ? 'aspect-[9/16] max-w-[13rem]' : 'aspect-[4/5] max-w-xs'}`}>
             {preview ? <img src={preview} alt={`Anteprima: ${verseImage?.reference}`} className="size-full object-cover" /> : <div className="grid size-full place-items-center text-sm text-muted">Creazione dell'immagine…</div>}
           </div>
-          <div className="mt-4 flex justify-center gap-2">
+          <div className="fila mt-4 pb-1" role="group" aria-label="Sfondo">
             {(Object.keys(IMAGE_THEMES) as ImageTheme[]).map((t) => (
-              <button key={t} onClick={() => setTheme(t)} className={`chip ${theme === t ? 'chip-active' : ''}`}>
-                <span className="size-3 rounded-full border border-line" style={{ background: `linear-gradient(135deg, ${IMAGE_THEMES[t].bg[0]}, ${IMAGE_THEMES[t].bg[1]})` }} />
+              <button key={t} onClick={() => setTheme(t)} className={`chip shrink-0 ${theme === t ? 'chip-active' : ''}`} aria-pressed={theme === t}>
+                <span className="size-4 rounded-full border border-line" style={{ background: `linear-gradient(180deg, ${IMAGE_THEMES[t].bg[0]}, ${IMAGE_THEMES[t].bg[1]})` }} />
                 {IMAGE_THEMES[t].label}
               </button>
             ))}

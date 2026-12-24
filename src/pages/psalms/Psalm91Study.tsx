@@ -45,9 +45,9 @@ export function Psalm91Study() {
           <div className="grid gap-3">
             {S.cautions.map((c) => (
               <div key={c.title} className="card flex gap-3 p-5">
-                <AlertCircle className="mt-1 size-5 shrink-0 text-gold" />
+                <AlertCircle className="mt-1 size-5 shrink-0 text-accent" />
                 <div>
-                  <h3 className="font-display text-xl font-semibold">{c.title}</h3>
+                  <h3 className="font-display text-[1.05rem] font-semibold">{c.title}</h3>
                   <p className="reading mt-1">{c.text}</p>
                 </div>
               </div>

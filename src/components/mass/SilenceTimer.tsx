@@ -46,7 +46,7 @@ export function SilenceTimer({ text, seconds, active }: { text: string; seconds:
           <circle cx="32" cy="32" r={R} fill="none" stroke="var(--line)" strokeWidth="3" />
           <circle cx="32" cy="32" r={R} fill="none" stroke="var(--lit)" strokeWidth="3" strokeLinecap="round" strokeDasharray={LEN} strokeDashoffset={LEN * (done ? 0 : 1 - (running ? left / seconds : 0))} className="transition-[stroke-dashoffset] duration-200 ease-linear" />
         </svg>
-        <span className="font-display text-lg font-semibold text-[var(--lit)] tabular-nums">{running ? clock(Math.ceil(left)) : done ? '✓' : clock(seconds)}</span>
+        <span className="font-display text-base font-semibold text-[var(--lit)] tabular-nums">{running ? clock(Math.ceil(left)) : done ? '✓' : clock(seconds)}</span>
       </button>
       <div className="min-w-0">
         <p className="text-[0.68rem] font-semibold tracking-[0.14em] text-[var(--lit)] uppercase">Silenzio</p>

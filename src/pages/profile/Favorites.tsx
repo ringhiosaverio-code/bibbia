@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { Bookmark, Trash2 } from 'lucide-react';
-import { TopBar, Page } from '@/components/layout/TopBar';
+import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { EmptyState } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/toast';
 import { useTitle } from '@/lib/hooks';
@@ -31,6 +31,7 @@ export function FavoritesPage() {
     <>
       <TopBar title="Preferiti" back="/profilo" />
       <Page>
+        <PageTitle title="Preferiti" />
         {favorites.length === 0 ? (
           <EmptyState
             icon={<Bookmark className="size-6" />}
@@ -44,7 +45,7 @@ export function FavoritesPage() {
           />
         ) : (
           <>
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+            <div className="fila pb-1">
               <button onClick={() => setFilter('all')} className={`chip shrink-0 ${filter === 'all' ? 'chip-active' : ''}`}>
                 Tutti · {favorites.length}
               </button>
@@ -58,10 +59,10 @@ export function FavoritesPage() {
               {list.map((f) => (
                 <li key={f.key} className="flex items-center gap-2 pr-2">
                   <Link to={f.href} className="min-w-0 flex-1 px-4 py-3 transition hover:bg-card-2">
-                    <p className="text-[0.7rem] font-semibold tracking-wide text-gold uppercase">{LABELS[f.type]}</p>
-                    <p className="truncate font-medium">{f.title}</p>
-                    {f.subtitle && <p className="line-clamp-2 text-sm text-muted">{f.subtitle}</p>}
-                    <p className="mt-0.5 text-[0.7rem] text-muted">Salvato il {formatShortDate(f.savedAt)}</p>
+                    <p className="text-[0.78rem] font-semibold text-accent">{LABELS[f.type]}</p>
+                    <p className="truncate font-semibold">{f.title}</p>
+                    {f.subtitle && <p className="line-clamp-2 text-[0.9rem] leading-snug text-muted">{f.subtitle}</p>}
+                    <p className="mt-1 text-[0.76rem] text-muted">Salvato il {formatShortDate(f.savedAt)}</p>
                   </Link>
                   <button
                     onClick={() => {

@@ -65,14 +65,14 @@ export function ThemeDetail() {
 
         <Section title="Con realismo">
           <div className="card flex gap-3 p-5">
-            <Scale className="mt-1 size-5 shrink-0 text-gold" />
+            <Scale className="mt-1 size-5 shrink-0 text-accent" />
             <p className="reading">{t.realism}</p>
           </div>
         </Section>
 
         <Section title="Un passo concreto">
-          <div className="card flex gap-3 bg-gold-bg/60 p-5">
-            <Footprints className="mt-1 size-5 shrink-0 text-gold" />
+          <div className="card flex gap-3 bg-accent-bg/60 p-5">
+            <Footprints className="mt-1 size-5 shrink-0 text-accent" />
             <p className="reading">{t.practice}</p>
           </div>
         </Section>
@@ -82,7 +82,7 @@ export function ThemeDetail() {
         </Section>
 
         <Section title="Altri temi">
-          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+          <div className="fila pb-1">
             {THEMES.filter((x) => x.id !== t.id).map((o) => (
               <Link key={o.id} to={`/motivazione/${o.id}`} className="chip shrink-0">
                 <ContentIcon name={o.icon} className="size-3.5" />

@@ -40,9 +40,9 @@ export function PathDetail() {
           <div className="mt-4">
             <div className="flex items-center gap-3">
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-card-2">
-                <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${pct}%` }} />
+                <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${pct}%` }} />
               </div>
-              <span className="text-sm font-semibold text-gold">
+              <span className="text-sm font-semibold text-accent">
                 {done.length}/{path.days.length}
               </span>
             </div>
@@ -55,7 +55,7 @@ export function PathDetail() {
                 {done.length ? `Continua: giorno ${nextDay}` : 'Inizia il percorso'}
               </Link>
             ) : (
-              <span className="btn-gold">
+              <span className="btn-soft">
                 <Check className="size-4" /> Percorso completato
               </span>
             )}
@@ -85,7 +85,7 @@ export function PathDetail() {
                 <li key={n}>
                   <Link to={`/percorsi/${path.id}/${n}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-card-2">
                     <span
-                      className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-semibold ${isDone ? 'bg-gold text-night' : n === nextDay ? 'border-2 border-gold text-gold' : 'bg-card-2 text-muted'}`}
+                      className={`grid size-9 shrink-0 place-items-center rounded-full text-sm font-semibold ${isDone ? 'bg-accent text-night' : n === nextDay ? 'border-2 border-accent text-accent' : 'bg-card-2 text-muted'}`}
                     >
                       {isDone ? <Check className="size-4" /> : n}
                     </span>

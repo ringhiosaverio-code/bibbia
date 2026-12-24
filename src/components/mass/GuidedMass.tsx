@@ -103,7 +103,7 @@ export function GuidedMass({
             <X className="size-6" />
           </button>
           <div className="min-w-0 flex-1 text-center">
-            <p className="truncate font-display text-lg leading-tight font-semibold">{c.name}</p>
+            <p className="truncate font-display text-base leading-tight font-semibold">{c.name}</p>
             <p className="text-xs text-muted">
               Passo {index + 1} di {steps.length}
             </p>
@@ -138,7 +138,7 @@ export function GuidedMass({
         <article key={step.id} className="mx-auto max-w-2xl animate-fade-up px-5 pt-6 pb-10">
           <div className="mb-5 text-center">
             <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-[var(--lit)] uppercase">{PART_TITLE[step.part]}</p>
-            <h2 className={`title-display mt-1 mb-2 text-[1.9rem] leading-tight ${active === 'titolo' ? 'tts-active' : ''}`}>{step.title}</h2>
+            <h2 className={`title-display mt-1 mb-2 text-[1.55rem] leading-tight ${active === 'titolo' ? 'tts-active' : ''}`}>{step.title}</h2>
             {step.posture && <PostureChip posture={step.posture} />}
           </div>
           <MassStepBlocks step={step} verses={verses} massKey={c.key} active={active} />

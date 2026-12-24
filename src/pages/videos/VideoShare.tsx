@@ -112,11 +112,11 @@ function FileActions({ video, file }: { video: VideoStory; file: VideoFile }) {
       {stage.s === 'loading' && (
         <div className="rounded-2xl border border-line bg-card-2 px-4 py-3" role="status">
           <p className="flex items-center gap-2 text-sm text-ink-soft">
-            <LoaderCircle className="size-4 animate-spin text-gold" />
+            <LoaderCircle className="size-4 animate-spin text-accent" />
             Preparo il video… {pct}%
           </p>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
-            <div className="h-full rounded-full bg-gold transition-[width]" style={{ width: `${pct}%` }} />
+            <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${pct}%` }} />
           </div>
         </div>
       )}
@@ -126,13 +126,13 @@ function FileActions({ video, file }: { video: VideoStory; file: VideoFile }) {
             <Send className="size-4" />
             Video pronto: invialo ora
           </button>
-          <p className="px-1 text-xs text-muted">Si apre la condivisione del telefono: scegli WhatsApp o un'altra app.</p>
+          <p className="text-xs text-muted">Si apre la condivisione del telefono: scegli WhatsApp o un'altra app.</p>
         </>
       )}
       {stage.s === 'error' && (
         <p className="rounded-2xl border border-rose/40 px-4 py-3 text-sm text-ink-soft" role="alert">
           {stage.offline ? 'Serve la connessione a Internet per preparare il video.' : 'Non è stato possibile preparare il video.'}{' '}
-          <button onClick={prepare} className="font-medium text-gold">
+          <button onClick={prepare} className="font-medium text-accent">
             Riprova
           </button>
         </p>
@@ -141,7 +141,7 @@ function FileActions({ video, file }: { video: VideoStory; file: VideoFile }) {
         <Download className="size-4" />
         Scarica il video (MP4 · {formatMB(file.bytes)})
       </a>
-      {!shareable && <p className="px-1 text-xs text-muted">Dopo averlo scaricato puoi allegarlo in una chat di WhatsApp come qualunque altro video.</p>}
+      {!shareable && <p className="text-xs text-muted">Dopo averlo scaricato puoi allegarlo in una chat di WhatsApp come qualunque altro video.</p>}
     </div>
   );
 }

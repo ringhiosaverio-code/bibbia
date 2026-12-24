@@ -1,54 +1,86 @@
 @import 'tailwindcss';
-@import '@fontsource/cormorant-garamond/500.css';
-@import '@fontsource/cormorant-garamond/600.css';
-@import '@fontsource/cormorant-garamond/700.css';
-@import '@fontsource/cormorant-garamond/500-italic.css';
-@import '@fontsource-variable/lora';
-@import '@fontsource-variable/lora/wght-italic.css';
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/newsreader/wght-italic.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ───────────── Design system: LA PAROLA ─────────────
-   Avorio, beige, bianco caldo, blu notte, dettagli oro. */
+   Avorio e bianco caldo, blu notte per le azioni, oro per i dettagli.
+   Plus Jakarta Sans è la voce dell'app; Newsreader quella della Scrittura e delle letture lunghe. */
 :root {
-  --bg: #faf6ee; /* avorio */
-  --bg-soft: #f4ecdf; /* beige chiaro */
-  --card: #fffdf8; /* bianco caldo */
-  --card-2: #f7f0e3;
-  --line: #e7dcc8;
-  --ink: #1b2340; /* blu notte */
-  --ink-soft: #3a4262;
-  --muted: #6e6b73;
-  --gold: #a8802f;
-  --gold-soft: #d9b966;
-  --gold-bg: #f6ecd3;
-  --night: #141b33;
-  --accent-rose: #b5655a;
-  --accent-sage: #5f7d6b;
-  --shadow: 0 1px 2px rgb(27 35 64 / 0.05), 0 8px 24px -12px rgb(27 35 64 / 0.18);
+  --bg: #faf8f4; /* avorio */
+  --bg-soft: #f3efe7;
+  --card: #ffffff;
+  --card-2: #f5f2ec;
+  --card-line: rgb(25 27 52 / 0.055);
+  --line: #ebe6dc;
+  --ink: #171a31; /* blu notte */
+  --ink-soft: #3f425a;
+  --muted: #696a7c;
+  --accent: #2f3c92; /* collegamenti, icone attive */
+  --accent-bg: #ebeefa;
+  --brand: #20265c; /* pulsanti principali */
+  --brand-ink: #ffffff;
+  --gold: #8d610d;
+  --gold-soft: #f0c36a;
+  --gold-bg: #fdf1d9;
+  --night: #12163a;
+  --accent-rose: #ad3c4e;
+  --accent-sage: #2c7058;
+  --shadow: 0 1px 2px rgb(23 26 49 / 0.04), 0 12px 32px -16px rgb(23 26 49 / 0.18);
+  --shadow-up: 0 2px 6px rgb(23 26 49 / 0.05), 0 18px 44px -16px rgb(23 26 49 / 0.28);
   --reading-scale: 1;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #10162b;
-  --bg-soft: #151c35;
-  --card: #18203d;
-  --card-2: #1e2748;
-  --line: #2b3458;
-  --ink: #f3ebdd;
-  --ink-soft: #d8cfbf;
-  --muted: #a7a3ae;
-  --gold: #e0c275;
-  --gold-soft: #b8913a;
-  --gold-bg: #2a2a3a;
-  --night: #0b1022;
-  --accent-rose: #e3988c;
-  --accent-sage: #9cc1a9;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.6);
+  --bg: #0c0f22;
+  --bg-soft: #11152c;
+  --card: #161a34;
+  --card-2: #1f2443;
+  --card-line: rgb(255 255 255 / 0.055);
+  --line: #2a2f52;
+  --ink: #f4f2ed;
+  --ink-soft: #cfcfdb;
+  --muted: #a2a3b8;
+  --accent: #f0c877;
+  --accent-bg: #2d2c3d;
+  --brand: #f0c877;
+  --brand-ink: #171a31;
+  --gold: #f0c877;
+  --gold-soft: #d9a94a;
+  --gold-bg: #2d2c3d;
+  --night: #070a1c;
+  --accent-rose: #f0a0a8;
+  --accent-sage: #93cdb2;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 34px -18px rgb(0 0 0 / 0.7);
+  --shadow-up: 0 2px 6px rgb(0 0 0 / 0.35), 0 20px 48px -18px rgb(0 0 0 / 0.85);
   color-scheme: dark;
 }
+
+/* Ogni sezione ha la sua tinta: si riconosce a colpo d'occhio (icone, etichette, riquadri) */
+.tinta { --t: var(--accent); }
+.tinta-bibbia { --t: #2f55c4; }
+.tinta-storie { --t: #a84a22; }
+.tinta-salmi { --t: #0d7268; }
+.tinta-cartoni { --t: #b8334e; }
+.tinta-momenti { --t: #a8397d; }
+.tinta-preghiere { --t: #6746c3; }
+.tinta-percorsi { --t: #8a5b08; }
+.tinta-fede { --t: #35702e; }
+.tinta-messa { --t: #8d610d; }
+.tinta-cammino { --t: #4a5578; }
+.dark .tinta-bibbia { --t: #9db8ff; }
+.dark .tinta-storie { --t: #f4ab85; }
+.dark .tinta-salmi { --t: #7fd6c8; }
+.dark .tinta-cartoni { --t: #ff9fb0; }
+.dark .tinta-momenti { --t: #f0a2d3; }
+.dark .tinta-preghiere { --t: #c4b0ff; }
+.dark .tinta-percorsi { --t: #f0c877; }
+.dark .tinta-fede { --t: #a5d79b; }
+.dark .tinta-messa { --t: #f0c877; }
+.dark .tinta-cammino { --t: #b9c1de; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -59,25 +91,32 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-gold-bg: var(--gold-bg);
   --color-night: var(--night);
   --color-rose: var(--accent-rose);
   --color-sage: var(--accent-sage);
-  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-serif: 'Lora Variable', Georgia, serif;
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-tinta: var(--t);
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-sans);
+  --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
   --shadow-soft: var(--shadow);
-  --radius-card: 1.25rem;
+  --shadow-lift: var(--shadow-up);
+  --radius-card: 1.5rem;
 }
 
 @theme {
-  --animate-fade-up: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-fade-in: fade-in 0.3s ease-out both;
   --animate-sheet-up: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-respiro: respiro 26s ease-in-out infinite alternate;
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: none; }
   }
   @keyframes fade-in {
@@ -87,6 +126,11 @@
   @keyframes sheet-up {
     from { transform: translateY(100%); }
     to { transform: none; }
+  }
+  /* il paesaggio della Home si avvicina e si allontana pianissimo */
+  @keyframes respiro {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
   }
 }
 
@@ -101,21 +145,24 @@
     min-height: 100dvh;
     overscroll-behavior-y: none;
   }
-  /* Cormorant usa numeri "antichi" (l'1 sembra una I): per date e riferimenti servono numeri allineati */
-  .font-display,
-  .title-display {
-    font-variant-numeric: lining-nums;
+  /* le pagine entrano con una dissolvenza leggera */
+  main {
+    animation: pagina 0.34s ease-out;
   }
   ::selection {
     background: color-mix(in srgb, var(--gold-soft) 45%, transparent);
   }
   :focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
   button {
     cursor: pointer;
+  }
+  /* un testo lungo su una riga sola non deve allargare la pagina oltre lo schermo */
+  .grid > * {
+    min-width: 0;
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -127,59 +174,81 @@
   }
 }
 
+@keyframes pagina {
+  from { opacity: 0; }
+}
+
 @layer components {
   .card {
-    @apply rounded-[var(--radius-card)] border border-line bg-card shadow-soft;
+    @apply rounded-[var(--radius-card)] bg-card shadow-soft;
+    border: 1px solid var(--card-line);
+  }
+  /* riquadro che si tocca: si solleva appena, e cede sotto il dito */
+  .card-tap {
+    @apply rounded-[var(--radius-card)] bg-card shadow-soft transition duration-200 hover:shadow-lift active:scale-[0.98];
+    border: 1px solid var(--card-line);
   }
   .eyebrow {
-    @apply text-[0.7rem] font-semibold tracking-[0.16em] text-gold uppercase;
+    @apply text-[0.8rem] leading-snug font-semibold text-accent;
   }
   .title-display {
-    @apply font-display font-semibold tracking-tight text-ink;
+    @apply font-display font-bold tracking-[-0.028em] text-ink;
   }
   /* Testo lungo da leggere (racconti, spiegazioni) */
   .reading {
     @apply font-serif text-ink-soft;
-    font-size: calc(1.02rem * var(--reading-scale));
-    line-height: 1.75;
+    font-size: calc(1.14rem * var(--reading-scale));
+    line-height: 1.62;
   }
   .reading p + p {
-    margin-top: 0.9em;
+    margin-top: 0.85em;
   }
   /* Testo biblico */
   .scripture {
     @apply font-serif text-ink;
-    font-size: calc(1.06rem * var(--reading-scale));
-    line-height: 1.8;
+    font-size: calc(1.2rem * var(--reading-scale));
+    line-height: 1.62;
     white-space: pre-line;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition active:scale-[0.97] disabled:opacity-50;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.93rem] font-semibold transition active:scale-[0.97] disabled:opacity-50;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition active:scale-[0.97] disabled:opacity-50 bg-night text-[#f3ebdd] shadow-soft hover:brightness-110 dark:bg-gold dark:text-night;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[0.93rem] font-semibold text-brand-ink shadow-soft transition hover:brightness-110 active:scale-[0.97] disabled:opacity-50;
   }
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition active:scale-[0.97] disabled:opacity-50 border border-line bg-card text-ink hover:bg-card-2;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line bg-card px-5 py-2.5 text-[0.93rem] font-semibold text-ink transition hover:bg-card-2 active:scale-[0.97] disabled:opacity-50;
   }
-  .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition active:scale-[0.97] disabled:opacity-50 bg-gold-bg text-gold hover:brightness-95;
+  .btn-soft {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent-bg px-5 py-2.5 text-[0.93rem] font-semibold text-accent transition hover:brightness-95 active:scale-[0.97] disabled:opacity-50;
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-xs font-medium text-ink-soft transition hover:border-gold-soft;
+    @apply inline-flex min-h-10 items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-[0.87rem] font-semibold text-ink-soft transition hover:bg-card-2 active:scale-[0.97];
   }
   .chip-active {
-    @apply border-gold bg-gold-bg text-gold;
+    @apply border-brand bg-brand text-brand-ink hover:bg-brand;
   }
   .input {
-    @apply w-full rounded-2xl border border-line bg-card px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted focus:border-gold focus:outline-none;
+    @apply min-h-12 w-full rounded-2xl border border-line bg-card px-4 py-3 text-base text-ink transition placeholder:text-muted focus:border-accent focus:shadow-[0_0_0_4px_var(--accent-bg)] focus:outline-none;
   }
   .label-badge {
-    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold tracking-wide uppercase;
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.72rem] leading-none font-semibold;
+  }
+  /* icona nel suo quadratino morbido, della tinta della sezione */
+  .ico {
+    @apply grid size-11 shrink-0 place-items-center rounded-[0.95rem] text-tinta;
+    background: color-mix(in srgb, var(--t) 12%, var(--card));
+  }
+  .dark .ico {
+    background: color-mix(in srgb, var(--t) 17%, var(--card));
   }
   .gold-rule {
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+  }
+  /* testo chiaro sopra un'immagine */
+  .su-foto {
+    text-shadow: 0 1px 2px rgb(8 10 34 / 0.35), 0 2px 18px rgb(8 10 34 / 0.45);
   }
 }
 
@@ -195,36 +264,53 @@
     display: none;
   }
 }
+/* fila che scorre di lato, un riquadro alla volta */
+@utility fila {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1.25rem;
+  margin-inline: -1.25rem;
+  padding-inline: 1.25rem;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    scroll-snap-align: start;
+  }
+}
 
 /* Colori liturgici: --lit per testi e dettagli, --lit-bg per i fondi, --lit-band per la fascia */
-.lit-verde { --lit: #47704f; --lit-bg: #e9f0e4; --lit-band: #3d6246; }
-.lit-viola { --lit: #6d4a8c; --lit-bg: #efe8f4; --lit-band: #553a70; }
-.lit-bianco { --lit: #a8802f; --lit-bg: #f6ecd3; --lit-band: #b48f43; }
-.lit-rosso { --lit: #a63a32; --lit-bg: #f8e6e0; --lit-band: #96322b; }
-.lit-rosa { --lit: #b45a78; --lit-bg: #f9e8ec; --lit-band: #b2607c; }
-.dark .lit-verde { --lit: #98c3a3; --lit-bg: #1d2f38; --lit-band: #3d6246; }
-.dark .lit-viola { --lit: #c3a6e0; --lit-bg: #29264a; --lit-band: #5b3f78; }
-.dark .lit-bianco { --lit: #e0c275; --lit-bg: #2a2a3a; --lit-band: #9a7830; }
-.dark .lit-rosso { --lit: #ec9c90; --lit-bg: #35243a; --lit-band: #8c322c; }
-.dark .lit-rosa { --lit: #eda7bd; --lit-bg: #35273f; --lit-band: #a05570; }
+.lit-verde { --lit: #35694a; --lit-bg: #e8f2ea; --lit-band: #2f6246; }
+.lit-viola { --lit: #67429b; --lit-bg: #f0eafa; --lit-band: #4c3380; }
+.lit-bianco { --lit: #8d610d; --lit-bg: #fdf1d9; --lit-band: #a9781f; }
+.lit-rosso { --lit: #a8332c; --lit-bg: #fbe9e6; --lit-band: #98302a; }
+.lit-rosa { --lit: #ad4a70; --lit-bg: #fbe8ef; --lit-band: #b2557a; }
+.dark .lit-verde { --lit: #95ccab; --lit-bg: #1a2e35; --lit-band: #2f6246; }
+.dark .lit-viola { --lit: #cbb2f2; --lit-bg: #292650; --lit-band: #523886; }
+.dark .lit-bianco { --lit: #f0c877; --lit-bg: #2d2c3d; --lit-band: #94691c; }
+.dark .lit-rosso { --lit: #f2a49a; --lit-bg: #37243c; --lit-band: #8c322c; }
+.dark .lit-rosa { --lit: #f2aec5; --lit-bg: #362643; --lit-band: #a05070; }
 
 /* Capolettera delle letture, come nei messali */
 .drop-cap {
   float: left;
-  margin: 0.08em 0.06em 0 0;
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 3.4em;
+  margin: 0.08em 0.08em 0 0;
+  font-family: var(--font-serif);
+  font-size: 3.3em;
   font-weight: 600;
-  line-height: 0.74;
+  line-height: 0.76;
   text-transform: uppercase;
   color: var(--lit);
 }
 
 /* Versetto in lettura vocale */
 .tts-active {
-  background: color-mix(in srgb, var(--gold-soft) 22%, transparent);
+  background: color-mix(in srgb, var(--gold-soft) 24%, transparent);
   border-radius: 0.5rem;
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold-soft) 22%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold-soft) 24%, transparent);
   transition: background 0.3s;
 }
 

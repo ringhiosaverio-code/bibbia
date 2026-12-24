@@ -23,11 +23,11 @@ export function AboutPage() {
     <>
       <TopBar title="Informazioni e fonti" back="/profilo" />
       <Page>
-        <h1 className="title-display px-1 text-[2.2rem] leading-tight">La Parola – Ogni giorno con Dio</h1>
-        <p className="reading mt-2 px-1">
+        <h1 className="title-display text-[1.8rem] leading-tight">La Parola – Ogni giorno con Dio</h1>
+        <p className="reading mt-2">
           Un'app per leggere la Bibbia ogni giorno, trovare una parola per ciò che si vive e imparare a pregare. Funziona sul tuo dispositivo, anche offline, senza account e senza pubblicità.
         </p>
-        <p className="mt-3 px-1 text-sm text-muted">
+        <p className="mt-3 text-sm text-muted">
           Contenuti: {MOMENTS.length} momenti · {STORIES.length} storie · {PSALMS.length} salmi spiegati · {PRAYERS.length} preghiere · {THEMES.length} temi · {PATHS.length} percorsi · {VERSES.length} versetti spiegati.
         </p>
 
@@ -129,7 +129,7 @@ export function AboutPage() {
         <Block title="Crediti e licenze">
           <ul className="list-disc space-y-1 pl-5">
             <li>Testo biblico: Riveduta (G. Luzzi, 1924/1925), pubblico dominio.</li>
-            <li>Caratteri: Cormorant Garamond, Lora e Inter (SIL Open Font License), inclusi nell'app.</li>
+            <li>Caratteri: Plus Jakarta Sans e Newsreader (SIL Open Font License), inclusi nell'app.</li>
             <li>Icone: Lucide (licenza ISC).</li>
             <li>Illustrazioni: disegni originali in SVG realizzati per La Parola.</li>
             <li>Musica e suoni d'ambiente dei video-racconti: originali, generati dall'app mentre il video scorre (Web Audio API), senza file esterni né licenze.</li>
@@ -154,8 +154,8 @@ export function NotFoundPage() {
       <TopBar title="La Parola" />
       <Page>
         <div className="card mt-10 p-8 text-center">
-          <Compass className="mx-auto size-10 text-gold" />
-          <h1 className="title-display mt-3 text-3xl">Pagina non trovata</h1>
+          <Compass className="mx-auto size-10 text-accent" />
+          <h1 className="title-display mt-3 text-2xl">Pagina non trovata</h1>
           <p className="mt-2 text-sm text-muted">Il collegamento potrebbe essere errato. Torna alla Home o cerca ciò che ti serve.</p>
           <div className="mt-5 flex justify-center gap-2">
             <Link to="/" className="btn-primary">

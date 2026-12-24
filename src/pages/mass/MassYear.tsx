@@ -60,10 +60,10 @@ export function MassYearPage() {
             <span className="size-9" />
           )}
           <div className="text-center">
-            <h2 className="font-display text-2xl font-semibold">
+            <h1 className="title-display text-[1.35rem]">
               Anno liturgico {y - 1}-{y}
-            </h2>
-            <p className="text-sm text-muted">
+            </h1>
+            <p className="text-[0.9rem] text-muted">
               Anno {letter} · Vangelo di {YEAR_GOSPEL[letter]}
             </p>
           </div>
@@ -77,14 +77,14 @@ export function MassYearPage() {
         </div>
         {!here && (
           <div className="mt-2 text-center">
-            <Link to="/messa/anno" className="text-sm font-medium text-gold">
+            <Link to="/messa/anno" className="text-sm font-medium text-accent">
               Torna a quest'anno
             </Link>
           </div>
         )}
         {groups.map((g, i) => (
           <section key={i} className="mt-8">
-            <h3 className="eyebrow mb-3 px-1">{TIME_NAME[g.time]}</h3>
+            <h2 className="title-display mb-3 text-[1.2rem]">{TIME_NAME[g.time]}</h2>
             <ul className="card divide-y divide-line overflow-hidden">
               {g.items.map((c) => {
                 const info = gospelInfo(c.id, c.year);
@@ -98,7 +98,7 @@ export function MassYearPage() {
                           {massDate(c.date)}
                           {isNext && <strong className="font-semibold text-[var(--lit)]"> · la prossima</strong>}
                         </span>
-                        <span className="block leading-snug font-medium text-ink">
+                        <span className="block leading-snug font-semibold text-ink">
                           {c.name}
                           {c.detail && <span className="font-normal text-muted"> · {c.detail}</span>}
                         </span>
@@ -114,7 +114,7 @@ export function MassYearPage() {
             </ul>
           </section>
         ))}
-        <p className="mt-4 px-1 text-xs leading-relaxed text-muted">Calendario calcolato secondo l'uso della Chiesa in Italia: domeniche, feste di precetto, Ceneri, Triduo pasquale e commemorazione dei defunti. Le feste del patrono e della propria diocesi possono cambiare qualche domenica.</p>
+        <p className="mt-4 text-xs leading-relaxed text-muted">Calendario calcolato secondo l'uso della Chiesa in Italia: domeniche, feste di precetto, Ceneri, Triduo pasquale e commemorazione dei defunti. Le feste del patrono e della propria diocesi possono cambiare qualche domenica.</p>
       </Page>
     </>
   );

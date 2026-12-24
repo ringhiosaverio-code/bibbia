@@ -1,10 +1,52 @@
 {
  "episodes": {
   "samaritana": {
-   "v": "a1da1ce2",
+   "v": "36b07b73",
    "hash": "1a343cab4cb441",
-   "bytes": 13385240,
+   "bytes": 13388159,
    "duration": 151.6
+  },
+  "davide-e-golia": {
+   "v": "899a7d1f",
+   "hash": "1fcf10bcac8b8c",
+   "bytes": 13404410,
+   "duration": 174.3
+  },
+  "elia": {
+   "v": "7975ed14",
+   "hash": "1c7db6333acc49",
+   "bytes": 13458601,
+   "duration": 169.9
+  },
+  "figliol-prodigo": {
+   "v": "b6605247",
+   "hash": "4dfee52262bce",
+   "bytes": 13407342,
+   "duration": 173.6
+  },
+  "pietro-acque": {
+   "v": "90c3e0f5",
+   "hash": "13bd410cbdfbd3",
+   "bytes": 13267727,
+   "duration": 137.6
+  },
+  "zaccheo": {
+   "v": "cc5404dd",
+   "hash": "e529f34be9136",
+   "bytes": 13357554,
+   "duration": 149.8
+  },
+  "gedeone": {
+   "v": "cf03f9cb",
+   "hash": "1203e72da0fa78",
+   "bytes": 13372283,
+   "duration": 152.3
+  },
+  "bartimeo": {
+   "v": "4c7156c0",
+   "hash": "17766adf2901e6",
+   "bytes": 12562146,
+   "duration": 135.2
   }
  },
  "status": {}

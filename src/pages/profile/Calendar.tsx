@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { BookOpen, ChevronLeft, ChevronRight, Compass, HandHeart, PenLine } from 'lucide-react';
-import { TopBar, Page } from '@/components/layout/TopBar';
+import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { Section } from '@/components/ui/primitives';
 import { MassDayLinks } from '@/components/mass/MassCard';
 import { useTitle } from '@/lib/hooks';
@@ -44,14 +44,15 @@ export function CalendarPage() {
     <>
       <TopBar title="Calendario spirituale" back="/profilo" />
       <Page>
-        <div className="card grid grid-cols-2 gap-2 p-4 text-center">
-          <div>
-            <p className="font-display text-3xl font-semibold text-gold">{currentStreak(activity)}</p>
-            <p className="text-xs text-muted">giorni di fila</p>
+        <PageTitle title="Calendario spirituale" />
+        <div className="grid grid-cols-2 gap-2.5 text-center">
+          <div className="card p-4">
+            <p className="title-display text-[1.9rem] leading-none tabular-nums">{currentStreak(activity)}</p>
+            <p className="mt-1.5 text-[0.8rem] font-medium text-muted">giorni di fila</p>
           </div>
-          <div>
-            <p className="font-display text-3xl font-semibold text-gold">{monthActive}</p>
-            <p className="text-xs text-muted">giorni attivi questo mese</p>
+          <div className="card p-4">
+            <p className="title-display text-[1.9rem] leading-none tabular-nums">{monthActive}</p>
+            <p className="mt-1.5 text-[0.8rem] font-medium text-muted">giorni attivi questo mese</p>
           </div>
         </div>
 
@@ -60,7 +61,7 @@ export function CalendarPage() {
             <button onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))} className="rounded-full p-2 hover:bg-card-2" aria-label="Mese precedente">
               <ChevronLeft className="size-5" />
             </button>
-            <p className="font-display text-xl font-semibold capitalize">{monthFmt.format(cursor)}</p>
+            <p className="title-display text-[1.1rem] first-letter:uppercase">{monthFmt.format(cursor)}</p>
             <button onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))} className="rounded-full p-2 hover:bg-card-2" aria-label="Mese successivo">
               <ChevronRight className="size-5" />
             </button>
@@ -82,15 +83,15 @@ export function CalendarPage() {
                 <button
                   key={k}
                   onClick={() => setSelected(k)}
-                  className={`relative flex aspect-square flex-col items-center justify-center rounded-xl text-sm transition ${isSel ? 'bg-night text-[#f3ebdd] dark:bg-gold dark:text-night' : 'hover:bg-card-2'} ${
-                    isToday && !isSel ? 'ring-1 ring-gold' : ''
+                  className={`relative flex aspect-square flex-col items-center justify-center rounded-2xl text-[0.93rem] font-medium transition ${isSel ? 'bg-brand text-brand-ink' : 'hover:bg-card-2'} ${
+                    isToday && !isSel ? 'ring-2 ring-accent' : ''
                   }`}
                   aria-label={`${formatFullDate(d)}${a ? ', con attività' : ''}`}
                   aria-pressed={isSel}
                 >
                   <span className={feastKeys.has(k) ? 'font-bold' : ''}>{d.getDate()}</span>
                   <span className="absolute bottom-1 flex gap-0.5">
-                    {a?.read ? <span className="size-1 rounded-full bg-gold" /> : null}
+                    {a?.read ? <span className="size-1 rounded-full bg-accent" /> : null}
                     {a?.prayed ? <span className="size-1 rounded-full bg-sage" /> : null}
                     {a?.journal ? <span className="size-1 rounded-full bg-rose" /> : null}
                     {a?.path ? <span className="size-1 rounded-full bg-sky-500" /> : null}
@@ -102,7 +103,7 @@ export function CalendarPage() {
           </div>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.7rem] text-muted">
             <span className="flex items-center gap-1">
-              <span className="size-2 rounded-full bg-gold" /> lettura
+              <span className="size-2 rounded-full bg-accent" /> lettura
             </span>
             <span className="flex items-center gap-1">
               <span className="size-2 rounded-full bg-sage" /> preghiera
@@ -118,7 +119,7 @@ export function CalendarPage() {
         </div>
 
         <div className="card mt-4 p-5">
-          <p className="font-display text-2xl font-semibold capitalize">{formatFullDate(sel)}</p>
+          <h2 className="title-display text-[1.25rem] first-letter:uppercase">{formatFullDate(sel)}</h2>
           <p className="mt-1 flex items-center gap-2 text-sm text-muted">
             <span className="size-2.5 rounded-full" style={{ background: selSeason.color }} />
             {selSeason.name}
@@ -152,13 +153,13 @@ export function CalendarPage() {
             </div>
           )}
           {selJournal.map((j) => (
-            <Link key={j.id} to={`/profilo/diario/${j.id}`} className="mt-3 block rounded-xl bg-card-2 p-3 text-sm">
-              <span className="font-medium">{j.title || 'Pagina di diario'}</span>
+            <Link key={j.id} to={`/profilo/diario/${j.id}`} className="mt-3 block rounded-2xl bg-card-2 p-3.5 text-[0.93rem]">
+              <span className="block font-semibold">{j.title || 'Pagina di diario'}</span>
               <span className="line-clamp-2 text-muted">{j.text}</span>
             </Link>
           ))}
           <MassDayLinks date={sel} />
-          <Link to={selected === dayKey(today) ? '/' : `/giorno/${selected}`} className="btn-gold mt-4">
+          <Link to={selected === dayKey(today) ? '/' : `/giorno/${selected}`} className="btn-soft mt-4">
             Versetto, preghiera e storia di quel giorno
           </Link>
         </div>
@@ -168,16 +169,16 @@ export function CalendarPage() {
             {upcomingFeasts(today, 5).map((f) => (
               <li key={f.name + f.date.toISOString()}>
                 <button onClick={() => (setCursor(new Date(f.date.getFullYear(), f.date.getMonth(), 1)), setSelected(dayKey(f.date)))} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-card-2">
-                  <span className="w-24 shrink-0 text-sm font-semibold text-gold">{formatShortDate(f.date)}</span>
+                  <span className="w-24 shrink-0 text-sm font-semibold text-accent">{formatShortDate(f.date)}</span>
                   <span>
-                    <span className="block font-medium">{f.name}</span>
+                    <span className="block font-semibold">{f.name}</span>
                     <span className="block text-xs text-muted">{f.description}</span>
                   </span>
                 </button>
               </li>
             ))}
           </ul>
-          <p className="mt-2 px-1 text-xs text-muted">Date calcolate secondo il calendario liturgico cattolico romano (Pasqua gregoriana). Le altre confessioni cristiane possono seguire calendari diversi.</p>
+          <p className="mt-2 text-xs text-muted">Date calcolate secondo il calendario liturgico cattolico romano (Pasqua gregoriana). Le altre confessioni cristiane possono seguire calendari diversi.</p>
         </Section>
       </Page>
     </>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Bell, CalendarPlus, Download, HardDriveDownload, Monitor, Moon, Plus, Sun, Trash2, Upload, Volume2, X } from 'lucide-react';
-import { TopBar, Page } from '@/components/layout/TopBar';
+import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { ToggleRow } from '@/components/ui/ToggleRow';
 import { toast } from '@/components/ui/toast';
 import { useTitle } from '@/lib/hooks';
@@ -17,9 +17,9 @@ import { dayKey } from '@/lib/date';
 function Group({ title, children, hint }: { title: string; children: ReactNode; hint?: ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="eyebrow mb-2 px-1">{title}</h2>
-      <div className="space-y-2">{children}</div>
-      {hint && <div className="mt-2 px-1 text-xs leading-relaxed text-muted">{hint}</div>}
+      <h2 className="title-display mb-3 text-[1.2rem]">{title}</h2>
+      <div className="space-y-2.5">{children}</div>
+      {hint && <div className="mt-3 text-[0.82rem] leading-relaxed text-muted">{hint}</div>}
     </section>
   );
 }
@@ -104,6 +104,7 @@ export function SettingsPage() {
     <>
       <TopBar title="Impostazioni" back="/profilo" search={false} />
       <Page>
+        <PageTitle title="Impostazioni" />
         <Group title="Profilo">
           <label className="block">
             <span className="sr-only">Nome</span>
@@ -120,7 +121,7 @@ export function SettingsPage() {
                 ['dark', 'Scuro', Moon],
               ] as const
             ).map(([id, label, Icon]) => (
-              <button key={id} onClick={() => updateSettings({ theme: id })} className={`card flex flex-col items-center gap-1.5 py-3 text-sm ${settings.theme === id ? 'border-gold text-gold' : ''}`} aria-pressed={settings.theme === id}>
+              <button key={id} onClick={() => updateSettings({ theme: id })} className={`flex min-h-[4.75rem] flex-col items-center justify-center gap-1.5 rounded-3xl text-[0.9rem] font-semibold transition active:scale-95 ${settings.theme === id ? 'bg-brand text-brand-ink' : 'border border-line bg-card text-ink-soft'}`} aria-pressed={settings.theme === id}>
                 <Icon className="size-5" />
                 {label}
               </button>
@@ -128,7 +129,7 @@ export function SettingsPage() {
           </div>
           <label className="card block px-4 py-3">
             <span className="text-sm font-medium">Dimensione del testo · {Math.round(settings.fontScale * 100)}%</span>
-            <input type="range" min={0.85} max={1.5} step={0.05} value={settings.fontScale} onChange={(e) => updateSettings({ fontScale: Number(e.target.value) })} className="mt-2 w-full accent-[var(--gold)]" />
+            <input type="range" min={0.85} max={1.5} step={0.05} value={settings.fontScale} onChange={(e) => updateSettings({ fontScale: Number(e.target.value) })} className="mt-2 w-full accent-[var(--accent)]" />
             <p className="reading mt-1">«La tua parola è una lampada al mio piè ed una luce sul mio sentiero.» — Salmo 119:105</p>
           </label>
           <ToggleRow label="Numeri dei versetti" checked={settings.showVerseNumbers} onChange={(v) => updateSettings({ showVerseNumbers: v })} />
@@ -161,7 +162,7 @@ export function SettingsPage() {
               </label>
               <label className="card block px-4 py-3">
                 <span className="text-sm font-medium">Velocità · {settings.ttsRate.toFixed(2)}×</span>
-                <input type="range" min={0.6} max={1.4} step={0.05} value={settings.ttsRate} onChange={(e) => updateSettings({ ttsRate: Number(e.target.value) })} className="mt-2 w-full accent-[var(--gold)]" />
+                <input type="range" min={0.6} max={1.4} step={0.05} value={settings.ttsRate} onChange={(e) => updateSettings({ ttsRate: Number(e.target.value) })} className="mt-2 w-full accent-[var(--accent)]" />
               </label>
               <button className="btn-ghost" onClick={() => play('test-voice', 'Prova voce', [{ id: '0', text: "L'Eterno è il mio pastore, nulla mi mancherà." }])}>
                 <Volume2 className="size-4" /> Prova la voce
@@ -189,7 +190,7 @@ export function SettingsPage() {
         >
           <div className="card px-4 py-3 text-sm">
             <p className="flex items-center gap-2">
-              <Bell className="size-4 text-gold" />
+              <Bell className="size-4 text-accent" />
               Notifiche:{' '}
               <strong>{perm === 'granted' ? 'consentite' : perm === 'denied' ? 'bloccate (modificabili dalle impostazioni del browser)' : perm === 'unsupported' ? 'non supportate da questo browser' : 'da autorizzare'}</strong>
             </p>
@@ -231,7 +232,7 @@ export function SettingsPage() {
                 </div>
               ))}
               {settings.prayerReminder.times.length < 3 && (
-                <button onClick={() => updateSettings({ prayerReminder: { ...settings.prayerReminder, times: [...settings.prayerReminder.times, '13:00'] } })} className="flex items-center gap-1 font-medium text-gold">
+                <button onClick={() => updateSettings({ prayerReminder: { ...settings.prayerReminder, times: [...settings.prayerReminder.times, '13:00'] } })} className="flex items-center gap-1 font-medium text-accent">
                   <Plus className="size-4" /> Aggiungi orario
                 </button>
               )}
@@ -270,7 +271,7 @@ export function SettingsPage() {
             </p>
             {dl !== null && (
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-card-2">
-                <div className="h-full rounded-full bg-gold transition-all" style={{ width: `${dl}%` }} />
+                <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${dl}%` }} />
               </div>
             )}
             <button className="btn-primary mt-3" disabled={dl !== null || offline === BOOKS.length} onClick={downloadBible}>
@@ -314,7 +315,7 @@ export function SettingsPage() {
         </Group>
 
         <p className="mt-10 text-center text-xs text-muted">
-          <Link to="/info" className="text-gold">
+          <Link to="/info" className="text-accent">
             Informazioni, fonti e licenze
           </Link>
         </p>

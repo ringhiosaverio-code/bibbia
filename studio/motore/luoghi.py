@@ -962,7 +962,7 @@ def _walls(L):
         carri_di_fuoco(L, h)
         L.suoni = ['vento']
         return
-    h = campagna(L, ora, '#cba870', '#b08f58', '#dfc490', 6, s, (0, 0, 2.0, .9), 0, 0, palme=9 if n == 'jericho' else 0, ulivi=5, erba=380, erbac='#a8a058', sassi=70, muretti=False, cespugli=12, piano=(14, 20))
+    h = campagna(L, ora, '#cba870', '#b08f58', '#dfc490', 6, s, (0, 0, 2.0, .9), 5, 0, palme=9 if n == 'jericho' else 0, erba=380, erbac='#a8a058', sassi=70, muretti=False, cespugli=12, piano=(14, 20))
     P = K.Pezzi()
     if n == 'jericho':
         P += K.mura((-44, 11), (-15.5, 11), 6.2, torri=3)

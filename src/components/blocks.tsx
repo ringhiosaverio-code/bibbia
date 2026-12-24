@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Check, ChevronRight, HandHeart } from 'lucide-react';
-import { SceneArt } from './SceneArt';
+import { SceneImage } from './SceneImage';
 import { ContentIcon } from './ContentIcon';
 import { ListenButton, useActiveSegment } from './ListenButton';
 import { FavoriteButton, type FavInput } from './FavoriteButton';
@@ -15,12 +15,12 @@ import type { IconName, SceneName, Story } from '@/types/content';
 /** Intestazione illustrata delle pagine di dettaglio. */
 export function Hero({ scene, eyebrow, title, subtitle, children }: { scene: SceneName; eyebrow?: string; title: string; subtitle?: string; children?: ReactNode }) {
   return (
-    <header className="card relative overflow-hidden">
-      <SceneArt scene={scene} className="h-44 w-full" />
-      <div className="p-5">
+    <header>
+      <SceneImage scene={scene} eager className="aspect-[16/9] w-full rounded-[1.75rem] shadow-soft" />
+      <div className="pt-5">
         {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
-        <h1 className="title-display text-[2.1rem] leading-[1.1]">{title}</h1>
-        {subtitle && <p className="mt-2 text-[0.95rem] text-muted">{subtitle}</p>}
+        <h1 className="title-display text-[1.95rem] leading-[1.12] text-balance">{title}</h1>
+        {subtitle && <p className="mt-2 text-[0.97rem] leading-relaxed text-muted">{subtitle}</p>}
         {children}
       </div>
     </header>
@@ -30,12 +30,12 @@ export function Hero({ scene, eyebrow, title, subtitle, children }: { scene: Sce
 /** Intestazione semplice (senza illustrazione) con icona. */
 export function IconHeader({ icon, eyebrow, title, subtitle, children }: { icon: IconName; eyebrow?: string; title: string; subtitle?: string; children?: ReactNode }) {
   return (
-    <header className="px-1">
-      <div className="mb-3 grid size-14 place-items-center rounded-2xl bg-gold-bg text-gold">
+    <header>
+      <div className="mb-3.5 grid size-14 place-items-center rounded-[1.15rem] bg-accent-bg text-accent">
         <ContentIcon name={icon} className="size-7" />
       </div>
       {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
-      <h1 className="title-display text-[2.1rem] leading-[1.1]">{title}</h1>
+      <h1 className="title-display text-[1.95rem] leading-[1.12] text-balance">{title}</h1>
       {subtitle && <p className="reading mt-2">{subtitle}</p>}
       {children}
     </header>
@@ -53,25 +53,25 @@ export function PrayerBlock({ id, title, paragraphs, fav, eyebrow = 'Preghiera',
   const [prayed, setPrayed] = useState(false);
   return (
     <article className="card overflow-hidden">
-      <div className="border-b border-line bg-card-2/60 px-5 py-4">
-        <div className="mb-1 flex flex-wrap items-center gap-2">
+      <div className="px-5 pt-5">
+        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
           <span className="eyebrow">{eyebrow}</span>
           <SourceBadge kind="preghiera" />
         </div>
-        <h3 className="title-display text-2xl leading-tight">{title}</h3>
+        <h3 className="title-display text-[1.35rem] leading-tight text-balance">{title}</h3>
       </div>
-      <div className="reading px-5 py-4 italic">
+      <div className="reading px-5 pt-3 pb-5 text-[calc(1.2rem*var(--reading-scale))] text-ink">
         {paragraphs.map((p, i) => (
           <p key={i} className={active === i ? 'tts-active' : ''}>
             {p}
           </p>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-2 border-t border-line px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 px-4 pb-4">
         <ListenButton sourceId={sourceId} title={title} segments={prayerSegments(paragraphs)} />
         {prayedButton && (
           <button
-            className={prayed ? 'btn-gold' : 'btn-ghost'}
+            className={prayed ? 'btn-soft' : 'btn-ghost'}
             disabled={prayed}
             onClick={() => {
               logActivity('prayed');
@@ -95,31 +95,43 @@ export function PrayerBlock({ id, title, paragraphs, fav, eyebrow = 'Preghiera',
 
 export function StoryCard({ story, compact = false }: { story: Story; compact?: boolean }) {
   return (
-    <Link to={`/storie/${story.id}`} className="card group flex overflow-hidden transition hover:border-gold-soft">
-      <SceneArt scene={story.scene} className={`${compact ? 'w-24' : 'w-28'} shrink-0 self-stretch object-cover`} />
-      <div className="min-w-0 flex-1 p-4">
-        <p className="eyebrow mb-0.5">{story.testament === 'AT' ? 'Antico Testamento' : 'Nuovo Testamento'}</p>
-        <h3 className="title-display text-xl leading-tight">{story.title}</h3>
-        <p className="mt-0.5 text-xs font-medium text-gold">{formatPassage(story.passage)}</p>
-        {!compact && <p className="mt-1.5 line-clamp-2 text-sm text-muted">{story.summary}</p>}
-      </div>
-      <ChevronRight className="mr-3 size-4 shrink-0 self-center text-muted transition group-hover:translate-x-0.5" />
+    <Link to={`/storie/${story.id}`} className="card-tap flex items-center gap-3.5 p-2.5 pr-3">
+      <SceneImage scene={story.scene} className={`${compact ? 'size-20' : 'size-[6.25rem]'} shrink-0 rounded-2xl`} />
+      <span className="min-w-0 flex-1 py-1">
+        <span className="tinta-storie block text-[0.78rem] font-semibold text-tinta">{formatPassage(story.passage)}</span>
+        <span className="mt-0.5 block text-[1.02rem] leading-snug font-bold tracking-tight">{story.title}</span>
+        {!compact && <span className="mt-1 line-clamp-2 text-[0.87rem] leading-snug text-muted">{story.summary}</span>}
+      </span>
+      <ChevronRight className="size-5 shrink-0 text-muted" />
     </Link>
   );
 }
 
-/** Riquadro con un'icona e un titolo, per le griglie di categorie. */
+/** Riquadro per le griglie di categorie: il paesaggio con il titolo sopra, oppure un'icona nella tinta della sezione. */
 export function Tile({ to, icon, scene, title, subtitle }: { to: string; icon: IconName; scene?: SceneName; title: string; subtitle?: string }) {
+  if (scene)
+    return (
+      <Link to={to} className="group relative isolate flex min-h-[9.25rem] flex-col justify-between overflow-hidden rounded-[1.5rem] bg-night p-3.5 text-white shadow-soft transition active:scale-[0.98]">
+        <SceneImage scene={scene} className="absolute inset-0 -z-20 h-full w-full transition duration-700 group-hover:scale-105" />
+        <span className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(9_13_46/0.16),rgb(9_13_46/0.8)_88%)]" />
+        <span className="grid size-9 place-items-center rounded-full bg-night/45 backdrop-blur-sm">
+          <ContentIcon name={icon} className="size-[1.1rem]" />
+        </span>
+        <span>
+          <span className="su-foto block text-[1rem] leading-tight font-bold tracking-tight text-balance">{title}</span>
+          {subtitle && <span className="su-foto mt-0.5 line-clamp-2 text-[0.78rem] leading-snug text-white/90">{subtitle}</span>}
+        </span>
+      </Link>
+    );
   return (
-    <Link to={to} className="card group relative flex min-h-[8.5rem] flex-col overflow-hidden transition hover:border-gold-soft active:scale-[0.98]">
-      {scene && <SceneArt scene={scene} className="absolute inset-0 h-full w-full opacity-[0.16] transition group-hover:opacity-25 dark:opacity-25" />}
-      <div className="relative flex flex-1 flex-col p-4">
-        <div className="mb-auto grid size-10 place-items-center rounded-xl bg-gold-bg text-gold">
-          <ContentIcon name={icon} className="size-5" />
-        </div>
-        <h3 className="mt-3 font-display text-[1.2rem] leading-tight font-semibold text-ink">{title}</h3>
-        {subtitle && <p className="mt-0.5 line-clamp-2 text-xs text-muted">{subtitle}</p>}
-      </div>
+    <Link to={to} className="card-tap flex min-h-[7.5rem] flex-col justify-between p-3.5">
+      <span className="ico">
+        <ContentIcon name={icon} className="size-5" />
+      </span>
+      <span className="mt-3">
+        <span className="block text-[0.97rem] leading-tight font-bold tracking-tight">{title}</span>
+        {subtitle && <span className="mt-0.5 line-clamp-2 text-[0.8rem] leading-snug text-muted">{subtitle}</span>}
+      </span>
     </Link>
   );
 }
@@ -129,7 +141,7 @@ export function Labeled({ title, kind = 'riflessione', children, id }: { title: 
   return (
     <section id={id} className="card scroll-mt-20 p-5">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="eyebrow">{title}</h3>
+        <h3 className="title-display text-[1.12rem]">{title}</h3>
         <SourceBadge kind={kind} />
       </div>
       {children}
@@ -140,7 +152,7 @@ export function Labeled({ title, kind = 'riflessione', children, id }: { title: 
 export function NotFoundBlock({ what = 'Contenuto' }: { what?: string }) {
   return (
     <div className="card mt-6 p-8 text-center">
-      <h2 className="title-display text-2xl">{what} non trovato</h2>
+      <h2 className="title-display text-xl">{what} non trovato</h2>
       <p className="mt-2 text-sm text-muted">Il collegamento potrebbe essere errato o il contenuto non esiste più.</p>
       <Link to="/" className="btn-primary mt-5">
         Torna alla Home

@@ -117,7 +117,7 @@ export function CartoonPlayer({ video, cartoon, next }: { video: VideoStory; car
         {stage === 'ended' && (
           <div className="absolute inset-0 grid place-items-center bg-night/80 p-4 text-center text-white">
             <div className="grid gap-2.5">
-              <p className="font-display text-xl font-semibold">Fine dell'episodio</p>
+              <p className="font-display text-[1.05rem] font-semibold">Fine dell'episodio</p>
               <div className="flex flex-wrap justify-center gap-2">
                 <button onClick={() => play(0)} className="inline-flex items-center gap-1.5 rounded-full border border-white/40 px-4 py-2 text-sm font-medium">
                   <RotateCcw className="size-4" />

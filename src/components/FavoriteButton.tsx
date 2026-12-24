@@ -20,7 +20,7 @@ export function FavoriteButton({ fav, variant = 'icon' }: { fav: FavInput; varia
   const Icon = active ? BookmarkCheck : Bookmark;
   if (variant === 'pill')
     return (
-      <button onClick={onClick} className={active ? 'btn-gold' : 'btn-ghost'} aria-pressed={active}>
+      <button onClick={onClick} className={active ? 'btn-soft' : 'btn-ghost'} aria-pressed={active}>
         <Icon className="size-4" />
         {active ? 'Salvato' : 'Salva'}
       </button>
@@ -28,7 +28,7 @@ export function FavoriteButton({ fav, variant = 'icon' }: { fav: FavInput; varia
   return (
     <button
       onClick={onClick}
-      className={`rounded-full p-2 transition hover:bg-card-2 ${active ? 'text-gold' : 'text-muted'}`}
+      className={`rounded-full p-2 transition hover:bg-card-2 ${active ? 'text-accent' : 'text-muted'}`}
       aria-label={active ? 'Rimuovi dai preferiti' : 'Salva nei preferiti'}
       aria-pressed={active}
     >

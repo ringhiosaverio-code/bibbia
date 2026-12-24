@@ -77,9 +77,9 @@ export function VideoPage() {
         }
       />
       <Page>
-        <header className="mb-4 px-1">
+        <header className="mb-4">
           <p className="eyebrow mb-1">{video.tagline}</p>
-          <h1 className="title-display text-[2.1rem] leading-[1.1]">{video.title}</h1>
+          <h1 className="title-display text-[1.7rem] leading-[1.1]">{video.title}</h1>
           <p className="mt-1 text-sm text-muted">
             {cartoon ? `Cartone animato · ${clock(cartoon.duration)} min` : `Video-racconto animato · circa ${videoLength(video)} min`} · {formatPassage(video.passage)}
           </p>
@@ -88,9 +88,9 @@ export function VideoPage() {
         {cartoon ? <CartoonPlayer key={`cartone-${video.id}`} video={video} cartoon={cartoon} next={next} /> : <Player key={`racconto-${video.id}`} video={video} />}
 
         {info && (
-          <div className="mt-4 px-1">
+          <div className="mt-4">
             <p className="reading">{info.about}</p>
-            <h2 className="mt-3 text-xs font-semibold tracking-wide text-muted uppercase">Personaggi</h2>
+            <h2 className="mt-4 text-[0.95rem] font-semibold">Personaggi</h2>
             <ul className="mt-1.5 flex flex-wrap gap-1.5">
               {info.characters.map((c) => (
                 <li key={c} className="rounded-full bg-card-2 px-3 py-1 text-sm text-ink-soft">
@@ -116,7 +116,7 @@ export function VideoPage() {
         {info && (
           <section className="card mt-5 p-4">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <h2 className="title-display text-xl">Che cosa ci insegna</h2>
+              <h2 className="title-display text-[1.05rem]">Che cosa ci insegna</h2>
               <SourceBadge kind="riflessione" />
             </div>
             <p className="reading">{info.teaching}</p>
@@ -129,14 +129,14 @@ export function VideoPage() {
           <div className="card divide-y divide-line overflow-hidden">
             {story && <RowLink to={`/storie/${story.id}`} icon={<BookOpen className="size-5" />} title="Leggi la storia completa" subtitle={story.title} />}
             <RowLink to={readerHref(video.passage)} icon={<BookOpen className="size-5" />} title="Leggi il testo nella Bibbia" subtitle={formatPassage(video.passage)} />
-            <RowLink to="/video" icon={<ListVideo className="size-5" />} title="Tutti i cartoni e i video-racconti" subtitle={`${VIDEOS.length} storie per i momenti della vita`} />
+            <RowLink to="/video" icon={<ListVideo className="size-5" />} title="Tutti i cartoni" subtitle={`${VIDEOS.length} storie per i momenti della vita`} />
           </div>
         </Section>
 
         {cartoon && <IllustratedVersion key={`illustrata-${video.id}`} video={video} />}
 
         <aside className="card mt-5 flex gap-3 p-4 text-sm text-muted">
-          <Info className="mt-0.5 size-5 shrink-0 text-gold" />
+          <Info className="mt-0.5 size-5 shrink-0 text-accent" />
           {cartoon ? (
             <p>
               Cartone animato originale dell'app: personaggi, ambienti, animazioni e musica sono creati apposta; le voci sono sintetiche (non sono persone reali). Le frasi dette dai personaggi sono parole della Bibbia (Riveduta); il racconto della narratrice
@@ -175,7 +175,7 @@ export function VideoPage() {
               <VideoCard key={v.id} video={v} compact />
             ))}
           </div>
-          <Link to="/video" className="mt-3 inline-flex items-center gap-1 px-1 text-sm font-medium text-gold">
+          <Link to="/video" className="mt-3 inline-flex items-center gap-1 px-1 text-sm font-medium text-accent">
             Tutte le {VIDEOS.length} storie in video <ChevronRight className="size-4" />
           </Link>
         </Section>
@@ -570,14 +570,14 @@ function Player({ video }: { video: VideoStory }) {
             aria-checked={mode === m.id}
             title={`${m.label}: ${m.hint}`}
             onClick={() => setPrefs({ mode: m.id })}
-            className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-sm font-medium transition ${mode === m.id ? 'bg-gold text-white shadow-soft' : 'text-muted hover:text-ink'}`}
+            className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-sm font-medium transition ${mode === m.id ? 'bg-accent text-white shadow-soft' : 'text-muted hover:text-ink'}`}
           >
             {m.icon}
             {m.label}
           </button>
         ))}
       </div>
-      <p className="-mt-1 mb-3 px-1 text-xs text-muted">{MODES.find((m) => m.id === mode)?.hint}</p>
+      <p className="-mt-1 mb-3 text-xs text-muted">{MODES.find((m) => m.id === mode)?.hint}</p>
 
       <div
         ref={boxRef}
@@ -639,9 +639,9 @@ function Player({ video }: { video: VideoStory }) {
 
           {phase === 'ended' && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/70 p-4 text-center">
-              <p className="font-display text-2xl font-semibold text-white">Fine del video-racconto</p>
+              <p className="font-display text-xl font-semibold text-white">Fine del video-racconto</p>
               <div className="flex flex-wrap justify-center gap-2">
-                <button onClick={play} className="btn-gold">
+                <button onClick={play} className="btn-soft">
                   <RotateCcw className="size-4" /> Rivedi
                 </button>
                 <Link
@@ -789,7 +789,7 @@ function Player({ video }: { video: VideoStory }) {
           />
         )}
       </div>
-      {!useAudio && <p className="mt-2 px-1 text-xs text-muted">Audio non disponibile: il video scorre con i sottotitoli.</p>}
+      {!useAudio && <p className="mt-2 text-xs text-muted">Audio non disponibile: il video scorre con i sottotitoli.</p>}
 
       <Section eyebrow="Capitoli e testo del video" title="Trascrizione">
         <ol className="space-y-2">
@@ -803,7 +803,7 @@ function Player({ video }: { video: VideoStory }) {
                     boxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
                   aria-current={i === sceneIdx ? 'step' : undefined}
-                  className={`w-full rounded-2xl border p-3 text-left transition ${i === sceneIdx ? 'border-gold-soft bg-gold-bg/60' : 'border-line bg-card hover:border-gold-soft'}`}
+                  className={`w-full rounded-2xl border p-3 text-left transition ${i === sceneIdx ? 'border-gold-soft bg-accent-bg/60' : 'border-line bg-card'}`}
                 >
                   <span className="eyebrow">
                     <span className="tabular-nums">{fmtTime(tl.starts[i])}</span> · {KIND_LABEL[s.kind]}
@@ -861,7 +861,7 @@ function VolumeSlider({ label, value, onChange }: { label: string; value: number
         value={Math.round(value * 100)}
         onChange={(e) => onChange(Number(e.currentTarget.value) / 100)}
         aria-label={`Volume: ${label.toLowerCase()}`}
-        className="w-full accent-[var(--gold)]"
+        className="w-full accent-[var(--accent)]"
       />
       <span className="text-right text-xs text-white/60 tabular-nums">{Math.round(value * 100)}%</span>
     </label>

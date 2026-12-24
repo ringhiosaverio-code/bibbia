@@ -27,27 +27,36 @@ def scrivi(f, d):
     f.write_text(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
 
 
-def pubblica(sid):
+def fonte(sid):
+    """Dove sta l'episodio: consegnato dalla fabbrica (public/cartoni + studio/regia) oppure girato qui (out/serie)."""
     d = OUT / sid
-    c = json.loads((d / 'controllo.json').read_text())
+    c = HERE.parent / 'regia' / sid / 'controllo.json'
+    if c.exists() and (DEST / f'{sid}.mp4').exists():
+        return c, DEST / f'{sid}.mp4', DEST / f'{sid}.jpg', DEST / f'{sid}.vtt'
+    return d / 'controllo.json', d / f'{sid}.mp4', d / 'copertina.jpg', d / f'{sid}.vtt'
+
+
+def pubblica(sid):
+    controllo, video, locandina, testi = fonte(sid)
+    c = json.loads(controllo.read_text())
     if c['errori']:
         raise SystemExit(f"{sid}: controllo non superato: {c['errori']}")
     DEST.mkdir(parents=True, exist_ok=True)
-    f = d / f'{sid}.mp4'
-    for a, b in ((f, f'{sid}.mp4'), (d / 'copertina.jpg', f'{sid}.jpg'), (d / f'{sid}.vtt', f'{sid}.vtt')):
-        shutil.copyfile(a, DEST / b)
+    for a, est in ((video, 'mp4'), (locandina, 'jpg'), (testi, 'vtt')):
+        if a.parent != DEST:
+            shutil.copyfile(a, DEST / f'{sid}.{est}')
     m = json.loads(MAN.read_text())
     copione = json.loads((ROOT / 'src' / 'content' / 'videoAudio.json').read_text())['videos'][sid]['hash']
-    v = hashlib.sha1(f.read_bytes() + (d / f'{sid}.vtt').read_bytes() + (d / 'copertina.jpg').read_bytes()).hexdigest()[:8]
-    m['episodes'][sid] = dict(v=v, hash=copione, bytes=f.stat().st_size, duration=round(c['durata'], 1))
-    m['episodes'] = dict(sorted(m['episodes'].items()))
+    v = hashlib.sha1(video.read_bytes() + testi.read_bytes() + locandina.read_bytes()).hexdigest()[:8]
+    # l'ordine nel file è quello di pubblicazione: l'app mostra per primi gli ultimi arrivati
+    m['episodes'][sid] = dict(v=v, hash=copione, bytes=video.stat().st_size, duration=round(c['durata'], 1))
     m['status'].pop(sid, None)
     scrivi(MAN, m)
     o = json.loads(VECCHI.read_text())
     if o['videos'].pop(sid, None):
         scrivi(VECCHI, o)
     (ROOT / 'public' / 'video-files' / f'{sid}.mp4').unlink(missing_ok=True)
-    print(f"{sid}: pubblicato, {f.stat().st_size / 1e6:.1f} MB, {c['durata']:.0f} s")
+    print(f"{sid}: pubblicato, {video.stat().st_size / 1e6:.1f} MB, {c['durata']:.0f} s")
 
 
 if __name__ == '__main__':

@@ -19,10 +19,10 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   return createPortal(
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={title}>
       <button className="absolute inset-0 animate-fade-in bg-night/50 backdrop-blur-[2px]" aria-label="Chiudi" onClick={onClose} />
-      <div className="relative max-h-[88dvh] w-full max-w-lg animate-sheet-up overflow-y-auto rounded-t-3xl border border-line bg-bg px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] shadow-soft sm:rounded-3xl">
+      <div className="relative max-h-[88dvh] w-full max-w-lg animate-sheet-up overflow-y-auto rounded-t-[2rem] bg-bg px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] shadow-lift sm:rounded-[2rem]">
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line sm:hidden" />
         <div className="mb-3 flex items-center justify-between gap-3">
-          {title && <h2 className="title-display text-2xl">{title}</h2>}
+          {title && <h2 className="title-display text-xl">{title}</h2>}
           <button onClick={onClose} className="ml-auto rounded-full p-2 text-muted hover:bg-card-2" aria-label="Chiudi">
             <X className="size-5" />
           </button>

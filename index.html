@@ -7,8 +7,8 @@
     <meta name="description" content="La Bibbia ogni giorno: versetto del giorno, storie bibliche, Salmi, preghiere e la Parola per ogni momento della vita." />
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-    <meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#10162B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0f22" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -28,11 +28,17 @@
   </head>
   <body>
     <!-- Schermata di avvio: React la sostituisce appena l'app parte. Se l'app non parte, mostra un messaggio invece di una pagina bianca. -->
+    <style>
+      #avvio { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 24px; text-align: center; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #696a7c; background: #faf8f4 }
+      #avvio b { font-size: 30px; letter-spacing: -0.03em; color: #171a31 }
+      .dark #avvio { background: #0c0f22; color: #a2a3b8 }
+      .dark #avvio b { color: #f4f2ed }
+    </style>
     <div id="root">
-      <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; font-family: Georgia, 'Times New Roman', serif; color: #9a7428">
-        <div style="font-size: 30px; letter-spacing: 0.12em">LA PAROLA</div>
-        <div style="font-size: 15px; font-style: italic; color: #8a8173">Ogni giorno con Dio</div>
-        <div id="boot-msg" style="margin-top: 8px; font: 14px/1.5 system-ui, -apple-system, sans-serif; color: #8a8173">Caricamento…</div>
+      <div id="avvio">
+        <b>La Parola</b>
+        <span>Ogni giorno con Dio</span>
+        <span id="boot-msg" style="margin-top: 14px; font-size: 14px">Caricamento…</span>
       </div>
     </div>
     <noscript>Per usare LA PAROLA è necessario attivare JavaScript.</noscript>
@@ -42,7 +48,7 @@
         if (!m) return; // l'app è partita
         m.innerHTML =
           'L’app non si è avviata.<br />Controlla la connessione e riprova.' +
-          '<br /><button type="button" onclick="location.reload()" style="margin-top:12px;padding:8px 18px;border-radius:999px;border:1px solid #c9a65a;background:#f6ecd6;color:#5a4318;font:inherit;cursor:pointer">Ricarica</button>';
+          '<br /><button type="button" onclick="location.reload()" style="margin-top:12px;padding:8px 18px;border-radius:999px;border:0;background:#20265c;color:#fff;font:inherit;font-weight:600;cursor:pointer">Ricarica</button>';
       }, 12000);
     </script>
     <script type="module" src="/src/main.tsx"></script>

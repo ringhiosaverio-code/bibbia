@@ -229,7 +229,7 @@ export function Reader() {
         <div className="mb-5 flex items-end justify-between gap-3 px-1">
           <div>
             <p className="eyebrow">{book!.name}</p>
-            <h1 className="title-display text-[2.4rem] leading-none">
+            <h1 className="title-display text-[1.95rem] leading-none">
               {bookId === 'PSA' ? 'Salmo' : 'Capitolo'} {chapter}
             </h1>
           </div>
@@ -267,7 +267,7 @@ export function Reader() {
             {data.s && <p className="mb-4 font-serif text-[0.95em] text-muted italic">{data.s}</p>}
             {blocks.map((b, bi) => (
               <div key={bi} className={bi ? 'mt-5' : ''}>
-                {b.heading && <h2 className="mb-2 font-sans text-[0.8rem] font-semibold tracking-wide text-gold uppercase">{b.heading}</h2>}
+                {b.heading && <h2 className="mb-2 font-sans text-[0.8rem] font-semibold tracking-wide text-accent uppercase">{b.heading}</h2>}
                 <p style={{ whiteSpace: 'pre-line' }}>
                   {b.verses.map((n) => {
                     const hl = highlights[`${prefix}${n}`];
@@ -285,10 +285,10 @@ export function Reader() {
                         onClick={() => toggle(n)}
                         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle(n))}
                         className={`scroll-mt-24 cursor-pointer rounded-[0.3rem] transition-colors ${poetic ? 'mb-2 block' : ''} ${hl ? `hl-${hl}` : ''} ${
-                          isTarget && !hl ? 'bg-gold-bg' : ''
-                        } ${isSel ? 'underline decoration-gold decoration-2 underline-offset-[5px]' : ''} ${isActive ? 'tts-active' : ''}`}
+                          isTarget && !hl ? 'bg-accent-bg' : ''
+                        } ${isSel ? 'underline decoration-accent decoration-2 underline-offset-[5px]' : ''} ${isActive ? 'tts-active' : ''}`}
                       >
-                        {settings.showVerseNumbers && <sup className="mr-1 font-sans text-[0.62em] font-semibold text-gold select-none">{n}</sup>}
+                        {settings.showVerseNumbers && <sup className="mr-1 font-sans text-[0.62em] font-semibold text-accent select-none">{n}</sup>}
                         {data.v[n - 1]}
                         {note && (
                           <button
@@ -296,13 +296,13 @@ export function Reader() {
                               e.stopPropagation();
                               openNote(note);
                             }}
-                            className="ml-1 inline-flex translate-y-0.5 text-gold"
+                            className="ml-1 inline-flex translate-y-0.5 text-accent"
                             aria-label={`Nota su ${formatRef(note)}`}
                           >
                             <NotebookPen className="size-4" />
                           </button>
                         )}
-                        {isBookmarked(n) && <BookmarkCheck className="ml-1 inline size-4 translate-y-[-1px] text-gold" aria-label="Segnalibro" />}{' '}
+                        {isBookmarked(n) && <BookmarkCheck className="ml-1 inline size-4 translate-y-[-1px] text-accent" aria-label="Segnalibro" />}{' '}
                       </span>
                     );
                   })}
@@ -314,16 +314,16 @@ export function Reader() {
 
         {data && (
           <>
-            <p className="mt-6 px-1 text-center text-xs text-muted">Tocca un versetto per evidenziarlo, salvarlo, annotarlo o condividerlo.</p>
+            <p className="mt-6 text-center text-xs text-muted">Tocca un versetto per evidenziarlo, salvarlo, annotarlo o condividerlo.</p>
             {(psalm || stories.length > 0) && (
               <div className="mt-6 grid gap-2">
                 {psalm && (
-                  <Link to={`/salmi/${psalm.number}`} className="btn-gold justify-start">
+                  <Link to={`/salmi/${psalm.number}`} className="btn-soft justify-start">
                     Spiegazione: Salmo {psalm.number} – {psalm.title}
                   </Link>
                 )}
                 {stories.map((s) => (
-                  <Link key={s.id} to={`/storie/${s.id}`} className="btn-gold justify-start">
+                  <Link key={s.id} to={`/storie/${s.id}`} className="btn-soft justify-start">
                     Racconto: {s.title}
                   </Link>
                 ))}
@@ -331,17 +331,17 @@ export function Reader() {
             )}
             <nav className="mt-8 grid grid-cols-2 gap-3" aria-label="Capitoli">
               {prev ? (
-                <Link to={`/bibbia/${prev.book}/${prev.chapter}`} className="card flex items-center gap-2 p-3 text-sm hover:border-gold-soft">
-                  <ChevronLeft className="size-4 shrink-0 text-gold" />
+                <Link to={`/bibbia/${prev.book}/${prev.chapter}`} className="card-tap flex items-center gap-2 p-3 text-sm">
+                  <ChevronLeft className="size-4 shrink-0 text-accent" />
                   <span className="truncate">{prev.label}</span>
                 </Link>
               ) : (
                 <span />
               )}
               {next ? (
-                <Link to={`/bibbia/${next.book}/${next.chapter}`} className="card flex items-center justify-end gap-2 p-3 text-right text-sm hover:border-gold-soft">
+                <Link to={`/bibbia/${next.book}/${next.chapter}`} className="card-tap flex items-center justify-end gap-2 p-3 text-right text-sm">
                   <span className="truncate">{next.label}</span>
-                  <ChevronRight className="size-4 shrink-0 text-gold" />
+                  <ChevronRight className="size-4 shrink-0 text-accent" />
                 </Link>
               ) : (
                 <span />
@@ -356,7 +356,7 @@ export function Reader() {
         <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.1rem)] z-[55] px-3">
           <div className="mx-auto max-w-2xl animate-fade-up rounded-2xl border border-line bg-card p-3 shadow-soft">
             <div className="mb-2 flex items-center justify-between gap-2">
-              <p className="truncate font-display text-lg font-semibold">{selLabel}</p>
+              <p className="truncate font-display text-base font-semibold">{selLabel}</p>
               <button onClick={() => setSelected([])} className="rounded-full p-1.5 text-muted hover:bg-card-2" aria-label="Annulla selezione">
                 <X className="size-5" />
               </button>
@@ -374,7 +374,7 @@ export function Reader() {
                 <NotebookPen className="size-5" />
                 Nota
               </button>
-              <button onClick={favSelection} className={`flex flex-col items-center gap-1 rounded-xl py-1.5 hover:bg-card-2 ${allFav ? 'text-gold' : ''}`}>
+              <button onClick={favSelection} className={`flex flex-col items-center gap-1 rounded-xl py-1.5 hover:bg-card-2 ${allFav ? 'text-accent' : ''}`}>
                 {allFav ? <BookmarkCheck className="size-5" /> : <Bookmark className="size-5" />}
                 {allFav ? 'Salvato' : 'Salva'}
               </button>
@@ -442,7 +442,7 @@ export function Reader() {
               key={n}
               to={`/bibbia/${bookId}/${n}`}
               onClick={() => setSheet(null)}
-              className={`grid aspect-square place-items-center rounded-xl border text-sm font-medium ${n === chapter ? 'border-gold bg-gold-bg text-gold' : 'border-line bg-card'}`}
+              className={`grid aspect-square place-items-center rounded-xl border text-sm font-medium ${n === chapter ? 'border-accent bg-accent-bg text-accent' : 'border-line bg-card'}`}
             >
               {n}
             </Link>
@@ -463,7 +463,7 @@ export function Reader() {
             step={0.05}
             value={settings.fontScale}
             onChange={(e) => updateSettings({ fontScale: Number(e.target.value) })}
-            className="mt-2 w-full accent-[var(--gold)]"
+            className="mt-2 w-full accent-[var(--accent)]"
           />
         </label>
         <div className="mt-4 space-y-2">

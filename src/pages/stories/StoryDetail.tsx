@@ -45,7 +45,7 @@ export function StoryDetail() {
       <TopBar title={story.title} back="/storie" actions={<FavoriteButton fav={fav} />} />
       <Page>
         <Hero scene={story.scene} eyebrow={`${story.testament === 'AT' ? 'Antico Testamento' : 'Nuovo Testamento'} · ${story.period}`} title={story.title}>
-          <Link to={readerHref(story.passage)} className="mt-1 inline-block font-display text-lg font-semibold text-gold hover:underline">
+          <Link to={readerHref(story.passage)} className="mt-1 inline-block font-display text-base font-semibold text-accent hover:underline">
             {formatPassage(story.passage)}
           </Link>
           <p className="reading mt-3">{story.summary}</p>
@@ -139,7 +139,7 @@ export function StoryDetail() {
           {videoStory && (
             <div className="mb-4">
               <VideoCard video={videoStory} />
-              <p className="mt-2 px-1 text-xs text-muted">Video-racconto animato di La Parola: la storia e il suo messaggio spiegati in modo semplice, con voce e sottotitoli.</p>
+              <p className="mt-2 text-xs text-muted">Video-racconto animato di La Parola: la storia e il suo messaggio spiegati in modo semplice, con voce e sottotitoli.</p>
             </div>
           )}
           {story.videos?.length ? (
@@ -165,7 +165,7 @@ export function StoryDetail() {
           ) : (
             <div className="card p-5">
               <div className="flex items-start gap-3">
-                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-gold-bg text-gold">
+                <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent-bg text-accent">
                   <Video className="size-5" />
                 </div>
                 <div>
@@ -178,7 +178,7 @@ export function StoryDetail() {
                     href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${story.title} Bibbia racconto`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-gold"
+                    className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent"
                   >
                     Cerca su YouTube <ExternalLink className="size-3.5" />
                   </a>
@@ -201,17 +201,17 @@ export function StoryDetail() {
 
         <nav className="mt-10 grid grid-cols-2 gap-3" aria-label="Altre storie">
           {prev ? (
-            <Link to={`/storie/${prev.id}`} className="card flex items-center gap-2 p-3 text-sm hover:border-gold-soft">
-              <ChevronLeft className="size-4 shrink-0 text-gold" />
+            <Link to={`/storie/${prev.id}`} className="card-tap flex items-center gap-2 p-3 text-sm">
+              <ChevronLeft className="size-4 shrink-0 text-accent" />
               <span className="truncate">{prev.title}</span>
             </Link>
           ) : (
             <span />
           )}
           {next ? (
-            <Link to={`/storie/${next.id}`} className="card flex items-center justify-end gap-2 p-3 text-right text-sm hover:border-gold-soft">
+            <Link to={`/storie/${next.id}`} className="card-tap flex items-center justify-end gap-2 p-3 text-right text-sm">
               <span className="truncate">{next.title}</span>
-              <ChevronRight className="size-4 shrink-0 text-gold" />
+              <ChevronRight className="size-4 shrink-0 text-accent" />
             </Link>
           ) : (
             <span />
@@ -225,18 +225,18 @@ export function StoryDetail() {
 function QuoteBlock({ refId, active }: { refId: string; active: boolean }) {
   const lines = getQuoted(refId) ?? [];
   return (
-    <blockquote className={`my-4 rounded-2xl border-l-4 border-gold bg-gold-bg/60 px-4 py-3 ${active ? 'tts-active' : ''}`}>
+    <blockquote className={`my-4 rounded-2xl border-l-4 border-accent bg-accent-bg/60 px-4 py-3 ${active ? 'tts-active' : ''}`}>
       <p className="scripture italic">
         {lines.length > 1
           ? lines.map(([n, t]) => (
               <span key={n}>
-                <sup className="mr-1 font-sans text-[0.65em] font-semibold text-gold not-italic">{n}</sup>
+                <sup className="mr-1 font-sans text-[0.65em] font-semibold text-accent not-italic">{n}</sup>
                 {t}{' '}
               </span>
             ))
           : lines[0]?.[1]}
       </p>
-      <Link to={readerHref(refId)} className="mt-1 inline-block text-sm font-semibold text-gold not-italic hover:underline">
+      <Link to={readerHref(refId)} className="mt-1 inline-block text-sm font-semibold text-accent not-italic hover:underline">
         {formatRef(refId)}
       </Link>
     </blockquote>

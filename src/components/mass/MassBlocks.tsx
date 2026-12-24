@@ -40,7 +40,7 @@ function ReadingBlock({ intro, reading, verses, on }: { intro: string; reading: 
   return (
     <div>
       <div className={`mb-4 text-center ${on('intro')}`}>
-        <p className="font-display text-xl leading-snug font-semibold text-ink italic">{intro}</p>
+        <p className="font-display text-[1.05rem] leading-snug font-semibold text-ink italic">{intro}</p>
         <p className="mt-0.5 text-sm font-medium text-[var(--lit)]">{reading.label}</p>
       </div>
       <div className="space-y-3">

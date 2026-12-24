@@ -22,6 +22,7 @@ import {
   VIDEO_BY_ID,
   MOMENT_BY_ID,
 } from '@/content';
+import { IMAGE_THEMES } from '@/lib/share';
 import { sceneCues, sceneNarration, sceneText, tidyQuote, videoMinutes } from '@/lib/video';
 import { audioEntry, narrationHash, videoAudio } from '@/lib/videoAudio';
 import { VIDEO_ENGINE, videoFile } from '@/lib/videoFiles';
@@ -406,6 +407,18 @@ describe('Video-racconti', () => {
       expect(VIDEO_BY_ID.has(id), `stato di un video inesistente: ${id}`).toBe(true);
       expect(Object.keys(CARTOON_STATUS_LABEL), `${id}: stato`).toContain(st);
       expect(episodes[id] && st !== 'pubblicato', `${id}: pubblicato ma con un altro stato`).toBeFalsy();
+    }
+  });
+
+  it('ogni ambiente usato nei contenuti ha il suo paesaggio, e la Home ha i cieli di tutte le ore', () => {
+    const used = new Set<string>([...STORIES.map((x) => x.scene), ...VIDEOS.flatMap((v) => v.scenes.map((x) => x.scene)), ...MOMENTS.map((m) => m.scene), ...THEMES.map((t) => t.scene), ...PATHS.map((x) => x.scene)]);
+    const skies = Object.values(IMAGE_THEMES).flatMap((t) => (t.photo ? [`cielo-${t.photo}`] : []));
+    expect(skies.sort()).toEqual(['cielo-alba', 'cielo-giorno', 'cielo-natale', 'cielo-notte', 'cielo-tramonto']);
+    for (const name of [...used, ...skies]) {
+      const f = resolve(__dirname, `../public/scene/${name}.webp`);
+      expect(existsSync(f), `manca il paesaggio ${name}`).toBe(true);
+      expect(readFileSync(f).subarray(8, 12).toString(), `${name}: non è un'immagine WebP`).toBe('WEBP');
+      expect(statSync(f).size, `${name}: troppo pesante`).toBeLessThan(160_000);
     }
   });
 

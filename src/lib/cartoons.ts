@@ -66,8 +66,10 @@ export const cartoonInfo = (id: string): CartoonInfo | undefined => CARTOON_INFO
 
 export const characterName = (id: string): string => CHARACTER_BY_ID.get(id)?.name ?? CARTOON_ONLY_NAMES[id] ?? id;
 
-/** I video con il cartone pubblicato, nell'ordine della raccolta. */
-export const PUBLISHED_CARTOONS: VideoStory[] = VIDEOS.filter((v) => cartoonOf(v));
+/** I video con il cartone pubblicato, in ordine di pubblicazione (l'ultimo è il più recente). */
+export const PUBLISHED_CARTOONS: VideoStory[] = Object.keys(DATA.episodes)
+  .map((id) => VIDEOS.find((v) => v.id === id))
+  .filter((v): v is VideoStory => !!v && !!cartoonOf(v));
 
 export { CARTOON_CATEGORIES };
 

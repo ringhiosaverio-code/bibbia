@@ -45,7 +45,7 @@ export function PsalmDetail() {
         <Page>
           <NotFoundBlock what="Salmo" />
           <p className="mt-4 text-center text-sm">
-            <Link to={`/bibbia/PSA/${Number.isInteger(n) && n >= 1 && n <= 150 ? n : 1}`} className="text-gold">
+            <Link to={`/bibbia/PSA/${Number.isInteger(n) && n >= 1 && n <= 150 ? n : 1}`} className="text-accent">
               Leggi il testo nella Bibbia
             </Link>
           </p>
@@ -71,7 +71,7 @@ export function PsalmDetail() {
         <p className="mt-3 text-xs text-muted">{psalmNumberingNote(n)}</p>
 
         {psalm.featured && (
-          <Link to="/salmi/91/approfondimento" className="btn-gold mt-4">
+          <Link to="/salmi/91/approfondimento" className="btn-soft mt-4">
             Approfondimento sul Salmo 91 <ChevronRight className="size-4" />
           </Link>
         )}
@@ -89,7 +89,7 @@ export function PsalmDetail() {
               <div className="scripture">
                 {text.v.map((t, i) => (
                   <p key={i} className={`mb-2 ${active === i ? 'tts-active' : ''}`}>
-                    <sup className="mr-1 font-sans text-[0.62em] font-semibold text-gold">{i + 1}</sup>
+                    <sup className="mr-1 font-sans text-[0.62em] font-semibold text-accent">{i + 1}</sup>
                     {t}
                   </p>
                 ))}
@@ -103,7 +103,7 @@ export function PsalmDetail() {
                 ))}
               </div>
             )}
-            <Link to={`/bibbia/PSA/${n}`} className="mt-3 inline-block text-sm font-medium text-gold">
+            <Link to={`/bibbia/PSA/${n}`} className="mt-3 inline-block text-sm font-medium text-accent">
               Apri nel lettore (evidenzia, annota, condividi)
             </Link>
           </div>
@@ -156,7 +156,7 @@ export function PsalmDetail() {
         {psalm.reflection && psalm.reflection.length > 0 && (
           <Section title="Riflessione">
             <div className="card flex gap-3 p-5">
-              <Lightbulb className="mt-1 size-5 shrink-0 text-gold" />
+              <Lightbulb className="mt-1 size-5 shrink-0 text-accent" />
               <Prose paragraphs={psalm.reflection} />
             </div>
           </Section>
@@ -168,10 +168,10 @@ export function PsalmDetail() {
 
         {others.length > 0 && (
           <Section title={`Altri salmi: ${topic.title.toLowerCase()}`}>
-            <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-2">
+            <div className="fila pb-2">
               {others.map((p) => (
-                <Link key={p.number} to={`/salmi/${p.number}`} className="card w-44 shrink-0 p-4 transition hover:border-gold-soft">
-                  <p className="font-display text-3xl font-semibold text-gold">{p.number}</p>
+                <Link key={p.number} to={`/salmi/${p.number}`} className="card-tap w-44 shrink-0 p-4">
+                  <p className="font-display text-2xl font-semibold text-accent">{p.number}</p>
                   <p className="mt-1 line-clamp-2 text-sm font-medium">{p.title}</p>
                 </Link>
               ))}
