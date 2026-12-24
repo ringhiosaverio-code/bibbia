@@ -3,12 +3,14 @@ Dal copione al cartone finito.
 
   python gira.py linea <storia>           fissa i tempi (le voci devono essere pronte) → linea.json
   python gira.py piano <storia>           inquadrature di ogni scena, dissolvenze, provino → piano.json, provino.jpg
-  python gira.py gira <storia>            disegna le inquadrature; quanti processi si vogliono: ognuno prende la prossima libera
+  python gira.py pronte <storia> [i/n]    rimette a posto le inquadrature già girate e dice quante ne mancano (nella parte i di n)
+  python gira.py gira <storia> [i/n]      disegna le inquadrature mancanti; quanti processi si vogliono: ognuno prende la prossima libera
   python gira.py monta <storia>           titoli, dissolvenze, suono → <storia>.mp4, <storia>.vtt, poster, controllo.json
   python gira.py tutto <storia> [N]       tutto di seguito con N processi
 
 I file stanno in studio/out/serie/<storia>/.
 """
+import hashlib
 import json
 import math
 import os
@@ -139,18 +141,38 @@ def linea(sid):
     return L
 
 
-def piano(sid):
-    import cv2
+def piano(sid, n=0):
+    """le inquadrature di tutto il cartone, scelte da più processi: a ognuno un tratto di scene consecutive"""
     t0 = time.time()
     d = cartella(sid)
     if not (d / 'linea.json').exists():
         linea(sid)
     for f in (d / 'q').glob('*'):
         f.unlink()
+    L = json.loads((d / 'linea.json').read_text())
+    S = L['scene']
+    n = min(n or min(4, os.cpu_count() or 1), len(S))
+    tagli = sorted({0, len(S)} | {min(range(1, len(S)), key=lambda i: abs(S[i]['t0'] - L['durata'] * k / n)) for k in range(1, n)})
+    insieme([[sys.executable, str(HERE / 'gira.py'), 'scene', sid, str(i), str(j)] for i, j in zip(tagli, tagli[1:])], d / 'piano')
+    print(''.join(sorted(x for f in d.glob('piano-*.log') for x in open(f) if 'SCENA ROTTA' in x)), end='')
+    Q, suoni, rotte = [], {}, 0
+    for i in tagli[:-1]:
+        x = json.loads((d / 'q' / f'scene-{i}.json').read_text())
+        Q += x['q']
+        suoni.update(x['suoni'])
+        rotte += x['rotte']
+    print(f'{sid}: {len(S)} scene in {time.time() - t0:.0f} s', flush=True)
+    if rotte:
+        sys.exit(f'{sid}: {rotte} scene da correggere')
+    unisci(sid, L, Q, suoni)
+
+
+def scene(sid, da, a):
+    import cv2
+    d = cartella(sid)
     gl, R, O = apri(sid, True)
-    L = R.linea['scene']
     out, suoni, rotte = [], {}, 0
-    for s in L:
+    for s in R.linea['scene'][da:a]:
         i = s['i']
         try:
             q = piano_scena(R, O, i)
@@ -167,10 +189,7 @@ def piano(sid):
         suoni[i] = dict(suoni=S.L.suoni, interno=bool(S.L.interno), ora=S.L.ora, luogo=S.L.nome, vento=float(S.L.vento),
                         fatti=[[c.q.chi, c.q.t, c.q.h, c.q.posa] for c in S.cose], passi=[[p.nome, p.path.ta, p.path.tb, p.path.v] for p in S.persone if p.path is not None and p.path.v > .2][:6],
                         lampi=[float(x) for x in S.L.lampi] if isinstance(getattr(S.L, 'lampi', None), (list, tuple, np.ndarray)) else [])
-    print(f'{sid}: {len(L)} scene in {time.time() - t0:.0f} s', flush=True)
-    if rotte:
-        sys.exit(f'{sid}: {rotte} scene da correggere')
-    unisci(sid, R.linea, out, suoni)
+    (d / 'q' / f'scene-{da}.json').write_text(json.dumps(dict(q=out, suoni=suoni, rotte=rotte), ensure_ascii=False, default=float))
 
 
 def ripara(sid, quali=()):
@@ -181,6 +200,9 @@ def ripara(sid, quali=()):
     d = cartella(sid)
     P = json.loads((d / 'piano.json').read_text())
     gl, R, O = apri(sid, True)
+    if len(R.linea['scene']) == len(P['linea']['scene']) and abs(R.linea['durata'] - P['linea']['durata']) < .01:
+        P['linea'] = R.linea                                   # il copione corretto, con gli stessi tempi: cambiano solo le scene ritoccate
+        (d / 'piano.json').write_text(json.dumps(P, ensure_ascii=False, default=float))
     foglio = cv2.imread(str(d / 'provino.jpg'))
     S, ora, fatte = None, None, []
     mano = {int(x.split(':')[0]): x.split(':')[1:] for x in quali}
@@ -259,6 +281,58 @@ def unisci(sid, L, Q, suoni):
 
 
 # --- i fotogrammi --------------------------------------------------------------------------------------------------------
+# --- il girato: ogni inquadratura finita resta in girato/<firma>.mp4 e vale finché scena, tempi e camera non cambiano ---------
+RESA = 1                                       # si aumenta quando il motore cambia l'aspetto di TUTTE le inquadrature
+
+
+def firma(P, q):
+    """l'impronta di un'inquadratura: dopo una correzione si rigira solo ciò che è davvero cambiato"""
+    s = P['linea']['scene'][q['scena']]
+    x = [RESA, W, H, SS, PASSO, {k: v for k, v in q.items() if k not in ('k', 'prova', 'voto', 'sfuma', 'film')}, {k: s.get(k) for k in ('luogo', 'luce', 'cast', 't0', 't1', 'eventi', 'vuota', 'stile')}]
+    return hashlib.sha1(json.dumps(x, sort_keys=True, ensure_ascii=False, default=float).encode()).hexdigest()[:16]
+
+
+def pronte(sid):
+    """mette al loro posto le inquadrature già girate con la stessa firma, toglie quelle superate; restituisce le mancanti"""
+    d = cartella(sid)
+    (d / 'girato').mkdir(exist_ok=True)
+    P = json.loads((d / 'piano.json').read_text())
+    manca, vive = [], set()
+    for q in P['q']:
+        g, f = d / 'girato' / f'{firma(P, q)}.mp4', d / 'q' / f"{q['k']:03d}.mp4"
+        vive.add(g.name)
+        if f.exists() and not (g.exists() and f.samefile(g)):
+            f.unlink()
+        if not g.exists():
+            manca.append(q)
+        elif not f.exists():
+            os.link(g, f)
+    for g in (d / 'girato').glob('*.mp4'):
+        if g.name not in vive:
+            g.unlink()
+    return P, manca
+
+
+def parte(Q, i, n):
+    """la parte i di n: scene intere, divise in modo che ogni computer disegni più o meno gli stessi fotogrammi"""
+    peso = {}
+    for q in Q:
+        peso[q['scena']] = peso.get(q['scena'], 0) + q['n'] + q['coda']
+    tot = sum(peso.values())
+    mazzi = [[0, set()] for _ in range(n)]
+    pezzi = []                                 # una scena troppo lunga per un solo computer si divide
+    for s, w in peso.items():
+        k = max(1, round(w / max(1, tot / n)))
+        L = [q['k'] for q in Q if q['scena'] == s]
+        for j in range(k):
+            pezzi.append((L[j::k], w / k))
+    for L, w in sorted(pezzi, key=lambda x: -x[1]):
+        m = min(mazzi, key=lambda m: m[0])
+        m[0] += w
+        m[1] |= set(L)
+    return mazzi[i - 1][1]
+
+
 def vivo(pid):
     return Path(f'/proc/{pid}').exists()
 
@@ -356,10 +430,12 @@ def disegna(gl, S, O, q, file, passo=PASSO):
     return n, veri
 
 
-def gira(sid):
+def gira(sid, quale='1/1'):
     d = cartella(sid)
-    Q = json.loads((d / 'piano.json').read_text())['q']
-    q = prossima(d, Q, None)
+    P = json.loads((d / 'piano.json').read_text())
+    i, n = map(int, quale.split('/'))
+    manca = [q for q in P['q'] if not (d / 'girato' / f'{firma(P, q)}.mp4').exists()] if n == 1 else [q for q in P['q'] if q['k'] in json.loads((d / 'parte.json').read_text())]
+    q = prossima(d, manca, None)
     if q is None:
         return
     gl, R, O = apri(sid)
@@ -370,14 +446,17 @@ def gira(sid):
             S = R.metti(q['scena'])
             ora = q['scena']
         t1 = time.time()
+        g = d / 'girato' / f'{firma(P, q)}.mp4'
         q = dict(q, chi=[S.persone[i] for i in q['ci']])
         f = d / 'q' / f"{q['k']:03d}.mp4"
         n, veri = disegna(gl, S, O, q, f.with_suffix('.tmp.mp4'))
-        os.replace(f.with_suffix('.tmp.mp4'), f)
+        os.replace(f.with_suffix('.tmp.mp4'), g)
+        f.unlink(missing_ok=True)
+        os.link(g, f)
         f.with_suffix('.presa').unlink(missing_ok=True)
         tot += n
         print(f"{q['k']:03d} scena {q['scena']} {q['tipo']}: {n} fotogrammi ({veri} disegnati), {(time.time() - t1) / n:.2f} s l'uno", flush=True)
-        q = prossima(d, Q, ora)
+        q = prossima(d, manca, ora)
     print(f'{sid}: {tot} fotogrammi in {time.time() - t0:.0f} s', flush=True)
 
 
@@ -396,8 +475,9 @@ def tutto(sid, n=3):
     me = [sys.executable, str(HERE / 'gira.py')]
     t0 = time.time()
     if not (d / 'piano.json').exists():
-        insieme([[*me, 'piano', sid]], d / 'piano')
+        piano(sid)
     t1 = time.time()
+    pronte(sid)
     insieme([[*me, 'gira', sid]] * n, d / 'gira')
     t2 = time.time()
     from monta import monta
@@ -411,12 +491,21 @@ if __name__ == '__main__':
         linea(a[1])
     elif a[0] == 'piano':
         piano(a[1])
+    elif a[0] == 'scene':
+        scene(a[1], int(a[2]), int(a[3]))
     elif a[0] == 'ripara':
         ripara(a[1], a[2].split(',') if len(a) > 2 else ())
+    elif a[0] == 'pronte':                             # quante inquadrature mancano (in tutto, o nella parte i/n affidata a questo computer)
+        P, m = pronte(a[1])
+        i, n = map(int, (a[2] if len(a) > 2 else '1/1').split('/'))
+        mie = sorted(parte(m, i, n)) if m else []
+        (cartella(a[1]) / 'parte.json').write_text(json.dumps(mie))
+        print(len(mie))
     elif a[0] == 'gira':
-        gira(a[1])
+        gira(a[1], a[2] if len(a) > 2 else '1/1')
     elif a[0] == 'monta':
         from monta import monta
+        pronte(a[1])
         monta(a[1])
     elif a[0] == 'tutto':
         for s in a[1].split(','):

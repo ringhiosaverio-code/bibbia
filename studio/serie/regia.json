@@ -89,7 +89,10 @@
  },
  "zaccheo": {
   "chi": "zaccheo",
-  "con": "gesu"
+  "con": "gesu",
+  "cast": {
+   "4": "folla stand 140 n4; gesu talk 250; zaccheo sit 302 y124"
+  }
  },
  "bartimeo": {
   "chi": "bartimeo",

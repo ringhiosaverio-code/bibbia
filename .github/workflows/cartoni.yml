@@ -23,6 +23,7 @@ jobs:
       voci: ${{ steps.o.outputs.voci }}
       provini: ${{ steps.o.outputs.provini }}
       riprese: ${{ steps.o.outputs.riprese }}
+      montaggi: ${{ steps.o.outputs.montaggi }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +39,9 @@ jobs:
           g = min(max(1, -(-len(p) // 3)), 16)
           print('voci=' + json.dumps([f'{k}/{n}' for k in range(1, n + 1)]))
           print('provini=' + json.dumps([' '.join(p[i::g]) for i in range(g)] if p else []))
-          print('riprese=' + json.dumps(r))
+          k = max(1, min(6, 18 // max(1, len(r))))                      # pochi cartoni: ognuno diviso fra più computer
+          print('riprese=' + json.dumps([dict(storia=s, parte=f'{i}/{k}', n=i) for s in r for i in range(1, k + 1)]))
+          print('montaggi=' + json.dumps(r))
           PY
           cat "$GITHUB_OUTPUT"
 
@@ -94,16 +97,55 @@ jobs:
       - run: studio/remoto/prepara.sh nessuna
       - run: studio/remoto/provini.sh ${{ matrix.storie }}
 
+  # Ogni cartone è girato da più computer insieme. Il girato resta in memoria (cache) con la firma di ogni inquadratura:
+  # dopo una correzione si disegnano di nuovo solo le inquadrature cambiate.
   riprese:
     needs: ordine
     if: needs.ordine.outputs.riprese != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 17
+      max-parallel: 18
       matrix:
-        storia: ${{ fromJson(needs.ordine.outputs.riprese) }}
+        include: ${{ fromJson(needs.ordine.outputs.riprese) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            studio
+            scripts/video-audio
+            src/content
+            src/data
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache/restore@v4
+        with:
+          path: studio/out/serie/${{ matrix.storia }}/girato
+          key: girato-${{ matrix.storia }}-${{ github.run_id }}
+          restore-keys: girato-${{ matrix.storia }}-
+      - run: studio/remoto/prepara.sh "${{ matrix.storia }}"
+      - run: studio/remoto/ripresa.sh "${{ matrix.storia }}" "${{ matrix.parte }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: girato-${{ matrix.storia }}-${{ matrix.n }}
+          path: studio/out/nuovo
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 1
+
+  montaggio:
+    needs: [ordine, riprese]
+    if: ${{ !cancelled() && needs.ordine.outputs.montaggi != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        storia: ${{ fromJson(needs.ordine.outputs.montaggi) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -117,5 +159,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - uses: actions/cache/restore@v4
+        with:
+          path: studio/out/serie/${{ matrix.storia }}/girato
+          key: girato-${{ matrix.storia }}-${{ github.run_id }}
+          restore-keys: girato-${{ matrix.storia }}-
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: girato-${{ matrix.storia }}-*
+          path: studio/out/serie/${{ matrix.storia }}/girato
+          merge-multiple: true
       - run: studio/remoto/prepara.sh "${{ matrix.storia }}"
-      - run: studio/remoto/ripresa.sh "${{ matrix.storia }}"
+      - run: studio/remoto/montaggio.sh "${{ matrix.storia }}"
+      - uses: actions/cache/save@v4
+        with:
+          path: studio/out/serie/${{ matrix.storia }}/girato
+          key: girato-${{ matrix.storia }}-${{ github.run_id }}

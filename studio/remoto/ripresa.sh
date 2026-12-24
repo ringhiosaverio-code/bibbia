@@ -1,28 +1,30 @@
 #!/bin/bash
-# Gira e monta un cartone già approvato, controlla il risultato e lo consegna.
+# Gira una parte di un cartone già approvato: ripresa.sh <storia> <i/n>. Le inquadrature finite restano in girato/.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-s="$1"; d="out/serie/$s"; r="regia/$s"
+s="$1"; p="$2"; d="out/serie/$s"
 [ -f "$d/piano.json" ] || { echo "::error::$s: manca il piano di ripresa"; exit 1; }
 t0=$(date +%s)
-for k in 1 2 3 4; do
-  python serie/gira.py gira "$s" > "$d/gira-$k.log" 2>&1 &
-  [ $k = 1 ] && sleep 45                              # il primo prepara attori e calcoli che servono anche agli altri
-done
-wait
-tail -qn 3 "$d"/gira-*.log
-n=$(python -c "import json;print(len(json.load(open('$d/piano.json'))['q']))")
-f=$(ls "$d"/q/[0-9][0-9][0-9].mp4 | wc -l)
-if [ "$n" != "$f" ]; then
-  cat "$d"/gira-*.log | grep -v fotogrammi | tail -n 60
-  echo "::error::$s: girate $f inquadrature su $n"; exit 1
+python -m compileall -q motore serie
+n=$(python serie/gira.py pronte "$s" "$p") || exit 1
+echo "$s $p: inquadrature da girare $n"
+touch out/prima
+if [ "$n" != 0 ]; then
+  for k in 1 2 3 4; do
+    python serie/gira.py gira "$s" "$p" > "$d/gira-$k.log" 2>&1 &
+    if [ $k = 1 ]; then                                # il primo prepara attori e calcoli che servono anche agli altri
+      for _ in $(seq 45); do ls "$d"/q/*.tmp.mp4 >/dev/null 2>&1 && break; sleep 1; done
+    fi
+  done
+  wait
+  tail -qn 1 "$d"/gira-*.log
+  m=$(python -c "
+import json,sys; sys.path.insert(0,'serie')
+import gira as G
+P=json.load(open('$d/piano.json')); mie=json.load(open('$d/parte.json'))
+print(sum(not (G.cartella('$s')/'girato'/(G.firma(P,q)+'.mp4')).exists() for q in P['q'] if q['k'] in mie))")
+  [ "$m" = 0 ] || { grep -hv fotogrammi "$d"/gira-*.log | tail -n 40; echo "::error::$s $p: mancano $m inquadrature"; exit 1; }
 fi
-t1=$(date +%s)
-python serie/gira.py monta "$s" || exit 1
-python serie/controllo_finale.py "$s" || exit 1
-mkdir -p ../public/cartoni "$r"
-cp "$d/$s.mp4" "$d/$s.vtt" ../public/cartoni/
-cp "$d/copertina.jpg" "../public/cartoni/$s.jpg"
-cp "$d/controllo.json" "$d/finale.jpg" "$r/"
-echo "$s: riprese $((t1 - t0)) s, montaggio $(($(date +%s) - t1)) s"
-remoto/consegna.sh "Cartone girato: $s" "public/cartoni/$s.mp4" "public/cartoni/$s.vtt" "public/cartoni/$s.jpg" "studio/$r"
+mkdir -p out/nuovo
+find "$d/girato" -name '*.mp4' -newer out/prima -exec cp {} out/nuovo/ \;
+echo "$s $p: riprese in $(($(date +%s) - t0)) s"
