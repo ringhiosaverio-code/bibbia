@@ -82,16 +82,17 @@ def monti(dist=620.0, alto=95.0, seed=2, c='#7a7488', righe=2, base=-4.0):
     r = np.random.default_rng(seed)
     out = []
     for k in range(righe):
-        n, m = 220, 6
-        a = np.linspace(np.radians(-28), np.radians(208), n)
+        n, m = 340, 6
+        a = np.linspace(0, 2 * np.pi, n)                          # tutto intorno: anche chi guarda indietro vede l'orizzonte chiuso
         z = np.zeros(n)
         for f in range(2, 30):
-            z += r.normal() / f ** 1.05 * np.sin(f * a * 1.6 + r.uniform(0, 7))
+            z += r.normal() / f ** 1.05 * np.sin(round(f * 1.6) * a + r.uniform(0, 7))
         z = (z - z.min()) / np.ptp(z)
         R = dist * (1 + .55 * k)
         H = alto * (.65 + .65 * k) * (.30 + .70 * z)
         s = np.linspace(0, 1, m)
         P = np.stack([np.cos(a)[:, None] * R * (1 + .16 * s), np.sin(a)[:, None] * R * (1 + .16 * s), base + H[:, None] * s ** .85], -1)
+        P = np.concatenate([P[:, :1] * [1, 1, 0] + [0, 0, base - 26], P], 1)      # il piede scende sotto l'orizzonte
         f = G.telo(P, lin(c) * (1 - .10 * k))
         f.t = f.t[:, ::-1]
         f.n = G.normali(f.v, f.t)

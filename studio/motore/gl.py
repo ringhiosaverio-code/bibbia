@@ -305,8 +305,9 @@ class GL:
         return m
 
     def drop(self, m):
-        self.items.remove(m)
-        m.release()
+        if m in self.items:                                       # una scena rimasta a metà si smonta senza trascinare le altre
+            self.items.remove(m)
+            m.release()
 
     def clear(self):
         for m in self.items:
