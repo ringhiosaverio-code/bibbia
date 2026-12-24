@@ -1,5 +1,7 @@
 import MiniSearch from 'minisearch';
-import { MOMENTS, PATHS, PRAYERS, PRAYER_GROUPS, PSALMS, STORIES, THEMES, VERSES, VIDEOS } from '@/content';
+import { loadAllStories } from '@/content/loadStory';
+import { loadVideos } from '@/content/loadVideos';
+import { MOMENTS, PATHS, PRAYERS, PRAYER_GROUPS, PSALMS, THEMES, VERSES } from '@/content';
 import { EMOTION_BY_ID } from '@/content/emotions';
 import { FEELING_LABEL } from '@/content/prayerTags';
 import { LISTED_CHARACTERS, charactersOf, storiesOfCharacter } from '@/lib/characters';
@@ -50,13 +52,14 @@ export interface ContentResult {
 
 const GROUP_TITLE = new Map(PRAYER_GROUPS.map((g) => [g.id, g.title]));
 
-function docs(): Doc[] {
+async function docs(): Promise<Doc[]> {
+  const [stories, videos] = await Promise.all([loadAllStories(), loadVideos()]);
   const out: Doc[] = [];
   for (const c of LISTED_CHARACTERS)
     out.push({ id: `character:${c.id}`, type: 'character', title: c.name, subtitle: c.role, href: `/personaggi/${c.id}`, tags: ['personaggio', ...(c.aliases ?? [])].join(' '), body: `${c.role} ${storiesOfCharacter(c.id).map((s) => s.title).join(' ')}` });
   for (const m of MOMENTS)
     out.push({ id: `moment:${m.id}`, type: 'moment', title: m.title, subtitle: m.intro, href: `/momenti/${m.id}`, tags: m.keywords.join(' '), body: [m.intro, ...m.reflection, m.encouragement].join(' ') });
-  for (const s of STORIES)
+  for (const s of stories)
     out.push({
       id: `story:${s.id}`,
       type: 'story',
@@ -66,7 +69,7 @@ function docs(): Doc[] {
       tags: [...s.characters, ...charactersOf(s).map((c) => c.name), ...s.teachings, ...(s.emotions ?? []).map((e) => EMOTION_BY_ID.get(e)?.label ?? ''), s.period].join(' '),
       body: [s.summary, ...(s.simple ?? []), ...s.context, ...s.narrative.filter((b): b is string => typeof b === 'string'), ...s.meaning].join(' '),
     });
-  for (const v of VIDEOS)
+  for (const v of videos.values())
     out.push({
       id: `video:${v.id}`,
       type: 'video',
@@ -121,20 +124,12 @@ const newIndex = () =>
     searchOptions: { boost: { title: 4, tags: 2 }, prefix: (t) => t.length > 2, fuzzy: (t) => (t.length > 5 ? 0.2 : false), combineWith: 'AND' },
   });
 
-function getIndex(): MiniSearch<Doc> {
-  if (!index) {
-    index = newIndex();
-    index.addAll(docs());
-  }
-  return index;
-}
-
 /** Prepara l'indice a piccoli passi: intanto la pagina risponde e si può già scrivere, anche su un telefono lento. */
 export function prepareContentSearch(): Promise<void> {
   if (index) return Promise.resolve();
   building ??= (async () => {
     const ix = newIndex();
-    await ix.addAllAsync(docs(), { chunkSize: 10 });
+    await ix.addAllAsync(await docs(), { chunkSize: 10 });
     index ??= ix;
   })();
   return building;
@@ -145,8 +140,9 @@ export const contentSearchReady = () => index !== null;
 export function searchContent(query: string, limit = 40): ContentResult[] {
   const q = query.trim();
   if (q.length < 2) return [];
-  let res = getIndex().search(q);
-  if (!res.length) res = getIndex().search(q, { combineWith: 'OR' });
+  if (!index) return []; // prima si chiama prepareContentSearch
+  let res = index.search(q);
+  if (!res.length) res = index.search(q, { combineWith: 'OR' });
   return res.slice(0, limit).map((r) => ({ id: r.id as string, type: r.type as ResultType, title: r.title as string, subtitle: r.subtitle as string, href: r.href as string, score: r.score }));
 }
 

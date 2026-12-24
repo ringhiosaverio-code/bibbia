@@ -1,7 +1,6 @@
 import manifest from '@/content/videoFiles.json';
 import { cartoonOf } from '@/lib/cartoons';
-import { audioEntry, audioVoice, narrationHash } from '@/lib/videoAudio';
-import type { VideoStory } from '@/types/content';
+import { audioEntry, audioVoice } from '@/lib/videoAudio';
 
 /**
  * File MP4 scaricabili dei video-racconti: le stesse immagini dell'app (modalità «Video») con la narrazione
@@ -43,13 +42,13 @@ export interface VideoFile {
 }
 
 /** Il file MP4 del video, solo se corrisponde al copione e alla voce attuali: il cartone animato, quando c'è. */
-export function videoFile(video: VideoStory): VideoFile | null {
+export function videoFile(video: { id: string; hash: string }): VideoFile | null {
   const c = cartoonOf(video);
   if (c) return { src: c.src, filename: c.filename, bytes: c.bytes, duration: c.duration };
   const f = FILES[video.id];
   const audio = audioEntry(video.id);
   if (!f || !audio) return null;
-  const hash = narrationHash(video);
+  const { hash } = video;
   if (f.engine !== VIDEO_ENGINE || f.hash !== hash || audio.hash !== hash || f.voice !== audioVoice(video.id)) return null;
   return { src: `${import.meta.env.BASE_URL}video-files/${video.id}.mp4`, filename: `la-parola-${video.id}.mp4`, bytes: f.bytes, duration: f.duration };
 }

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { use, useRef } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { ChevronRight, PenLine, Play } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
@@ -12,6 +12,7 @@ import { ShareButton } from '@/components/ShareSheet';
 import { Bullets, Prose, Section, SeeAll, SourceBadge } from '@/components/ui/primitives';
 import { MOMENTS, STORY_BY_ID, VIDEO_BY_STORY } from '@/content';
 import { EMOTION_BY_ID } from '@/content/emotions';
+import { loadStory } from '@/content/loadStory';
 import { VideoCard } from '@/components/VideoCard';
 import { formatPassage, formatRef, readerHref } from '@/lib/bible/reference';
 import { getQuoted } from '@/lib/bible/quoted';
@@ -21,6 +22,7 @@ import { useTitle, useTrackView } from '@/lib/hooks';
 import { storySegments } from '@/lib/listen';
 import { categoryOf } from '@/lib/storyFilters';
 import { useUser } from '@/store/userStore';
+import type { Story } from '@/types/content';
 
 type Part = 'racconto' | 'significato' | 'per-te';
 const PARTS: { id: Part; label: string }[] = [
@@ -31,16 +33,7 @@ const PARTS: { id: Part; label: string }[] = [
 
 export function StoryDetail() {
   const { id = '' } = useParams();
-  const story = STORY_BY_ID.get(id);
-  useTitle(story?.title ?? 'Storia');
-  useTrackView(story ? { key: `story:${story.id}`, type: 'story', title: story.title, subtitle: formatPassage(story.passage), href: `/storie/${story.id}` } : null, 'read');
-  const sourceId = `story:${id}`;
-  const active = useActiveSegment(sourceId);
-  const seen = useUser((s) => s.seen);
-  const [params, setParams] = useSearchParams();
-  const tabs = useRef<HTMLDivElement>(null);
-
-  if (!story)
+  if (!STORY_BY_ID.has(id))
     return (
       <>
         <TopBar title="Storie" back="/storie" />
@@ -49,6 +42,18 @@ export function StoryDetail() {
         </Page>
       </>
     );
+  return <StoryView story={use(loadStory(id))} />;
+}
+
+function StoryView({ story }: { story: Story }) {
+  const { id } = story;
+  useTitle(story.title);
+  useTrackView({ key: `story:${story.id}`, type: 'story', title: story.title, subtitle: formatPassage(story.passage), href: `/storie/${story.id}` }, 'read');
+  const sourceId = `story:${id}`;
+  const active = useActiveSegment(sourceId);
+  const seen = useUser((s) => s.seen);
+  const [params, setParams] = useSearchParams();
+  const tabs = useRef<HTMLDivElement>(null);
 
   const part = PARTS.find((p) => p.id === params.get('parte'))?.id ?? 'racconto';
   const openPart = (p: Part) => {

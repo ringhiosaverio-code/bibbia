@@ -1,26 +1,17 @@
 import { Link } from 'react-router';
 import { ChevronRight, Play } from 'lucide-react';
 import { SceneImage } from './SceneImage';
-import { videoLength } from '@/lib/videoAudio';
 import { PUBLISHED_CARTOONS, cartoonOf, clock, posterOf } from '@/lib/cartoons';
 import { VIDEOS } from '@/content';
-import type { SceneName, VideoStory } from '@/types/content';
-
-const HOW_MANY = new Map<SceneName, number>();
-for (const v of VIDEOS) for (const s of new Set(v.scenes.map((x) => x.scene))) HOW_MANY.set(s, (HOW_MANY.get(s) ?? 0) + 1);
-
-/** L'ambiente che più distingue una storia: quello che si vede in meno altre storie. */
-function coverScene(video: VideoStory): SceneName {
-  return [...new Set(video.scenes.map((s) => s.scene))].sort((a, b) => HOW_MANY.get(a)! - HOW_MANY.get(b)!)[0];
-}
+import type { VideoLight } from '@/types/content';
 
 /** Immagine di copertina: la locandina del cartone (o il fotogramma della singola storia), oppure il paesaggio. */
-export function Cover({ video, story, className = '', eager = false }: { video: VideoStory; story?: string; className?: string; eager?: boolean }) {
+export function Cover({ video, story, className = '', eager = false }: { video: VideoLight; story?: string; className?: string; eager?: boolean }) {
   const poster = posterOf(video, story);
   return poster ? (
     <img src={poster} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width={960} height={540} className={`absolute inset-0 h-full w-full bg-night object-cover ${className}`} />
   ) : (
-    <SceneImage scene={coverScene(video)} eager={eager} className={`absolute inset-0 h-full w-full ${className}`} />
+    <SceneImage scene={video.cover} eager={eager} className={`absolute inset-0 h-full w-full ${className}`} />
   );
 }
 
@@ -28,9 +19,9 @@ export function Cover({ video, story, className = '', eager = false }: { video: 
  * Anteprima di una storia in video: copertina, durata e titolo.
  * `compact`: riga orizzontale; `tile`: per griglie e file che scorrono.
  */
-export function VideoCard({ video, compact = false, tile = false, className = '' }: { video: VideoStory; compact?: boolean; tile?: boolean; className?: string }) {
+export function VideoCard({ video, compact = false, tile = false, className = '' }: { video: VideoLight; compact?: boolean; tile?: boolean; className?: string }) {
   const cartoon = cartoonOf(video);
-  const length = cartoon ? clock(cartoon.duration) : `${videoLength(video)} min`;
+  const length = cartoon ? clock(cartoon.duration) : `${video.minutes} min`;
   const kind = cartoon ? 'Cartone animato' : 'Racconto illustrato';
   if (compact)
     return (
@@ -100,7 +91,7 @@ export function VideosPromo({ className = '' }: { className?: string }) {
 }
 
 /** Una storia al giorno, a rotazione fra i cartoni già pronti. */
-export function videoOfDay(d = new Date()): VideoStory {
+export function videoOfDay(d = new Date()): VideoLight {
   const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000);
   const list = PUBLISHED_CARTOONS.length ? PUBLISHED_CARTOONS : VIDEOS;
   return list[day % list.length];

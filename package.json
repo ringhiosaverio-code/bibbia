@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "bible:build": "node scripts/build-bible.mjs",
-    "verses:build": "node scripts/build-quoted-verses.mjs",
+    "verses:build": "node scripts/build-quoted-verses.mjs && node scripts/build-light.mjs",
     "icons:build": "node scripts/build-icons.mjs",
     "prebuild": "npm run verses:build",
     "predev": "npm run verses:build",

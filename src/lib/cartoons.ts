@@ -1,9 +1,8 @@
 import manifest from '@/content/cartoons.json';
 import { CARTOON_CATEGORIES, CARTOON_INFO, CARTOON_ONLY_NAMES, type CartoonCategoryId, type CartoonInfo } from '@/content/cartoonInfo';
 import { CHARACTER_BY_ID } from '@/content/characters';
-import { VIDEOS } from '@/content';
-import { narrationHash } from '@/lib/videoAudio';
-import type { VideoStory } from '@/types/content';
+import { VIDEOS, VIDEO_BY_ID } from '@/content/videoIndex';
+import type { VideoLight } from '@/types/content';
 
 /**
  * Cartoni animati prodotti dallo studio (cartella `studio/`, pubblicati da studio/serie/pubblica.py in public/cartoni):
@@ -44,13 +43,13 @@ export interface Cartoon {
 const cache = new Map<string, Cartoon | null>();
 
 /** Il cartone animato del video-racconto, se è pubblicato e corrisponde al copione attuale. */
-export function cartoonOf(video: VideoStory): Cartoon | null {
+export function cartoonOf(video: { id: string }): Cartoon | null {
   const known = cache.get(video.id);
   if (known !== undefined) return known;
   const e = DATA.episodes[video.id];
   const base = `${import.meta.env.BASE_URL}cartoni/${video.id}`;
   const c =
-    e && e.hash === narrationHash(video)
+    e && e.hash === VIDEO_BY_ID.get(video.id)?.hash
       ? { src: `${base}.mp4?v=${e.v}`, poster: `${base}.jpg?v=${e.v}`, subtitles: `${base}.vtt?v=${e.v}`, filename: `la-parola-${video.id}.mp4`, bytes: e.bytes, duration: e.duration }
       : null;
   cache.set(video.id, c);
@@ -58,14 +57,14 @@ export function cartoonOf(video: VideoStory): Cartoon | null {
 }
 
 /** L'immagine di una storia: un fotogramma suo, quando più storie si guardano nello stesso cartone (studio/serie/locandine.py). */
-export function posterOf(video: VideoStory, storyId?: string): string | undefined {
+export function posterOf(video: { id: string }, storyId?: string): string | undefined {
   const own = storyId ? DATA.posters[storyId] : undefined;
   const c = cartoonOf(video);
   return c && own ? `${import.meta.env.BASE_URL}cartoni/storie/${storyId}.jpg?v=${own}` : c?.poster;
 }
 
 /** A che punto è la produzione del cartone. */
-export function cartoonStatus(video: VideoStory): CartoonStatus {
+export function cartoonStatus(video: { id: string }): CartoonStatus {
   return cartoonOf(video) ? 'pubblicato' : (DATA.status[video.id] ?? 'da-produrre');
 }
 
@@ -74,18 +73,18 @@ export const cartoonInfo = (id: string): CartoonInfo | undefined => CARTOON_INFO
 export const characterName = (id: string): string => CHARACTER_BY_ID.get(id)?.name ?? CARTOON_ONLY_NAMES[id] ?? id;
 
 /** I video con il cartone pubblicato, in ordine di pubblicazione (l'ultimo è il più recente). */
-export const PUBLISHED_CARTOONS: VideoStory[] = Object.keys(DATA.episodes)
+export const PUBLISHED_CARTOONS: VideoLight[] = Object.keys(DATA.episodes)
   .map((id) => VIDEOS.find((v) => v.id === id))
-  .filter((v): v is VideoStory => !!v && !!cartoonOf(v));
+  .filter((v): v is VideoLight => !!v && !!cartoonOf(v));
 
 export { CARTOON_CATEGORIES };
 
-export function cartoonsIn(category: CartoonCategoryId, list: VideoStory[] = PUBLISHED_CARTOONS): VideoStory[] {
+export function cartoonsIn(category: CartoonCategoryId, list: VideoLight[] = PUBLISHED_CARTOONS): VideoLight[] {
   return list.filter((v) => CARTOON_INFO[v.id]?.categories.includes(category));
 }
 
 /** Episodi vicini: stessi personaggi, poi stesse categorie; prima quelli già pubblicati come cartone. */
-export function relatedVideos(video: VideoStory, n = 4): VideoStory[] {
+export function relatedVideos(video: VideoLight, n = 4): VideoLight[] {
   const me = CARTOON_INFO[video.id];
   if (!me) return [];
   const main = me.characters.filter((c) => c !== 'gesu');

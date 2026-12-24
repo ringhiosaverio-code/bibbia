@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { use, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useParams, useSearchParams } from 'react-router';
-import { VIDEO_BY_ID } from '@/content';
+import { loadVideos } from '@/content/loadVideos';
 import { composeScore, renderMix } from '@/lib/soundtrack';
 import { sceneCues } from '@/lib/video';
 import { videoAudio } from '@/lib/videoAudio';
@@ -43,7 +43,7 @@ export function VideoRenderPage() {
 }
 
 function VideoRenderScreen({ id, site }: { id: string; site: string | null }) {
-  const video = VIDEO_BY_ID.get(id);
+  const video = use(loadVideos()).get(id);
   const recorded = useMemo(() => (video ? videoAudio(video) : null), [video]);
   const tl = useMemo(() => (video ? (recorded ?? estimatedTimeline(video)) : null), [video, recorded]);
   const cueLists = useMemo(() => (video ? video.scenes.map((s, i) => sceneCues(s, video, i)) : []), [video]);

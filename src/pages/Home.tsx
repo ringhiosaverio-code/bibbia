@@ -1,3 +1,4 @@
+import { Suspense, use } from 'react';
 import { Link, useParams } from 'react-router';
 import { BookMarked, BookOpen, ChevronLeft, ChevronRight, Compass, Lightbulb } from 'lucide-react';
 import { ExplainedVerse } from '@/components/VerseCard';
@@ -23,6 +24,7 @@ import { chapterName, getBook } from '@/lib/bible/books';
 import { useTitle } from '@/lib/hooks';
 import { useUser } from '@/store/userStore';
 import { PATH_BY_ID } from '@/content';
+import { loadStory } from '@/content/loadStory';
 
 /** I quattro blocchi quotidiani: versetto, preghiera, storia, pensiero. */
 function DailyContent({ daily, isToday }: { daily: Daily; isToday: boolean }) {
@@ -55,22 +57,9 @@ function DailyContent({ daily, isToday }: { daily: Daily; isToday: boolean }) {
               <SourceBadge kind="parafrasi" />
             </div>
             <p className="reading">{story.summary}</p>
-            <div>
-              <h3 className="eyebrow mb-1">Il contesto</h3>
-              <p className="reading">{story.context[0]}</p>
-            </div>
-            <div>
-              <h3 className="eyebrow mb-1">Insegnamento principale</h3>
-              <p className="reading">{story.lessons[0]}</p>
-            </div>
-            <div>
-              <h3 className="eyebrow mb-1">Cosa impariamo oggi</h3>
-              <p className="reading">{story.application[0]}</p>
-            </div>
-            <div className="rounded-2xl bg-card-2 p-4">
-              <h3 className="eyebrow mb-1">Riflessione finale</h3>
-              <p className="reading italic">{story.meaning[story.meaning.length - 1]}</p>
-            </div>
+            <Suspense fallback={<div className="skeleton h-64 rounded-2xl" />}>
+              <StoryLines id={story.id} />
+            </Suspense>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <Link to={`/storie/${story.id}`} className="btn-primary">
                 <BookOpen className="size-4" />
@@ -157,6 +146,31 @@ function ContinueCards() {
 }
 
 /** La pagina di apertura: il versetto, i quattro passi di oggi, e poi tutto il resto dell'app a un tocco. */
+/** Contesto, insegnamento e riflessione della storia del giorno: si caricano dopo il resto della pagina. */
+function StoryLines({ id }: { id: string }) {
+  const story = use(loadStory(id));
+  return (
+    <>
+      <div>
+        <h3 className="eyebrow mb-1">Il contesto</h3>
+        <p className="reading">{story.context[0]}</p>
+      </div>
+      <div>
+        <h3 className="eyebrow mb-1">Insegnamento principale</h3>
+        <p className="reading">{story.lessons[0]}</p>
+      </div>
+      <div>
+        <h3 className="eyebrow mb-1">Cosa impariamo oggi</h3>
+        <p className="reading">{story.application[0]}</p>
+      </div>
+      <div className="rounded-2xl bg-card-2 p-4">
+        <h3 className="eyebrow mb-1">Riflessione finale</h3>
+        <p className="reading italic">{story.meaning[story.meaning.length - 1]}</p>
+      </div>
+    </>
+  );
+}
+
 export function HomePage() {
   useTitle();
   const now = new Date();

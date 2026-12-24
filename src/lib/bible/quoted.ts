@@ -10,7 +10,12 @@ export type VerseLine = [number, string];
  * Testi dei versetti citati nei contenuti, estratti in fase di build
  * (scripts/build-quoted-verses.mjs) dalla Riveduta: disponibili subito e offline.
  */
-const QUOTED = quotedJson as unknown as Record<string, VerseLine[]>;
+const QUOTED = { ...quotedJson } as unknown as Record<string, VerseLine[]>;
+
+/** I versetti di una storia arrivano con la storia (src/content/loadStory.ts). */
+export function addQuotes(more: Record<string, VerseLine[]>): void {
+  Object.assign(QUOTED, more);
+}
 
 export function getQuoted(ref: Ref): VerseLine[] | undefined {
   return QUOTED[ref];

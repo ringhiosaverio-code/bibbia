@@ -7,10 +7,10 @@ import { Cover, VideoCard } from '@/components/VideoCard';
 import { VIDEOS, VIDEO_THEMES } from '@/content';
 import { CARTOON_CATEGORIES, CARTOON_STATUS_LABEL, PUBLISHED_CARTOONS, cartoonInfo, cartoonOf, cartoonStatus, cartoonsIn, clock } from '@/lib/cartoons';
 import { useTitle } from '@/lib/hooks';
-import type { VideoStory } from '@/types/content';
+import type { VideoLight } from '@/types/content';
 
 /** Prima i cartoni già pronti, poi le storie ancora illustrate. */
-const readyFirst = (list: VideoStory[]) => [...list.filter((v) => cartoonOf(v)), ...list.filter((v) => !cartoonOf(v))];
+const readyFirst = (list: VideoLight[]) => [...list.filter((v) => cartoonOf(v)), ...list.filter((v) => !cartoonOf(v))];
 
 export function VideosPage() {
   useTitle('Cartoni della Bibbia');
@@ -100,7 +100,7 @@ export function VideosPage() {
 }
 
 /** L'episodio più recente, in grande. */
-function Featured({ video }: { video: VideoStory }) {
+function Featured({ video }: { video: VideoLight }) {
   const c = cartoonOf(video)!;
   return (
     <Link to={`/video/${video.id}`} className="group relative isolate block overflow-hidden rounded-[1.75rem] bg-night text-white shadow-lift transition active:scale-[0.99]">
@@ -122,7 +122,7 @@ function Featured({ video }: { video: VideoStory }) {
 }
 
 /** Le storie che diventeranno cartoni: a che punto sono; il collegamento porta alla versione illustrata, già visibile. */
-function Coming({ videos }: { videos: VideoStory[] }) {
+function Coming({ videos }: { videos: VideoLight[] }) {
   return (
     <details className="card mt-10 overflow-hidden">
       <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-3 px-5 font-semibold">

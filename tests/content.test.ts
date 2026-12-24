@@ -10,19 +10,21 @@ import {
   PSALMS,
   PSALM_TOPICS,
   PSALM_91_STUDY,
-  STORIES,
   THEMES,
   THOUGHTS,
   VERSES,
   PSALM_BY_NUMBER,
   PRAYER_BY_ID,
   STORY_BY_ID,
-  VIDEOS,
   VIDEO_THEMES,
   VIDEO_ALSO,
-  VIDEO_BY_ID,
+  VIDEOS as VIDEOS_LIGHT,
   MOMENT_BY_ID,
 } from '@/content';
+import { STORIES } from '@/content/stories';
+import { VIDEOS, VIDEO_BY_ID } from '@/content/videos';
+import { loadVideos } from '@/content/loadVideos';
+import { loadAllStories } from '@/content/loadStory';
 import { IMAGE_THEMES } from '@/lib/share';
 import { sceneCues, sceneNarration, sceneText, tidyQuote, videoMinutes } from '@/lib/video';
 import { audioEntry, narrationHash, videoAudio } from '@/lib/videoAudio';
@@ -38,6 +40,10 @@ import { DEFAULT_PROFILE, FEELINGS, TRAITS } from '@/content/prayerTags';
 import { MOMENTS_OF_DAY, composePrayer, matchPrayers, momentNow } from '@/lib/prayerMatch';
 import { chapterSegments, prayerSegments, spokenText, storySegments, verseSegments, type ListenSegment } from '@/lib/listen';
 import { recordedReading } from '@/lib/readAudio';
+
+// i versetti citati nelle storie arrivano con le storie, come nell'app
+const LOADED = await loadAllStories();
+await loadVideos();
 import { greekPsalmNumber, psalmNumberingNote } from '@/lib/psalms';
 import { upcomingCelebrations } from '@/lib/liturgy';
 import { buildMass } from '@/lib/mass';
@@ -117,6 +123,7 @@ describe('Momenti', () => {
 describe('Storie', () => {
   it('coprono AT e NT con tutte le sezioni', () => {
     unique(STORIES.map((s) => s.id), 'storia');
+    expect(LOADED, 'storie da rigenerare: npm run verses:build').toEqual(JSON.parse(JSON.stringify(STORIES)));
     const required = [
       'adamo-ed-eva', 'noe', 'abramo', 'giuseppe', 'mose', 'davide-e-golia', 'salomone', 'elia', 'eliseo', 'daniele', 'giobbe', 'giona', 'ester', 'rut',
       'nascita-di-gesu', 'battesimo', 'tentazioni', 'chiamata-discepoli', 'nicodemo', 'zaccheo', 'bartimeo', 'samaritana', 'figliol-prodigo',

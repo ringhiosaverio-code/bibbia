@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { SELF_TIMED, THINGS } from '@/components/Figures';
-import { VIDEOS } from '@/content';
+import { VIDEOS } from '@/content/videos';
+import { loadVideos } from '@/content/loadVideos';
 import { VIDEO_CAMERA } from '@/content/videoCamera';
 import { VIDEO_CAST } from '@/content/videoCast';
 import { castAnchorProblems, castOf } from '@/lib/sceneCast';
 import { buildPlan, frameAt, sceneEvents, trackedX, videoPlans, SCENE_H, SCENE_W, VIEW_W, Z_MAX } from '@/lib/camera';
 import { estimatedTimeline } from '@/lib/videoTimeline';
 import { videoAudio } from '@/lib/videoAudio';
+
+await loadVideos(); // con i versetti citati nei copioni
 
 const durations = (v: (typeof VIDEOS)[number]) => {
   const tl = videoAudio(v) ?? estimatedTimeline(v);

@@ -23,7 +23,7 @@ import { currentStreak } from '@/lib/stats';
 import { buildDailyIcs } from '@/lib/ics';
 import { lowerFirst, normalize } from '@/lib/text';
 import { detectCrisis, localRespond, respondForMoment } from '@/services/assistant/local';
-import { highlightTerms, prepareBibleSearch, searchBible, searchContent } from '@/services/search';
+import { highlightTerms, prepareBibleSearch, prepareContentSearch, searchBible, searchContent } from '@/services/search';
 import { MOMENTS, VERSE_BY_REF } from '@/content';
 
 describe('riferimenti biblici', () => {
@@ -166,7 +166,8 @@ describe('Parla con la Parola (motore locale)', () => {
 });
 
 describe('ricerca', () => {
-  it('trova i contenuti per parola', () => {
+  it('trova i contenuti per parola', async () => {
+    await prepareContentSearch();
     expect(searchContent('Zaccheo')[0]?.id).toBe('story:zaccheo');
     expect(searchContent('paura').some((r) => r.id === 'moment:paura')).toBe(true);
     expect(searchContent('salmo 91').some((r) => r.id === 'psalm:91')).toBe(true);

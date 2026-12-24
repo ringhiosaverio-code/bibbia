@@ -6,7 +6,7 @@ import { whatsappUrl } from '@/lib/share';
 import { lowerFirst } from '@/lib/text';
 import { cartoonOf } from '@/lib/cartoons';
 import { formatMB, videoFile, type VideoFile } from '@/lib/videoFiles';
-import type { VideoStory } from '@/types/content';
+import type { VideoLight } from '@/types/content';
 
 type Stage = { s: 'idle' } | { s: 'loading'; got: number } | { s: 'ready'; file: File } | { s: 'error'; offline: boolean };
 
@@ -29,7 +29,7 @@ function fmtDuration(sec: number) {
  * o da inviare su WhatsApp, più il link alla pagina. I pulsanti del file compaiono solo se l'MP4 esiste
  * ed è aggiornato al copione attuale.
  */
-export function VideoShare({ video }: { video: VideoStory }) {
+export function VideoShare({ video }: { video: VideoLight }) {
   const file = videoFile(video);
   const pageUrl = window.location.href;
   const cartoon = !!cartoonOf(video);
@@ -58,7 +58,7 @@ export function VideoShare({ video }: { video: VideoStory }) {
   );
 }
 
-function FileActions({ video, file }: { video: VideoStory; file: VideoFile }) {
+function FileActions({ video, file }: { video: VideoLight; file: VideoFile }) {
   const [shareable] = useState(canShareVideo);
   const [stage, setStage] = useState<Stage>({ s: 'idle' });
   const abort = useRef<AbortController | null>(null);

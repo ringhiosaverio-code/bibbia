@@ -6,7 +6,7 @@ import { CHARACTER_BY_ID, charactersOf } from '@/lib/characters';
 import { BOOKS, getBook } from '@/lib/bible/books';
 import { formatPassage, parsePassage } from '@/lib/bible/reference';
 import { normalize } from '@/lib/text';
-import type { CatalogCategory, Emotion, Story } from '@/types/content';
+import type { CatalogCategory, Emotion, StoryHead, StoryLight } from '@/types/content';
 
 /** I filtri delle storie vivono nell'indirizzo della pagina: si possono salvare, condividere e ritrovare con «indietro». */
 export type FilterKey = 't' | 'formato' | 'stato' | 'epoca' | 'personaggio' | 'emozione' | 'libro' | 'tema';
@@ -22,7 +22,7 @@ export function readFilter(params: URLSearchParams): StoryFilter {
   return f;
 }
 
-export const hasCartoon = (s: Story): boolean => {
+export const hasCartoon = (s: StoryHead): boolean => {
   const v = VIDEO_BY_STORY.get(s.id);
   return !!v && !!cartoonOf(v);
 };
@@ -31,7 +31,7 @@ const itemId = (i: CatalogCategory['items'][number]) => (typeof i === 'string' ?
 const CATEGORY_OF = new Map(CATALOG.flatMap((c) => c.items.map((i) => [itemId(i), c] as const)));
 export const categoryOf = (storyId: string) => CATEGORY_OF.get(storyId);
 
-const bookOf = (s: Story) => parsePassage(s.passage)?.book;
+const bookOf = (s: StoryHead) => parsePassage(s.passage)?.book;
 
 /** I libri da cui vengono le storie, nell'ordine della Bibbia. */
 export const STORY_BOOKS = BOOKS.filter((b) => STORIES.some((s) => bookOf(s) === b.id));
@@ -47,12 +47,12 @@ const HAY = new Map(
   STORIES.map((s) => [
     s.id,
     normalize(
-      [s.title, formatPassage(s.passage), s.summary, s.period, CATEGORY_OF.get(s.id)?.title ?? '', ...s.characters, ...charactersOf(s).map((c) => c.name), ...s.teachings, ...(s.emotions ?? []).map((e) => EMOTION_BY_ID.get(e)?.label ?? e), ...(s.simple ?? [])].join(' '),
+      [s.title, formatPassage(s.passage), s.summary, s.period, CATEGORY_OF.get(s.id)?.title ?? '', ...s.characters, ...charactersOf(s).map((c) => c.name), ...s.teachings, ...(s.emotions ?? []).map((e) => EMOTION_BY_ID.get(e)?.label ?? e)].join(' '),
     ),
   ]),
 );
 
-export function filterStories(f: StoryFilter, seen: Record<string, number>): Story[] {
+export function filterStories(f: StoryFilter, seen: Record<string, number>): StoryLight[] {
   const words = normalize(f.q).split(' ').filter(Boolean);
   const category = f.epoca ? CATALOG.find((c) => c.id === f.epoca) : undefined;
   const list = STORIES.filter((s) => {

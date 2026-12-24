@@ -24,7 +24,8 @@ try {
   const psa = JSON.parse(readFileSync(new URL('../../public/bible/PSA.json', import.meta.url), 'utf8'));
   const lists = [];
   const add = (label, segments) => segments.length && lists.push({ label, segments });
-  for (const s of C.STORIES) {
+  const { loadAllStories } = await vite.ssrLoadModule('/src/content/loadStory.ts');
+  for (const s of await loadAllStories()) {
     add(`storia ${s.id}`, L.storySegments(s));
     if (s.prayer) add(`preghiera storia ${s.id}`, L.prayerSegments(s.prayer));
   }

@@ -4,7 +4,7 @@ import { Captions, CaptionsOff, Maximize, Play, RotateCcw, SkipForward } from 'l
 import { clock, type Cartoon } from '@/lib/cartoons';
 import { useTts } from '@/lib/tts';
 import { DEFAULT_VIDEO_PREFS, useUser } from '@/store/userStore';
-import type { VideoStory } from '@/types/content';
+import type { VideoLight } from '@/types/content';
 
 type Stage = 'poster' | 'on' | 'ended' | 'error';
 
@@ -24,7 +24,7 @@ function resumeAt(id: string, duration: number): number {
  * Lettore dei cartoni animati: il video vero e proprio (MP4) con i comandi del telefono, locandina,
  * sottotitoli e, alla fine, l'episodio successivo.
  */
-export function CartoonPlayer({ video, cartoon, next }: { video: VideoStory; cartoon: Cartoon; next?: VideoStory }) {
+export function CartoonPlayer({ video, cartoon, next }: { video: VideoLight; cartoon: Cartoon; next?: VideoLight }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [stage, setStage] = useState<Stage>('poster');
   const prefs = useUser((s) => s.settings.video) ?? DEFAULT_VIDEO_PREFS;

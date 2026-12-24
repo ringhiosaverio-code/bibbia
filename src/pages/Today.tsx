@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, use, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { ArrowLeft, ArrowRight, BookOpen, House, PenLine, X } from 'lucide-react';
 import { FavoriteButton } from '@/components/FavoriteButton';
@@ -15,6 +15,7 @@ import { toast } from '@/components/ui/toast';
 import { formatPassage, formatRef, readerHref } from '@/lib/bible/reference';
 import { dailyFor, type Daily } from '@/lib/daily';
 import { dayKey } from '@/lib/date';
+import { loadStory } from '@/content/loadStory';
 import { useTitle } from '@/lib/hooks';
 import { seasonOf } from '@/lib/liturgical';
 import { prayerSegments, storySegments, verseSegments } from '@/lib/listen';
@@ -23,6 +24,23 @@ import { useUser } from '@/store/userStore';
 import type { SceneName } from '@/types/content';
 
 /** Immagine in alto con il testo sopra; sotto, il foglio da leggere. */
+function StoryLessons({ id }: { id: string }) {
+  const story = use(loadStory(id));
+  return (
+    <>
+      <h3 className="title-display mt-6 mb-1.5 text-[1.15rem]">Che cosa insegna</h3>
+      <p className="reading">{story.lessons[0]}</p>
+      <h3 className="title-display mt-6 mb-1.5 text-[1.15rem]">Che cosa impariamo oggi</h3>
+      <p className="reading">{story.application[0]}</p>
+    </>
+  );
+}
+
+function ListenStory({ id }: { id: string }) {
+  const story = use(loadStory(id));
+  return <ListenButton sourceId={`story:${id}`} title={story.title} segments={storySegments(story)} label="Ascoltalo" />;
+}
+
 function Frame({ image, eyebrow, children, sheet }: { image: ReactNode; eyebrow: string; children: ReactNode; sheet: ReactNode }) {
   return (
     <>
@@ -90,16 +108,17 @@ function StoryStep({ daily }: { daily: Daily }) {
         <>
           <SourceBadge kind="parafrasi" />
           <p className="reading mt-3">{story.summary}</p>
-          <h3 className="title-display mt-6 mb-1.5 text-[1.15rem]">Che cosa insegna</h3>
-          <p className="reading">{story.lessons[0]}</p>
-          <h3 className="title-display mt-6 mb-1.5 text-[1.15rem]">Che cosa impariamo oggi</h3>
-          <p className="reading">{story.application[0]}</p>
+          <Suspense fallback={null}>
+            <StoryLessons id={story.id} />
+          </Suspense>
           <div className="mt-6 flex flex-wrap gap-2">
             <Link to={`/storie/${story.id}`} className="btn-ghost">
               <BookOpen className="size-[1.15rem]" />
               Il racconto completo
             </Link>
-            <ListenButton sourceId={`story:${story.id}`} title={story.title} segments={storySegments(story)} label="Ascoltalo" />
+            <Suspense fallback={null}>
+              <ListenStory id={story.id} />
+            </Suspense>
           </div>
         </>
       }

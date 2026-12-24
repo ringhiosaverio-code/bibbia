@@ -1,14 +1,18 @@
 import { VERSES } from './verses';
 import { MOMENTS } from './moments';
-import { STORIES } from './stories';
+import type { StoryLight } from '@/types/content';
+import stories from '@/generated/stories.json';
 import { PSALMS, PSALM_TOPICS, PSALM_91_STUDY } from './psalms';
 import { PRAYERS, PRAYER_GROUPS } from './prayers';
 import { THEMES } from './themes';
 import { PATHS } from './paths';
 import { THOUGHTS } from './thoughts';
-import { VIDEOS, VIDEO_BY_ID, VIDEO_ALSO, VIDEO_BY_STORY, VIDEO_THEMES } from './videos';
+import { VIDEOS, VIDEO_BY_ID, VIDEO_ALSO, VIDEO_BY_STORY, VIDEO_THEMES } from './videoIndex';
 
-export { VERSES, MOMENTS, STORIES, PSALMS, PSALM_TOPICS, PSALM_91_STUDY, PRAYERS, PRAYER_GROUPS, THEMES, PATHS, THOUGHTS, VIDEOS, VIDEO_BY_ID, VIDEO_ALSO, VIDEO_BY_STORY, VIDEO_THEMES };
+/** Le storie per elenchi e filtri; il testo completo si carica con loadStory (./loadStory.ts). */
+export const STORIES = stories as unknown as StoryLight[];
+
+export { VERSES, MOMENTS, PSALMS, PSALM_TOPICS, PSALM_91_STUDY, PRAYERS, PRAYER_GROUPS, THEMES, PATHS, THOUGHTS, VIDEOS, VIDEO_BY_ID, VIDEO_ALSO, VIDEO_BY_STORY, VIDEO_THEMES };
 
 export const VERSE_BY_REF = new Map(VERSES.map((v) => [v.ref, v]));
 export const MOMENT_BY_ID = new Map(MOMENTS.map((m) => [m.id, m]));

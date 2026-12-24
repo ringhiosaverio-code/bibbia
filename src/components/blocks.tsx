@@ -13,10 +13,10 @@ import { cartoonOf, clock } from '@/lib/cartoons';
 import { prayerSegments } from '@/lib/listen';
 import { useUser } from '@/store/userStore';
 import { toast } from './ui/toast';
-import type { IconName, SceneName, Story, VideoStory } from '@/types/content';
+import type { IconName, SceneName, StoryHead, VideoLight } from '@/types/content';
 
 /** Intestazione illustrata delle pagine di dettaglio. */
-export function Hero({ scene, video, story, eyebrow, title, subtitle, children }: { scene: SceneName; video?: VideoStory; story?: string; eyebrow?: string; title: string; subtitle?: string; children?: ReactNode }) {
+export function Hero({ scene, video, story, eyebrow, title, subtitle, children }: { scene: SceneName; video?: VideoLight; story?: string; eyebrow?: string; title: string; subtitle?: string; children?: ReactNode }) {
   const cartoon = video && cartoonOf(video);
   return (
     <header>
@@ -111,7 +111,7 @@ export function PrayerBlock({ id, title, paragraphs, fav, eyebrow = 'Preghiera',
   );
 }
 
-export function StoryCard({ story, compact = false }: { story: Story; compact?: boolean }) {
+export function StoryCard({ story, compact = false }: { story: StoryHead; compact?: boolean }) {
   const video = VIDEO_BY_STORY.get(story.id);
   const cartoon = video && cartoonOf(video);
   return (
@@ -137,7 +137,7 @@ export function StoryCard({ story, compact = false }: { story: Story; compact?: 
 }
 
 /** Anteprima di una storia per le file che scorrono: immagine, passo biblico e titolo. */
-export function StoryTile({ story, title, seen = false, className = '' }: { story: Story; title?: string; seen?: boolean; className?: string }) {
+export function StoryTile({ story, title, seen = false, className = '' }: { story: StoryHead; title?: string; seen?: boolean; className?: string }) {
   const video = VIDEO_BY_STORY.get(story.id);
   const cartoon = video && cartoonOf(video);
   return (

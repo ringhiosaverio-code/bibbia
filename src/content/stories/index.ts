@@ -21,14 +21,34 @@ import { STORIES_NT7 } from './nt7';
 import { STORIES_NT8 } from './nt8';
 import { STORIES_NT9 } from './nt9';
 
-/** Storie scritte per prime: la scheda completa (spiegazione semplice, domande, emozioni) sta in storyExtras.ts. */
-const FIRST: Story[] = [...STORIES_OT1, ...STORIES_OT2, ...STORIES_OT3, ...STORIES_OT4, ...STORIES_NT1, ...STORIES_NT2, ...STORIES_NT3, ...STORIES_NT4].map((s) => ({
-  ...s,
-  ...STORY_EXTRAS[s.id],
-}));
+/** I racconti scritti qui, per file: dall'elenco nasce anche la versione leggera dell'app (scripts/build-light.mjs). */
+const FILES: Record<string, Story[]> = {
+  ot1: STORIES_OT1,
+  ot2: STORIES_OT2,
+  ot3: STORIES_OT3,
+  ot4: STORIES_OT4,
+  nt1: STORIES_NT1,
+  nt2: STORIES_NT2,
+  nt3: STORIES_NT3,
+  nt4: STORIES_NT4,
+  ot5: STORIES_OT5,
+  ot6: STORIES_OT6,
+  ot7: STORIES_OT7,
+  ot8: STORIES_OT8,
+  ot9: STORIES_OT9,
+  ot10: STORIES_OT10,
+  nt5: STORIES_NT5,
+  nt6: STORIES_NT6,
+  nt7: STORIES_NT7,
+  nt8: STORIES_NT8,
+  nt9: STORIES_NT9,
+};
 
-/** Tutte le storie, in ordine cronologico secondo il catalogo (src/content/catalog.ts). */
-const ALL: Story[] = [...FIRST, ...STORIES_OT5, ...STORIES_OT6, ...STORIES_OT7, ...STORIES_OT8, ...STORIES_OT9, ...STORIES_OT10, ...STORIES_NT5, ...STORIES_NT6, ...STORIES_NT7, ...STORIES_NT8, ...STORIES_NT9];
+export const STORY_FILES: Record<string, string> = Object.fromEntries(Object.entries(FILES).flatMap(([file, list]) => list.map((s) => [s.id, file])));
+
+/** Alle storie scritte per prime si aggiunge la scheda completa (spiegazione semplice, domande, emozioni) di storyExtras.ts. */
+const ALL: Story[] = Object.values(FILES).flatMap((list) => list.map((s) => ({ ...s, ...STORY_EXTRAS[s.id] })));
 
 const byId = new Map(ALL.map((s) => [s.id, s]));
+/** Tutte le storie, in ordine cronologico secondo il catalogo (src/content/catalog.ts). */
 export const STORIES: Story[] = [...CATALOG_ORDER.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : [])), ...ALL.filter((s) => !CATALOG_ORDER.includes(s.id))];

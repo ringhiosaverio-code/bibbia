@@ -193,7 +193,8 @@ export type Emotion =
   | 'amore'
   | 'perdono';
 
-export interface Story {
+/** Quello che di una storia serve a elenchi, filtri, personaggi e Home. */
+export interface StoryHead {
   id: string;
   title: string;
   testament: 'AT' | 'NT';
@@ -203,13 +204,19 @@ export interface Story {
   scene: SceneName;
   passage: Passage;
   summary: string;
+  keyVerse: Ref;
+  /** emozioni per cui la storia può aiutare (ricerca per emozione) */
+  emotions?: Emotion[];
+}
+
+/** La storia completa: si carica quando si apre (src/content/loadStory.ts). */
+export interface Story extends StoryHead {
   context: string[];
   narrative: StoryBlock[];
   keyPassages: KeyPassage[];
   meaning: string[];
   lessons: string[];
   application: string[];
-  keyVerse: Ref;
   prayer: string[];
   videos?: VideoLink[];
   /** «In parole semplici»: spiegazione per chi non conosce la Bibbia */
@@ -218,10 +225,14 @@ export interface Story {
   related?: Ref[];
   /** domande di riflessione personale */
   questions?: string[];
-  /** emozioni per cui la storia può aiutare (ricerca per emozione) */
-  emotions?: Emotion[];
   /** quando è avvenuta, in modo prudente («XIX–XVIII sec. a.C., date discusse») */
   when?: string;
+}
+
+/** La versione leggera, generata da scripts/build-light.mjs: i dati per gli elenchi e le quattro righe della storia del giorno. */
+export interface StoryLight extends StoryHead {
+  /** il file con la storia completa e i suoi versetti */
+  file: string;
 }
 
 /** Parti della scheda aggiunte alle storie scritte prima (src/content/storyExtras.ts). */
@@ -446,7 +457,8 @@ export interface VideoScene {
   motion?: VideoMotion;
 }
 
-export interface VideoStory {
+/** Quello che di un video serve a elenchi, schede e ricerca. */
+export interface VideoHead {
   id: string;
   /** storia dell'app collegata (pagina "Storie bibliche"), se esiste */
   storyId?: string;
@@ -459,5 +471,19 @@ export interface VideoStory {
   passage: Passage;
   /** nota di attenzione mostrata sotto il video (es. pensieri di morte) */
   care?: string;
+}
+
+/** Il racconto completo, scena per scena (src/content/videos.ts): lo usa solo la versione illustrata. */
+export interface VideoStory extends VideoHead {
   scenes: VideoScene[];
+}
+
+/** La versione leggera, generata da scripts/build-light.mjs. */
+export interface VideoLight extends VideoHead {
+  /** impronta del copione: il cartone vale solo se è stato fatto con questo testo */
+  hash: string;
+  /** durata della narrazione in minuti */
+  minutes: number;
+  /** l'ambiente che più distingue la storia */
+  cover: SceneName;
 }

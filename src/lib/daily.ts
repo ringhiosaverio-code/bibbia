@@ -1,7 +1,7 @@
 import { VERSES, PRAYERS, MOMENTS, STORIES, THOUGHTS } from '@/content';
 import { dayNumber } from './date';
 import { hashString } from './text';
-import type { PrayerCategory, Ref, Story, Thought, VerseEntry } from '@/types/content';
+import type { PrayerCategory, Ref, StoryLight, Thought, VerseEntry } from '@/types/content';
 
 /** Mescola in modo deterministico (stesso ordine su tutti i dispositivi). */
 function seededOrder<T>(items: T[], seed: string, key: (t: T) => string): T[] {
@@ -40,7 +40,7 @@ export interface Daily {
   date: Date;
   verse: VerseEntry;
   prayer: DailyPrayer;
-  story: Story;
+  story: StoryLight;
   thought: Thought;
 }
 

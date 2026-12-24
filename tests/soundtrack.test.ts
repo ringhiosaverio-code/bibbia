@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { VIDEOS } from '@/content';
+import { VIDEOS } from '@/content/videos';
+import { loadVideos } from '@/content/loadVideos';
 import { VIDEO_MUSIC } from '@/content/videoCamera';
 import { AMBS, composeScore, sceneMood, type Mood } from '@/lib/soundtrack';
 import { estimatedTimeline } from '@/lib/videoTimeline';
 import { videoAudio } from '@/lib/videoAudio';
+
+await loadVideos(); // con i versetti citati nei copioni
 
 const MOODS: Mood[] = ['peace', 'hope', 'tension', 'sorrow', 'triumph', 'sacred', 'prayer', 'night', 'wonder'];
 const timeline = (v: (typeof VIDEOS)[number]) => videoAudio(v) ?? estimatedTimeline(v);

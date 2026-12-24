@@ -6,6 +6,8 @@ import { Section, SourceBadge } from '@/components/ui/primitives';
 import { CRISIS_INFO } from '@/services/assistant';
 import { useTitle } from '@/lib/hooks';
 import { VERSES, STORIES, PSALMS, PRAYERS, MOMENTS, THEMES, PATHS } from '@/content';
+import { VIDEOS } from '@/content/videoIndex';
+import { CHARACTERS } from '@/content/characters';
 
 function Block({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
@@ -28,7 +30,7 @@ export function AboutPage() {
           Un'app per leggere la Bibbia ogni giorno, trovare una parola per ciò che si vive e imparare a pregare. Funziona sul tuo dispositivo, anche offline, senza account e senza pubblicità.
         </p>
         <p className="mt-3 text-sm text-muted">
-          Contenuti: {MOMENTS.length} momenti · {STORIES.length} storie · {PSALMS.length} salmi spiegati · {PRAYERS.length} preghiere · {THEMES.length} temi · {PATHS.length} percorsi · {VERSES.length} versetti spiegati.
+          Contenuti: {MOMENTS.length} momenti · {STORIES.length} storie · {VIDEOS.length} cartoni · {CHARACTERS.length} personaggi · {PSALMS.length} salmi spiegati · {PRAYERS.length} preghiere · {THEMES.length} temi · {PATHS.length} percorsi · {VERSES.length} versetti spiegati.
         </p>
 
         <Block id="bibbia" title="Il testo biblico">
@@ -77,10 +79,9 @@ export function AboutPage() {
               <strong>Preghiere originali:</strong> sono scritte per l'app e non vengono mai presentate come testi biblici.
             </li>
             <li>
-              <strong>Video-racconti:</strong> non sono filmati, ma animazioni create dall'app: illustrazioni originali con i personaggi della storia che si muovono, una regia di camera calcolata
-              dall'app, musica e suoni originali, sottotitoli e una narrazione registrata con una voce sintetica italiana (non è una persona reale). Ciò che la Bibbia non dice (gesti, espressioni,
-              ambienti) è ricostruito con prudenza. Ogni scena mostra che cosa è: testo biblico della Riveduta, racconto semplice, messaggio per oggi o preghiera. Si possono guardare come video,
-              come racconto illustrato o ascoltare soltanto. Ogni video si può inviare su WhatsApp e, quando il suo file MP4 è pronto, anche scaricare o condividere come video.
+              <strong>Cartoni animati:</strong> le {VIDEOS.length} storie da guardare sono cartoni in 3D realizzati apposta per La Parola: personaggi, luoghi, luci, musica e doppiaggio sono originali e le voci
+              sono sintetiche (non sono persone reali). I personaggi parlano solo con le parole della Riveduta; la voce narrante racconta il filo della storia. Volti, abiti e ambienti sono
+              un'interpretazione artistica: la Bibbia quasi mai li descrive. In ogni cartone il riferimento compare sullo schermo, e il video si può scaricare o inviare su WhatsApp.
             </li>
           </ul>
           <p>Ogni contenuto è verificabile: tocca un riferimento per aprire il passo nella Bibbia e leggerlo nel suo contesto.</p>
@@ -131,10 +132,10 @@ export function AboutPage() {
             <li>Testo biblico: Riveduta (G. Luzzi, 1924/1925), pubblico dominio.</li>
             <li>Caratteri: Plus Jakarta Sans e Newsreader (SIL Open Font License), inclusi nell'app.</li>
             <li>Icone: Lucide (licenza ISC).</li>
-            <li>Illustrazioni: disegni originali in SVG realizzati per La Parola.</li>
-            <li>Musica e suoni d'ambiente dei video-racconti: originali, generati dall'app mentre il video scorre (Web Audio API), senza file esterni né licenze.</li>
+            <li>Cartoni e ritratti: motore 3D, scenografie, abiti e animazioni originali; i corpi partono da modelli di pubblico dominio (CC0). Icone e disegni dell'app: SVG originali.</li>
+            <li>Musiche originali; rumori d'ambiente dei cartoni da registrazioni di pubblico dominio (Freesound, licenza CC0), con l'elenco completo nel codice del progetto.</li>
             <li>
-              Voci registrate (sintetiche, generate in anticipo e senza servizi a pagamento): Chatterbox multilingue di Resemble AI (licenza MIT) per la voce narrante dei video, con il timbro di una voce
+              Voci registrate (sintetiche, generate in anticipo e senza servizi a pagamento): Chatterbox multilingue di Resemble AI (licenza MIT) per i cartoni, con il timbro di una voce
               sintetica Kokoro «Sara» (licenza Apache 2.0); Kokoro «Sara» per le altre letture (storie, preghiere, salmi e versetti del giorno).
             </li>
             <li>Calendario liturgico: date calcolate secondo il rito romano (Pasqua gregoriana).</li>

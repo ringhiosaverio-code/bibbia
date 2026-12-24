@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { STORIES, VIDEO_ALSO, VIDEO_BY_STORY } from '@/content';
+import { VIDEO_ALSO, VIDEO_BY_STORY } from '@/content';
+import { STORIES } from '@/content/stories';
 import { CATALOG } from '@/content/catalog';
 import { EMOTIONS, EMOTION_BY_ID } from '@/content/emotions';
 import cartoons from '@/content/cartoons.json';

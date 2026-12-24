@@ -2,6 +2,8 @@
 /**
  * Estrae dai file dei contenuti (src/content) tutti i riferimenti biblici scritti come stringa
  * ("ISA 41:10", "PSA 23:1-4") e genera src/generated/quotedVerses.json con il testo della Riveduta.
+ * I versetti che servono solo nelle storie (quotedStories.json, distribuiti da scripts/build-light.mjs) o nella
+ * versione illustrata dei video (quotedVideos.json) si caricano dopo: l'app si apre senza aspettarli.
  * Se un riferimento non esiste nella Bibbia la build fallisce: nessuna citazione può essere inventata.
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'node:fs';
@@ -32,6 +34,8 @@ function book(id) {
 }
 
 const out = {};
+/** dove serve ogni versetto: nella pagina di una storia, nella versione illustrata di un video o altrove (subito) */
+const use = { stories: new Set(), videos: new Set(), app: new Set() };
 const errors = [];
 let files = [];
 try {
@@ -44,6 +48,7 @@ for (const file of files) {
   for (const m of src.matchAll(RE)) {
     const [, id, c, v1, v2] = m;
     const ref = `${id} ${Number(c)}:${Number(v1)}${v2 ? `-${Number(v2)}` : ''}`;
+    use[/content\/(stories\/|storyExtras)/.test(file) && !/keyVerse:\s*$/.test(src.slice(0, m.index)) ? 'stories' : /content\/videos/.test(file) ? 'videos' : 'app'].add(ref);
     if (out[ref]) continue;
     const b = book(id);
     const ch = b?.chapters[Number(c) - 1];
@@ -62,5 +67,8 @@ if (errors.length) {
   process.exit(1);
 }
 mkdirSync(resolve(root, 'src/generated'), { recursive: true });
-writeFileSync(resolve(root, 'src/generated/quotedVerses.json'), JSON.stringify(out));
+const pick = (test) => JSON.stringify(Object.fromEntries(Object.entries(out).filter(([ref]) => test(ref))));
+writeFileSync(resolve(root, 'src/generated/quotedVerses.json'), pick((r) => use.app.has(r)));
+writeFileSync(resolve(root, 'src/generated/quotedStories.json'), pick((r) => use.stories.has(r)));
+writeFileSync(resolve(root, 'src/generated/quotedVideos.json'), pick((r) => use.videos.has(r) && !use.app.has(r)));
 console.log(`Versetti citati estratti: ${Object.keys(out).length} riferimenti da ${files.length} file.`);
