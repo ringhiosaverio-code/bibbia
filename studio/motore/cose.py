@@ -191,7 +191,8 @@ class Bestia(Cosa):
         q = self.q
         p, yaw, _, _ = self.S.cammino(q, t, PASSO.get(self.specie, 1.0) if q.posa == 'walk' else 0.0)
         o = np.mean([V(*x[1][:2]) for x in self.b], 0)
-        return V(p[0] + (o[0] if abs(yaw) < 90 else -o[0]), p[1] + o[1], 0)
+        x, y = p[0] + (o[0] if abs(yaw) < 90 else -o[0]), p[1] + o[1]
+        return V(x, y, self.S.piano(x, y))
 
 
 class Leone(Bestia):
@@ -221,7 +222,8 @@ class Carro(Cosa):
         self.a = O.Rigido(self.L, K.Pezzi().add('panno', figura(self.L.gl, 'auriga', 'redini', .034, self.q.i % 3, umore='severo')))      # l'auriga con le redini
 
     def centro(self, t):
-        return V(*self.S.cammino(self.q, t, 6.0)[0][:2], 0)
+        x, y = self.S.cammino(self.q, t, 6.0)[0][:2]
+        return V(x, y, self.S.piano(x, y))                      # il terreno può salire
 
     def muovi(self, t, dt):
         S, q = self.S, self.q
@@ -235,12 +237,16 @@ class Carro(Cosa):
             b *= 1 - k
         o = V(p[0], p[1], z)
         self.o, self.W, self.v = o, W, v
-        B = W @ G.giro(1.2 * noise(t, q.i + 2, 2.6) * min(1, v / 3), 'y')
+        av, di = p[:2] + W[:2, 0] * 1.5, p[:2] - W[:2, 0] * .9                    # in salita il carro si inclina, i cavalli toccano terra
+        sale = float(np.degrees(np.arctan2(S.piano(*av) - S.piano(*di), 2.4)))
+        B = W @ G.giro(1.2 * noise(t, q.i + 2, 2.6) * min(1, v / 3) - sale, 'y')
         self.c.muovi(o + V(0, 0, b), B)
         self.a.muovi(o + V(0, 0, b) + B @ V(.02, 0, .53), B @ G.giro(1.5 * noise(t, q.i + 5, 1.7), 'x'))
         for k, sg in enumerate((-1, 1)):
             self.w[k].muovi(o + W @ V(-.1, sg * .82, .50), W @ G.giro(np.degrees(s / .5), 'y'))
-            self.h[k].muovi(t + k * .13, o + W @ V(1.95, sg * .34, 0), yaw, s + k * .3 if v > .1 else None, 'corre' if v > .1 else None)
+            c = o + W @ V(1.95, sg * .34, 0)
+            c[2] += S.piano(c[0], c[1]) - S.piano(p[0], p[1])
+            self.h[k].muovi(t + k * .13, c, yaw, s + k * .3 if v > .1 else None, 'corre' if v > .1 else None)
 
     def part(self, t):
         if getattr(self, 'v', 0) < .5:
@@ -817,7 +823,8 @@ class Cavaliere(Cosa):
         self.b = [(InSella(self.L, chi, q.i * 5 + k), V(-(k // 2) * 3.0 - (k % 2) * 1.4, (k % 2) * 1.35, 0)) for k in range(max(1, q.n))]
 
     def centro(self, t):
-        return V(*self.S.cammino(self.q, t, self.v)[0][:2], 0)
+        x, y = self.S.cammino(self.q, t, self.v)[0][:2]
+        return V(x, y, self.S.piano(x, y))
 
     def muovi(self, t, dt):
         S, q = self.S, self.q

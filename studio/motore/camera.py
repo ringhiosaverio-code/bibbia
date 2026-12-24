@@ -8,7 +8,7 @@ import numpy as np
 
 from lp.act import ease, noise
 
-from . import attore, cose as C
+from . import attore, cose as C, geo as G
 from .scena import Persona, V
 
 AL = 20.25                       # altezza del fotogramma 16:9 su un sensore largo 36 mm
@@ -338,6 +338,30 @@ class Operatore:
         add('gruppo', 0, 40, -90, 9)
         return out
 
+    def bordo(self, S, q):
+        """su una barca sballottata la macchina sta a bordo: segue quasi tutto il moto dello scafo, il resto è il rollio che si vede"""
+        if '_b0' not in q:
+            tipo = q['cam']['tipo']
+            b = next((S.persone[i].barca[0] for i in q['ci'] if S.persone[i].barca is not None), None)
+            q['_b0'] = None
+            if b is not None and b.k > 1.2 and not b.a_riva and tipo not in ('totale', 'vista', 'evento'):
+                M0 = G.giro(b.rotta(.5 * (q['a'] + q['b']))[1])
+                p0 = np.mean([b.b.stato(t, *b.rotta(t))[1] for t in np.linspace(q['a'], q['b'], 7)], 0)
+                q['_b0'] = (b, M0, p0, .62 if tipo == 'gruppo' else .80)
+        return q['_b0']
+
+    def scafo(self, q, t):
+        """quanto lo scafo è spostato e inclinato rispetto alla calma, per la parte che la macchina segue"""
+        b, M0, p0, f = q['_b0']
+        R, p = b.b.stato(t, *b.rotta(t))
+        A = R / b.b.k @ M0.T
+        a = float(np.arccos(np.clip((np.trace(A) - 1) / 2, -1, 1)))
+        if a > 1e-5:
+            n = V(A[2, 1] - A[1, 2], A[0, 2] - A[2, 0], A[1, 0] - A[0, 1]) / (2 * np.sin(a))
+            K = np.array([[0, -n[2], n[1]], [n[2], 0, -n[0]], [-n[1], n[0], 0]])
+            A = np.eye(3) + np.sin(a * f) * K + (1 - np.cos(a * f)) * K @ K
+        return A, p0, p0 + (p - p0) * (.5 + .5 * f)
+
     def ancora(self, S, q):
         """dove guarda la macchina, momento per momento: segue chi si muove, senza tremare"""
         if '_t' in q:
@@ -383,6 +407,9 @@ class Operatore:
                     pt += [w + V(rr, 0, 0), w - V(rr, 0, 0), w + V(0, 0, rr), w - V(0, 0, min(rr, w[2]))]
                 if not pt:
                     pt = [V(-2.6, 1, 0), V(2.6, 1, 0), V(0, 1, 3.2)]
+                if self.bordo(S, q):
+                    A, p0, pf = self.scafo(q, t)
+                    pt = [A.T @ (x - pf) + p0 for x in pt]
                 C_.append(pt)
             n = min(len(x) for x in C_)
             A = np.array([x[:n] for x in C_])
@@ -394,13 +421,19 @@ class Operatore:
         pet = np.array([m['petto'] for m in M])
         man = np.array([m['mani'] for m in M])
         pie = np.array([m['piedi'] for m in M])
+        a_bordo = self.bordo(S, q)
+        if a_bordo:
+            H = [self.scafo(q, t) for t in T]
+            giu = lambda a: np.array([A.T @ (x - pf) + p0 for x, (A, p0, pf) in zip(a, H)])
+            vis = np.array([A.T @ x for x, (A, _, _) in zip(vis, H)])
+            occ, pet, man, pie = giu(occ), giu(pet), giu(man), giu(pie)
         g = np.exp(-.5 * (np.arange(-3, 4) / 1.75) ** 2)
         g /= g.sum()
         fil = lambda a: np.stack([np.convolve(np.pad(a[:, i], 3, 'edge'), g, 'valid') for i in range(3)], 1)
         q.update(_t=T, _v=fil(occ), _d=fil(vis), _c=fil(pet), _m=fil(man), _b=fil(pie))
         if c['tipo'] == 'spalla' and len(P) > 1:
             N = [P[1].misura(float(np.clip(t, max(P[1].a, -1e8) + .02, min(P[1].b, 1e8) - .02))) for t in T[::3]]
-            q['_n'] = np.mean([m['nuca'] for m in N], 0)
+            q['_n'] = np.mean([m['nuca'] for m in N] if not a_bordo else [A.T @ (m['nuca'] - pf) + p0 for m, (A, p0, pf) in zip(N, H[::3])], 0)
         # chi è quasi fermo si riprende a macchina ferma
         for k in ('_v', '_c', '_m', '_b', '_d'):
             a = q[k]
@@ -411,6 +444,9 @@ class Operatore:
     def camera(self, S, q, t):
         """la macchina al tempo t: (cam, distanza del fuoco, diaframma, centro della luce)"""
         self.ancora(S, q)
+        for k in S.cose:
+            if isinstance(k, C.Imbarcazione):
+                k.b.attrezza(q['cam']['tipo'] in ('totale', 'gruppo', 'vista', 'evento'))
         c = q['cam']
         u = float(np.clip((t - q['a']) / max(q['b'] - q['a'], .1), -.1, 1.2))
         s = u - .5
@@ -500,6 +536,11 @@ class Operatore:
         w = q.get('mano', .0012)
         fr = np.linalg.norm(at - to)
         to = to + V(noise(t, 71, .35), noise(t, 72, .31), noise(t, 73, .37)) * w * fr
+        if q.get('_b0'):                                          # dalla calma al mare vero
+            A, p0, pf = self.scafo(q, t)
+            at, to = A @ (at - p0) + pf, A @ (to - p0) + pf
+            at[2] = max(at[2], L.quota(at[0], at[1], t)[0] + .40)
+            return dict(at=at, to=to, lens=lens, up=A @ V(0, 0, 1)), fuoco, stop, to
         return dict(at=at, to=to, lens=lens), fuoco, stop, (to if np.linalg.norm(at - to) < 14 else at + (to - at) / np.linalg.norm(to - at) * 10)
 
     def luce(self, S, q, t, cam, cen):
@@ -585,7 +626,8 @@ class Operatore:
             cam = self.camera(S, q, t)[0]
             D = cam['to'] - cam['at']
             D = D / np.linalg.norm(D)
-            R = V(D[1], -D[0], 0) / (np.hypot(D[0], D[1]) + 1e-9)
+            R = np.cross(D, cam.get('up', (0, 0, 1.0)))
+            R = R / (np.linalg.norm(R) + 1e-9)
             U = np.cross(R, D)
             k = cam['lens'] / 18
             for j, p in enumerate(S.persone):

@@ -244,11 +244,18 @@ def scafo(l=5.6, w=1.9, h=1.05, c='#8a5a38', assi=8, prua=.55, n=34):
         e = np.stack([u * l / 2 * (1 + .06 * np.abs(u)), sg * lar * w / 2, z1 + .01], 1)
         P.add('legno', G.tubo(e, .050, lin(c) * .62, 7))
     P.add('legno', G.tubo([[l / 2 * .97, 0, .3], [l / 2 * 1.05, 0, h + prua + .25 + .1]], [.07, .045], lin(c) * .6, 8), G.tubo([[-l / 2 * .97, 0, .3], [-l / 2 * 1.05, 0, h + prua + .2]], [.07, .045], lin(c) * .6, 8))
-    f = G.scatola(l * .70, w * .62, .04, lin(c) * .82).move((0, 0, .20))
+    sez = lambda z: np.sqrt(1 - np.clip(1 - np.asarray(z) / h, 0, 1) ** 2.36) ** .82          # quanto è largo lo scafo a quell'altezza, rispetto al bordo
+    x = np.linspace(-.40, .40, 19) * l                                                        # il fondo segue la forma dello scafo
+    m_ = np.minimum(w * .33, (1 - (np.abs(x) / (l / 2)) ** 2.6) ** .72 * w / 2 * sez(.20 - .168 * h * (np.abs(x) / (l / 2)) ** 2.2) - .05)
+    y = np.linspace(-1, 1, 9)
+    f = G.telo(np.stack([np.stack([x, m_ * v, 0 * x + .22], 1) for v in y]), lin(c) * .82)
+    if f.n[:, 2].mean() < 0:
+        f.t, f.n = f.t[:, ::-1], -f.n
+    f.c = f.c * (np.repeat(np.array([.90, 1.06, .96, 1.10, .92, 1.04, .95, 1.08, .93]), len(x)))[:, None]
     P.add('legno', f)
     for x in (-.28, .02, .30):
         a = np.interp(x * 2, u, lar)
-        P.add('legno', G.scatola(.26, a * w * .97, .055, lin(c) * 1.12, .012).move((x * l, 0, h * .56)))
+        P.add('legno', G.scatola(.26, a * w * float(sez(h * .53)) - .07, .055, lin(c) * 1.12, .012).move((x * l, 0, h * .56)))
     return P
 
 
@@ -281,22 +288,26 @@ class Barca:
             self.tela = vela(5.6, 4.0, '#eadbb8', .85, '#a8503c').move((.52, 0, H - 3.4))
             self.corde = [G.tubo([[.4, 0, H + 1.4], [x, y, 2.2]], .016, lin('#b09a70'), 5) for x, y in ((6.0, 0), (-5.6, 0), (-1.2, 1.9), (-1.2, -1.9), (1.8, 1.9), (1.8, -1.9))]
         else:
-            P = scafo()
+            P = scafo(w=2.25)                            # la barca del lago di Galilea era larga 2,3 metri
             self.ponte = .24
             H = 4.35                                     # la vela sta sopra le teste: chi è a bordo si vede sempre
             self.albero = [G.tubo([[.30, 0, .2], [.30, 0, H]], [.075, .045], lin('#8a6238'), 9), G.tubo([[.34, -1.55, H - .35], [.34, 1.55, H - .35]], .040, lin('#8a6238'), 7)]
             self.tela = vela(2.9, 1.95, '#e6d6b2', .42).move((.38, 0, H - 2.32))
-            self.corde = [G.tubo([[.3, 0, H - .1], [x, y, 1.15]], .010, lin('#b09a70'), 5) for x, y in ((2.6, 0), (-2.5, 0), (-.5, .85), (-.5, -.85))]
+            self.corde = [G.tubo([[.3, 0, H - .1], [x, y, 1.15]], .010, lin('#b09a70'), 5) for x, y in ((2.6, 0), (-2.5, 0), (-.5, 1.02), (-.5, -1.02))]
             for sg in (-1, 1):
-                P.add('legno', G.tubo([[-.9, sg * .80, 1.12], [-1.35, sg * 2.1, .35]], [.030, .024], lin('#a87a4a'), 7), G.scatola(.20, .60, .035, '#a87a4a', .01).move((-1.45, sg * 2.38, .16), G.giro(sg * -18, 'x')))
+                P.add('legno', G.tubo([[-.9, sg * .97, 1.12], [-1.35, sg * 2.2, .35]], [.030, .024], lin('#a87a4a'), 7), G.scatola(.20, .60, .035, '#a87a4a', .01).move((-1.45, sg * 2.48, .16), G.giro(sg * -18, 'x')))
             P.add('panno', *[G.sfera(1, lin('#8f7a58') * k, 7, 10).move((-1.75 + .15 * i, .12 * (-1) ** i, .34), None, (.30, .26, .12)) for i, k in enumerate((1, .85, 1.1))])
         if albero:
             P.add('legno', *self.albero)
-            P.add('panno', *self.corde)
             if vele:
                 P.add('panno', self.tela)
         self.k = scala
         self.m = [(L.forma(f, mat, gruppo='mobile', cull=False), f) for mat, f in P.uniti().items()]
+        C_ = P_()                                                 # le corde a parte: nei primi piani si tolgono, come su un set
+        C_.add('panno', *(self.corde if albero else []))
+        self.funi = [(L.forma(f, mat, gruppo='mobile', cull=False), f) for mat, f in C_.uniti().items()] if albero else []
+        self.m += self.funi
+        self.su = True
         self.R, self.p = np.eye(3), V(0, 0, 0)
         L.scafi = getattr(L, 'scafi', []) + [self]
         self.posto = len(L.scafi) - 1                             # il suo posto fra gli scafi che il mare non deve riempire
@@ -304,12 +315,20 @@ class Barca:
     def mostra(self, on):
         for m, _ in self.m:
             m.visible = on
+        for m, _ in self.funi:
+            m.visible = on and self.su
         self.asciutta(on)
+
+    def attrezza(self, su):
+        """mette o toglie le corde dell'albero (nei primi piani passerebbero davanti ai volti)"""
+        self.su = su
+        for m, _ in self.funi:
+            m.visible = su and self.m[0][0].visible
 
     def asciutta(self, on=True):
         for m in getattr(self.L, 'specchi', []) if self.posto < 3 else []:
             i = self.posto
-            m.uni['misure'][i] = (6.5, 2.0, 2.2, 0) if on and self.nave else (2.8, .95, 1.05, 0) if on else (0, 0, 0, 0)
+            m.uni['misure'][i] = (6.5, 2.0, 2.2, 0) if on and self.nave else (2.8, 1.12, 1.05, 0) if on else (0, 0, 0, 0)
             A = np.linalg.inv(self.R)
             m.uni['scafi'][i * 3:i * 3 + 3] = np.c_[A, -A @ self.p]
 
