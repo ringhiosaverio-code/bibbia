@@ -1,0 +1,23 @@
+{
+ "id": "vedova-nain",
+ "durata": 153.42,
+ "attesa": 153.42,
+ "inquadrature": 39,
+ "peso": 12.7,
+ "kb_video": 601,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.3,
+  "voce_su_ambiente": 25.4,
+  "durata": 153.4
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  139
+ ],
+ "volti": 0.83,
+ "errori": []
+}
