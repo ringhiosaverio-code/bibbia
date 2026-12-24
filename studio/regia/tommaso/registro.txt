@@ -1,2 +1,2 @@
-tommaso: 12 scene in 195 s
-tommaso: 42 inquadrature, 154 s, dissolvenze 11, volti poco visibili [24]
+tommaso: 12 scene in 193 s
+tommaso: 42 inquadrature, 153 s, dissolvenze 11, volti poco visibili []
