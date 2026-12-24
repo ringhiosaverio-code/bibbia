@@ -568,6 +568,35 @@ def sotto_velo(m):
         l['U'] = l['U'][:, ok]
 
 
+def _conservato(name, spec):
+    import hashlib
+    import json
+
+    from . import corpo
+    sig = hashlib.sha1(json.dumps([spec, corpo.VER, VERV, VERP], sort_keys=True, default=str).encode()).hexdigest()[:12]
+    return corpo.CACHE / f'{name}-vestito-{sig}.pkl'
+
+
+def prepara(nomi):
+    """i personaggi non ancora pronti si dividono fra i processi al lavoro: ognuno veste il primo che nessun altro ha preso"""
+    import fcntl
+
+    from .personaggi import scheda
+    F = {n: _conservato(n, scheda(n)) for n in dict.fromkeys(nomi)}
+    for aspetta in (fcntl.LOCK_NB, 0):                          # prima quelli liberi, poi si aspettano quelli in mano ad altri
+        for n, fn in F.items():
+            if fn.exists():
+                continue
+            fn.parent.mkdir(parents=True, exist_ok=True)
+            with open(f'{fn}.lock', 'w') as L:
+                try:
+                    fcntl.flock(L, fcntl.LOCK_EX | aspetta)
+                except BlockingIOError:
+                    continue
+                if not fn.exists():
+                    vesti(n, scheda(n))
+
+
 def vesti(name, spec, gl=None, fresh=False):
     """personaggio completo, conservato già vestito"""
     import hashlib
@@ -575,8 +604,7 @@ def vesti(name, spec, gl=None, fresh=False):
     import pickle
 
     from . import corpo
-    sig = hashlib.sha1(json.dumps([spec, corpo.VER, VERV, VERP], sort_keys=True, default=str).encode()).hexdigest()[:12]
-    fn = corpo.CACHE / f'{name}-vestito-{sig}.pkl'
+    fn = _conservato(name, spec)
     if fn.exists() and not fresh:
         return pickle.loads(fn.read_bytes())
     m = corpo.costruisci(name, spec)

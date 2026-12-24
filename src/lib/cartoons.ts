@@ -63,6 +63,9 @@ export function posterOf(video: { id: string }, storyId?: string): string | unde
   return c && own ? `${import.meta.env.BASE_URL}cartoni/storie/${storyId}.jpg?v=${own}` : c?.poster;
 }
 
+/** La stessa locandina in due misure (studio/serie/miniature.py): negli elenchi basta quella piccola, che pesa un quarto. */
+export const posterSet = (poster: string) => `${poster.replace('/cartoni/', '/cartoni/mini/').replace('.jpg', '.webp')} 640w, ${poster} 1280w`;
+
 /** A che punto è la produzione del cartone. */
 export function cartoonStatus(video: { id: string }): CartoonStatus {
   return cartoonOf(video) ? 'pubblicato' : (DATA.status[video.id] ?? 'da-produrre');

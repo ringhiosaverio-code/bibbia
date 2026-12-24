@@ -398,6 +398,7 @@ describe('Video-racconti', () => {
       expect(c, `${id}: il copione è cambiato, il cartone va rifatto (studio/serie)`).not.toBeNull();
       expect(cartoonStatus(v!)).toBe('pubblicato');
       const f = (ext: string) => resolve(__dirname, `../public/cartoni/${id}.${ext}`);
+      expect(existsSync(resolve(__dirname, `../public/cartoni/mini/${id}.webp`)), `${id}: manca la locandina piccola (python3 studio/serie/miniature.py)`).toBe(true);
       expect(existsSync(f('mp4')) && statSync(f('mp4')).size, `${id}: il file non corrisponde al manifesto`).toBe(e.bytes);
       expect(e.bytes, `${id}: troppo pesante per un telefono`).toBeLessThan(13 * 1048576);
       expect(readFileSync(f('mp4')).subarray(4, 8).toString(), `${id}: non è un MP4`).toBe('ftyp');

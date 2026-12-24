@@ -72,3 +72,5 @@ if __name__ == '__main__':
         for x in a:
             if x != '--visto':
                 pubblica(x, '--visto' in a)
+        from miniature import tutte
+        tutte()

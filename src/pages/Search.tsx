@@ -344,7 +344,7 @@ function Thumb({ r }: { r: ContentResult }) {
     const video = r.type === 'video' ? VIDEO_BY_ID.get(id) : VIDEO_BY_STORY.get(id);
     return (
       <span className={frame}>
-        {video && (r.type === 'video' || cartoonOf(video)) ? <Cover video={video} story={story?.id} /> : story ? <SceneImage scene={story.scene} className="absolute inset-0 h-full w-full" /> : null}
+        {video && (r.type === 'video' || cartoonOf(video)) ? <Cover video={video} story={story?.id} sizes="7.5rem" /> : story ? <SceneImage scene={story.scene} className="absolute inset-0 h-full w-full" /> : null}
         {r.type === 'video' && (
           <span className="absolute inset-0 grid scale-75 place-items-center">
             <PlayDot small />

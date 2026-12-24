@@ -25,6 +25,7 @@ from . import kit as K  # noqa: E402
 from . import oggetti as O  # noqa: E402
 from . import pose as P  # noqa: E402
 from .attore import Attore  # noqa: E402
+from .vesti import prepara
 from .personaggi import FOLLA, app, scheda  # noqa: E402
 
 V = lambda *a: np.array(a, float)
@@ -772,10 +773,10 @@ class Scena:
             self.cose.append(C.COSE[q.chi](self, q))
         if self.L.nome == 'prison' and not any(isinstance(c, C.Porta) for c in self.cose):          # in prigione la porta è chiusa
             self.cose.append(C.Porta(self, Voce(self, 'porta closed 330', len(self.voci))))
-        for q in gente:
-            for k in range(q.n):
-                nome = q.chi if q.chi != 'folla' else f'folla{(q.i * 3 + k + regia.seme) % len(FOLLA)}'
-                self.persone.append(Persona(self, q, nome, k, self._a_bordo(q, k)))
+        ruoli = [(q, k, q.chi if q.chi != 'folla' else f'folla{(q.i * 3 + k + regia.seme) % len(FOLLA)}') for q in gente for k in range(q.n)]
+        prepara([nome for _, _, nome in ruoli])
+        for q, k, nome in ruoli:
+            self.persone.append(Persona(self, q, nome, k, self._a_bordo(q, k)))
         for c in self.cose:
             if isinstance(c, C.Imbarcazione):
                 self._equipaggio(c)

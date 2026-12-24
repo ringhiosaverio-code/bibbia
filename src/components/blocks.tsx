@@ -118,7 +118,7 @@ export function StoryCard({ story, compact = false }: { story: StoryHead; compac
     <Link to={`/storie/${story.id}`} className="card-tap flex items-center gap-3.5 p-2.5 pr-3">
       {cartoon ? (
         <span className={`relative block ${compact ? 'size-20' : 'size-[6.25rem]'} shrink-0 overflow-hidden rounded-2xl`}>
-          <Cover video={video} story={story.id} />
+          <Cover video={video} story={story.id} sizes="11rem" />
           <span className="absolute right-1.5 bottom-1.5 grid size-7 place-items-center rounded-full bg-white/95 text-night shadow-lift" role="img" aria-label="Con il cartone animato">
             <Play className="ml-0.5 size-3 fill-current" />
           </span>
@@ -144,7 +144,7 @@ export function StoryTile({ story, title, seen = false, className = '' }: { stor
     <Link to={`/storie/${story.id}`} className={`group block transition active:scale-[0.98] ${className}`}>
       <span className="relative block aspect-[4/3] overflow-hidden rounded-[1.35rem] bg-bg-soft shadow-soft">
         {cartoon ? (
-          <Cover video={video} story={story.id} className="transition duration-700 group-hover:scale-105" />
+          <Cover video={video} story={story.id} sizes="15rem" className="transition duration-700 group-hover:scale-105" />
         ) : (
           <SceneImage scene={story.scene} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105" />
         )}

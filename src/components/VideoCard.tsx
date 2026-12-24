@@ -1,15 +1,15 @@
 import { Link } from 'react-router';
 import { ChevronRight, Play } from 'lucide-react';
 import { SceneImage } from './SceneImage';
-import { PUBLISHED_CARTOONS, cartoonOf, clock, posterOf } from '@/lib/cartoons';
+import { PUBLISHED_CARTOONS, cartoonOf, clock, posterOf, posterSet } from '@/lib/cartoons';
 import { VIDEOS } from '@/content';
 import type { VideoLight } from '@/types/content';
 
 /** Immagine di copertina: la locandina del cartone (o il fotogramma della singola storia), oppure il paesaggio. */
-export function Cover({ video, story, className = '', eager = false }: { video: VideoLight; story?: string; className?: string; eager?: boolean }) {
+export function Cover({ video, story, className = '', eager = false, sizes = '(min-width: 640px) 36rem, 94vw' }: { video: VideoLight; story?: string; className?: string; eager?: boolean; sizes?: string }) {
   const poster = posterOf(video, story);
   return poster ? (
-    <img src={poster} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width={960} height={540} className={`absolute inset-0 h-full w-full bg-night object-cover ${className}`} />
+    <img src={poster} srcSet={posterSet(poster)} sizes={sizes} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width={960} height={540} className={`absolute inset-0 h-full w-full bg-night object-cover ${className}`} />
   ) : (
     <SceneImage scene={video.cover} eager={eager} className={`absolute inset-0 h-full w-full ${className}`} />
   );
@@ -27,7 +27,7 @@ export function VideoCard({ video, compact = false, tile = false, className = ''
     return (
       <Link to={`/video/${video.id}`} className={`card-tap flex items-center gap-3.5 p-2.5 pr-4 ${className}`}>
         <span className="relative block aspect-video w-[7.5rem] shrink-0 overflow-hidden rounded-2xl">
-          <Cover video={video} />
+          <Cover video={video} sizes="7.5rem" />
           <span className="absolute inset-0 grid place-items-center">
             <PlayDot small />
           </span>
@@ -44,7 +44,7 @@ export function VideoCard({ video, compact = false, tile = false, className = ''
   return (
     <Link to={`/video/${video.id}`} className={`group block transition active:scale-[0.98] ${className}`}>
       <span className="relative block aspect-video overflow-hidden rounded-[1.35rem] shadow-soft">
-        <Cover video={video} className="transition duration-700 group-hover:scale-105" />
+        <Cover video={video} sizes={tile ? '15rem' : undefined} className="transition duration-700 group-hover:scale-105" />
         <span className="absolute inset-0 bg-gradient-to-t from-night/45 to-transparent to-45%" />
         {cartoon && (
           <span className="absolute inset-0 grid place-items-center">

@@ -59,7 +59,7 @@ export default defineConfig({
         runtimeCaching: [
           {
             // paesaggi, locandine e volti: salvati la prima volta che si vedono
-            urlPattern: ({ url }) => /\/(scene\/[a-z-]+\.webp|cartoni\/(storie\/)?[a-z-]+\.jpg|personaggi\/[a-z-]+\.jpg)$/.test(url.pathname),
+            urlPattern: ({ url }) => /\/(scene\/[a-z-]+\.webp|cartoni\/(mini\/)?(storie\/)?[a-z-]+\.(jpg|webp)|personaggi\/[a-z-]+\.jpg)$/.test(url.pathname),
             handler: 'CacheFirst',
             options: {
               cacheName: 'immagini-v1',
