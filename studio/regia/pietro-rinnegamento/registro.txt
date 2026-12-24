@@ -1,2 +1,2 @@
-pietro-rinnegamento: 14 scene in 193 s
-pietro-rinnegamento: 52 inquadrature, 210 s, dissolvenze 14, volti poco visibili []
+pietro-rinnegamento: 14 scene in 164 s
+pietro-rinnegamento: 52 inquadrature, 210 s, dissolvenze 14, volti poco visibili [2, 3, 21, 25, 35]
