@@ -1,0 +1,23 @@
+{
+ "id": "tsiklag",
+ "durata": 191.58,
+ "attesa": 191.58,
+ "inquadrature": 48,
+ "peso": 12.8,
+ "kb_video": 467,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.0,
+  "voce_su_ambiente": 19.5,
+  "durata": 191.58
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  40,
+  124
+ ],
+ "volti": 0.81,
+ "errori": []
+}

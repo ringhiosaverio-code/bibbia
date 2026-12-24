@@ -1,0 +1,23 @@
+{
+ "id": "mar-rosso",
+ "durata": 170.38,
+ "attesa": 170.38,
+ "inquadrature": 41,
+ "peso": 12.7,
+ "kb_video": 532,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.0,
+  "voce_su_ambiente": 10.6,
+  "durata": 170.38
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  138
+ ],
+ "volti": 0.84,
+ "errori": []
+}
