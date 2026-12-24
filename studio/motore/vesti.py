@@ -512,6 +512,14 @@ def nascondi(h, m):
         q = (w > .5) & via
         v += ((a + u[:, None] * (c - a)) - v) * (.16 * np.clip((1 - u) / .4, 0, 1) * q)[:, None]
         via &= ~q
+    # lo stinco che resta sotto l'orlo della veste è più magro: camminando non buca la stoffa
+    if .03 < orlo < .3:
+        for s in 'lr':
+            w = np.where(np.isin(b['B'], [h.bi[f'calf_{s}'], h.bi[f'foot_{s}']]), b['W'], 0).sum(1)
+            a, c = h.head_[f'calf_{s}'], h.head_[f'foot_{s}']
+            u = np.clip((v - a) @ (c - a) / ((c - a) @ (c - a)), 0, 1)
+            q = (w > .5) & (np.linalg.norm(v - (a + u[:, None] * (c - a)), axis=1) < .11)
+            v += ((a + u[:, None] * (c - a)) - v) * (.38 * np.clip((v[:, 2] - orlo - .01) / .09, 0, 1) * q)[:, None]
     f = b['tri']
     b['tri'] = f[~via[f].all(1)]
 
@@ -616,7 +624,7 @@ def vesti(name, spec, gl=None, fresh=False):
 
 
 VERV = 'v4'                                   # taglio degli abiti
-VERP = 'p6'                                   # vestizione (pelle nascosta, ombre)
+VERP = 'p7'                                   # vestizione (pelle nascosta, ombre)
 
 
 def _scrivi(fn, x):

@@ -110,6 +110,12 @@ def piano_scena(R, O, i):
         d = s['b'] - s['a']
         ta = momento(S, d + .5, g + i)
         P = [p for p in S.persone if p.a < ta + d and p.b > ta] or S.persone
+        if not P:                                                  # un ricordo senza persone: il luogo, l'arca, il mare
+            q = {a_: b_ for a_, b_ in O.sequenza(S, True)[0].items() if a_[0] != '_'}
+            q.update(a=ta, b=ta + d)
+            O.scegli(S, q)
+            out.append(dict(leggero(q), m=s['a'], film=i, ricordo=True, _im=q['_im']))
+            continue
         noti = [p for p in P if not p.folla] or P
         x = noti[(g + i) % len(noti)]
         t = (['spalla', 'primo', 'gruppo'] if len(noti) > 1 else ['mezza', 'primo', 'totale'])[(g + i) % 3]

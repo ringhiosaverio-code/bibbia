@@ -73,13 +73,20 @@ def tagli(folder, only=None):
             seg = x[int(t0 * SR): int(t1 * SR)]
             import scipy.signal as ss
             s16 = ss.resample_poly(seg, 2, 3).astype(np.float32)
-            got = []
-            for g in asr.transcribe(s16, language='it', word_timestamps=True, initial_prompt=T[:180], condition_on_previous_text=False, vad_filter=False)[0]:
-                for w in g.words:
-                    for q in re.findall(r"[^\s'’]+['’]?", w.word):
-                        if piana(q):
-                            got.append((piana(q), w.start, w.end))
-            sm = difflib.SequenceMatcher(None, [w[2] for w in W], [g[0] for g in got], autojunk=False)
+            meglio = None                                    # più ascolti: a volte il riconoscitore salta l'inizio della frase
+            for k in (dict(vad_filter=False), dict(vad_filter=False, initial_prompt=T[:180]), dict(vad_filter=True, beam_size=8)):
+                g_ = []
+                for g in asr.transcribe(s16, language='it', word_timestamps=True, condition_on_previous_text=False, **k)[0]:
+                    for w in g.words:
+                        for q in re.findall(r"[^\s'’]+['’]?", w.word):
+                            if piana(q):
+                                g_.append((piana(q), w.start, w.end))
+                m_ = difflib.SequenceMatcher(None, [w[2] for w in W], [g[0] for g in g_], autojunk=False)
+                if meglio is None or m_.ratio() > meglio[0].ratio() + .01:
+                    meglio = m_, g_
+                if meglio[0].ratio() > .93:
+                    break
+            sm, got = meglio
             tm = np.full((len(W), 2), np.nan)
             for a, b, n in sm.get_matching_blocks():
                 for k in range(n):
@@ -110,8 +117,8 @@ def tagli(folder, only=None):
                 m = np.where(q <= q.min() * 1.6 + 1e-4)[0]
                 return float((a + m[len(m) // 2]) / SR)
             for l in [l for l in L if l['scene'] == i]:
-                p0 = sum(1 for w in W if w[1] <= l['a'] + 1)
-                p1 = sum(1 for w in W if w[0] < l['b'] - 1)
+                p0 = sum(1 for w in W if (w[0] + w[1]) / 2 < l['a'])
+                p1 = sum(1 for w in W if (w[0] + w[1]) / 2 < l['b'])
                 res[l['id']] = [round(t0 + cut(p0), 3), round(t0 + cut(p1), 3), p0, p1, len(W), round(float(sm.ratio()), 2)]
         out[sid] = res
         f.write_text(json.dumps(out, ensure_ascii=False, indent=0))
