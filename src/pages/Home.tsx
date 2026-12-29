@@ -199,7 +199,7 @@ export function HomePage() {
           <CartoonRow />
         </Section>
 
-        <Section title="Una preghiera per te" action={<SeeAll to="/preghiere" label="Tutte" />}>
+        <Section title="La preghiera di adesso" action={<SeeAll to="/preghiere" label="Tutte" />}>
           <ForYouCard />
         </Section>
 

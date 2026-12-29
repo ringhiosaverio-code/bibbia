@@ -320,7 +320,8 @@ export type PrayerCategory =
   | 'esame'
   | 'lavoro'
   | 'coraggio'
-  | 'ripartire';
+  | 'ripartire'
+  | 'dubbi';
 
 /** Come si sente chi prega: serve a proporre la preghiera più vicina a quel momento. */
 export type FeelingId =

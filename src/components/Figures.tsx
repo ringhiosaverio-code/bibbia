@@ -346,6 +346,7 @@ export interface CastItem {
   at2?: number;
   x: number;
   x2?: number;
+  y1?: number;
   y?: number;
   s: number;
   flip: boolean;
@@ -382,6 +383,9 @@ export function parseCast(spec: string): CastItem[] {
           // momento agganciato a una parola non ancora tradotto (vedi src/lib/sceneCast.ts)
           if (r[0] === 't') it.t = 0.3;
           else it.h = 0.7;
+        } else if (/^y-?[\d.]+>-?[\d.]+$/.test(r)) {
+          // altezza che cambia (la colomba che scende): y = da dove parte, y1 = dove arriva
+          [it.y, it.y1] = r.slice(1).split('>').map(Number);
         } else if (/^[sytnh]-?[\d.]+$/.test(r)) {
           const v = Number(r.slice(1));
           if (r[0] === 's') it.s = v;
@@ -596,7 +600,7 @@ export const THINGS: Record<string, ThingDraw> = {
     </g>
   ),
   colomba: (it) => (
-    <g {...fa(it.pose === 'fly' ? 'f-flyby' : undefined, it.pose === 'fly' ? { '--dx': `${(it.x2 ?? it.x + 120) - it.x}px` } : undefined)}>
+    <g {...fa(it.pose === 'fly' ? 'f-flyby' : undefined, it.pose === 'fly' ? { '--dx': `${(it.x2 ?? it.x + 120) - it.x}px`, '--fdy': `${it.y1 === undefined ? 0 : it.y1 - (it.y ?? 0)}px` } : undefined)}>
       <g {...fa('f-glide')}>
         <ellipse cx="0" cy="-30" rx="6" ry="3.2" fill="#fbfaf6" />
         <circle cx="5.6" cy="-32" r="2.4" fill="#fbfaf6" />

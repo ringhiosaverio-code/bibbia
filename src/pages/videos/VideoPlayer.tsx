@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, use, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { BookOpen, ChevronRight, Info, LifeBuoy, ListVideo } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
@@ -8,6 +8,7 @@ import { ShareButton } from '@/components/ShareSheet';
 import { VideoCard } from '@/components/VideoCard';
 import { RowLink, Section, SourceBadge } from '@/components/ui/primitives';
 import { MOMENT_BY_ID, STORY_BY_ID, VIDEOS, VIDEO_BY_ID } from '@/content';
+import { loadVideos } from '@/content/loadVideos';
 import { formatPassage, readerHref } from '@/lib/bible/reference';
 import { useTitle, useTrackView } from '@/lib/hooks';
 import { lowerFirst } from '@/lib/text';
@@ -23,6 +24,27 @@ function Illustrated({ video }: { video: VideoLight }) {
     <Suspense fallback={<div className="skeleton aspect-video w-full rounded-3xl" />}>
       <IllustratedPlayer id={video.id} />
     </Suspense>
+  );
+}
+
+/** La spiegazione a parole: le riflessioni che il video racconta, da rileggere con calma. */
+function Spiegazione({ id, insegnamento }: { id: string; insegnamento?: string }) {
+  const video = use(loadVideos()).get(id);
+  const testi = video?.scenes.flatMap((s) => (s.kind === 'message' && s.text ? [s.text] : [])) ?? [];
+  if (!testi.length && !insegnamento) return null;
+  return (
+    <section className="card mt-5 p-4" aria-label="La spiegazione">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 className="title-display text-[1.05rem]">La spiegazione</h2>
+        <SourceBadge kind="riflessione" />
+      </div>
+      {testi.map((x) => (
+        <p key={x} className="reading mt-2">
+          {x}
+        </p>
+      ))}
+      {insegnamento && <p className="mt-3 border-l-2 border-gold pl-3 text-[0.95rem] font-semibold">{insegnamento}</p>}
+    </section>
   );
 }
 
@@ -113,15 +135,9 @@ export function VideoPage() {
           </aside>
         )}
 
-        {info && (
-          <section className="card mt-5 p-4">
-            <div className="mb-2 flex items-center justify-between gap-2">
-              <h2 className="title-display text-[1.05rem]">Che cosa ci insegna</h2>
-              <SourceBadge kind="riflessione" />
-            </div>
-            <p className="reading">{info.teaching}</p>
-          </section>
-        )}
+        <Suspense fallback={<div className="skeleton mt-5 h-40 w-full rounded-3xl" />}>
+          <Spiegazione key={video.id} id={video.id} insegnamento={info?.teaching} />
+        </Suspense>
 
         <VideoShare video={video} />
 

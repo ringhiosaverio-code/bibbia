@@ -178,7 +178,7 @@ describe('Preghiere', () => {
   it('hanno categorie valide, testo completo e versetti validi', () => {
     expect(PRAYERS.length).toBeGreaterThanOrEqual(150);
     const groups = new Set(PRAYER_GROUPS.map((g) => g.id));
-    expect(groups.size).toBe(18);
+    expect(groups.size).toBe(19);
     for (const g of groups) expect(PRAYERS.some((p) => p.group === g), `categoria vuota: ${g}`).toBe(true);
     for (const p of PRAYERS) expect(groups.has(p.group), `${p.id}: categoria ${p.group}`).toBe(true);
     unique(PRAYERS.map((p) => p.id), 'preghiera');

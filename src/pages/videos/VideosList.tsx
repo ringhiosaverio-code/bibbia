@@ -10,6 +10,14 @@ import { useTitle } from '@/lib/hooks';
 import type { VideoLight } from '@/types/content';
 
 /** Prima i cartoni già pronti, poi le storie ancora illustrate. */
+/** Raccolte per come ci si sente: si riempiono da sole con i video di quei momenti. */
+const RACCOLTE = [
+  { id: 'partita', title: 'Prima di una partita', text: 'Per scendere in campo senza il peso del risultato: prima, anche solo per cinque minuti.', moments: ['sfida', 'paura-di-fallire'] },
+  { id: 'ansia', title: 'Ansia e pensieri', text: 'Per i pensieri che corrono e la paura di domani.', moments: ['ansia'] },
+  { id: 'solo', title: 'Solitudine', text: 'Storie di chi è stato cercato, raggiunto, accolto.', moments: ['solo'] },
+  { id: 'peso', title: 'Quando tutto pesa', text: 'Per la stanchezza, lo scoraggiamento e i giorni in cui ci si sente schiacciati.', moments: ['scoraggiato', 'momento-difficile'] },
+];
+
 const readyFirst = (list: VideoLight[]) => [...list.filter((v) => cartoonOf(v)), ...list.filter((v) => !cartoonOf(v))];
 
 export function VideosPage() {
@@ -17,7 +25,9 @@ export function VideosPage() {
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
   const category = CARTOON_CATEGORIES.find((c) => c.id === params.get('categoria'));
+  const raccolta = RACCOLTE.find((r) => r.id === params.get('raccolta'));
   const pick = (id?: string) => setParams(id ? { categoria: id } : {}, { replace: true });
+  const scegli = (id?: string) => setParams(id ? { raccolta: id } : {}, { replace: true });
   const newest = [...PUBLISHED_CARTOONS].reverse();
   const coming = VIDEOS.filter((v) => !cartoonOf(v));
 
@@ -32,8 +42,16 @@ export function VideosPage() {
       <Page>
         {newest.length > 0 && <Featured video={newest[0]} />}
 
-        <nav aria-label="Categorie dei cartoni" className="fila mt-5 pb-1">
-          <button onClick={() => pick()} className={`chip shrink-0 ${category ? '' : 'chip-active'}`} aria-pressed={!category}>
+        <nav aria-label="Per come ti senti" className="mt-5 grid grid-cols-2 gap-2">
+          {RACCOLTE.map((r) => (
+            <button key={r.id} onClick={() => scegli(raccolta?.id === r.id ? undefined : r.id)} className={`card-tap min-h-12 px-3 py-2.5 text-left text-[0.9rem] leading-tight font-semibold ${raccolta?.id === r.id ? 'ring-2 ring-gold' : ''}`} aria-pressed={raccolta?.id === r.id}>
+              {r.title}
+            </button>
+          ))}
+        </nav>
+
+        <nav aria-label="Categorie dei cartoni" className="fila mt-3 pb-1">
+          <button onClick={() => pick()} className={`chip shrink-0 ${category || raccolta ? '' : 'chip-active'}`} aria-pressed={!category && !raccolta}>
             Tutti
           </button>
           {CARTOON_CATEGORIES.map((c) => (
@@ -43,11 +61,11 @@ export function VideosPage() {
           ))}
         </nav>
 
-        {category ? (
-          <Section title={category.title} className="mt-6">
-            <p className="-mt-2 mb-4 text-[0.95rem] text-muted">{category.text}</p>
+        {category || raccolta ? (
+          <Section title={(category ?? raccolta)!.title} className="mt-6">
+            <p className="-mt-2 mb-4 text-[0.95rem] text-muted">{(category ?? raccolta)!.text}</p>
             <div className="grid grid-cols-2 gap-x-3 gap-y-5">
-              {readyFirst(cartoonsIn(category.id, VIDEOS)).map((v) => (
+              {readyFirst(category ? cartoonsIn(category.id, VIDEOS) : VIDEOS.filter((v) => v.moments.some((m) => raccolta!.moments.includes(m))).reverse()).map((v) => (
                 <VideoCard key={v.id} video={v} tile />
               ))}
             </div>

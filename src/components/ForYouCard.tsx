@@ -32,7 +32,7 @@ export function ForYouCard() {
           <p className="text-[0.8rem] font-semibold text-tinta">{whenLabel()}</p>
           <Link to="/preghiere/per-te" className="-my-2 -mr-1 flex items-center gap-1.5 rounded-full p-2 text-[0.8rem] font-semibold text-muted transition hover:text-ink">
             <SlidersHorizontal className="size-4" />
-            Su misura
+            Scegli
           </Link>
         </div>
         <h3 className="title-display mt-1 text-[1.25rem] leading-tight">{p.title}</h3>

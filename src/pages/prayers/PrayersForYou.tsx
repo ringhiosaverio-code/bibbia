@@ -9,7 +9,7 @@ import { ShareButton } from '@/components/ShareSheet';
 import { ContentIcon } from '@/components/ContentIcon';
 import { Section } from '@/components/ui/primitives';
 import { toast } from '@/components/ui/toast';
-import { FEELINGS, FEELING_LABEL, TRAITS, TRAIT_LABEL } from '@/content/prayerTags';
+import { FEELINGS, TRAITS } from '@/content/prayerTags';
 import type { PrayerMoment } from '@/content/prayerBlocks';
 import { MOMENTS_OF_DAY, composePrayer, matchPrayers, momentNow } from '@/lib/prayerMatch';
 import { useLastOpened } from '@/lib/lastOpened';
@@ -43,7 +43,7 @@ function ProfileEditor({ onClose }: { onClose: () => void }) {
         </div>
       </div>
       <div>
-        <h3 className="eyebrow mb-2">Il tuo carattere</h3>
+        <h3 className="eyebrow mb-2">Carattere</h3>
         <div className="flex flex-wrap gap-2">
           {TRAITS.map((t) => (
             <button key={t.id} onClick={() => setProfile({ traits: toggle<TraitId>(profile.traits, t.id) })} className={`chip ${profile.traits.includes(t.id) ? 'chip-active' : ''}`} aria-pressed={profile.traits.includes(t.id)}>
@@ -64,7 +64,7 @@ function ProfileEditor({ onClose }: { onClose: () => void }) {
 }
 
 export function PrayersForYou() {
-  useTitle('Preghiere per te');
+  useTitle('Prega adesso');
   const [params, setParams] = useSearchParams();
   const asked = params.get('momento') as PrayerMoment | null;
   const moment: PrayerMoment = MOMENTS_OF_DAY.some((m) => m.id === asked) ? asked! : momentNow();
@@ -83,9 +83,7 @@ export function PrayersForYou() {
   const custom = useMemo(() => composePrayer(profile, moment, name, turn), [profile, moment, name, turn]);
   const current = matches[index % matches.length];
   const p = current.prayer;
-  const why = [...current.feelings.map((f) => FEELING_LABEL.get(f)), ...current.traits.map((t) => TRAIT_LABEL.get(t))].slice(0, 3);
   const rest = matches.filter((m) => m !== current);
-  const chosen = [...profile.feelings.map((f) => FEELING_LABEL.get(f)), ...profile.traits.map((t) => TRAIT_LABEL.get(t))];
 
   const setMoment = (m: PrayerMoment) => {
     setParams({ momento: m }, { replace: true });
@@ -95,9 +93,9 @@ export function PrayersForYou() {
 
   return (
     <>
-      <TopBar title="Preghiere per te" back="/preghiere" />
+      <TopBar title="Prega adesso" back="/preghiere" />
       <Page>
-        <PageTitle title="Preghiere per te" text="Scegli il momento e come stai: trovi prima le preghiere scritte per chi si sente così. Le tue scelte restano su questo dispositivo." />
+        <PageTitle title="Prega adesso" text="Scegli il momento e come stai: le preghiere più adatte vengono per prime." />
 
         <div className="fila pb-1" role="group" aria-label="Momento">
           {MOMENTS_OF_DAY.map((m) => (
@@ -109,7 +107,7 @@ export function PrayersForYou() {
 
         <section className="card mt-4 p-4" aria-label="Le tue scelte">
           <div className="flex items-center justify-between gap-3">
-            <p className="eyebrow">Tenendo conto di</p>
+            <p className="eyebrow">Come ti senti</p>
             <button onClick={() => setEditing(!editing)} className="flex items-center gap-1.5 text-sm font-medium text-accent" aria-expanded={editing}>
               <SlidersHorizontal className="size-4" />
               {editing ? 'Chiudi' : 'Modifica'}
@@ -118,17 +116,16 @@ export function PrayersForYou() {
           {editing ? (
             <ProfileEditor onClose={() => setEditing(false)} />
           ) : (
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{chosen.length ? chosen.join(' · ') : 'Nessuna scelta: la proposta è generale.'}</p>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Scegli come ti senti per cambiare le proposte. Le scelte restano solo su questo dispositivo.</p>
           )}
         </section>
 
-        <Section eyebrow={`Per te · ${(index % matches.length) + 1} di ${matches.length}`} title="Da pregare adesso" action={
+        <Section eyebrow={`${(index % matches.length) + 1} di ${matches.length}`} title="Da pregare adesso" action={
           <button onClick={() => setIndex((i) => i + 1)} className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent">
             <Shuffle className="size-4" />
             Un'altra
           </button>
         }>
-          {why.length > 0 && <p className="mb-3 text-sm text-muted">Te la propongo per: {why.join(' · ').toLowerCase()}.</p>}
           <PrayerBlock key={p.id} id={p.id} title={p.title} paragraphs={p.text} fav={{ key: `prayer:${p.id}`, type: 'prayer', title: p.title, subtitle: p.intro, href: `/preghiere/${p.id}` }} />
           <div className="mt-3">
             <VerseCard refId={p.verses[0]} label="La Parola che la ispira" />
@@ -141,7 +138,7 @@ export function PrayersForYou() {
           </div>
         </Section>
 
-        <Section id="su-misura" eyebrow="Composta sulle tue scelte" title="Su misura" action={
+        <Section id="su-misura" eyebrow="Frasi unite secondo le scelte" title="Preghiera composta" action={
           <button onClick={() => setTurn((t) => t + 1)} className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent">
             <Sparkles className="size-4" />
             Componine un'altra
@@ -180,7 +177,7 @@ export function PrayersForYou() {
           </p>
         )}
 
-        <Section eyebrow={`${rest.length} preghiere`} title="Altre, dalla più vicina a te">
+        <Section eyebrow={`${rest.length} preghiere`} title="Altre preghiere">
           <div className="card divide-y divide-line overflow-hidden">
             {(all ? rest : rest.slice(0, FIRST)).map((m) => (
               <PrayerRow key={m.prayer.id} prayer={m.prayer} />

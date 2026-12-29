@@ -49,13 +49,13 @@ export function PrayersList() {
       <TopBar title="Preghiere" back={false} />
       <Page>
         {!group && !searching && (
-          <section className="relative isolate overflow-hidden rounded-[1.75rem] bg-night p-5 text-white shadow-lift" aria-labelledby="per-te">
+          <section className="relative isolate overflow-hidden rounded-[1.75rem] bg-night p-5 text-white shadow-lift" aria-labelledby="adesso">
             <img src={sceneSrc(`cielo-${skyNow()}`)} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_62%]" />
             <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(9_13_46/0.55),rgb(9_13_46/0.72))]" />
-            <h2 id="per-te" className="su-foto font-display text-[1.5rem] leading-tight font-bold tracking-[-0.028em]">
-              Preghiere per te
+            <h2 id="adesso" className="su-foto font-display text-[1.5rem] leading-tight font-bold tracking-[-0.028em]">
+              La preghiera di adesso
             </h2>
-            <p className="su-foto mt-1 max-w-[19rem] text-[0.93rem] leading-relaxed text-white/90">Scelte per il momento, per il tuo carattere e per quello che provi.</p>
+            <p className="su-foto mt-1 max-w-[19rem] text-[0.93rem] leading-relaxed text-white/90">Per il mattino, la sera, l’ansia o prima di una partita.</p>
             <div className="mt-4 grid grid-cols-4 gap-2">
               {MOMENTS.map(([id, label, Icon]) => (
                 <Link key={id} to={`/preghiere/per-te?momento=${id}`} className="flex flex-col items-center gap-1.5 rounded-2xl bg-white/18 py-3 text-[0.78rem] font-semibold backdrop-blur-md transition active:scale-95">
@@ -65,7 +65,7 @@ export function PrayersList() {
               ))}
             </div>
             <Link to="/preghiere/per-te" className="mt-3 flex min-h-12 items-center justify-center gap-1.5 rounded-full bg-white font-bold text-night transition active:scale-[0.98]">
-              Trova la mia preghiera
+              Trova una preghiera
               <ChevronRight className="size-5" strokeWidth={2.4} />
             </Link>
           </section>

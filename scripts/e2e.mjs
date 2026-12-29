@@ -137,7 +137,7 @@ async function main() {
   await page.waitForSelector('blockquote');
   const verse = await page.textContent('blockquote');
   if (!verse || verse.length < 20) fail('versetto del giorno vuoto');
-  for (const t of ['Versetto di oggi', 'I tuoi passi di oggi', 'Come ti senti oggi?', 'Cartoni della Bibbia', 'Una preghiera per te', 'Santa Messa', 'Esplora']) if (!(await page.getByText(t, { exact: false }).count())) fail(`Home: manca «${t}»`);
+  for (const t of ['Versetto di oggi', 'I tuoi passi di oggi', 'Come ti senti oggi?', 'Cartoni della Bibbia', 'La preghiera di adesso', 'Santa Messa', 'Esplora']) if (!(await page.getByText(t, { exact: false }).count())) fail(`Home: manca «${t}»`);
   for (const l of ['/storie', '/salmi', '/percorsi', '/motivazione', '/messa', '/video', '/momenti', '/preghiere', '/profilo', '/cerca', '/bibbia']) if (!(await page.locator(`a[href="#${l}"]`).count())) fail(`Home: manca il collegamento a ${l}`);
   await shot('01-home');
   ok('Home con versetto, passi del giorno, stati d’animo, cartoni, preghiera, Messa e collegamenti');
@@ -527,7 +527,7 @@ async function main() {
     await page.screenshot({ path: `${OUT}/12e-cartone-${id}.png` });
     await el.evaluate((x) => { x.currentTime = x.duration - 0.6; });
     await page.getByText("Fine dell'episodio").waitFor({ timeout: 8000 });
-    for (const t of ['Personaggi', 'Che cosa ci insegna', 'Episodi collegati']) if (!(await page.getByRole('heading', { name: t }).count())) fail(`Cartone ${id}: manca la sezione «${t}»`);
+    for (const t of ['Personaggi', 'La spiegazione', 'Episodi collegati']) if (!(await page.getByRole('heading', { name: t }).count())) fail(`Cartone ${id}: manca la sezione «${t}»`);
   }
   if (cartoonIds.length) {
     await go('/video');

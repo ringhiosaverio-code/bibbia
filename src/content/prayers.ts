@@ -4,6 +4,7 @@ import { PRAYERS_SERA } from './prayersSera';
 import { PRAYERS_ANSIA } from './prayersAnsia';
 import { PRAYERS_PARTITA } from './prayersPartita';
 import { PRAYERS_ALTRE } from './prayersAltre';
+import { PRAYERS_DUBBI } from './prayersDubbi';
 
 /**
  * Preghiere originali scritte per l'app (non sono testi biblici).
@@ -14,6 +15,7 @@ export const PRAYER_GROUPS: PrayerGroupInfo[] = [
   { id: 'sera', title: 'Alla sera', description: 'Per chiudere la giornata con gratitudine e senza rimorsi.', icon: 'moon' },
   { id: 'notte', title: 'Prima di dormire', description: 'Per consegnare la notte, i pensieri e le persone care.', icon: 'bed' },
   { id: 'ansia', title: 'Quando ho l\'ansia', description: 'Per il cuore che corre, i pensieri che non si fermano, la paura di non farcela.', icon: 'wind' },
+  { id: 'dubbi', title: 'Dubbi e pensieri', description: 'Per le domande che girano in testa: su Dio, su di sé, sulle scelte.', icon: 'feather' },
   { id: 'partita', title: 'Prima di una partita', description: 'Per gare e competizioni: prima, durante e dopo. Lealtà, serenità, gratitudine per il corpo.', icon: 'trophy' },
   { id: 'paura', title: 'Contro la paura', description: 'Per le paure che hanno un nome: il futuro, il distacco, il buio.', icon: 'shield' },
   { id: 'difficolta', title: 'Momenti difficili', description: 'Per le giornate in cui tutto pesa: delusioni, solitudine, scelte difficili.', icon: 'cloud-rain' },
@@ -396,4 +398,4 @@ const BASE: Prayer[] = [
 ];
 
 /** Tutte le preghiere originali dell'app. */
-export const PRAYERS: Prayer[] = [...BASE, ...PRAYERS_MATTINO, ...PRAYERS_SERA, ...PRAYERS_ANSIA, ...PRAYERS_PARTITA, ...PRAYERS_ALTRE];
+export const PRAYERS: Prayer[] = [...BASE, ...PRAYERS_MATTINO, ...PRAYERS_SERA, ...PRAYERS_ANSIA, ...PRAYERS_PARTITA, ...PRAYERS_ALTRE, ...PRAYERS_DUBBI];
