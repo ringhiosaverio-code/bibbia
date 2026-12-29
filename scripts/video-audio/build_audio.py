@@ -28,8 +28,8 @@ LOCK = ROOT / 'src' / 'content' / '.videoAudio.lock'
 LEAD = 0.8       # silenzio prima della prima scena (compare il titolo)
 TAIL = 2.0       # silenzio finale
 # pausa dopo ogni tipo di scena e tra un sottotitolo e l'altro: la Parola e la preghiera respirano di più
-SCENE_GAP = {'intro': 1.0, 'story': 0.95, 'word': 1.35, 'message': 1.1, 'prayer': 1.2}
-CUE_GAP = {'intro': 0.5, 'story': 0.45, 'word': 0.65, 'message': 0.55, 'prayer': 0.65}
+SCENE_GAP = {'intro': 0.8, 'story': 0.76, 'word': 1.08, 'message': 0.88, 'prayer': 0.96}
+CUE_GAP = {'intro': 0.4, 'story': 0.36, 'word': 0.52, 'message': 0.44, 'prayer': 0.52}
 
 
 def main():

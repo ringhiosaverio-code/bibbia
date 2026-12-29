@@ -7,7 +7,7 @@ Come funziona
   make_reference.py. Nessuna voce di persona reale viene imitata.
 - Modello linguistico quantizzato a 8 bit (la versione a 4 bit pubblicata sbaglia la pronuncia
   italiana), guida "classifier-free" e campionamento come nell'implementazione originale.
-- Il suono viene ricostruito con il decodificatore "Turbo" (2 passaggi invece di 10).
+- Il suono viene ricostruito con il decodificatore completo (10 passaggi).
 - Ogni frase è controllata con un riconoscitore vocale (Whisper small): se le parole non
   corrispondono al testo, la frase viene rigenerata (fino a ATTEMPTS volte) e si tiene la migliore.
 - Tono diverso per tipo di scena (racconto, Parola, messaggio, preghiera): più o meno enfasi,
@@ -17,9 +17,8 @@ Tutto gira offline sul computer di chi genera i file; l'app riproduce solo gli M
 
 <cartella-voce> contiene (scaricati da huggingface.co):
   chatterbox/  da onnx-community/chatterbox-multilingual-ONNX: tokenizer.json e in onnx/
-               speech_encoder, embed_tokens, language_model (fp32: la versione a 8 bit
+               speech_encoder, embed_tokens, conditional_decoder, language_model (fp32: la versione a 8 bit
                language_model_q8.onnx viene creata da questo script al primo uso)
-  turbo/       da ResembleAI/chatterbox-turbo-ONNX: onnx/conditional_decoder.onnx(+_data)
   whisper/     da Systran/faster-whisper-small (config.json, model.bin, tokenizer.json, vocabulary.txt)
 Pacchetti Python: onnxruntime tokenizers numpy soundfile scipy faster-whisper num2words onnx onnx_ir
 Programma: ffmpeg con il filtro rubberband.
@@ -34,7 +33,7 @@ from num2words import num2words
 from scipy.signal import resample_poly
 from tokenizers import Tokenizer
 
-VOICE = 'chatterbox-it-narratrice-v1'
+VOICE = 'chatterbox-it-narratrice-v2'
 SAMPLE_RATE = 24000
 REFERENCE = Path(__file__).with_name('voce-riferimento.wav')
 ATTEMPTS = 4
@@ -43,15 +42,18 @@ SILENCE_TOKEN = 4299
 TOKEN_SAMPLES = 960          # 25 token al secondo
 LEAD_TOKENS = 4
 
-# Tono per tipo di scena: enfasi (exaggeration), guida (cfg), temperatura, ritmo (tempo<1 = più lento)
+# Tono per tipo di scena: enfasi (exaggeration), guida (cfg), temperatura, ritmo (tempo>1 = più svelto)
+# Versione 2: circa 1,25 volte più svelta della prima e più mossa; non si rallenta mai con Rubber Band,
+# perché allungare il suono è ciò che lo rendeva metallico.
 STYLE = {
-    'intro':   dict(exaggeration=0.40, cfg=0.4, temperature=0.6, tempo=0.90),
-    'story':   dict(exaggeration=0.45, cfg=0.4, temperature=0.6, tempo=0.90),
-    'word':    dict(exaggeration=0.32, cfg=0.4, temperature=0.55, tempo=0.86),
-    'message': dict(exaggeration=0.35, cfg=0.4, temperature=0.55, tempo=0.88),
-    'prayer':  dict(exaggeration=0.30, cfg=0.4, temperature=0.55, tempo=0.85),
+    'intro':   dict(exaggeration=0.55, cfg=0.45, temperature=0.70, tempo=1.15),
+    'story':   dict(exaggeration=0.55, cfg=0.45, temperature=0.70, tempo=1.15),
+    'word':    dict(exaggeration=0.42, cfg=0.45, temperature=0.65, tempo=1.12),
+    'message': dict(exaggeration=0.50, cfg=0.45, temperature=0.70, tempo=1.14),
+    'prayer':  dict(exaggeration=0.42, cfg=0.45, temperature=0.65, tempo=1.11),
 }
-STYLE['reading'] = STYLE['story']
+# le letture dell'app (preghiere, storie) restano distese, al ritmo naturale del modello
+STYLE['reading'] = dict(exaggeration=0.50, cfg=0.45, temperature=0.65, tempo=1.0)
 
 
 def punc_norm(text):
@@ -164,7 +166,7 @@ class Engine:
         self.enc = mk(cb / 'speech_encoder.onnx')
         self.emb = mk(cb / 'embed_tokens.onnx')
         self.lm = mk(lm)
-        self.dec = mk(d / 'turbo' / 'onnx' / 'conditional_decoder.onnx')
+        self.dec = mk(cb / 'conditional_decoder.onnx')   # quello completo: suono più pieno del «Turbo»
         self.tok = Tokenizer.from_file(str(d / 'chatterbox' / 'tokenizer.json'))
         self.past_names = [i.name for i in self.lm.get_inputs() if i.name.startswith('past_key_values')]
         outs = [o.name for o in self.lm.get_outputs()]

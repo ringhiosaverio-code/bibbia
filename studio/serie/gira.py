@@ -136,9 +136,18 @@ def linea(sid):
     m = [e['id'] for s in L['scene'] for e in s['eventi'] if e['tipo'] == 'dice' and not e['vera']]
     if m:
         raise SystemExit(f'{sid}: mancano le voci {m}')
+    L['voce'] = tempi.app()['v'][sid]['audio']['duration']      # con quale narrazione sono stati fissati i tempi
     f = cartella(sid) / 'linea.json'
     f.write_text(json.dumps(L, ensure_ascii=False, default=float))
     return L
+
+
+def fresco(sid, P):
+    """un piano fatto con una narrazione precedente non vale: le inquadrature non andrebbero a tempo"""
+    import tempi
+    au = tempi.app()['v'][sid].get('audio')
+    if au and abs(P['linea'].get('voce', -1) - au['duration']) > .01:
+        raise SystemExit(f'{sid}: il piano è di una narrazione precedente, va rifatto (gira.py linea e piano)')
 
 
 def piano(sid, n=0):
@@ -297,6 +306,7 @@ def pronte(sid):
     d = cartella(sid)
     (d / 'girato').mkdir(exist_ok=True)
     P = json.loads((d / 'piano.json').read_text())
+    fresco(sid, P)
     manca, vive = [], set()
     for q in P['q']:
         g, f = d / 'girato' / f'{firma(P, q)}.mp4', d / 'q' / f"{q['k']:03d}.mp4"
@@ -433,6 +443,7 @@ def disegna(gl, S, O, q, file, passo=PASSO):
 def gira(sid, quale='1/1'):
     d = cartella(sid)
     P = json.loads((d / 'piano.json').read_text())
+    fresco(sid, P)
     i, n = map(int, quale.split('/'))
     manca = [q for q in P['q'] if not (d / 'girato' / f'{firma(P, q)}.mp4').exists()] if n == 1 else [q for q in P['q'] if q['k'] in json.loads((d / 'parte.json').read_text())]
     q = prossima(d, manca, None)

@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   ordine:
@@ -21,12 +22,15 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       voci: ${{ steps.o.outputs.voci }}
+      narrazione: ${{ steps.o.outputs.narrazione }}
+      modelli: ${{ steps.o.outputs.modelli }}
       provini: ${{ steps.o.outputs.provini }}
       riprese: ${{ steps.o.outputs.riprese }}
       montaggi: ${{ steps.o.outputs.montaggi }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           sparse-checkout: studio/fabbrica.json
           sparse-checkout-cone-mode: false
           filter: blob:none
@@ -36,17 +40,41 @@ jobs:
           import json
           d = json.load(open('studio/fabbrica.json'))
           n, p, r = d.get('voci', 0), d.get('provini', []), d.get('riprese', [])
-          g = min(max(1, -(-len(p) // 3)), 16)
+          a = d.get('narrazione', [])
+          g = min(max(1, -(-len(p) // 2)), 32)
+          print('narrazione=' + json.dumps(a))
+          print('modelli=' + ('si' if a or n else ''))
           print('voci=' + json.dumps([f'{k}/{n}' for k in range(1, n + 1)]))
           print('provini=' + json.dumps([' '.join(p[i::g]) for i in range(g)] if p else []))
           k = max(1, min(9, 18 // max(1, len(r))))                      # pochi cartoni: ognuno diviso fra più computer
           print('riprese=' + json.dumps([dict(storia=s, parte=f'{i}/{k}', n=i) for s in r for i in range(1, k + 1)]))
-          print('montaggi=' + json.dumps(r))
+          print('montaggi=' + json.dumps([dict(storia=s, parti=k) for s in r]))
           PY
           cat "$GITHUB_OUTPUT"
 
-  voci:
+  modelli:
     needs: ordine
+    if: needs.ordine.outputs.modelli == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            studio/remoto
+            scripts/video-audio
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache@v4
+        with:
+          path: ~/modelli
+          key: modelli-voce-2
+      - run: studio/remoto/modelli.sh
+
+  voci:
+    needs: [ordine, modelli]
     if: needs.ordine.outputs.voci != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -69,21 +97,79 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/modelli
-          key: modelli-voce-1
+          key: modelli-voce-2
       - run: studio/remoto/voci.sh "${{ matrix.parte }}"
 
+  narrazione:
+    needs: [ordine, modelli]
+    if: needs.ordine.outputs.narrazione != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 19
+      matrix:
+        storia: ${{ fromJson(needs.ordine.outputs.narrazione) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            studio
+            scripts/video-audio
+            src/content
+            src/data
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/modelli
+          key: modelli-voce-2
+      - run: studio/remoto/narrazione.sh "${{ matrix.storia }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narr-${{ matrix.storia }}
+          path: studio/out/pezzi
+          compression-level: 0
+          retention-days: 1
+
+  raccogli:
+    needs: [ordine, narrazione]
+    if: ${{ !cancelled() && needs.ordine.result == 'success' && needs.ordine.outputs.narrazione != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            studio
+            src/content
+            public/video-audio
+          filter: blob:none
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: narr-*
+          path: studio/out/pezzi
+          merge-multiple: true
+      - run: python3 studio/remoto/raccogli.py
+      - run: studio/remoto/consegna.sh "Voce della narratrice rifatta" public/video-audio src/content/videoAudio.json studio/materiali/tagli.json studio/materiali/app.json.gz
+
   provini:
-    needs: ordine
-    if: needs.ordine.outputs.provini != '[]'
+    needs: [ordine, voci, raccogli]
+    if: ${{ !cancelled() && needs.ordine.result == 'success' && needs.ordine.outputs.provini != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 20
       matrix:
         storie: ${{ fromJson(needs.ordine.outputs.provini) }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           sparse-checkout: |
             studio
             scripts/video-audio
@@ -100,13 +186,13 @@ jobs:
   # Ogni cartone è girato da più computer insieme. Il girato resta in memoria (cache) con la firma di ogni inquadratura:
   # dopo una correzione si disegnano di nuovo solo le inquadrature cambiate.
   riprese:
-    needs: ordine
-    if: needs.ordine.outputs.riprese != '[]'
+    needs: [ordine, provini]
+    if: ${{ !cancelled() && needs.ordine.result == 'success' && needs.ordine.outputs.riprese != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 16
       matrix:
         include: ${{ fromJson(needs.ordine.outputs.riprese) }}
     steps:
@@ -136,19 +222,21 @@ jobs:
           compression-level: 0
           retention-days: 1
 
+  # Si prepara mentre gli altri girano, così comincia appena arriva l'ultima inquadratura.
   montaggio:
-    needs: [ordine, riprese]
-    if: ${{ !cancelled() && needs.ordine.outputs.montaggi != '[]' }}
+    needs: [ordine, provini]
+    if: ${{ !cancelled() && needs.ordine.result == 'success' && needs.ordine.outputs.montaggi != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 18
+      max-parallel: 4
       matrix:
-        storia: ${{ fromJson(needs.ordine.outputs.montaggi) }}
+        include: ${{ fromJson(needs.ordine.outputs.montaggi) }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           sparse-checkout: |
             studio
             scripts/video-audio
@@ -164,12 +252,16 @@ jobs:
           path: studio/out/serie/${{ matrix.storia }}/girato
           key: girato-${{ matrix.storia }}-${{ github.run_id }}
           restore-keys: girato-${{ matrix.storia }}-
+      - run: studio/remoto/prepara.sh "${{ matrix.storia }}"
+      - name: Aspetta le inquadrature
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: studio/remoto/attendi.sh "${{ matrix.storia }}" "${{ matrix.parti }}"
       - uses: actions/download-artifact@v4
         with:
           pattern: girato-${{ matrix.storia }}-*
           path: studio/out/serie/${{ matrix.storia }}/girato
           merge-multiple: true
-      - run: studio/remoto/prepara.sh "${{ matrix.storia }}"
       - run: studio/remoto/montaggio.sh "${{ matrix.storia }}"
       - uses: actions/cache/save@v4
         with:

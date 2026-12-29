@@ -251,3 +251,42 @@
 5 gesu/calmo: Porgi qua il dito …
 6 tommaso/piano: Signor mio e Dio mio!
 7 gesu/calmo: Perché m'hai veduto …
+
+== ansia-gigli
+2 gesu/calmo: Guardate gli uccelli … assai più di loro?
+4 gesu/calmo: E intorno al vestire … o gente di poca fede?
+6 gesu/calmo: Non siate dunque … il suo affanno.
+
+== venite-a-me
+4 gesu/calmo: Venite a me … è leggero.
+
+== pecora-smarrita
+1 fariseo/normale: Costui accoglie … mangia con loro.
+3 gesu/calmo: Chi è l'uomo … abbia ritrovata?
+5 pastore/vivo: Rallegratevi meco … era perduta.
+9 gesu/calmo: Io vi dico che … di ravvedimento.
+
+== talenti
+4 servo/vivo: Signore, tu m'affidasti … altri cinque.
+4 re/normale: Va bene, buono … del tuo Signore.
+6 giovane/piano: Signore, io sapevo … eccoti il tuo.
+
+== battesimo
+2 battista/normale: Son io che ho bisogno … tu vieni a me?
+2 gesu/calmo: Lascia fare per ora … ogni giustizia.
+4 dio/calmo: Questo è il mio diletto … mi sono compiaciuto.
+
+== marta-maria
+3 marta/vivo: Signore, non t'importa … che m'aiuti.
+5 gesu/calmo: Marta, Marta … non le sarà tolta.
+
+== donna-perdonata
+4 gesu/calmo: Vedi questa donna? … co suoi capelli.
+5 gesu/calmo: Per la qual cosa … poco ama.
+6 gesu/calmo: I tuoi peccati ti sono rimessi.
+6 fariseo2/normale: Chi è costui … anche i peccati?
+6 gesu/calmo: La tua fede … vattene in pace.
+
+== io-sono-con-voi
+4 gesu/calmo: Ogni potestà … età presente.
+8 dio/calmo: tu, non temere … della mia giustizia.

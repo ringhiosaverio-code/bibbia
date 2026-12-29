@@ -523,6 +523,14 @@ const PROPS: Record<string, () => ReactNode> = {
   secchia: () => <path d="M-5 -2 L 5 -2 L 4 8 L -4 8 Z" fill="#8a6a4a" stroke="#5a3f2c" strokeWidth="0.6" />,
   rete: () => <path d="M0 0 C 10 8 14 16 8 22 C 2 18 -4 12 0 0 Z M3 6 L 9 18 M6 4 L 4 16" stroke="#c8b89a" strokeWidth="1" fill="#c8b89a55" />,
   mattone: () => <rect x="-5" y="-3" width="10" height="6" fill="#c89a6a" stroke="#8a6a4a" strokeWidth="0.6" />,
+  agnello: () => (
+    <g>
+      <ellipse cx="0" cy="-2" rx="9" ry="5" fill="#f1ead9" stroke="#c9bfa6" strokeWidth="0.6" />
+      <circle cx="8" cy="-6" r="3.4" fill="#e8dcc4" />
+      <circle cx="9" cy="-7" r="0.7" fill="#241a12" />
+      <path d="M-5 2 V9 M-1 3 V10 M3 3 V10 M6 2 V9" stroke="#8c6449" strokeWidth="1.4" />
+    </g>
+  ),
   sacco: () => <path d="M-6 -4 C -8 4 -7 9 0 10 C 7 9 8 4 6 -4 Z" fill="#c8b48a" stroke="#8a7a5a" strokeWidth="0.6" />,
   coppa: () => <path d="M-4 -4 L 4 -4 C 4 0 2 2 0 2 C -2 2 -4 0 -4 -4 Z M0 2 V6 M-3 6 H3" stroke="#c8a040" strokeWidth="1.2" fill="#e0b94a" />,
   anello: () => <circle cx="0" cy="1" r="2" fill="none" stroke="#e0b94a" strokeWidth="1.2" />,

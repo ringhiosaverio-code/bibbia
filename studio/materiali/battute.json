@@ -1865,5 +1865,228 @@
    "b": 102,
    "text": "Perché m'hai veduto, tu hai creduto; beati quelli che non han veduto, e hanno creduto!"
   }
+ ],
+ "ansia-gigli": [
+  {
+   "id": "ansia-gigli-2-0",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 156,
+   "text": "Guardate gli uccelli del cielo: non seminano, non mietono, non raccolgono in granai, e il Padre vostro celeste li nutrisce. Non siete voi assai più di loro?"
+  },
+  {
+   "id": "ansia-gigli-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 382,
+   "text": "E intorno al vestire, perché siete con ansietà solleciti? Considerate come crescono i gigli della campagna; essi non faticano e non filano; eppure io vi dico che nemmeno Salomone, con tutta la sua gloria, fu vestito come uno di loro. Or se Iddio riveste in questa maniera l'erba de campi che oggi è e domani è gettata nel forno, non vestirà Egli molto più voi, o gente di poca fede?"
+  },
+  {
+   "id": "ansia-gigli-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 135,
+   "text": "Non siate dunque con ansietà solleciti del domani; perché il domani sarà sollecito di se stesso. Basta a ciascun giorno il suo affanno."
+  }
+ ],
+ "venite-a-me": [
+  {
+   "id": "venite-a-me-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 265,
+   "text": "Venite a me, voi tutti che siete travagliati ed aggravati, e io vi darò riposo. Prendete su voi il mio giogo ed imparate da me, perch'io son mansueto ed umile di cuore; e voi troverete riposo alle anime vostre; poiché il mio giogo è dolce e il mio carico è leggero."
+  }
+ ],
+ "pecora-smarrita": [
+  {
+   "id": "pecora-smarrita-1-0",
+   "scene": 1,
+   "who": "fariseo",
+   "manner": "normale",
+   "a": 123,
+   "b": 169,
+   "text": "Costui accoglie i peccatori e mangia con loro."
+  },
+  {
+   "id": "pecora-smarrita-3-0",
+   "scene": 3,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 162,
+   "text": "Chi è l'uomo fra voi, che, avendo cento pecore, se ne perde una, non lasci le novantanove nel deserto e non vada dietro alla perduta finché non l'abbia ritrovata?"
+  },
+  {
+   "id": "pecora-smarrita-5-0",
+   "scene": 5,
+   "who": "pastore",
+   "manner": "vivo",
+   "a": 120,
+   "b": 188,
+   "text": "Rallegratevi meco, perché ho ritrovato la mia pecora ch'era perduta."
+  },
+  {
+   "id": "pecora-smarrita-9-0",
+   "scene": 9,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 157,
+   "text": "Io vi dico che così vi sarà in cielo più allegrezza per un solo peccatore che si ravvede, che per novantanove giusti i quali non han bisogno di ravvedimento."
+  }
+ ],
+ "talenti": [
+  {
+   "id": "talenti-4-0",
+   "scene": 4,
+   "who": "servo",
+   "manner": "vivo",
+   "a": 92,
+   "b": 168,
+   "text": "Signore, tu m'affidasti cinque talenti; ecco, ne ho guadagnati altri cinque."
+  },
+  {
+   "id": "talenti-4-1",
+   "scene": 4,
+   "who": "re",
+   "manner": "normale",
+   "a": 197,
+   "b": 328,
+   "text": "Va bene, buono e fedel servitore; sei stato fedele in poca cosa, ti costituirò sopra molte cose; entra nella gioia del tuo Signore."
+  },
+  {
+   "id": "talenti-6-0",
+   "scene": 6,
+   "who": "giovane",
+   "manner": "piano",
+   "a": 72,
+   "b": 250,
+   "text": "Signore, io sapevo che tu sei uomo duro, che mieti dove non hai seminato, e raccogli dove non hai sparso; ebbi paura, e andai a nascondere il tuo talento sotterra; eccoti il tuo."
+  }
+ ],
+ "battesimo": [
+  {
+   "id": "battesimo-2-0",
+   "scene": 2,
+   "who": "battista",
+   "manner": "normale",
+   "a": 34,
+   "b": 98,
+   "text": "Son io che ho bisogno d'esser battezzato da te, e tu vieni a me?"
+  },
+  {
+   "id": "battesimo-2-1",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 120,
+   "b": 195,
+   "text": "Lascia fare per ora; poiché conviene che noi adempiamo così ogni giustizia."
+  },
+  {
+   "id": "battesimo-4-0",
+   "scene": 4,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 197,
+   "b": 262,
+   "text": "Questo è il mio diletto Figliuolo, nel quale mi sono compiaciuto."
+  }
+ ],
+ "marta-maria": [
+  {
+   "id": "marta-maria-3-0",
+   "scene": 3,
+   "who": "marta",
+   "manner": "vivo",
+   "a": 68,
+   "b": 165,
+   "text": "Signore, non t'importa che mia sorella m'abbia lasciata sola a servire? Dille dunque che m'aiuti."
+  },
+  {
+   "id": "marta-maria-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 38,
+   "b": 181,
+   "text": "Marta, Marta, tu ti affanni e t'inquieti di molte cose, ma di una cosa sola fa bisogno. E Maria ha scelto la buona parte che non le sarà tolta."
+  }
+ ],
+ "donna-perdonata": [
+  {
+   "id": "donna-perdonata-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 38,
+   "b": 201,
+   "text": "Vedi questa donna? Io sono entrato in casa tua, e tu non m'hai dato dell'acqua ai piedi; ma ella mi ha rigato i piedi di lagrime e li ha asciugati co suoi capelli."
+  },
+  {
+   "id": "donna-perdonata-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 131,
+   "text": "Per la qual cosa, io ti dico: Le sono rimessi i suoi molti peccati, perché ha molto amato; ma colui a cui poco è rimesso, poco ama."
+  },
+  {
+   "id": "donna-perdonata-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 22,
+   "b": 53,
+   "text": "I tuoi peccati ti sono rimessi."
+  },
+  {
+   "id": "donna-perdonata-6-1",
+   "scene": 6,
+   "who": "fariseo2",
+   "manner": "normale",
+   "a": 125,
+   "b": 166,
+   "text": "Chi è costui che rimette anche i peccati?"
+  },
+  {
+   "id": "donna-perdonata-6-2",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 193,
+   "b": 235,
+   "text": "La tua fede t'ha salvata; vattene in pace."
+  }
+ ],
+ "io-sono-con-voi": [
+  {
+   "id": "io-sono-con-voi-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 42,
+   "b": 351,
+   "text": "Ogni potestà m'è stata data in cielo e sulla terra. Andate dunque, ammaestrate tutti i popoli, battezzandoli nel nome del Padre e del Figliuolo e dello Spirito Santo, insegnando loro d'osservar tutte quante le cose che v'ho comandate. Ed ecco, io sono con voi tutti i giorni, sino alla fine dell'età presente."
+  },
+  {
+   "id": "io-sono-con-voi-8-0",
+   "scene": 8,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 0,
+   "b": 162,
+   "text": "Tu, non temere, perché io son teco; non ti smarrire, perché io sono il tuo Dio; io ti fortifico, io ti soccorro, io ti sostengo con la destra della mia giustizia."
+  }
  ]
 }

@@ -784,6 +784,9 @@ def in_mano(nome):
     if nome == 'sacco':
         P += K.sacco(.50).move((0, 0, -.50))
         return P, 'spalla'
+    if nome == 'agnello':
+        P += agnello()
+        return P, 'collo'
     if nome == 'legna':
         P += fascina(9, .85)
         return P, 'legna'
@@ -804,6 +807,29 @@ def in_mano(nome):
         P.add('legno', G.tubo([[0, 0, -.1], [.02, 0, .15], [.0, 0, .32]], .006, lin('#6a5a38'), 5))
         return P, 'pugno'
     return P, 'pugno'
+
+
+def agnello():
+    """un agnellino adagiato sulle spalle: il corpo corre da una spalla all'altra, le zampe scendono sul petto"""
+    P = P_()
+    lana, muso, zoccolo = lin('#f1ead9'), lin('#8c6449'), lin('#4a3628')
+    P.add('panno', G.sfera(1.0, lana, 16, 22, (.085, .20, .085)))
+    r = np.random.default_rng(3)
+    for _ in range(46):                                                            # i ciuffi di lana
+        a, b = r.uniform(0, 2 * np.pi), r.uniform(-.92, .92)
+        q = np.sqrt(1 - b * b)
+        P.add('panno', G.sfera(r.uniform(.028, .042), lana, 8, 10).move((.08 * q * np.cos(a), .19 * b, .08 * q * np.sin(a))))
+    P.add('panno', G.tubo([[.0, .17, .02], [.03, .24, .06]], [.045, .040], lana, 10))
+    P.add('liscio', G.sfera(1.0, lin('#e8dcc4'), 14, 18, (.052, .070, .055)).move((.035, .275, .085)))
+    P.add('liscio', G.sfera(1.0, muso, 10, 14, (.030, .030, .028)).move((.055, .330, .072)))
+    for x in (-1, 1):
+        P.add('liscio', G.tubo([[.035 + x * .040, .262, .105], [.035 + x * .085, .250, .080]], [.017, .006], muso, 8))     # orecchie
+        P.add('scuro', G.sfera(.0085, lin('#241a12'), 6, 8).move((.062 + x * .014, .310, .102)))                              # occhi
+    for y in (-.15, -.07, .07, .14):                                               # zampe piegate in avanti
+        P.add('liscio', G.tubo([[.05, y, -.03], [.13, y, -.07], [.17, y, -.17]], [.022, .017, .014], muso, 8))
+        P.add('scuro', G.sfera(.017, zoccolo, 6, 8).move((.17, y, -.175)))
+    P.add('panno', G.sfera(.045, lana, 10, 12).move((-.01, -.21, .02)))
+    return P
 
 
 def tunica_piegata():

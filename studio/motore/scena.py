@@ -42,7 +42,7 @@ MARE = {'sea', 'storm', 'waves'}
 STILE = {**{k: 'babilonia' for k in ('daniele', 'fornace', 'giona')}, **{k: 'persia' for k in ('ester', 'neemia')}, **{k: 'egitto' for k in ('giuseppe', 'mose', 'mar-rosso')}}
 RACCOLTE = {'pray', 'kneel', 'weep', 'kneelweep', 'sad', 'sitweep', 'sitpray', 'bow', 'prostrate', 'sleep', 'lie', 'fallen', 'full'}      # la testa la decide la posa
 PORTA = {'giu': (None, 'porta'), 'asta': (None, 'bastone'), 'fiaccola': (None, 'bastone'), 'lama': (None, 'porta'), 'scettro': (None, 'bastone'), 'tromba': (None, 'porta'), 'fionda': (None, 'giu2'), 'pugno': (None, 'giu2'), 'palmo': ('vita', 'regge'),
-         'braccia': ('regge', 'regge'), 'leggere': ('regge', 'regge'), 'spalla': (None, 'pugno'), 'sulla spalla': (None, 'pugno'), 'cullare': ('regge', 'regge'), 'coppa': (None, 'regge'), 'olio': (None, 'porta')}
+         'braccia': ('regge', 'regge'), 'leggere': ('regge', 'regge'), 'spalla': (None, 'pugno'), 'sulla spalla': (None, 'pugno'), 'collo': ('regge', 'regge'), 'cullare': ('regge', 'regge'), 'coppa': (None, 'regge'), 'olio': (None, 'porta')}
 LIBERE = {'stand', 'idle', 'walk', 'talk', 'sit', 'sittalk', 'march', 'hold', 'holdwalk', 'guard', 'call', 'fear', 'run', 'throne', 'thronetalk', 'carry', 'carrywalk'}   # pose in cui le mani possono tenere altro
 MODI = {'calmo': {'calmo': .55, 'tenerezza': .35}, 'vivo': {'sorriso': .42, 'stupore': .10}, 'piano': {'tenerezza': .70}, 'normale': {'calmo': .9}, 'stanco': {'stanco': .5, 'triste': .35}, 'grido': {'grido': .8}, 'comando': {'autorevole': .85}}
 
@@ -714,7 +714,7 @@ class Presa:
                 q = (g + g2) / 2 + V(0, 0, .01)
             self.m.muovi(q, M(F, Lf, U), k)
             return
-        if mo in ('braccia', 'leggere', 'cullare', 'sulla spalla', 'spalla'):
+        if mo in ('braccia', 'leggere', 'cullare', 'sulla spalla', 'spalla', 'collo'):
             ch = J['spine_03'] * k
             if mo == 'braccia':
                 q = (g + g2) / 2
@@ -727,6 +727,8 @@ class Presa:
             elif mo == 'cullare':
                 q = (g + g2) / 2 + U * .05
                 self.m.muovi(q, M(-Lf, F, U), k)
+            elif mo == 'collo':
+                self.m.muovi(ch + U * .24 - F * .07, M(F, Lf, U), k)
             else:
                 q = ch + U * .20 - Lf * .16 - F * .03
                 self.m.muovi(q, M(F, Lf, U), k)

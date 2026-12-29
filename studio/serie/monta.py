@@ -19,6 +19,7 @@ OUT = HERE.parent / 'out' / 'serie'
 REPO = HERE.parents[1]
 FPS, W, H = 24, 1280, 720
 MB = 13.0                               # peso massimo di un cartone
+KB_MAX = 600                            # kbit/s del video: più di così non si vede, e il sito ha 1 GB
 ORO, CREMA = (232, 200, 132), (250, 244, 232)
 
 
@@ -284,7 +285,7 @@ def monta(sid, solo_audio=False):
         fermi = max(fermi, lung)
     neri = sum(x < 6 for x in lum[21:fine - 24])
     dur = len(lum) / FPS
-    kb = MB * 8192 / dur - 84
+    kb = min(MB * 8192 / dur - 84, KB_MAX)
     (d / 'brani.txt').write_text(''.join(f"file '{f.name}'\n" for f in pezzi_))
     base = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(d / 'brani.txt'), '-i', str(d / 'suono.wav'), '-map', '0:v', '-map', '1:a',
             '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-profile:v', 'high', '-level', '4.0', '-g', '120', *COL, '-b:v', f'{kb:.0f}k', '-passlogfile', str(d / 'passata')]

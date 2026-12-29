@@ -998,5 +998,13 @@
  "tommaso": {
   "chi": "tommaso",
   "con": "gesu"
- }
+ },
+  "ansia-gigli": {"chi": "gesu", "con": "folla", "luoghi": {"1": "mountain", "2": "field"}},
+  "venite-a-me": {"chi": "gesu", "con": "vedova", "luoghi": {"0": "path"}},
+  "pecora-smarrita": {"chi": "pastore", "con": "gesu"},
+  "talenti": {"chi": "re", "con": "servo", "luoghi": {"3": "path"}},
+  "battesimo": {"chi": "gesu", "con": "battista", "luoghi": {"5": "river", "0": "river"}},
+  "marta-maria": {"chi": "marta", "con": "gesu"},
+  "donna-perdonata": {"chi": "donna", "con": "gesu"},
+  "io-sono-con-voi": {"chi": "gesu", "con": "pietro"}
 }
