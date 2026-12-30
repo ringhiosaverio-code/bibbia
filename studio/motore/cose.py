@@ -91,8 +91,9 @@ class Luce(Cosa):
 
     def fai(self):
         chiaro = self.L.ora in ('giorno', 'meriggio', 'alba', 'coperto', 'tramonto')       # di giorno basta un accenno
-        self.forza = .55 if chiaro else 1.0
-        self.lamp = dict(at=self.at + V(.1, -.55, 2.6), c='#ffe2ac', f=(3.2 if chiaro else 9.0) * self.q.s ** .5, r=8.0, trema=.03, fase=0.0, k=lambda t: self.rampa(t))
+        self.forte = self.q.s >= 1.5                        # una luce che si impone anche a mezzogiorno (la via di Damasco)
+        self.forza = 2.4 if self.forte else .55 if chiaro else 1.0
+        self.lamp = dict(at=self.at + V(.1, -.55, 2.6), c='#ffe2ac', f=(20.0 if self.forte else 3.2 if chiaro else 9.0) * self.q.s ** .5, r=8.0, trema=.03, fase=0.0, k=lambda t: self.rampa(t))
         self.L.lampade.append(self.lamp)
         self.z = np.random.default_rng(3).uniform(0, 1, (56, 5))
         self.alto = 2.6 if self.L.interno else 4.2
@@ -111,6 +112,10 @@ class Luce(Cosa):
         g = np.concatenate([np.array([[1.0, .84, .52, 1.0], [1.0, .88, .62, 1.0], [1.0, .86, .56, .8], [1.0, .80, .46, .6]]) * [[.42], [.38], [.50], [.13]] * k, np.c_[np.outer(w, [3.0, 2.3, 1.2]), np.ones(56)]])
         g[:4, 3] = (0, 0, .2 * k, 0)
         g[:4, :3] *= self.forza
+        if self.forte:                                      # il bagliore che avvolge chi è lì sotto
+            c = np.concatenate([c, [[*(a + V(0, .2, 1.0)), 0]]])
+            z = np.concatenate([z, [[3.0 * s, 3.0 * s, 0, 0]]])
+            g = np.concatenate([g, [[.50 * k, .45 * k, .34 * k, 0]]])
         return c, z, g
 
     def butta(self):
@@ -135,8 +140,9 @@ class Stella(Luce):
     def fai(self):
         r = np.random.default_rng(8)
         n = max(1, self.q.n)
-        self.p = np.stack([r.uniform(-60, 60, n), np.full(n, 95.0) + r.uniform(-10, 10, n), r.uniform(14, 62, n)], 1) if n > 1 else np.array([[self.at[0] * 5, 95.0, 42.0]])
-        self.d = r.uniform(3.0, 7.5, n) if n > 1 else np.array([15.0])
+        basso = self.q.y is not None and n == 1          # con y: la stella che guida, bassa sull'orizzonte, da vedere insieme a chi la segue
+        self.p = np.stack([r.uniform(-60, 60, n), np.full(n, 95.0) + r.uniform(-10, 10, n), r.uniform(14, 62, n)], 1) if n > 1 else np.array([[self.at[0] * 5, 95.0, 22.0 if basso else 42.0]])
+        self.d = r.uniform(3.0, 7.5, n) if n > 1 else np.array([17.0 if basso else 15.0])
         self.f = r.uniform(0, 1, n)
         self.lamp = None
 
@@ -158,6 +164,7 @@ PASSO = {'cavallo': 1.1, 'cammello': 1.1, 'bue': .95, 'asino': 1.0}
 
 class Bestia(Cosa):
     specie = 'pecora'
+    nave, k, a_riva = False, 0.0, True      # quando la cavalcano, la macchina da presa non la tratta come una barca
 
     def fai(self):
         q = self.q
@@ -183,6 +190,17 @@ class Bestia(Cosa):
         if self.q.posa in ('lie', 'sleep'):
             return 'giace'
         return 'bruca' if self.q.i % 2 == 0 else 'sta'
+
+    def bordo(self, t, x=0.0, y=0.0):
+        """dove poggiano i piedi di chi monta l'animale (posa «cavalca») e verso dove guarda"""
+        if not hasattr(self, 'sella'):
+            a = self.b[0][0]
+            a.muovi(0.0, (0, 0, 0), 0.0, None, None)
+            self.sella = float(a.sella[0][2])
+        S, q = self.S, self.q
+        p, yaw, s, v = S.cammino(q, t, PASSO.get(self.specie, 1.0) if q.posa == 'walk' else 0.0)
+        molle = .022 * np.sin(s * 11.0) if v > .05 else 0.0
+        return V(p[0], p[1], S.piano(p[0], p[1]) + self.sella - .52 + molle), yaw
 
     def testa(self):
         return self.b[0][0].testa_at
@@ -460,6 +478,106 @@ class FuocoCielo(Cosa):
         g = np.concatenate([g, [[1.1 * k, .55 * k, .18 * k, .5], [1.4 * k, .7 * k, .2 * k, .5]]])
         self.S.lampo = max(self.S.lampo, .55 * k * (1 - ease((u - .3) / 1.4)))
         return c, s, g
+
+
+class Lingue(Cosa):
+    """lingue come di fuoco che si dividono e si posano su ciascuno (Atti 2:3)"""
+
+    def fai(self):
+        self.lamp = dict(at=self.at + V(0, -.4, 2.3), c='#ffb266', f=1.6, r=7.0, trema=.1, fase=0.0)
+        self.L.lampade.append(self.lamp)
+
+    def part(self, t):
+        S, q = self.S, self.q
+        ev = q.t if q.t is not None else S.t0 + .2
+        pos, dim, col = [], [], []
+        for i, p in enumerate([p for p in S.persone if getattr(p, 'vivo', False)][:14]):
+            u = ease(np.clip((t - ev - .14 * i) / 1.6, 0, 1), 'io')
+            if u <= 0:
+                continue
+            at = V(*p.occhi_a(t)) + V(0, -.04, .17) + (1 - u) * V(.5 * np.sin(i * 2.1), -.2, 1.5)
+            pos += [[*at, 1], [at[0], at[1], at[2] + .03, 0]]
+            dim += [[.2, .34 + .04 * np.sin(t * 9 + i), .016 * np.sin(t * 4 + i), i * .7], [.62, .62, 0, 0]]
+            col += [[4.0, 2.6, 1.1, 1], [.8, .33, .07, .62]]
+        return (np.array(pos), np.array(dim), np.array(col)) if pos else None
+
+
+class Spine(Cosa):
+    """cespuglio di spine: rami secchi intrecciati, irti di punte"""
+
+    def fai(self):
+        r = np.random.default_rng(self.q.i * 7 + 3)
+        legno, punta = lin('#6b573c'), lin('#3e3020')
+        P = K.Pezzi()
+        for _ in range(34):
+            a, b = r.uniform(0, 2 * np.pi), r.uniform(.25, 1.25)
+            d = np.array([np.cos(a) * np.cos(b), .7 * np.sin(a) * np.cos(b), np.sin(b)])
+            lun = r.uniform(.30, .70) * self.q.s
+            o = np.array([r.normal(0, .12), r.normal(0, .09), 0])
+            pt = [o, o + d * lun * .55 + r.normal(0, .045, 3), o + d * lun + r.normal(0, .07, 3)]
+            P.add('legno', G.tubo(pt, [.014, .009, .003], legno, 5))
+            for k in (1, 2):
+                for _ in range(2):
+                    q = pt[k - 1] + (pt[k] - pt[k - 1]) * r.uniform(.3, 1.0)
+                    n = r.normal(0, 1, 3)
+                    P.add('legno', G.tubo([q, q + n / np.linalg.norm(n) * .065], [.0055, .0006], punta, 4))
+        self.L.metti(P.move(tuple(self.at)))
+        self.L.forma(N.cespuglio(self.q.i, '#5f6a3a', 130, .28 * self.q.s), 'foglie', inst=N.matrici([tuple(self.at)], (1.0, 1.0)))
+
+
+class Sementi(Cosa):
+    """il seme lanciato dal seminatore: esce dalla mano e cade a ventaglio"""
+
+    def fai(self):
+        self.r = np.random.default_rng(11).uniform(0, 1, (36, 3))
+        self.m = [O.Rigido(self.L, K.Pezzi().add('liscio', G.sfera(1, '#e8c26a', 5, 7, (.016, .012, .010)))) for _ in self.r]
+
+    def muovi(self, t, dt):
+        p = next((p for p in self.S.persone if p.nome == 'seminatore'), None)
+        if p is None:
+            return
+        x, y, z, yaw = p.base(t)[:4]
+        a = np.radians(yaw)
+        F, lato = V(np.cos(a), np.sin(a), 0), V(-np.sin(a), np.cos(a), 0)
+        mano = V(x, y, z + 1.02) + F * .34
+        for i, m in enumerate(self.m):
+            u = (t / 1.5 + self.r[i, 0]) % 1
+            q = mano + F * (.35 + 1.0 * self.r[i, 1]) * u + lato * (self.r[i, 2] - .5) * 1.1 * u + V(0, 0, .65 * u - 1.75 * u * u)
+            q[2] = max(q[2], z + .015)
+            m.muovi(q, G.giro(i * 47.0))
+
+
+class Uccelli(Cosa):
+    """passeri che scendono a beccare il seme caduto sulla strada"""
+
+    def fai(self):
+        n = self.q.n if self.q.n > 1 else 5
+        self.r = np.random.default_rng(self.q.i + 21).uniform(0, 1, (n, 4))
+        self.b = [O.Colomba(self.L, False, .55 * self.q.s, ('#8a6a4c', '#6f5a48', '#9a7a58')[k % 3]) for k in range(n)]
+
+    def muovi(self, t, dt):
+        S, q = self.S, self.q
+        ev = q.t if q.t is not None else S.t0 + 1.0
+        for k, (b, r) in enumerate(zip(self.b, self.r)):
+            x, y = self.at[0] + (r[0] - .5) * 1.5, self.at[1] + (r[1] - .5) * .8
+            u = ease(np.clip((t - ev - .35 * k) / 1.8, 0, 1), 'out')
+            salto = .05 * max(0.0, np.sin(t * 3.1 + r[2] * 9)) ** 8
+            at = V(x, y, S.piano(x, y) + .045 + salto) + (1 - u) * V((r[2] - .2) * 4.0, 1.5, 2.6 + r[3])
+            becca = 0.0 if u < 1 else 38 * max(0.0, np.sin(t * 5.3 + r[3] * 9)) ** 3
+            b.muovi(t + r[2], at, 360 * r[3] + (20 * np.sin(t * .7 + k)), 0.0 if u >= 1 else 1.0, becca)
+
+
+class Crocifissi(Cosa):
+    """le tre croci del luogo detto il Teschio: Gesù al centro e i due malfattori ai lati, visti da lontano (Luca 23:33)"""
+
+    def fai(self):
+        from .comparse import figura
+        h = self.L.suolo
+        for x, y, k, chi, seme in ((0, 9, 1.25, 'gesu_croce', 0), (-3.6, 9.8, 1.0, 'malfattore', 1), (3.6, 9.8, 1.0, 'malfattore', 2)):
+            z = float(h(np.array(x), np.array(y)))
+            f = figura(self.L.gl, chi, 'croce', .030, seme, umore='triste')
+            f = f.move((x, y - .17, z + 2.5 * k + .11 - 1.40), G.giro(-90))
+            self.L.metti(K.Pezzi().add('panno', f))
 
 
 class Vento(Cosa):
@@ -1081,7 +1199,7 @@ def _calce(s):
 
 COSE = {
     'luce': Luce, 'stella': Stella, 'pecora': Bestia, 'montone': bestia('montone'), 'maiale': bestia('maiale', 'bruca'), 'leone': Leone, 'leonessa': bestia('leonessa'), 'cavallo': bestia('cavallo'), 'cavaliere': Cavaliere, 'asino': bestia('asino'), 'bue': bestia('bue'), 'cammello': bestia('cammello'), 'carro': Carro, 'barca': Imbarcazione, 'nave': Nave,
-    'pietratomba': PietraTomba, 'mura': Mura, 'altare': Altare, 'fuococielo': FuocoCielo, 'vento': Vento, 'porta': Porta, 'catene': Catene, 'acque': Acque, 'nuvola': Nuvola, 'gloria': Gloria, 'colomba': Volo, 'cuore': Cuore, 'carrifuoco': CarriDiFuoco, 'pescione': Pescione,
+    'pietratomba': PietraTomba, 'mura': Mura, 'altare': Altare, 'fuococielo': FuocoCielo, 'vento': Vento, 'lingue': Lingue, 'spine': Spine, 'sementi': Sementi, 'uccelli': Uccelli, 'crocifissi': Crocifissi, 'porta': Porta, 'catene': Catene, 'acque': Acque, 'nuvola': Nuvola, 'gloria': Gloria, 'colomba': Volo, 'cuore': Cuore, 'carrifuoco': CarriDiFuoco, 'pescione': Pescione,
     'pesci': Pesci, 'sasso_volo': SassoVolo, 'lettere': Lettere, 'calato': Calato, 'pietre': Pietre, 'ceste': Ceste, 'arcanoe': ArcaNoe, 'arca': ArcaAlleanza, 'bara': Bara, 'brace': Brace,
     'trono': fissa(lambda s: O.trono(), 0), 'lettuccio': fissa(lambda s: K.stuoia(.95, 2.05, coperta=1).move((0, 0, 0), G.giro(90))), 'stuoia': fissa(lambda s: K.letto(.95, 2.05).move((0, 0, 0), G.giro(90))),
     'sasso': fissa(lambda s: K.pietrone(.20 * (1.9 if s.q.s > 1.2 else 1.0), .42, 5)), 'mangiatoia': fissa(lambda s: O.mangiatoia(), 0), 'legna': fissa(_legna_su_altare, 0, .84), 'ceppi': fissa(lambda s: O.ceppi(), 0),

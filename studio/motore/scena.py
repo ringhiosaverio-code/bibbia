@@ -236,7 +236,8 @@ class Persona:
         if self.barca is not None:
             c, lx, ly, r = self.barca
             p, yaw = c.bordo(t, lx, ly)
-            return p[0], p[1], p[2], r + yaw, 0.0, 0.0
+            banco = .42 if c.a_riva and any(x in P.SEDUTE for x, _ in self.q.pose) else 0.0      # a riva siede sul banco: si deve vedere
+            return p[0], p[1], p[2] + banco, r + yaw, 0.0, 0.0
         if self.bara is not None:                                     # porta la bara: cammina con lei, fra le stanghe
             x, y, yaw, s, v = self.bara[0].capo(t, self.bara[1])
             return x, y, S.piano(x, y, t, self), yaw, s, v
@@ -783,6 +784,8 @@ class Scena:
         for c in self.cose:
             if isinstance(c, C.Imbarcazione):
                 self._equipaggio(c)
+            elif isinstance(c, C.Bestia):
+                self._monta(c)
         for p in self.persone:
             self._colloca(p)
         self._coppie()
@@ -928,6 +931,13 @@ class Scena:
                     return [c, lx, .0 if not n else -.75, 0.0]
         return None
 
+    def _monta(self, c):
+        """chi è nominato fra gli oggetti di un animale lo cavalca: «asino walk 300>100 +gesu»"""
+        for k, n in enumerate(o for o in c.q.ogg if o in app()['looks']):
+            v = Voce(self, f'{n} cavalca {int(c.q.x)}', 40 + k)
+            v.t, v.h = c.q.t, c.q.h
+            self.persone.append(Persona(self, v, n, 0, [c, 0.0, 0.0, 0.0]))
+
     def _equipaggio(self, c):
         """chi sta sulla barca senza essere nominato riga per riga"""
         q = c.q
@@ -971,6 +981,10 @@ class Scena:
         q, L, n = p.q, self.L, self.L.nome
         p.letto = 0.0
         verso = 180.0 if q.f else 0.0
+        if p.barca is not None and isinstance(p.barca[0], C.Bestia):
+            posto, yaw = p.barca[0].bordo(0.0)
+            p.casa, p.rot, p.path, p.appoggio = V(posto[0], posto[1], 0), yaw, None, None
+            return
         if p.barca is not None:
             c, lx, ly, r = p.barca
             flip = abs(c.yaw) > 90
@@ -1129,6 +1143,8 @@ class Scena:
 
     def _gira_bordo(self, p):
         c = p.barca[0]
+        if isinstance(c, C.Bestia):
+            return
         if p.q.i < 40 or p.q.posa in ('sittalk', 'stand', 'sit', 'talk'):
             o = [x for x in self.persone if x is not p and x.barca and x.barca[0] is c]
             w = 0.0

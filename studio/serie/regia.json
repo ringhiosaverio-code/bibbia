@@ -1006,5 +1006,17 @@
   "battesimo": {"chi": "gesu", "con": "battista", "luoghi": {"5": "river", "0": "river"}},
   "marta-maria": {"chi": "marta", "con": "gesu"},
   "donna-perdonata": {"chi": "donna", "con": "gesu"},
-  "io-sono-con-voi": {"chi": "gesu", "con": "pietro"}
+  "io-sono-con-voi": {"chi": "gesu", "con": "pietro"},
+  "annuncio-a-maria": {"chi": "mariamadre"},
+  "magi": {"chi": "mago", "con": "mago2", "luoghi": {"2": "city"}},
+  "tentazioni": {"chi": "gesu", "luoghi": {"3": "pinnacle", "4": "pinnacle", "5": "mountaintop", "6": "mountaintop"}},
+  "nozze-di-cana": {"chi": "mariamadre", "con": "gesu", "luoghi": {"5": "well"}, "cast": {"5": "orcio stand 170 +vedi; orcio stand 200; orcio stand 230; orcio stand 260; orcio stand 290; orcio stand 320 +vedi; gesu point 90; servo pour 140 +brocca t.424; giovane2 pour 350 f +brocca t.569"}},
+  "buon-samaritano": {"chi": "buonsamaritano", "con": "figlio"},
+  "donna-che-tocca-il-mantello": {"chi": "emorroissa"},
+  "seminatore": {"chi": "seminatore", "cast": {"3": "seminatore throw 90 +sacco; sementi stand 105; pietre stand 200 t.221 +vedi; spine stand 290 t.763 +vedi"}},
+  "ingresso-a-gerusalemme": {"chi": "gesu", "con": "discepolo", "luoghi": {"0": "gate", "4": "gate", "5": "gate"}},
+  "ultima-cena": {"chi": "gesu", "con": "pietro", "luoghi": {"0": "table", "2": "table", "3": "table", "4": "table", "5": "table", "6": "table", "7": "table"}},
+  "crocifissione": {"chi": "mariamadre", "con": "giovanni", "luci": {"8": "notte", "9": "notte", "10": "tramonto"}, "luoghi": {"12": "tomb"}, "cast": {"12": "maddalena walk 110>170; donna walk 80>130; angelo stand 236 f t.3; pietratomba stand 240 +vedi"}},
+  "pentecoste": {"chi": "pietro", "con": "giovanni", "luoghi": {"10": "table"}},
+  "conversione-di-paolo": {"chi": "paolo", "con": "anania"}
 }

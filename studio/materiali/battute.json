@@ -2088,5 +2088,425 @@
    "b": 162,
    "text": "Tu, non temere, perché io son teco; non ti smarrire, perché io sono il tuo Dio; io ti fortifico, io ti soccorro, io ti sostengo con la destra della mia giustizia."
   }
+ ],
+ "annuncio-a-maria": [
+  {
+   "id": "annuncio-a-maria-2-0",
+   "scene": 2,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 35,
+   "b": 89,
+   "text": "Ti saluto, o favorita dalla grazia; il Signore è teco."
+  },
+  {
+   "id": "annuncio-a-maria-4-0",
+   "scene": 4,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 21,
+   "b": 158,
+   "text": "Non temere, Maria, perché hai trovato grazia presso Dio. Ed ecco tu concepirai nel seno e partorirai un figliuolo e gli porrai nome Gesù."
+  },
+  {
+   "id": "annuncio-a-maria-6-0",
+   "scene": 6,
+   "who": "angelo",
+   "manner": "calmo",
+   "a": 0,
+   "b": 198,
+   "text": "Ed ecco, Elisabetta, tua parente, ha concepito anche lei un figliuolo nella sua vecchiaia; e questo è il sesto mese per lei, ch'era chiamata sterile; poiché nessuna parola di Dio rimarrà inefficace."
+  },
+  {
+   "id": "annuncio-a-maria-7-0",
+   "scene": 7,
+   "who": "mariamadre",
+   "manner": "calmo",
+   "a": 15,
+   "b": 85,
+   "text": "Ecco, io son l'ancella del Signore; siami fatto secondo la tua parola."
+  }
+ ],
+ "magi": [
+  {
+   "id": "magi-2-0",
+   "scene": 2,
+   "who": "mago",
+   "manner": "vivo",
+   "a": 0,
+   "b": 111,
+   "text": "Dov'è il re de Giudei che è nato? Poiché noi abbiam veduto la sua stella in Oriente e siam venuti per adorarlo."
+  },
+  {
+   "id": "magi-4-0",
+   "scene": 4,
+   "who": "erode",
+   "manner": "piano",
+   "a": 36,
+   "b": 167,
+   "text": "Andate e domandate diligentemente del fanciullino; e quando lo avrete trovato, fatemelo sapere, affinché io pure venga ad adorarlo."
+  }
+ ],
+ "tentazioni": [
+  {
+   "id": "tentazioni-2-0",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 130,
+   "b": 226,
+   "text": "Sta scritto: Non di pane soltanto vivrà l'uomo, ma d'ogni parola che procede dalla bocca di Dio."
+  },
+  {
+   "id": "tentazioni-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 16,
+   "b": 73,
+   "text": "Egli è altresì scritto: Non tentare il Signore Iddio tuo."
+  },
+  {
+   "id": "tentazioni-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "vivo",
+   "a": 23,
+   "b": 112,
+   "text": "Va, Satana, poiché sta scritto: Adora il Signore Iddio tuo, ed a lui solo rendi il culto."
+  }
+ ],
+ "nozze-di-cana": [
+  {
+   "id": "nozze-di-cana-2-0",
+   "scene": 2,
+   "who": "mariamadre",
+   "manner": "piano",
+   "a": 56,
+   "b": 73,
+   "text": "Non han più vino."
+  },
+  {
+   "id": "nozze-di-cana-4-0",
+   "scene": 4,
+   "who": "mariamadre",
+   "manner": "calmo",
+   "a": 30,
+   "b": 58,
+   "text": "Fate tutto quel che vi dirà."
+  },
+  {
+   "id": "nozze-di-cana-6-0",
+   "scene": 6,
+   "who": "mercante",
+   "manner": "vivo",
+   "a": 198,
+   "b": 327,
+   "text": "Ognuno serve prima il vin buono; e quando si è bevuto largamente, il men buono; tu, invece, hai serbato il vin buono fino ad ora."
+  }
+ ],
+ "buon-samaritano": [
+  {
+   "id": "buon-samaritano-2-0",
+   "scene": 2,
+   "who": "fariseo",
+   "manner": "normale",
+   "a": 47,
+   "b": 71,
+   "text": "E chi è il mio prossimo?"
+  },
+  {
+   "id": "buon-samaritano-7-0",
+   "scene": 7,
+   "who": "buonsamaritano",
+   "manner": "calmo",
+   "a": 74,
+   "b": 166,
+   "text": "Prenditi cura di lui; e tutto ciò che spenderai di più, quando tornerò in su, te lo renderò."
+  },
+  {
+   "id": "buon-samaritano-9-0",
+   "scene": 9,
+   "who": "fariseo",
+   "manner": "piano",
+   "a": 18,
+   "b": 49,
+   "text": "Colui che gli usò misericordia."
+  },
+  {
+   "id": "buon-samaritano-9-1",
+   "scene": 9,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 68,
+   "b": 95,
+   "text": "Va, e fa tu il simigliante."
+  }
+ ],
+ "donna-che-tocca-il-mantello": [
+  {
+   "id": "donna-che-tocca-il-mantello-2-0",
+   "scene": 2,
+   "who": "emorroissa",
+   "manner": "piano",
+   "a": 0,
+   "b": 64,
+   "text": "Se riesco a toccare non foss'altro che le sue vesti, sarò salva."
+  },
+  {
+   "id": "donna-che-tocca-il-mantello-5-0",
+   "scene": 5,
+   "who": "discepolo",
+   "manner": "normale",
+   "a": 33,
+   "b": 101,
+   "text": "Tu vedi come la folla ti si serra addosso e dici: Chi mi ha toccato?"
+  },
+  {
+   "id": "donna-che-tocca-il-mantello-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 18,
+   "b": 102,
+   "text": "Figliuola, la tua fede t'ha salvata; vattene in pace e sii guarita del tuo flagello."
+  }
+ ],
+ "seminatore": [
+  {
+   "id": "seminatore-2-0",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 156,
+   "text": "Udite: Ecco, il seminatore uscì a seminare. Ed avvenne che mentre seminava, una parte del seme cadde lungo la strada; e gli uccelli vennero e lo mangiarono."
+  },
+  {
+   "id": "seminatore-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 141,
+   "text": "Ed altre parti caddero nella buona terra; e portaron frutto che venne su e crebbe, e giunsero a dare qual trenta, qual sessanta e qual cento."
+  },
+  {
+   "id": "seminatore-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 151,
+   "text": "Quelli poi che hanno ricevuto il seme in buona terra, sono coloro che odono la Parola e l'accolgono e fruttano qual trenta, qual sessanta e qual cento."
+  }
+ ],
+ "ingresso-a-gerusalemme": [
+  {
+   "id": "ingresso-a-gerusalemme-5-0",
+   "scene": 5,
+   "who": "folla",
+   "manner": "vivo",
+   "a": 62,
+   "b": 169,
+   "text": "Osanna al Figliuolo di Davide! Benedetto colui che viene nel nome del Signore! Osanna nei luoghi altissimi!"
+  },
+  {
+   "id": "ingresso-a-gerusalemme-7-0",
+   "scene": 7,
+   "who": "folla",
+   "manner": "normale",
+   "a": 80,
+   "b": 93,
+   "text": "Chi è costui?"
+  },
+  {
+   "id": "ingresso-a-gerusalemme-7-1",
+   "scene": 7,
+   "who": "folla",
+   "manner": "vivo",
+   "a": 115,
+   "b": 169,
+   "text": "Questi è Gesù, il profeta che è da Nazaret di Galilea."
+  }
+ ],
+ "ultima-cena": [
+  {
+   "id": "ultima-cena-3-0",
+   "scene": 3,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 20,
+   "b": 98,
+   "text": "Ho grandemente desiderato di mangiar questa pasqua con voi, prima ch'io soffra"
+  },
+  {
+   "id": "ultima-cena-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 77,
+   "b": 153,
+   "text": "Questo è il mio corpo il quale è dato per voi: fate questo in memoria di me."
+  },
+  {
+   "id": "ultima-cena-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 66,
+   "b": 139,
+   "text": "Questo calice è il nuovo patto nel mio sangue, il quale è sparso per voi."
+  },
+  {
+   "id": "ultima-cena-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 0,
+   "b": 117,
+   "text": "Ma io ho pregato per te affinché la tua fede non venga meno; e tu, quando sarai convertito, conferma i tuoi fratelli."
+  }
+ ],
+ "crocifissione": [
+  {
+   "id": "crocifissione-3-0",
+   "scene": 3,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 141,
+   "b": 196,
+   "text": "Padre, perdona loro, perché non sanno quello che fanno."
+  },
+  {
+   "id": "crocifissione-5-0",
+   "scene": 5,
+   "who": "malfattore",
+   "manner": "piano",
+   "a": 10,
+   "b": 66,
+   "text": "Gesù, ricordati di me quando sarai venuto nel tuo regno!"
+  },
+  {
+   "id": "crocifissione-5-1",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 85,
+   "b": 141,
+   "text": "Io ti dico in verità che oggi tu sarai meco in paradiso."
+  },
+  {
+   "id": "crocifissione-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 93,
+   "b": 119,
+   "text": "Donna, ecco il tuo figlio!"
+  },
+  {
+   "id": "crocifissione-7-1",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "piano",
+   "a": 144,
+   "b": 159,
+   "text": "Ecco tua madre!"
+  },
+  {
+   "id": "crocifissione-9-0",
+   "scene": 9,
+   "who": "gesu",
+   "manner": "vivo",
+   "a": 39,
+   "b": 84,
+   "text": "Padre, nelle tue mani rimetto lo spirito mio."
+  },
+  {
+   "id": "crocifissione-10-0",
+   "scene": 10,
+   "who": "centurione",
+   "manner": "piano",
+   "a": 73,
+   "b": 106,
+   "text": "Veramente, quest'uomo era giusto."
+  }
+ ],
+ "pentecoste": [
+  {
+   "id": "pentecoste-5-0",
+   "scene": 5,
+   "who": "folla",
+   "manner": "normale",
+   "a": 63,
+   "b": 85,
+   "text": "Che vuol esser questo?"
+  },
+  {
+   "id": "pentecoste-7-0",
+   "scene": 7,
+   "who": "folla",
+   "manner": "vivo",
+   "a": 96,
+   "b": 123,
+   "text": "Fratelli, che dobbiam fare?"
+  },
+  {
+   "id": "pentecoste-8-0",
+   "scene": 8,
+   "who": "pietro",
+   "manner": "vivo",
+   "a": 17,
+   "b": 168,
+   "text": "Ravvedetevi, e ciascun di voi sia battezzato nel nome di Gesù Cristo, per la remission de vostri peccati, e voi riceverete il dono dello Spirito Santo."
+  }
+ ],
+ "conversione-di-paolo": [
+  {
+   "id": "conversione-di-paolo-2-0",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 173,
+   "b": 208,
+   "text": "Saulo, Saulo, perché mi perseguiti?"
+  },
+  {
+   "id": "conversione-di-paolo-3-0",
+   "scene": 3,
+   "who": "paolo",
+   "manner": "piano",
+   "a": 15,
+   "b": 32,
+   "text": "Chi sei, Signore?"
+  },
+  {
+   "id": "conversione-di-paolo-3-1",
+   "scene": 3,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 47,
+   "b": 76,
+   "text": "Io son Gesù che tu perseguiti"
+  },
+  {
+   "id": "conversione-di-paolo-6-0",
+   "scene": 6,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 25,
+   "b": 150,
+   "text": "Va, perché egli è uno strumento che ho eletto per portare il mio nome davanti ai Gentili, ed ai re, ed ai figliuoli d'Israele"
+  },
+  {
+   "id": "conversione-di-paolo-8-0",
+   "scene": 8,
+   "who": "anania",
+   "manner": "calmo",
+   "a": 82,
+   "b": 248,
+   "text": "Fratello Saulo, il Signore, cioè Gesù, che ti è apparso sulla via per la quale tu venivi, mi ha mandato perché tu ricuperi la vista e sii ripieno dello Spirito Santo."
+  }
  ]
 }

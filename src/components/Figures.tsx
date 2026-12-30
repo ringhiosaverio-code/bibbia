@@ -234,6 +234,8 @@ export const LOOKS: Record<string, Look> = {
   buonsamaritano: man('#6a7a5a', { mantle: '#a0703a', head: 'cloth', headc: '#c9b994' }),
   seminatore: man('#8a7a52', { head: 'cloth', headc: '#d9c9a0' }),
   mago: man('#6a2f6f', { head: 'turban', headc: '#e0b94a', mantle: '#2f3f7a', beard: 'long', beardc: '#2a1e16' }),
+  mago2: man('#2f5f5a', { head: 'turban', headc: '#f0e2c0', mantle: '#8a4a2a', beard: 'long', beardc: '#d8d0c2', skin: SK.b }),
+  mago3: man('#8a4a2a', { head: 'turban', headc: '#3d6a9e', mantle: '#4a2f5f', beard: 'short', beardc: '#1d140e', skin: SK.d }),
   samaritanoguarito: man('#7a6a4a', { head: 'turban', headc: '#c0a878' }),
   centurione2: soldier('#2f5a8a', { head: 'helmet', headc: '#c0a050' }),
   malfattore: man('#7a6a5a', { head: 'hair', hair: '#2a1e16', skin: SK.b }),
@@ -449,6 +451,20 @@ export function Person({ look, pose, prop, face }: { look: Look; pose: Pose; pro
 /* ------------------------------------------------------- oggetti in mano */
 
 const PROPS: Record<string, () => ReactNode> = {
+  croce: () => (
+    <g transform="rotate(38)" fill="#7a5236">
+      <rect x="-2.6" y="-34" width="5.2" height="58" rx="1" />
+      <rect x="-14" y="-24" width="28" height="5" rx="1" />
+    </g>
+  ),
+  ramo: () => (
+    <g>
+      <path d="M0 6 C 2 -6 4 -16 9 -24" stroke="#6a5a38" strokeWidth="1.6" fill="none" />
+      {[[3, -8, -40], [6, -14, 30], [6, -18, -45], [9, -23, 10], [2, -3, 40]].map(([x, y, r], i) => (
+        <ellipse key={i} cx={x} cy={y} rx="6" ry="2.2" fill="#5f8a3a" transform={`rotate(${r} ${x} ${y})`} />
+      ))}
+    </g>
+  ),
   bastone: () => <path d="M0 -26 L0 24" stroke="#7a5236" strokeWidth="2.4" strokeLinecap="round" />,
   verga: () => <path d="M0 -30 L0 22 M0 -30 C 4 -34 6 -30 3 -27" stroke="#6a4630" strokeWidth="2.4" strokeLinecap="round" fill="none" />,
   fionda: () => (
@@ -557,6 +573,74 @@ type ThingDraw = (it: CastItem) => ReactNode;
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 export const THINGS: Record<string, ThingDraw> = {
+  asino: (it) => (
+    <g {...fa(it.pose === 'walk' ? 'f-bob' : 'f-breathe')}>
+      <path d="M-16 -10 L -17 0 M-9 -10 L -9 0 M9 -10 L 9 0 M15 -10 L 17 0" stroke="#7d766d" strokeWidth="3" strokeLinecap="round" />
+      <path d="M-20 -18 C -26 -14 -26 -6 -24 -2" stroke="#7d766d" strokeWidth="2" fill="none" />
+      <ellipse cx="0" cy="-16" rx="21" ry="9" fill="#96908a" />
+      <path d="M13 -18 C 18 -30 22 -34 27 -33 L 34 -27 C 35 -23 31 -22 27 -24 C 23 -20 20 -14 15 -12 Z" fill="#96908a" />
+      <path d="M23 -33 L 20 -45 L 26 -35 M27 -33 L 30 -44 L 30 -32" stroke="#7d766d" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <circle cx="28" cy="-29" r="1.1" fill="#2a1e16" />
+      <ellipse cx="33" cy="-25.5" rx="2.6" ry="2.2" fill="#d8d0c4" />
+      {it.prop && LOOKS[it.prop] && (
+        <g transform="translate(-2 -14) scale(0.92)">
+          <Person look={LOOKS[it.prop]} pose={POSES.row} />
+        </g>
+      )}
+    </g>
+  ),
+  lingue: () => (
+    <g>
+      {[-150, -110, -50, 20, 90, 150].map((x, i) => (
+        <g key={x} transform={`translate(${x} -58)`}>
+          <circle r="9" fill="url(#cast-fire)" />
+          <path className="fa f-flame" style={{ '--d': `${-i * 0.23}s` } as CSSProperties} d="M0 -9 C 5 -3 5 2 0 3 C -5 2 -5 -3 0 -9 Z" fill="#ff9a3a" />
+          <path className="fa f-flame" style={{ '--d': `${-i * 0.37}s` } as CSSProperties} d="M0 -4 C 2.6 -1 2.6 2 0 2.4 C -2.6 2 -2.6 -1 0 -4 Z" fill="#ffd36a" />
+        </g>
+      ))}
+    </g>
+  ),
+  spine: () => (
+    <g stroke="#6b573c" strokeWidth="1.3" fill="none" strokeLinecap="round">
+      <path d="M-14 0 L -6 -16 L -12 -22 M-6 -16 L 4 -24 M-4 0 L 2 -12 L -4 -20 M2 -12 L 12 -18 L 10 -26 M8 0 L 6 -10 L 16 -12 M12 -18 L 18 -20 M-10 -8 L -18 -12" />
+      <path d="M-8 -12 l -4 -1 M-2 -20 l 0 -4 M6 -15 l 3 -4 M12 -12 l 1 -4 M-9 -19 l -4 1 M1 -7 l 4 1" stroke="#3e3020" />
+    </g>
+  ),
+  sementi: () => (
+    <g>
+      {[[0, -26], [7, -22], [13, -16], [4, -14], [18, -10], [10, -6], [22, -3], [15, -1], [27, -1]].map(([x, y], i) => (
+        <ellipse key={i} {...fa('f-drop', { '--d': `${-i * 0.31}s` })} cx={x} cy={y} rx="1.5" ry="1.1" fill="#d9a94e" />
+      ))}
+    </g>
+  ),
+  uccelli: (it) => (
+    <g>
+      {range(it.n ?? 4).map((i) => (
+        <g key={i} transform={`translate(${(i - 1.5) * 13} ${(i % 2) * 3 - 2})${i % 2 ? ' scale(-1 1)' : ''}`}>
+          <g {...fa('f-graze', { '--d': `${-i * 0.4}s` })}>
+            <ellipse cx="0" cy="-4" rx="4" ry="2.6" fill="#7a5a44" />
+            <circle cx="3.6" cy="-6" r="1.8" fill="#5f4634" />
+            <path d="M5 -6 L 7.4 -5.2 L 5 -4.8 Z" fill="#d8a040" />
+            <path d="M-4 -4 L -8 -6 M0 -1.6 V0 M2 -1.8 V0" stroke="#5f4634" strokeWidth="1" />
+          </g>
+        </g>
+      ))}
+    </g>
+  ),
+  crocifissi: () => (
+    <g>
+      <path d="M-120 6 C -80 -18 -30 -26 0 -26 S 80 -18 120 6 Z" fill="#8a7256" />
+      {[[-52, -88, 0.8], [0, -112, 1], [52, -88, 0.8]].map(([x, y, k]) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(${k})`}>
+          <path d="M0 -14 V 92 M-26 0 H 26" stroke="#5a3f2c" strokeWidth="5" />
+          <circle cx="0" cy="-5" r="6" fill="#c99a72" />
+          <path d="M-22 1 L -4 6 M22 1 L 4 6" stroke="#c99a72" strokeWidth="3" strokeLinecap="round" />
+          <path d="M-5 3 L 5 3 L 6 40 L -6 40 Z" fill={x === 0 ? '#eee8da' : '#8d7d6a'} />
+          <path d="M-3 40 L -2 56 M3 40 L 2 56" stroke="#c99a72" strokeWidth="3" strokeLinecap="round" />
+        </g>
+      ))}
+    </g>
+  ),
   pecora: (it) => (
     <g {...fa(it.pose === 'walk' ? 'f-bob' : 'f-graze')}>
       <path d="M-9 -4 L -9 0 M-4 -4 L -4 0 M4 -4 L 4 0 M8 -4 L 8 0" stroke="#4a3a2e" strokeWidth="1.6" />

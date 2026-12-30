@@ -469,6 +469,9 @@ def posa(nome, b, t, seme=0, **o):
         v = mani(metti(gs(), lean=(7, 0, 0), head=(0, 8, 0)), 'coscia', 'offre')
         v[D['handr']] += (0, .03 * OND(t, .4), .03 * OND(t, .6))
         return v
+    if nome == 'croce':                                      # sulla croce, vista da lontano: braccia distese sul legno, capo chino
+        v = metti(gambe_dritte(b, larga=-.045), head=(9, -26, 0))
+        return mani(v, dict(mano('giu'), hand=(.985, .0, .07), dir=(1, 0, 0), palm=(0, 1, 0), curl=[.25] * 5), dict(mano('giu'), hand=(.985, .0, .07), dir=(1, 0, 0), palm=(0, 1, 0), curl=[.25] * 5))
     if nome == 'cavalca':                                    # in sella: ginocchia larghe attorno al dorso, redini in mano
         v = gambe_sedia(b, .52)
         for s, g in (('l', 1), ('r', -1)):

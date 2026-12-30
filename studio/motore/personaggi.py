@@ -121,6 +121,10 @@ def corpo_di(name, L):
 
 def scheda(name):
     """la scheda completa di un personaggio: forma, colori, capelli, barba, abiti"""
+    if name == 'gesu_croce':                        # sulla croce: la sola tunica chiara, senza mantello (le vesti gli furono tolte)
+        s = dict(scheda('gesu'))
+        s['clothes'] = dict(s['clothes'], mantle=None, robe='#eee8da')
+        return s
     if name.startswith('folla'):
         L = FOLLA[int(name[5:]) % len(FOLLA)]
     else:

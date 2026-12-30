@@ -175,8 +175,8 @@ class AnimaleSemplice:
 
 
 class Colomba:
-    def __init__(self, L, ramo=False, scala=1.0):
-        c = lin('#f6f2ea')
+    def __init__(self, L, ramo=False, scala=1.0, colore='#f6f2ea'):
+        c = lin(colore)
         self.L, self.k = L, scala
         b = [G.tubo([[-.13, 0, 0], [-.05, 0, 0], [.05, 0, .01], [.11, 0, .035]], [.012, .042, .045, .022], c, 11), G.sfera(.030, c, 9, 12).move((.135, 0, .055)), G.tubo([[.158, 0, .054], [.182, 0, .048]], [.008, .002], lin('#c98a4a'), 6)]
         for sg in (-1, 1):
@@ -782,6 +782,23 @@ def in_mano(nome):
     if nome == 'olio':
         P.add('liscio', G.tubo([[0, 0, -.02], [.03, 0, .10], [.10, 0, .20]], [.045, .034, .014], lin('#c9b08a'), 11))
         return P, 'olio'
+    if nome == 'croce':                                      # portata sulla spalla: il braccio corto in alto, il piede che striscia dietro
+        c = lin('#5a3f2c')
+        a, b = np.array([.34, 0, .24]), np.array([-1.62, 0, -1.36])
+        d = (b - a) / np.linalg.norm(b - a)
+        m = a + (b - a) * .36
+        P.add('legno', G.tubo([a, b], [.062, .066], c, 8), G.tubo([m + [0, -.55, 0], m + [0, .55, 0]], [.055, .055], c * .92, 8))
+        return P, 'spalla'
+    if nome == 'ramo':                                       # una fronda di palma da agitare: il gambo e le foglie sottili
+        r = np.random.default_rng(5)
+        P.add('legno', G.tubo([[0, 0, -.18], [.02, 0, .30], [.09, 0, .78]], [.016, .012, .004], lin('#8a7a3c'), 7))
+        for i in range(22):
+            u = .06 + .72 * i / 22
+            sg = 1 if i % 2 else -1
+            p = np.array([.02 + .07 * max(0, u - .3), 0, u])
+            q = p + np.array([sg * (.20 - .10 * u), r.uniform(-.05, .05), .20 - .06 * u])
+            P.add('liscio', G.tubo([p, (p + q) / 2 + [0, 0, .02], q], [.009, .020, .002], lin('#6f9a3a') * r.uniform(.85, 1.12), 5, .25))
+        return P, 'asta'
     if nome == 'sacco':
         P += K.sacco(.50).move((0, 0, -.50))
         return P, 'spalla'

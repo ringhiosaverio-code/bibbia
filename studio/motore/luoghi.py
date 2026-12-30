@@ -383,6 +383,10 @@ def campagna(L, luce='giorno', c0='#9c8a4e', c1='#76803f', c2='#cbb07c', alto=9,
     return h
 
 
+def ombra_b(f):
+    return K.ombra_base(f, 2.0, .35)
+
+
 def paese(L, h, dove=(18, 60), n=26, seme=0, larg=26, c=None, luci=None):
     """villaggio in lontananza sul pendio"""
     r = np.random.default_rng(seme)
@@ -1040,6 +1044,28 @@ def _courtyard(L):
         L.fuoco((x + f[0], 6.05 + f[1], 2.0 + f[2]), .20, 1.5, 5.0, 3, fumo=False)
     L.metti(P)
     L.suoni = ['fuoco', 'grilli', 'brusio']
+
+
+@luogo('pinnacle')
+def _pinnacle(L):
+    """il punto più alto del tempio: una terrazza di pietra, e sotto la città (Matteo 4:5)"""
+    s = L.seme
+    L.tinta_luce('meriggio')
+    h0 = N.rilievo((6, 8), 10, s, .03, .10, 0)
+    h = lambda x, y: h0(x, y) - 14.0
+    L.terra(h, '#cfb07e', '#b29468', '#e0c596', ripple=.15)
+    paese(L, h, (0, 36), 150, s, 60)
+    paese(L, h, (0, 14), 60, s + 3, 30)
+    P = K.Pezzi().add('conci', ombra_b(G.scatola(7.4, 5.8, 14.0, lin('#cdb48c'), .1)).move((0, -.55, -14.02)))
+    for a, b in (((-3.7, 2.2), (3.7, 2.2)), ((-3.7, -3.3), (-3.7, 2.2)), ((3.7, -3.3), (3.7, 2.2))):
+        P += K.mura(a, b, .5, .34, merli=False)
+    for x in (-3.7, -1.25, 1.25, 3.7):                                              # pinnacoli dorati sul parapetto
+        P.add('oro', G.tornito([(0, 0), (.11, 0), (.05, .10), (.09, .20), (.02, .36), (0, .50)], '#e3b34c', 12).move((x, 2.2, .5)))
+    L.metti(P)
+    L.suolo = lambda x, y: np.asarray(x, float) * 0 + np.asarray(y, float) * 0
+    L.limiti = (-3.0, 3.0, -5.2, 1.7)
+    L.vento = .6
+    L.suoni = ['vento forte']
 
 
 @luogo('jericho', 'walls', 'gate', 'chariots')

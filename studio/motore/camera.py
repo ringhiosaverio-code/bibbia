@@ -13,7 +13,7 @@ from .scena import Persona, V
 
 AL = 20.25                       # altezza del fotogramma 16:9 su un sensore largo 36 mm
 # quanto è grande, e dov'è il centro, ciò che accade a un oggetto
-INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'pietratomba': ((0, 0, 1.1), 1.7), 'altare': ((0, 0, .9), 1.5), 'fuococielo': ((0, 0, 2.6), 3.2), 'acque': ((0, 10, 2.6), 6.4), 'carrifuoco': ((0, 15.5, 2.6), 5.4), 'pescione': ((-1.5, 0, .15), 4.1), 'porta': ((0, 0, 1.2), 1.5), 'catene': ((0, 0, .5), .7), 'barca': ((0, 0, 1.5), 3.2),
+INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'crocifissi': ((0, 9.2, 3.4), 3.3), 'spine': ((0, 0, .3), .7), 'uccelli': ((0, 0, .15), .9), 'pietratomba': ((0, 0, 1.1), 1.7), 'altare': ((0, 0, .9), 1.5), 'fuococielo': ((0, 0, 2.6), 3.2), 'acque': ((0, 10, 2.6), 6.4), 'carrifuoco': ((0, 15.5, 2.6), 5.4), 'pescione': ((-1.5, 0, .15), 4.1), 'porta': ((0, 0, 1.2), 1.5), 'catene': ((0, 0, .5), .7), 'barca': ((0, 0, 1.5), 3.2),
             'nave': ((0, 0, 3.0), 6.6), 'arcanoe': ((0, 0, 3.5), 9.0), 'carro': ((0, 0, 1.2), 2.4), 'leone': ((0, 0, .7), 1.1), 'pecora': ((0, 0, .45), 1.1), 'montone': ((0, 0, .5), .9), 'maiale': ((0, 0, .4), 1.0), 'leonessa': ((0, 0, .7), 1.2), 'cavallo': ((0, 0, .95), 1.6), 'cavaliere': ((0, 0, 1.2), 2.2), 'roveto': ((0, 0, .85), 1.0), 'asino': ((0, 0, .75), 1.2), 'bue': ((0, 0, .8), 1.5), 'cammello': ((0, 0, 1.2), 2.0), 'pesci': ((0, .8, .4), 1.1), 'colomba': ((0, 0, 1.25), 1.0),
             'gloria': ((0, 14, 7.5), 8.0), 'nuvola': ((0, 3.2, 3.6), 4.4), 'stella': ((0, 0, 0), 0), 'arca': ((0, 0, .5), 1.4), 'bara': ((0, 0, .2), 1.4), 'calato': ((0, .35, 1.6), 1.7), 'mangiatoia': ((0, 0, .5), .75), 'statua': ((0, 0, 2.6), 3.2),
             'brace': ((0, 0, .3), .75), 'pietre': ((0, .5, .5), 1.2), 'ceste': ((0, .3, .3), 1.9), 'cuore': ((0, .35, 1.9), .5), 'covone': ((0, 0, .5), .9), 'trono': ((0, 0, .9), 1.3), 'lettere': ((0, 3, 1), 3), 'vaso': ((0, 0, .35), .6), 'orcio': ((0, 0, .25), .5)}
@@ -25,7 +25,7 @@ NOMI = {'gesu': 'gesù|signore|maestro|cristo', 'samaritana': 'donna|samaritana'
 
 
 # cose che, quando il racconto le nomina, meritano un'inquadratura
-CHIAMATE = {'carro': 'carr|cavalier|esercito|egizian', 'mangiatoia': 'mangiatoia|bambino|fanciullo|figlio', 'statua': 'statua|immagine|oro', 'montone': 'montone', 'pecora': 'pecor|gregg', 'maiale': 'porci|maiali', 'ceste': 'cest|panier|pezzi',
+CHIAMATE = {'crocifissi': 'croc', 'spine': 'spine', 'uccelli': 'uccelli', 'carro': 'carr|cavalier|esercito|egizian', 'mangiatoia': 'mangiatoia|bambino|fanciullo|figlio', 'statua': 'statua|immagine|oro', 'montone': 'montone', 'pecora': 'pecor|gregg', 'maiale': 'porci|maiali', 'ceste': 'cest|panier|pezzi',
             'altare': 'altare', 'arca': 'arca', 'arcanoe': 'arca', 'nave': 'nave', 'stele': 'pietra', 'cisterna': 'cisterna|fossa', 'bara': 'bara|morto', 'colomba': 'colomba', 'pesci': 'pesci', 'brace': 'brace|fuoco'}
 STESI = {'lie', 'sleep', 'fallen', 'full'}
 alato = lambda p: bool(p.att.spec.get('clothes', {}).get('wings'))                 # di spalle le ali coprirebbero tutto
@@ -176,8 +176,8 @@ class Operatore:
                 x = sin(P) or P
                 i = s['parte'][0]
                 q.update(tipo=['alto', 'primo', 'basso', 'mezza'][(i + giro) % 4] if x else 'totale', chi=x[:1])
-                rov = next((j for j, c in enumerate(S.cose) if c.q.chi == 'roveto'), None)
-                if rov is not None and i % 2 == 0:            # la voce viene dal pruno: si guarda il pruno, con chi ascolta davanti o da solo
+                rov = next((j for j, c in enumerate(S.cose) if c.q.chi in ('roveto', 'crocifissi')), None)
+                if rov is not None and i % 2 == 0:            # la voce viene dal pruno (o dalla croce): si guarda là, con chi ascolta davanti o da solo
                     q.update(tipo='evento', chi=x[:1] if (i // 2 + S.i) % 2 == 0 else [], cosa=rov)
             elif fatti:
                 q.update(tipo='evento', chi=(sin(P) or P)[:2], cosa=S.cose.index(fatti[0]))
@@ -281,8 +281,9 @@ class Operatore:
         if tipo in ('totale', 'gruppo'):
             base = [[(-90 + r.uniform(-12, 12), r.uniform(5, 9)), (-66, 8), (-114, 8), (-78, 15)][(i + c0) % 4] for i in range(4)] + [(-60, 12), (-120, 12), (-90, 24)]
             su = 20 if S.L.nome == 'roof' and x.casa[2] > 2 else 10 if barca and tipo == 'gruppo' else 0        # chi sta sul tetto si guarda da sopra il tetto
+            stella = any(c.q.chi == 'stella' and c.q.y is not None and c.q.n <= 1 for c in S.cose)      # la stella che guida: si guarda un poco da sotto
             for az, el in base:
-                add(tipo, 0, 29 if tipo == 'totale' else 38, az, el + su)
+                add(tipo, 0, 26 if stella else 29 if tipo == 'totale' else 38, az, -4.0 if stella else el + su)
             return out
         if steso:
             tipo = {'basso': 'alto', 'dietro': 'mezza', 'spalla': 'mezza', 'carrellata': 'mezza', 'primissimo': 'primo'}.get(tipo, tipo)
@@ -383,7 +384,7 @@ class Operatore:
                 if q.get('cosa') is not None and c['tipo'] == 'evento':
                     k = S.cose[q['cosa']]
                     o, rr = INGOMBRO[k.q.chi]
-                    b = k.centro(float(np.clip(t, S.t0, S.t1))) * (1 if k.q.chi not in ('mura', 'acque', 'gloria', 'carrifuoco') else 0)
+                    b = k.centro(float(np.clip(t, S.t0, S.t1))) * (1 if k.q.chi not in ('mura', 'acque', 'gloria', 'carrifuoco', 'crocifissi') else 0)
                     if isinstance(k, C.Imbarcazione):
                         b = V(*k.p, 0)
                     if k.q.chi == 'pietratomba':
