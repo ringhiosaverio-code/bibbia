@@ -1,2 +1,2 @@
-paralitico: 11 scene in 226 s
-paralitico: 38 inquadrature, 144 s, dissolvenze 11, volti poco visibili [2, 7, 20, 23, 24]
+paralitico: 11 scene in 105 s
+paralitico: 31 inquadrature, 119 s, dissolvenze 10, volti poco visibili [6, 12, 13, 15, 19, 20]
