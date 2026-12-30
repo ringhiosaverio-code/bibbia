@@ -1,22 +1,22 @@
 {
  "id": "giosafat",
- "durata": 172.08,
- "attesa": 172.08,
- "inquadrature": 39,
- "peso": 12.8,
- "kb_video": 529,
+ "durata": 141.38,
+ "attesa": 141.38,
+ "inquadrature": 36,
+ "peso": 11.7,
+ "kb_video": 596,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.7,
-  "voce_su_ambiente": 21.4,
-  "durata": 172.09
+  "voce_su_musica": 14.8,
+  "voce_su_ambiente": 21.5,
+  "durata": 141.37
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   40,
-  140
+  142
  ],
  "volti": 0.83,
  "errori": []
