@@ -17,6 +17,14 @@ INGOMBRO = {'mura': ((0, 10, 3.0), 7.5), 'crocifissi': ((0, 9.2, 3.4), 3.3), 'sp
             'nave': ((0, 0, 3.0), 6.6), 'arcanoe': ((0, 0, 3.5), 9.0), 'carro': ((0, 0, 1.2), 2.4), 'leone': ((0, 0, .7), 1.1), 'pecora': ((0, 0, .45), 1.1), 'montone': ((0, 0, .5), .9), 'maiale': ((0, 0, .4), 1.0), 'leonessa': ((0, 0, .7), 1.2), 'cavallo': ((0, 0, .95), 1.6), 'cavaliere': ((0, 0, 1.2), 2.2), 'roveto': ((0, 0, .85), 1.0), 'asino': ((0, 0, .75), 1.2), 'bue': ((0, 0, .8), 1.5), 'cammello': ((0, 0, 1.2), 2.0), 'pesci': ((0, .8, .4), 1.1), 'colomba': ((0, 0, 1.25), 1.0),
             'gloria': ((0, 14, 7.5), 8.0), 'nuvola': ((0, 3.2, 3.6), 4.4), 'stella': ((0, 0, 0), 0), 'arca': ((0, 0, .5), 1.4), 'bara': ((0, 0, .2), 1.4), 'calato': ((0, .35, 1.6), 1.7), 'mangiatoia': ((0, 0, .5), .75), 'statua': ((0, 0, 2.6), 3.2),
             'brace': ((0, 0, .3), .75), 'pietre': ((0, .5, .5), 1.2), 'ceste': ((0, .3, .3), 1.9), 'cuore': ((0, .35, 1.9), .5), 'covone': ((0, 0, .5), .9), 'trono': ((0, 0, .9), 1.3), 'lettere': ((0, 3, 1), 3), 'vaso': ((0, 0, .35), .6), 'orcio': ((0, 0, .25), .5)}
+# la luce che sfolgora (la via di Damasco) si inquadra come un fatto; quella lieve no
+INGOMBRO['sfolgorio'] = ((0, 0, 1.4), 2.3)
+
+
+def tipo_di(c):
+    return 'sfolgorio' if getattr(c, 'forte', False) else c.q.chi
+
+
 # parole del racconto → persone
 NOMI = {'gesu': 'gesù|signore|maestro|cristo', 'samaritana': 'donna|samaritana', 'folla': 'folla|gente|tutti|popolo|folle|uomini|città|compaesani', 'discepolo': 'discepoli', 'discepolo2': 'discepoli', 'pietro': 'pietro|simone', 'mariamadre': 'maria', 'giuseppesposo': 'giuseppe',
         'maddalena': 'maria|maddalena', 'vedova': 'vedova|madre|donna', 'figlio': 'figlio|ragazzo|giovane', 'figliostracci': 'figlio', 'padre': 'padre', 'maggiore': 'maggiore|fratello', 'davideuomo': 'davide', 'davidere': 'davide|re', 'giuseppere': 'giuseppe', 'isaccogiovane': 'isacco|figlio|ragazzo',
@@ -25,7 +33,7 @@ NOMI = {'gesu': 'gesù|signore|maestro|cristo', 'samaritana': 'donna|samaritana'
 
 
 # cose che, quando il racconto le nomina, meritano un'inquadratura
-CHIAMATE = {'crocifissi': 'croc', 'spine': 'spine', 'uccelli': 'uccelli', 'carro': 'carr|cavalier|esercito|egizian', 'mangiatoia': 'mangiatoia|bambino|fanciullo|figlio', 'statua': 'statua|immagine|oro', 'montone': 'montone', 'pecora': 'pecor|gregg', 'maiale': 'porci|maiali', 'ceste': 'cest|panier|pezzi',
+CHIAMATE = {'sfolgorio': 'luce', 'crocifissi': 'croc', 'spine': 'spine', 'uccelli': 'uccelli', 'carro': 'carr|cavalier|esercito|egizian', 'mangiatoia': 'mangiatoia|bambino|fanciullo|figlio', 'statua': 'statua|immagine|oro', 'montone': 'montone', 'pecora': 'pecor|gregg', 'maiale': 'porci|maiali', 'ceste': 'cest|panier|pezzi',
             'altare': 'altare', 'arca': 'arca', 'arcanoe': 'arca', 'nave': 'nave', 'stele': 'pietra', 'cisterna': 'cisterna|fossa', 'bara': 'bara|morto', 'colomba': 'colomba', 'pesci': 'pesci', 'brace': 'brace|fuoco'}
 STESI = {'lie', 'sleep', 'fallen', 'full'}
 alato = lambda p: bool(p.att.spec.get('clothes', {}).get('wings'))                 # di spalle le ali coprirebbero tutto
@@ -150,11 +158,12 @@ class Operatore:
             m = (a + b) / 2
             P = viv(a, b)
             prima = .9 if k and T[k - 1]['e']['tipo'] == 'dice' else .2             # ciò che accade mentre qualcuno finisce di parlare si vede subito dopo
-            fatti = [c for c in S.cose if c.q.t is not None and id(c) not in mostrati and a - prima < c.q.t < b - .6 and c.q.chi in INGOMBRO and c.q.chi != 'stella'] if e['tipo'] == 'narra' else []
+            muta = e['tipo'] == 'dice' and not e.get('persone')                          # una voce che non si vede: ciò che dice può accadere davanti a noi
+            fatti = [c for c in S.cose if c.q.t is not None and id(c) not in mostrati and a - prima < c.q.t < b - .6 and tipo_di(c) in INGOMBRO and c.q.chi != 'stella'] if e['tipo'] == 'narra' or muta else []
             mostrati |= {id(c) for c in fatti}
             if not fatti and e['tipo'] == 'narra' and b - a > 1.9 and not (k == 0 and nuovo and len(T) > 1 and not any(c.q.chi == 'carro' for c in S.cose)):
                 txt = ' '.join(f for f, c0, c1 in zip(S.sc['frasi'], S.sc['cues'], S.sc['cues'][1:] + [S.t1]) if c0 < b - .3 and c1 > a + .3).lower()
-                fatti = [c for c in S.cose if c.q.chi in CHIAMATE and c.q.chi in INGOMBRO and id(c) not in viste and (c.q.t is None or c.q.t < a + .3) and (c.q.h is None or c.q.h > b - .3) and re.search(r'\b(' + CHIAMATE[c.q.chi] + ')', txt)][:1]
+                fatti = [c for c in S.cose if tipo_di(c) in CHIAMATE and tipo_di(c) in INGOMBRO and id(c) not in viste and (c.q.t is None or c.q.t < a + .3) and (c.q.h is None or c.q.h > b - .3) and re.search(r'\b(' + CHIAMATE[tipo_di(c)] + ')', txt)][:1]
                 viste |= {id(c) for x in fatti for c in S.cose if c.q.chi == x.q.chi}
             q = dict(scena=S.i, a=a, b=b)
             if e['tipo'] == 'dice' and e.get('persone'):
@@ -172,17 +181,23 @@ class Operatore:
                     q.update(tipo=('spalla' if d is not None and np.linalg.norm(d.casa[:2] - c.casa[:2]) < 4 and n % 2 == 0 else 'mezza'), chi=[c, d] if d is not None else [c])
                 else:
                     q.update(tipo=['primo', 'mezza', 'primo', 'primissimo'][(n + giro) % 4] if tot == 1 else 'primo', chi=[c])
-            elif e['tipo'] == 'dice':                       # una voce che non si vede (Dio, dal cielo): guardiamo chi ascolta
+            elif e['tipo'] == 'dice' and not fatti:         # una voce che non si vede (Dio, dal cielo): guardiamo chi ascolta
                 x = sin(P) or P
                 i = s['parte'][0]
                 q.update(tipo=['alto', 'primo', 'basso', 'mezza'][(i + giro) % 4] if x else 'totale', chi=x[:1])
-                rov = next((j for j, c in enumerate(S.cose) if c.q.chi in ('roveto', 'crocifissi')), None)
-                if rov is not None and i % 2 == 0:            # la voce viene dal pruno (o dalla croce): si guarda là, con chi ascolta davanti o da solo
-                    q.update(tipo='evento', chi=x[:1] if (i // 2 + S.i) % 2 == 0 else [], cosa=rov)
+                rov = next((j for j, c in enumerate(S.cose) if tipo_di(c) in ('roveto', 'crocifissi', 'sfolgorio')), None)
+                croce = rov is not None and S.cose[rov].q.chi == 'crocifissi'
+                if rov is not None and (i % 2 == 0 or croce):  # la voce viene dal pruno (o dalla croce): si guarda là, con chi ascolta davanti o da solo
+                    q.update(tipo='evento', chi=x[:1] if not croce and (i // 2 + S.i) % 2 == 0 else [], cosa=rov)
+                    if croce and e['chi'] == 'gesu':          # parla Gesù: la sua croce da vicino
+                        q['vicino'] = True
             elif fatti:
-                q.update(tipo='evento', chi=(sin(P) or P)[:2], cosa=S.cose.index(fatti[0]))
+                q.update(tipo='evento', chi=[] if fatti[0].q.chi == 'crocifissi' else (sin(P) or P)[:2], cosa=S.cose.index(fatti[0]))
+            elif (tocco := next((p for p in sin(P) if any(n == 'touch' and tp is not None and a - .3 < tp < b - .5 for n, tp in p.q.pose)), None)) is not None:
+                d = tocco.compagno()                        # la mano che tocca il mantello: si vede da vicino
+                q.update(tipo='mezza', chi=[tocco] + ([d] if isinstance(d, Persona) and d.a < b and d.b > a else []), profilo=True)
             elif not P:
-                bei = [i for i, c in enumerate(S.cose) if c.q.chi in INGOMBRO]
+                bei = [i for i, c in enumerate(S.cose) if tipo_di(c) in INGOMBRO]
                 corrono = [i for i in bei if S.cose[i].q.chi in ('cavaliere', 'carro')]
                 q.update(tipo='evento' if bei and (k % 2 == 0 or corrono) else 'totale', chi=[], cosa=(corrono or bei or [None])[(k // 1 if corrono else 0) % max(1, len(corrono or bei))])
             else:
@@ -276,6 +291,12 @@ class Operatore:
             fatt = 1.0
         fatt *= x.scala
         barca = x.barca is not None and not x.barca[0].nave
+        if q.get('profilo') and len(P) > 1:                            # una mano che tocca: di fianco, così si vede il gesto
+            v = P[1].misura(t)['bacino'] - m['bacino']
+            a0 = np.degrees(np.arctan2(v[1], v[0]))
+            lat = min((a0 + 90, a0 - 90), key=lambda z: abs((z - verso_noi + 180) % 360 - 180))
+            for dz in (0, 12, -12, 24):
+                add('mezza', 1.75 * fatt, 38, lat + dz, 9)
         if barca and tipo == 'basso':
             tipo = 'mezza'
         if tipo in ('totale', 'gruppo'):
@@ -383,7 +404,9 @@ class Operatore:
                     pt += [V(x, y, z + .1), ci, (ci + V(x, y, z)) / 2 - V(.38, 0, 0), (ci + V(x, y, z)) / 2 + V(.38, 0, 0)]
                 if q.get('cosa') is not None and c['tipo'] == 'evento':
                     k = S.cose[q['cosa']]
-                    o, rr = INGOMBRO[k.q.chi]
+                    o, rr = INGOMBRO[tipo_di(k)]
+                    if q.get('vicino') and k.q.chi == 'crocifissi':          # la croce al centro, sul colle
+                        o, rr = (0, 8.85, float(S.L.suolo(np.array(0.0), np.array(9.0))) + 2.55), 1.3
                     b = k.centro(float(np.clip(t, S.t0, S.t1))) * (1 if k.q.chi not in ('mura', 'acque', 'gloria', 'carrifuoco', 'crocifissi') else 0)
                     if isinstance(k, C.Imbarcazione):
                         b = V(*k.p, 0)
@@ -397,8 +420,8 @@ class Operatore:
                     pt += [w + V(rr, 0, 0), w - V(rr, 0, 0), w + V(0, 0, rr * .8), w - V(0, 0, min(rr * .6, w[2]))]
                 if c['tipo'] in ('totale', 'gruppo'):
                     for k in S.cose:
-                        if 'vedi' in k.q.ogg and k.q.chi in INGOMBRO:
-                            o, rr = INGOMBRO[k.q.chi]
+                        if 'vedi' in k.q.ogg and tipo_di(k) in INGOMBRO:
+                            o, rr = INGOMBRO[tipo_di(k)]
                             b = V(*k.p[:2], 0) if k.q.chi == 'arcanoe' else k.centro(float(np.clip(t, S.t0, S.t1)))
                             rr = rr * (.62 if k.q.chi == 'arcanoe' else 1.0 + .35 * max(0, k.q.n - 1))
                             w = b + V(*o)
@@ -653,8 +676,8 @@ class Operatore:
     def girato(self, S, q):
         """volti di spalle, di profilo stretto o troppo chini rispetto alla macchina"""
         tipo = q['cam']['tipo']
-        if tipo in ('totale', 'vista', 'evento', 'dettaglio', 'dietro') or not q['ci']:
-            return 0.0
+        if tipo in ('totale', 'vista', 'evento', 'dettaglio', 'dietro') or not q['ci'] or q.get('profilo'):
+            return 0.0                                  # nel gesto della mano il profilo è voluto
         chi = [S.persone[i] for i in q['ci'][:1 if tipo != 'gruppo' else 3]]
         z = {}
         for t in self.momenti(q, 4):

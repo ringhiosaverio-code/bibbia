@@ -92,8 +92,8 @@ class Luce(Cosa):
     def fai(self):
         chiaro = self.L.ora in ('giorno', 'meriggio', 'alba', 'coperto', 'tramonto')       # di giorno basta un accenno
         self.forte = self.q.s >= 1.5                        # una luce che si impone anche a mezzogiorno (la via di Damasco)
-        self.forza = 2.4 if self.forte else .55 if chiaro else 1.0
-        self.lamp = dict(at=self.at + V(.1, -.55, 2.6), c='#ffe2ac', f=(20.0 if self.forte else 3.2 if chiaro else 9.0) * self.q.s ** .5, r=8.0, trema=.03, fase=0.0, k=lambda t: self.rampa(t))
+        self.forza, self.fascio, self.bagliore = (1.5, .8, .16) if self.forte else (.55 if chiaro else 1.0, 0, 0)
+        self.lamp = dict(at=self.at + V(.1, -.55, 2.6), c='#ffe2ac', f=(7.0 if self.forte else 3.2 if chiaro else 9.0) * self.q.s ** .5, r=8.0, trema=.03, fase=0.0, k=lambda t: self.rampa(t))
         self.L.lampade.append(self.lamp)
         self.z = np.random.default_rng(3).uniform(0, 1, (56, 5))
         self.alto = 2.6 if self.L.interno else 4.2
@@ -112,10 +112,11 @@ class Luce(Cosa):
         g = np.concatenate([np.array([[1.0, .84, .52, 1.0], [1.0, .88, .62, 1.0], [1.0, .86, .56, .8], [1.0, .80, .46, .6]]) * [[.42], [.38], [.50], [.13]] * k, np.c_[np.outer(w, [3.0, 2.3, 1.2]), np.ones(56)]])
         g[:4, 3] = (0, 0, .2 * k, 0)
         g[:4, :3] *= self.forza
-        if self.forte:                                      # il bagliore che avvolge chi è lì sotto
+        if self.forte:                                      # il fascio si vede, e un bagliore avvolge chi è lì sotto
+            g[:2, 3] = self.fascio * k
             c = np.concatenate([c, [[*(a + V(0, .2, 1.0)), 0]]])
             z = np.concatenate([z, [[3.0 * s, 3.0 * s, 0, 0]]])
-            g = np.concatenate([g, [[.50 * k, .45 * k, .34 * k, 0]]])
+            g = np.concatenate([g, [[self.bagliore, self.bagliore * .9, self.bagliore * .7, k]]])
         return c, z, g
 
     def butta(self):

@@ -440,7 +440,7 @@ export const NT2_CAST: Record<string, Record<number, string>> = {
     0: 'emorroissa sitweep 220; folla walk 430>-30 n3 f',
     1: 'gesu walk 80>210; pietro walk 20>150; folla walk 200>300 n4; folla walk -30>60 n2; emorroissa sad 370 f y150',
     2: 'emorroissa walk/stand@salva 20>110; gesu walk 220>250; folla walk 300>320 n3; folla stand 370 f n2',
-    3: 'gesu walk/stand@toccò 200>240; emorroissa walk/touch@toccò 90>195; folla walk 300>330 n3; pietro walk 290>320; luce stand 200 s.5 t@guarita',
+    3: 'gesu walk/stand@toccò 200>240; emorroissa walk/touch@toccò 140>208; folla walk 300>330 n3; pietro walk 290>320; luce stand 200 s.5 t@guarita',
     4: 'gesu stand/talk@chiese 230 f; emorroissa stand 120; pietro stand 300 f; folla stand 350 f n3; folla stand 40 n2',
     5: 'discepolo talk 175; gesu stand 245 f; pietro stand 120; folla stand 340 f n4; emorroissa stand 40',
     6: 'emorroissa walk/kneel@gettò 70>185; gesu stand 245 f; pietro stand 300 f; folla stand 355 f n3',

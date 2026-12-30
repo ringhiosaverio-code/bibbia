@@ -1107,7 +1107,7 @@ class Scena:
                     l = np.linalg.norm(d, axis=1)
                     k = int(l.argmin())
                     vicini = b.path is None and np.linalg.norm(a.path.B - b.casa[:2]) < 1.0          # va proprio da lui: si ferma prima, non lo schiva
-                    m = .78
+                    m = .56 if 'touch' in {x for x, _ in a.q.pose} | {x for x, _ in b.q.pose} else .78     # per toccare il mantello si arriva vicino
                     if l[k] < m - .02 and not vicini:
                         n_ = V(-a.path.dir[1], a.path.dir[0])
                         sg = np.sign(d[k] @ n_) or (1.0 if a.casa[1] >= b.casa[1] else -1.0)
