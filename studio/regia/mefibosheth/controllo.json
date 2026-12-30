@@ -1,23 +1,23 @@
 {
  "id": "mefibosheth",
- "durata": 194.42,
- "attesa": 194.42,
- "inquadrature": 50,
+ "durata": 159.29,
+ "attesa": 159.29,
+ "inquadrature": 42,
  "peso": 12.8,
- "kb_video": 458,
+ "kb_video": 576,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.8,
-  "voce_su_ambiente": 28.3,
-  "durata": 194.42
+  "voce_su_musica": 14.3,
+  "voce_su_ambiente": 28.8,
+  "durata": 159.28
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  41,
-  131
+  39,
+  132
  ],
- "volti": 0.81,
+ "volti": 0.83,
  "errori": []
 }
