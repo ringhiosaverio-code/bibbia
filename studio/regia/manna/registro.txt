@@ -1,2 +1,2 @@
-manna: 12 scene in 192 s
-manna: 40 inquadrature, 168 s, dissolvenze 14, volti poco visibili [1, 18]
+manna: 12 scene in 79 s
+manna: 35 inquadrature, 138 s, dissolvenze 13, volti poco visibili [2]
