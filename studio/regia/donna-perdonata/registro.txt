@@ -1,0 +1,3 @@
+donna-perdonata SCENA ROTTA 4 (table, word): gesu siteat/point 150; fariseo siteat 270 f; donna kneelweep 108
+donna-perdonata: 11 scene in 62 s
+donna-perdonata: 1 scene da correggere
