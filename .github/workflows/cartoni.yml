@@ -3,6 +3,7 @@
 #   voci      in quante parti dividere le battute ancora da registrare (0 = nessuna)
 #   provini   storie di cui preparare tempi, inquadrature e provino → studio/regia/<storia>/
 #   riprese   storie col provino approvato da girare e montare → public/cartoni/<storia>.mp4
+#   letture   {"gruppo": "preghiere"|"resto", "parti": N}: le letture dell'app con la voce della narratrice → public/read-audio
 # I risultati tornano sullo stesso ramo; l'app mostra un cartone solo quando viene aggiunto a src/content/cartoons.json
 # (studio/serie/pubblica.py), dopo il controllo.
 name: Fabbrica dei cartoni
@@ -27,6 +28,8 @@ jobs:
       provini: ${{ steps.o.outputs.provini }}
       riprese: ${{ steps.o.outputs.riprese }}
       montaggi: ${{ steps.o.outputs.montaggi }}
+      letture: ${{ steps.o.outputs.letture }}
+      gruppo: ${{ steps.o.outputs.gruppo }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,7 +46,11 @@ jobs:
           a = d.get('narrazione', [])
           g = min(max(1, -(-len(p) // 2)), 32)
           print('narrazione=' + json.dumps(a))
-          print('modelli=' + ('si' if a or n else ''))
+          l = d.get('letture') or {}
+          q = l.get('parti', 18) if l else 0
+          print('letture=' + json.dumps([dict(parte=f'{k}/{q}', n=k) for k in range(1, q + 1)]))
+          print('gruppo=' + l.get('gruppo', ''))
+          print('modelli=' + ('si' if a or n or l else ''))
           print('voci=' + json.dumps([f'{k}/{n}' for k in range(1, n + 1)]))
           print('provini=' + json.dumps([' '.join(p[i::g]) for i in range(g)] if p else []))
           k = max(1, min(9, 18 // max(1, len(r))))                      # pochi cartoni: ognuno diviso fra più computer
@@ -269,3 +276,61 @@ jobs:
         with:
           path: studio/out/serie/${{ matrix.storia }}/girato
           key: girato-${{ matrix.storia }}-${{ github.run_id }}
+
+  # Letture dell'app (preghiere, racconti, salmi) con la voce della narratrice: molte ore di calcolo, divise in parti.
+  letture:
+    needs: [ordine, modelli]
+    if: ${{ !cancelled() && needs.ordine.result == 'success' && needs.ordine.outputs.letture != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18                               # due posti restano liberi per la pubblicazione del sito
+      matrix:
+        include: ${{ fromJson(needs.ordine.outputs.letture) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            studio
+            scripts/video-audio
+            src/content
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/modelli
+          key: modelli-voce-2
+      - run: studio/remoto/letture.sh "${{ needs.ordine.outputs.gruppo }}" "${{ matrix.parte }}"
+      - uses: actions/upload-artifact@v4
+        if: always()                                 # anche se una parte si ferma, ciò che è pronto si tiene
+        with:
+          name: letture-${{ matrix.n }}
+          path: studio/out/letture
+          if-no-files-found: ignore
+          compression-level: 0
+          retention-days: 3
+
+  raccogli-letture:
+    needs: [ordine, letture]
+    if: ${{ !cancelled() && needs.ordine.result == 'success' && needs.ordine.outputs.letture != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            studio/remoto
+            src/content
+            public/read-audio
+          filter: blob:none
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: letture-*
+          path: studio/out/letture
+          merge-multiple: true
+      - run: python3 studio/remoto/raccogli_letture.py
+      - run: studio/remoto/consegna.sh "Letture con la voce della narratrice (${{ needs.ordine.outputs.gruppo }})" public/read-audio src/content/readAudio.json

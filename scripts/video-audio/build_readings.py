@@ -1,7 +1,8 @@
 """
 Registra le letture dell'app (storie, preghiere, salmi, versetti del giorno) con la voce neurale
-Kokoro «Sara» (voice_kokoro.py, offline e gratuita). Per passare alla voce narrante dei video
-(Chatterbox, voice.py) basta importare da `voice`: tutte le letture verrebbero rifatte (molte ore).
+Kokoro «Sara» (voice_kokoro.py, offline e gratuita). Con --narratrice usa invece la voce dei
+video-racconti (Chatterbox, voice.py): più bella ma circa 7 minuti di calcolo per minuto di audio,
+perciò la registra la fabbrica (studio/remoto/letture.sh). Quelle letture hanno "v": 2 nel registro.
 
 Uso semplice (un solo processo):
   node scripts/video-audio/export-readings.mjs /tmp/readings.json
@@ -21,6 +22,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from voice_kokoro import Voice, VOICE  # noqa: E402
 from voice_choir import Choir  # noqa: E402
 
+# con --narratrice il tono cambia secondo il contenuto, come nei video
+KINDS = {'storia': 'story', 'preghiera': 'prayer', 'percorso': 'prayer', 'salmo': 'word', 'versetto': 'word'}
+GRUPPI = {'preghiere': ('preghiera', 'percorso'), 'resto': ('storia', 'salmo', 'versetto')}
+
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / 'public' / 'read-audio'
 MANIFEST = ROOT / 'src' / 'content' / 'readAudio.json'
@@ -33,7 +38,7 @@ TAIL = 0.8       # silenzio finale
 _choir = None
 
 
-def record(voice, it, mp3):
+def record(voice, it, mp3, kind=None):
     """Sintetizza una lettura e la salva in MP3; restituisce durata e inizio dei paragrafi.
 
     Un segmento è un testo oppure {t, pause, all}: pause = secondi di silenzio dopo (preghiera),
@@ -50,6 +55,8 @@ def record(voice, it, mp3):
         if seg.get('all'):
             _choir = _choir or Choir(voice)
             pcm += _choir.pcm(seg['t'])
+        elif kind:
+            pcm += voice.pcm(seg['t'], kind)
         else:
             pcm += voice.pcm(seg['t'])
         pcm += silence(seg.get('pause') or 0)
@@ -72,6 +79,8 @@ def main():
     ap.add_argument('--parts', help='cartella di lavoro per i processi in parallelo')
     ap.add_argument('--worker', help='K/N: registra solo una lettura ogni N')
     ap.add_argument('--merge', action='store_true', help='sposta nel progetto le letture della cartella di lavoro')
+    ap.add_argument('--narratrice', action='store_true', help='voce dei video-racconti, solo per le letture che non l\'hanno ancora')
+    ap.add_argument('--gruppo', choices=sorted(GRUPPI), help='con --narratrice: solo queste letture')
     a = ap.parse_args()
 
     data = json.loads(Path(a.readings).read_text())
@@ -81,6 +90,8 @@ def main():
     keys = {it['key'] for it in data['items']}
     todo = [it for it in data['items'] if not (it['key'] in items and (OUT_DIR / f"{it['key']}.mp3").exists())]
     parts = Path(a.parts) if a.parts else None
+    if a.narratrice:
+        return narratrice(a, data['items'], manifest.get('items', {}), parts)
 
     if a.merge:
         n = 0
@@ -111,6 +122,31 @@ def main():
         if done % 20 == 0:
             write(items, keys)
     write(items, keys)
+
+
+def narratrice(a, all_items, items, parts):
+    """Una parte delle letture (K/N, bilanciata per lunghezza) con la voce della narratrice, in --parts."""
+    from voice import Voice as Narratrice
+    wanted = GRUPPI[a.gruppo] if a.gruppo else tuple(KINDS)
+    todo = [it for it in all_items if it['label'].split()[0] in wanted and items.get(it['key'], {}).get('v') != 2]
+    k, n = map(int, a.worker.split('/'))
+    size = lambda it: sum(len(s if isinstance(s, str) else s['t']) for s in it['segments'])
+    bins = [[] for _ in range(n)]
+    load = [0] * n
+    for it in sorted(todo, key=lambda it: (-size(it), it['key'])):
+        j = load.index(min(load))
+        bins[j].append(it)
+        load[j] += size(it)
+    parts.mkdir(parents=True, exist_ok=True)
+    voice = Narratrice(a.voice, log=lambda m: print(m, flush=True) if '->' in m else None)
+    for i, it in enumerate(bins[k - 1], 1):
+        info = parts / f"{it['key']}.json"
+        if not info.exists():
+            res = record(voice, it, parts / f"{it['key']}.mp3", KINDS[it['label'].split()[0]])
+            info.write_text(json.dumps({**res, 'v': 2}))
+        print(f'{a.worker}: {i}/{len(bins[k - 1])}', flush=True)
+    bad = sum(s > 0.04 for s in voice.scores)
+    print(f'{a.worker}: {len(voice.scores)} frasi, {bad} da riascoltare', flush=True)
 
 
 def write(items, keys):
