@@ -1,0 +1,23 @@
+{
+ "id": "pecora-smarrita",
+ "durata": 108.42,
+ "attesa": 108.42,
+ "inquadrature": 28,
+ "peso": 8.9,
+ "kb_video": 592,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.8,
+  "voce_su_ambiente": 22.6,
+  "durata": 108.43
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  139
+ ],
+ "volti": 0.83,
+ "errori": []
+}

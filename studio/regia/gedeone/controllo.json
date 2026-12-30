@@ -1,23 +1,23 @@
 {
  "id": "gedeone",
- "durata": 152.29,
- "attesa": 152.29,
- "inquadrature": 38,
- "peso": 12.8,
- "kb_video": 606,
+ "durata": 126.29,
+ "attesa": 126.29,
+ "inquadrature": 36,
+ "peso": 10.3,
+ "kb_video": 591,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.8,
-  "voce_su_ambiente": 24.8,
-  "durata": 152.29
+  "voce_su_musica": 16.6,
+  "voce_su_ambiente": 24.9,
+  "durata": 126.31
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  42,
+  41,
   126
  ],
- "volti": 0.99,
+ "volti": 0.83,
  "errori": []
 }

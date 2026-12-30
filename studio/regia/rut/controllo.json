@@ -1,22 +1,22 @@
 {
  "id": "rut",
- "durata": 163.75,
- "attesa": 163.75,
- "inquadrature": 41,
- "peso": 12.7,
- "kb_video": 557,
+ "durata": 134.46,
+ "attesa": 134.46,
+ "inquadrature": 33,
+ "peso": 11.0,
+ "kb_video": 590,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.7,
-  "voce_su_ambiente": 23.9,
-  "durata": 163.76
+  "voce_su_musica": 15.0,
+  "voce_su_ambiente": 23.7,
+  "durata": 134.44
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   61,
-  140
+  136
  ],
  "volti": 0.83,
  "errori": []
