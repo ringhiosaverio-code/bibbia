@@ -1,16 +1,16 @@
 {
  "id": "vedova-nain",
- "durata": 153.42,
- "attesa": 153.42,
- "inquadrature": 39,
- "peso": 12.7,
- "kb_video": 601,
+ "durata": 127.08,
+ "attesa": 127.08,
+ "inquadrature": 33,
+ "peso": 10.4,
+ "kb_video": 592,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.3,
+  "voce_su_musica": 15.8,
   "voce_su_ambiente": 25.4,
-  "durata": 153.4
+  "durata": 127.07
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   41,
   139
  ],
- "volti": 0.83,
+ "volti": 0.82,
  "errori": []
 }
