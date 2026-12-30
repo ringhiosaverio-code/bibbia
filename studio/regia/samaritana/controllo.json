@@ -1,23 +1,23 @@
 {
  "id": "samaritana",
- "durata": 151.62,
- "attesa": 151.62,
- "inquadrature": 39,
- "peso": 12.8,
- "kb_video": 610,
+ "durata": 126.08,
+ "attesa": 126.08,
+ "inquadrature": 33,
+ "peso": 10.4,
+ "kb_video": 594,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.6,
-  "voce_su_ambiente": 22.8,
-  "durata": 151.63
+  "voce_su_musica": 17.4,
+  "voce_su_ambiente": 22.9,
+  "durata": 126.08
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   54,
-  137
+  141
  ],
- "volti": 0.97,
+ "volti": 0.93,
  "errori": []
 }
