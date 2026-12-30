@@ -277,117 +277,117 @@
    "duration": 108.2
   },
   "abramo": {
-   "v": "fe9fd14a",
+   "v": "1842acaf",
    "hash": "fe0d271f4fb62",
-   "bytes": 13410933,
+   "bytes": 10328593,
    "duration": 157.8
   },
   "abramo-isacco": {
-   "v": "02d8f608",
+   "v": "68e3f3fe",
    "hash": "1cb5ccc0f3a31b",
-   "bytes": 13388516,
+   "bytes": 11883032,
    "duration": 158.5
   },
   "ester": {
-   "v": "65324587",
+   "v": "6777840e",
    "hash": "181bab26d577e5",
-   "bytes": 13417732,
+   "bytes": 9349585,
    "duration": 173.1
   },
   "rut": {
-   "v": "0718a489",
+   "v": "92782d90",
    "hash": "1decca856ed132",
-   "bytes": 11527073,
+   "bytes": 9638198,
    "duration": 134.5
   },
   "mar-rosso": {
-   "v": "a619a815",
+   "v": "253c9ddf",
    "hash": "1e75c8fdef797a",
-   "bytes": 11918449,
+   "bytes": 9440847,
    "duration": 138.7
   },
   "giobbe": {
-   "v": "4ea4777c",
+   "v": "902e59f8",
    "hash": "51ba200c3ad7b",
-   "bytes": 13400502,
+   "bytes": 9886137,
    "duration": 180.4
   },
   "mose": {
-   "v": "b23c22ca",
+   "v": "45677c86",
    "hash": "9fd42834f8e8d",
-   "bytes": 11762604,
+   "bytes": 9541057,
    "duration": 136.6
   },
   "eliseo": {
-   "v": "e50fa4df",
+   "v": "64b839b7",
    "hash": "90057baeda240",
-   "bytes": 10749039,
+   "bytes": 9264334,
    "duration": 125.0
   },
   "giosue": {
-   "v": "44f47bb1",
+   "v": "a3bcf0c9",
    "hash": "2fb570469a85a",
-   "bytes": 9505238,
+   "bytes": 7377149,
    "duration": 110.5
   },
   "tsiklag": {
-   "v": "761377af",
+   "v": "14d01c3d",
    "hash": "7bd8ecb2d8429",
-   "bytes": 13412351,
+   "bytes": 10562643,
    "duration": 155.8
   },
   "pietro-rinnegamento": {
-   "v": "2c4eb43e",
+   "v": "a96fa04f",
    "hash": "139fd4581a67a5",
-   "bytes": 13389144,
+   "bytes": 10955652,
    "duration": 170.4
   },
   "talenti": {
-   "v": "5ece9e38",
+   "v": "b3ae1efe",
    "hash": "1a11d8e9c25ba3",
-   "bytes": 10989366,
+   "bytes": 7780861,
    "duration": 127.7
   },
   "io-sono-con-voi": {
-   "v": "41f48957",
+   "v": "26c6b2db",
    "hash": "aaf871cde2edb",
-   "bytes": 8800028,
+   "bytes": 6955030,
    "duration": 102.5
   },
   "battesimo": {
-   "v": "7d5d5094",
+   "v": "c422f768",
    "hash": "1059a0130f6473",
-   "bytes": 8959109,
+   "bytes": 7016226,
    "duration": 104.4
   },
   "marta-maria": {
-   "v": "456d972f",
+   "v": "1d65f531",
    "hash": "871ca1bf187b5",
-   "bytes": 8038343,
+   "bytes": 5366433,
    "duration": 93.2
   },
   "donna-perdonata": {
-   "v": "808bb525",
+   "v": "637158d1",
    "hash": "a6050b3cd17ed",
-   "bytes": 10363299,
+   "bytes": 6607331,
    "duration": 120.5
   },
   "pecora-smarrita": {
-   "v": "1ad5628b",
+   "v": "eefa156e",
    "hash": "159cfbdf665416",
-   "bytes": 9322323,
+   "bytes": 7814893,
    "duration": 108.4
   },
   "venite-a-me": {
-   "v": "90f27207",
+   "v": "d5a1e0c3",
    "hash": "8fc7969297773",
-   "bytes": 8368628,
+   "bytes": 7265375,
    "duration": 97.2
   },
   "ansia-gigli": {
-   "v": "bdf4483e",
+   "v": "e31eb5ad",
    "hash": "1cddef1407deeb",
-   "bytes": 11942889,
+   "bytes": 8081907,
    "duration": 138.8
   }
  },
