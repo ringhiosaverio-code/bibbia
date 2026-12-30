@@ -1,3 +1,5 @@
+import { NT2_CAST, NT2_PRONTI } from './videosNt2';
+
 /**
  * Regia dei video-racconti: chi compare in ogni scena e che cosa fa, secondo il racconto.
  * Chiave: id del video → indice della scena (come in videos.ts) → riga di regia.
@@ -8,6 +10,7 @@
  * Le scene "message" e "prayer" (riflessione e preghiera) restano senza personaggi.
  */
 export const VIDEO_CAST: Record<string, Record<number, string>> = {
+  ...(NT2_PRONTI || import.meta.env.VITE_BOZZE ? NT2_CAST : {}),
   elia: {
     0: 'elia sad 200',
     1: 'altare fire 200 t@scendere; fuococielo stand 200 t@fuoco; elia raise 110; folla stand/bow@riconosciuto 310 n4 f',

@@ -4824,6 +4824,788 @@
      "Dammi il coraggio del prossimo passo. Amen."
     ]
    ]
+  },
+  {
+   "id": "annuncio-a-maria",
+   "hash": "10f0040661e2c2",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "story",
+    "word",
+    "story",
+    "word",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Non temere, Maria.",
+     "A volte arriva qualcosa di più grande di noi: una notizia, un compito, una strada che non avevamo previsto.",
+     "E subito nascono le domande: perché proprio a me? Sarò all'altezza?"
+    ],
+    [
+     "Nazaret era un piccolo villaggio della Galilea.",
+     "Lì viveva una giovane di nome Maria, fidanzata con Giuseppe, della casa di Davide.",
+     "Dio le mandò l'angelo Gabriele."
+    ],
+    [
+     "E l'angelo, entrato da lei, disse: Ti saluto, o favorita dalla grazia; il Signore è teco.",
+     "Ed ella fu turbata a questa parola, e si domandava che cosa volesse dire un tal saluto."
+    ],
+    [
+     "Il saluto non la rassicurò: la turbò. E l'angelo, prima di ogni altra cosa, rispose proprio a quella paura."
+    ],
+    [
+     "E l'angelo le disse: Non temere, Maria, perché hai trovato grazia presso Dio.",
+     "Ed ecco tu concepirai nel seno e partorirai un figliuolo e gli porrai nome Gesù."
+    ],
+    [
+     "Maria non finse di aver capito. Fece una domanda sincera: come sarebbe potuto accadere?",
+     "L'angelo le rispose, e le diede anche un segno."
+    ],
+    [
+     "Ed ecco, Elisabetta, tua parente, ha concepito anche lei un figliuolo nella sua vecchiaia;",
+     "e questo è il sesto mese per lei, ch'era chiamata sterile; poiché nessuna parola di Dio rimarrà inefficace."
+    ],
+    [
+     "E Maria disse: Ecco, io son l'ancella del Signore; siami fatto secondo la tua parola.",
+     "E l'angelo si partì da lei."
+    ],
+    [
+     "Maria non aveva tutte le risposte, e la strada davanti a lei non era facile.",
+     "Si è fidata di una parola, e ha detto il suo sì dopo aver fatto la sua domanda."
+    ],
+    [
+     "Anche tu puoi cominciare senza avere tutto chiaro.",
+     "Chiedi, ascolta, cerca qualcuno di fidato, come Maria che poi andò da Elisabetta. E fai il primo passo."
+    ],
+    [
+     "Signore, davanti a ciò che mi sembra troppo grande, insegnami a farti domande sincere e a fidarmi della tua parola.",
+     "Mettimi accanto persone con cui condividere il cammino, e resta con me nel primo passo. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "magi",
+   "hash": "17f41d627ed338",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "story",
+    "word",
+    "story",
+    "word",
+    "word",
+    "story",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Seguire la stella.",
+     "Ci sono mete che si vedono solo a tratti.",
+     "Si parte con un segno piccolo, si sbaglia strada, si chiede aiuto.",
+     "E viene il dubbio: vale la pena andare avanti?"
+    ],
+    [
+     "Quando Gesù nacque a Betlemme, al tempo del re Erode, dei magi venuti d'Oriente arrivarono a Gerusalemme.",
+     "Avevano visto una stella e si erano messi in viaggio."
+    ],
+    [
+     "Dov'è il re de Giudei che è nato? Poiché noi abbiam veduto la sua stella in Oriente e siam venuti per adorarlo."
+    ],
+    [
+     "Il re Erode si turbò, e tutta Gerusalemme con lui.",
+     "Chiese ai capi sacerdoti e agli scribi dove dovesse nascere il Cristo.",
+     "Le Scritture indicavano Betlemme."
+    ],
+    [
+     "e mandandoli a Betleem, disse loro: Andate e domandate diligentemente del fanciullino;",
+     "e quando lo avrete trovato, fatemelo sapere, affinché io pure venga ad adorarlo."
+    ],
+    [
+     "Allora i magi partirono. La stella che avevano visto in Oriente li precedeva, finché si fermò sopra il luogo dove si trovava il bambino."
+    ],
+    [
+     "Ed essi, veduta la stella, si rallegrarono di grandissima allegrezza."
+    ],
+    [
+     "Ed entrati nella casa, videro il fanciullino con Maria sua madre; e prostratisi, lo adorarono;",
+     "ed aperti i loro tesori, gli offrirono dei doni: oro, incenso e mirra."
+    ],
+    [
+     "Poi, avvertiti in sogno di non tornare da Erode, presero un'altra strada per rientrare al loro paese."
+    ],
+    [
+     "La stella non mostrava tutta la strada in una volta.",
+     "I magi sono andati avanti con quello che avevano: un segno, delle domande e il desiderio di arrivare."
+    ],
+    [
+     "Se la meta ti sembra lontana, non devi vedere tutto il percorso.",
+     "Cerca il prossimo passo, chiedi a chi ne sa di più e, quando serve, cambia strada."
+    ],
+    [
+     "Signore, dammi occhi attenti ai tuoi segni e la pazienza di camminare quando la meta non si vede.",
+     "Se la strada che ho scelto non è quella buona, mostrami un'altra via. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "tentazioni",
+   "hash": "176f379e9731a6",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "story",
+    "word",
+    "story",
+    "word",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Quaranta giorni nel deserto.",
+     "Quando si è stanchi, affamati o sotto pressione, la scorciatoia sembra sempre la scelta migliore.",
+     "Anche Gesù ha conosciuto quel momento."
+    ],
+    [
+     "Dopo il battesimo, Gesù fu condotto dallo Spirito nel deserto.",
+     "Digiunò quaranta giorni e quaranta notti, e alla fine ebbe fame.",
+     "Fu allora che arrivò il tentatore."
+    ],
+    [
+     "E il tentatore, accostatosi, gli disse: Se tu sei Figliuol di Dio, di che queste pietre divengan pani.",
+     "Ma egli rispondendo disse: Sta scritto: Non di pane soltanto vivrà l'uomo, ma d'ogni parola che procede dalla bocca di Dio."
+    ],
+    [
+     "Poi il diavolo lo portò nella città santa, sul punto più alto del tempio, e gli disse di gettarsi giù.",
+     "Citò perfino le Scritture."
+    ],
+    [
+     "Gesù gli disse: Egli è altresì scritto: Non tentare il Signore Iddio tuo."
+    ],
+    [
+     "Infine, da un monte altissimo, gli mostrò tutti i regni del mondo e la loro gloria, e glieli offrì in cambio di una sola cosa: essere adorato."
+    ],
+    [
+     "Allora Gesù gli disse: Va, Satana, poiché sta scritto: Adora il Signore Iddio tuo, ed a lui solo rendi il culto."
+    ],
+    [
+     "Allora il diavolo lo lasciò; ed ecco degli angeli vennero a lui e lo servivano."
+    ],
+    [
+     "Gesù aveva fame ed era nel deserto, eppure non ha preso la scorciatoia.",
+     "Ha risposto con parole che conosceva bene, e ha tenuto lo sguardo su ciò che conta."
+    ],
+    [
+     "Quando la pressione sale, fermati un momento prima di decidere.",
+     "Chiediti: questa strada mi porta dove voglio andare davvero?",
+     "Una frase buona, imparata a memoria, può diventare un appoggio."
+    ],
+    [
+     "Signore, quando la fatica mi spinge verso le scorciatoie, ricordami ciò che conta davvero.",
+     "Dammi una mente lucida e un cuore saldo, e mandami chi mi aiuti quando non ce la faccio. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "nozze-di-cana",
+   "hash": "d9e2f07e2e4e0",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "story",
+    "word",
+    "story",
+    "word",
+    "message",
+    "message",
+    "word",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Il vino di Cana.",
+     "Una festa preparata con cura, e sul più bello qualcosa finisce.",
+     "Succede anche nelle giornate: finiscono le energie, la pazienza, l'entusiasmo."
+    ],
+    [
+     "A Cana di Galilea c'era un banchetto di nozze.",
+     "C'era la madre di Gesù, e anche Gesù era stato invitato con i suoi discepoli."
+    ],
+    [
+     "E venuto a mancare il vino, la madre di Gesù gli disse: Non han più vino."
+    ],
+    [
+     "Maria portò il problema a Gesù. Poi disse ai servitori una cosa semplice."
+    ],
+    [
+     "Sua madre disse ai servitori: Fate tutto quel che vi dirà."
+    ],
+    [
+     "C'erano sei grandi pile di pietra, usate per i riti di purificazione.",
+     "Gesù disse di riempirle d'acqua, e i servitori le colmarono fino all'orlo.",
+     "Poi chiese di attingerne e di portarla al maestro di tavola."
+    ],
+    [
+     "E quando il maestro di tavola ebbe assaggiata l'acqua ch'era diventata vino (or egli non sapea donde venisse,",
+     "ma ben lo sapeano i servitori che aveano attinto l'acqua), chiamò lo sposo e gli disse:",
+     "Ognuno serve prima il vin buono;",
+     "e quando si è bevuto largamente, il men buono; tu, invece, hai serbato il vin buono fino ad ora."
+    ],
+    [
+     "Il segno di Cana comincia con una mancanza detta ad alta voce, e con qualcuno che fa con cura la propria parte:",
+     "portare acqua, senza vedere ancora il risultato."
+    ],
+    [
+     "Se qualcosa in te sta finendo, non fare finta di niente.",
+     "Dillo a Dio, e intanto riempi le tue pile: un po di riposo, una telefonata, un lavoro fatto bene."
+    ],
+    [
+     "Gesù fece questo primo de suoi miracoli in Cana di Galilea, e manifestò la sua gloria; e i suoi discepoli credettero in lui."
+    ],
+    [
+     "Signore, ti porto quello che mi manca: le forze, la gioia, la speranza.",
+     "Insegnami a fare la mia parte con cura, anche quando non vedo ancora il risultato, e a fidarmi di te. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "buon-samaritano",
+   "hash": "1fa0bf291f8b3d",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "story",
+    "story",
+    "story",
+    "word",
+    "word",
+    "story",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Chi si ferma.",
+     "Si può stare male in mezzo alla strada mentre gli altri passano.",
+     "Oppure essere noi quelli che hanno fretta e guardano altrove."
+    ],
+    [
+     "Un dottore della legge, che voleva mettere alla prova Gesù, a un certo punto gli fece una domanda."
+    ],
+    [
+     "Ma colui, volendo giustificarsi, disse a Gesù: E chi è il mio prossimo?"
+    ],
+    [
+     "Gesù rispose con un racconto.",
+     "Un uomo scendeva da Gerusalemme a Gerico e fu assalito dai ladroni, che lo spogliarono, lo ferirono e lo lasciarono mezzo morto."
+    ],
+    [
+     "Passò di lì un sacerdote: lo vide e andò oltre, dalla parte opposta.",
+     "Poi un levita fece lo stesso."
+    ],
+    [
+     "Infine arrivò un Samaritano, uno straniero che molti guardavano con disprezzo.",
+     "Lo vide, e ne ebbe pietà."
+    ],
+    [
+     "e accostatosi, fasciò le sue piaghe, versandovi sopra dell'olio e del vino;",
+     "poi lo mise sulla propria cavalcatura, lo menò ad un albergo e si prese cura di lui."
+    ],
+    [
+     "E il giorno dopo, tratti fuori due denari, li diede all'oste e gli disse: prenditi cura di lui;",
+     "e tutto ciò che spenderai di più, quando tornerò in su, te lo renderò."
+    ],
+    [
+     "Alla fine Gesù rovesciò la domanda: chi, di quei tre, è stato il prossimo dell'uomo ferito?"
+    ],
+    [
+     "E quello rispose: Colui che gli usò misericordia.",
+     "E Gesù gli disse: Va, e fa tu il simigliante."
+    ],
+    [
+     "Il Samaritano non ha risolto tutti i mali della strada.",
+     "Ha visto una persona, si è avvicinato, ha usato quello che aveva, e ha coinvolto un altro nella cura."
+    ],
+    [
+     "Se oggi a terra ci sei tu, chiedere aiuto è giusto.",
+     "E se vedi qualcuno in difficoltà, basta un passo: un messaggio, una domanda, un po di tempo."
+    ],
+    [
+     "Signore, quando mi porto dentro una ferita, mandami chi si ferma.",
+     "E quando passo accanto a chi soffre, dammi occhi per vedere e il coraggio di avvicinarmi. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "donna-che-tocca-il-mantello",
+   "hash": "1d395aae2e61d0",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "story",
+    "story",
+    "word",
+    "story",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Il lembo della veste.",
+     "Ci sono pesi che durano anni. Si è provato di tutto, si è stanchi di spiegare, e a un certo punto si smette perfino di parlarne."
+    ],
+    [
+     "Tra la folla che stringeva Gesù c'era una donna che da dodici anni aveva perdite di sangue.",
+     "Aveva speso tutto in cure senza giovamento, anzi stava peggio."
+    ],
+    [
+     "Se riesco a toccare non foss'altro che le sue vesti, sarò salva."
+    ],
+    [
+     "Si avvicinò da dietro, in mezzo alla calca, e toccò la sua veste.",
+     "In quell'istante sentì nel suo corpo di essere guarita."
+    ],
+    [
+     "Gesù si fermò. In mezzo a tanta gente che lo premeva da ogni lato, chiese chi gli avesse toccato le vesti."
+    ],
+    [
+     "E i suoi discepoli gli dicevano: Tu vedi come la folla ti si serra addosso e dici: Chi mi ha toccato?"
+    ],
+    [
+     "La donna, paurosa e tremante, venne, si gettò ai suoi piedi e gli disse tutta la verità."
+    ],
+    [
+     "Ma Gesù le disse: Figliuola, la tua fede t'ha salvata; vattene in pace e sii guarita del tuo flagello."
+    ],
+    [
+     "Per anni quella donna aveva sofferto. Gesù non la lasciò andare via di nascosto: si fermò per ascoltarla, e la chiamò figliuola."
+    ],
+    [
+     "Se da tempo porti qualcosa di pesante, puoi dire tutta la verità a Dio, e anche a una persona di cui ti fidi.",
+     "Non serve trovare le parole perfette."
+    ],
+    [
+     "Signore, porto questo peso da tanto tempo, e certe volte non so più che cosa provare.",
+     "Ascolta la mia storia, dammi la tua pace e mettimi accanto chi può aiutarmi. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "seminatore",
+   "hash": "107e60a9a47daa",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "story",
+    "word",
+    "story",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "La terra buona.",
+     "Si semina tanto e si vede poco: un impegno, un allenamento, un rapporto da curare.",
+     "E viene da pensare che non serva a niente."
+    ],
+    [
+     "Gesù insegnava vicino al mare. La folla era così grande che salì su una barca e parlò da lì, mentre la gente stava sulla riva.",
+     "E raccontò di un seminatore."
+    ],
+    [
+     "Udite: Ecco, il seminatore uscì a seminare.",
+     "Ed avvenne che mentre seminava, una parte del seme cadde lungo la strada; e gli uccelli vennero e lo mangiarono."
+    ],
+    [
+     "Altro seme cadde su un terreno roccioso: spuntò subito, ma col sole si seccò, perché non aveva radice.",
+     "Altro ancora cadde fra le spine, che crescendo lo soffocarono."
+    ],
+    [
+     "Ed altre parti caddero nella buona terra; e portaron frutto che venne su e crebbe, e giunsero a dare qual trenta, qual sessanta e qual cento."
+    ],
+    [
+     "Più tardi spiegò la parabola ai suoi: il seme è la Parola, e i terreni sono i diversi modi di accoglierla."
+    ],
+    [
+     "Quelli poi che hanno ricevuto il seme in buona terra,",
+     "sono coloro che odono la Parola e l'accolgono e fruttano qual trenta, qual sessanta e qual cento."
+    ],
+    [
+     "Il seminatore non smette di seminare perché una parte va perduta.",
+     "Molto seme non porta frutto, eppure il raccolto arriva, e può essere grande: trenta, sessanta, cento per uno."
+    ],
+    [
+     "Se ti sembra di non raccogliere nulla, chiediti quali sassi o quali spine puoi togliere:",
+     "un'ora di riposo in più, un'abitudine buona, una preoccupazione affidata.",
+     "Le radici crescono dove non si vedono."
+    ],
+    [
+     "Signore, rendi il mio cuore una terra buona.",
+     "Togli i sassi che mi induriscono e le spine che mi soffocano, e dammi la costanza di continuare anche quando non vedo frutto. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "ingresso-a-gerusalemme",
+   "hash": "16028957ad7fae",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "story",
+    "word",
+    "word",
+    "story",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Un re mite.",
+     "Di solito chi entra da vincitore vuole fare impressione: cavalli, bandiere, rumore.",
+     "C'è un ingresso che è andato in un altro modo."
+    ],
+    [
+     "Vicino a Gerusalemme, presso il monte degli Ulivi, Gesù mandò due discepoli a prendere un'asina e il suo puledro.",
+     "Matteo ricorda le parole del profeta."
+    ],
+    [
+     "Dite alla figliuola di Sion: Ecco il tuo re viene a te, mansueto, e montato sopra un'asina, e un asinello, puledro d'asina."
+    ],
+    [
+     "I discepoli misero i loro mantelli sull'asina e sul puledro, e Gesù vi si pose a sedere."
+    ],
+    [
+     "E la maggior parte della folla stese i mantelli sulla via; e altri tagliavano de rami dagli alberi e li stendeano sulla via."
+    ],
+    [
+     "E le turbe che precedevano e quelle che seguivano, gridavano: Osanna al Figliuolo di Davide!",
+     "Benedetto colui che viene nel nome del Signore!",
+     "Osanna nei luoghi altissimi!"
+    ],
+    [
+     "Quando entrò in città, tutta Gerusalemme si agitò."
+    ],
+    [
+     "Ed essendo egli entrato in Gerusalemme, tutta la città fu commossa e si diceva: Chi è costui?",
+     "E le turbe dicevano: Questi è Gesù, il profeta che è da Nazaret di Galilea."
+    ],
+    [
+     "Gesù entra senza esibire forza. Non ha bisogno di sembrare più grande di quello che è: la sua autorità sta nella mitezza."
+    ],
+    [
+     "Anche tu puoi affrontare le tue prove senza recitare una parte.",
+     "La sicurezza che serve non fa rumore: nasce dal sapere chi sei e per che cosa lo fai."
+    ],
+    [
+     "Signore mite, insegnami a non vivere di applausi.",
+     "Dammi la calma di fare la mia parte senza mettermi in mostra, e un cuore pronto ad accoglierti. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "ultima-cena",
+   "hash": "11fe6448e5688",
+   "kinds": [
+    "intro",
+    "story",
+    "story",
+    "word",
+    "word",
+    "word",
+    "story",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Il pane spezzato.",
+     "Ci sono cene che si ricordano per sempre, perché dopo niente è più come prima.",
+     "Gesù ne ha voluta una con i suoi, la sera prima di soffrire."
+    ],
+    [
+     "Era la Pasqua, la festa che ricordava la liberazione dall'Egitto.",
+     "Gesù mandò Pietro e Giovanni a preparare il pasto in una grande sala al piano di sopra."
+    ],
+    [
+     "Quando fu l'ora, si mise a tavola, e gli apostoli con lui."
+    ],
+    [
+     "Ed egli disse loro: Ho grandemente desiderato di mangiar questa pasqua con voi, prima ch'io soffra"
+    ],
+    [
+     "Poi, avendo preso del pane, rese grazie e lo ruppe e lo diede loro, dicendo:",
+     "Questo è il mio corpo il quale è dato per voi: fate questo in memoria di me."
+    ],
+    [
+     "Parimente ancora, dopo aver cenato, dette loro il calice dicendo: Questo calice è il nuovo patto nel mio sangue, il quale è sparso per voi."
+    ],
+    [
+     "Quella notte i suoi avrebbero avuto paura, e Pietro avrebbe negato di conoscerlo.",
+     "Gesù lo sapeva, e disse a Pietro che aveva pregato per lui."
+    ],
+    [
+     "ma io ho pregato per te affinché la tua fede non venga meno; e tu, quando sarai convertito, conferma i tuoi fratelli."
+    ],
+    [
+     "Prima del dolore, Gesù ha lasciato ai suoi un gesto da ripetere insieme, in memoria di lui: il pane, il calice e un grazie a Dio."
+    ],
+    [
+     "Quando hai paura di perdere qualcuno, puoi restare a tavola con chi ami, dire grazie e custodire quello che avete ricevuto insieme."
+    ],
+    [
+     "Signore, grazie per il pane di ogni giorno e per le persone che siedono accanto a me.",
+     "Quando temo di perderle, insegnami a ringraziare e a restare vicino. E tu resta con noi. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "crocifissione",
+   "hash": "1027d287f2e225",
+   "kinds": [
+    "intro",
+    "story",
+    "story",
+    "word",
+    "story",
+    "word",
+    "story",
+    "word",
+    "story",
+    "word",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Nelle tue mani.",
+     "Ci sono giorni in cui sembra che tutto sia finito, e nessuna spiegazione basta.",
+     "La Bibbia non salta quei giorni: li racconta."
+    ],
+    [
+     "Gesù fu condannato dal governatore Ponzio Pilato.",
+     "Mentre lo portavano via, presero un uomo di Cirene, Simone, e gli misero addosso la croce, perché la portasse dietro a Gesù."
+    ],
+    [
+     "Lo seguiva una grande folla, e delle donne piangevano per lui."
+    ],
+    [
+     "E quando furon giunti al luogo detto il Teschio , crocifissero quivi lui e i malfattori, l'uno a destra e l'altro a sinistra.",
+     "E Gesù diceva: Padre, perdona loro, perché non sanno quello che fanno.",
+     "Poi, fatte delle parti delle sue vesti, trassero a sorte."
+    ],
+    [
+     "La gente stava a guardare, i capi e i soldati lo deridevano.",
+     "Anche uno dei malfattori crocifissi con lui lo insultava.",
+     "L'altro, invece, lo difese."
+    ],
+    [
+     "E diceva: Gesù, ricordati di me quando sarai venuto nel tuo regno!",
+     "E Gesù gli disse: Io ti dico in verità che oggi tu sarai meco in paradiso."
+    ],
+    [
+     "Il Vangelo di Giovanni ricorda che presso la croce c'erano sua madre e il discepolo che egli amava.",
+     "Anche allora Gesù si preoccupò di loro."
+    ],
+    [
+     "Gesù dunque, vedendo sua madre e presso a lei il discepolo ch'egli amava, disse a sua madre: Donna, ecco il tuo figlio!",
+     "Poi disse al discepolo: Ecco tua madre! E da quel momento, il discepolo la prese in casa sua."
+    ],
+    [
+     "Verso mezzogiorno si fece buio su tutto il paese, fino alle tre del pomeriggio."
+    ],
+    [
+     "E Gesù, gridando con gran voce, disse: Padre, nelle tue mani rimetto lo spirito mio. E detto questo spirò."
+    ],
+    [
+     "E il centurione, veduto ciò che era accaduto, glorificava Iddio dicendo: Veramente, quest'uomo era giusto."
+    ],
+    [
+     "La fede cristiana non dice che il dolore è una cosa bella.",
+     "Dice che Dio vi è entrato, e che anche lì si può perdonare, prendersi cura di qualcuno e affidarsi."
+    ],
+    [
+     "E il racconto non finisce alla croce: il terzo giorno le donne trovarono il sepolcro vuoto.",
+     "Se oggi è buio, non è detto che sia l'ultima parola."
+    ],
+    [
+     "Signore Gesù, tu conosci il dolore. Quando non capisco, insegnami a dire con te: nelle tue mani.",
+     "Aiutami a perdonare, a stare accanto a chi soffre e ad aspettare il mattino. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "pentecoste",
+   "hash": "1bd9724c32954e",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "word",
+    "story",
+    "word",
+    "story",
+    "word",
+    "word",
+    "story",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "Il vento e il fuoco.",
+     "Ci sono parole che restano chiuse in gola: per timidezza, per paura di sbagliare, perché ci si sente piccoli."
+    ],
+    [
+     "Dopo che Gesù era salito al cielo, i suoi discepoli erano tutti insieme nello stesso luogo.",
+     "Era il giorno di Pentecoste, una festa che portava a Gerusalemme gente di molti paesi."
+    ],
+    [
+     "E di subito si fece dal cielo un suono come di vento impetuoso che soffia, ed esso riempì tutta la casa dov'essi sedevano.",
+     "E apparvero loro delle lingue come di fuoco che si dividevano, e se ne posò una su ciascuno di loro."
+    ],
+    [
+     "E tutti furon ripieni dello Spirito Santo, e cominciarono a parlare in altre lingue, secondo che lo Spirito dava loro d'esprimersi."
+    ],
+    [
+     "Fuori si radunò una folla, e ognuno li sentiva parlare nella propria lingua.",
+     "Tutti erano stupiti, ma qualcuno li prendeva in giro."
+    ],
+    [
+     "E tutti stupivano ed eran perplessi dicendosi l'uno all'altro: Che vuol esser questo?"
+    ],
+    [
+     "Allora Pietro, che poche settimane prima aveva negato di conoscere Gesù, si alzò in piedi con gli undici e parlò a tutti ad alta voce."
+    ],
+    [
+     "Or essi, udite queste cose, furon compunti nel cuore, e dissero a Pietro e agli altri apostoli: Fratelli, che dobbiam fare?"
+    ],
+    [
+     "E Pietro a loro: Ravvedetevi, e ciascun di voi sia battezzato nel nome di Gesù Cristo,",
+     "per la remission de vostri peccati, e voi riceverete il dono dello Spirito Santo."
+    ],
+    [
+     "Quel giorno circa tremila persone accolsero le sue parole e furono battezzate."
+    ],
+    [
+     "Ed erano perseveranti nell'attendere all'insegnamento degli apostoli, nella comunione fraterna, nel rompere il pane e nelle preghiere."
+    ],
+    [
+     "Il coraggio di Pietro non veniva dal non avere mai sbagliato.",
+     "Aveva fallito da poco, eppure fu proprio lui ad alzarsi."
+    ],
+    [
+     "Non serve una voce perfetta. Puoi cominciare da una frase vera, detta a una persona.",
+     "E puoi chiedere a Dio il coraggio che ti manca."
+    ],
+    [
+     "Spirito di Dio, soffia dove ho paura. Dammi parole semplici e vere, il coraggio di dirle con rispetto, e persone con cui camminare. Amen."
+    ]
+   ]
+  },
+  {
+   "id": "conversione-di-paolo",
+   "hash": "1d4eac1994ff6e",
+   "kinds": [
+    "intro",
+    "story",
+    "word",
+    "word",
+    "story",
+    "story",
+    "word",
+    "story",
+    "word",
+    "word",
+    "message",
+    "message",
+    "prayer"
+   ],
+   "scenes": [
+    [
+     "La luce di Damasco.",
+     "Ci sono errori che sembrano definirci per sempre.",
+     "E si finisce per pensare: ormai è tardi per cambiare."
+    ],
+    [
+     "Saulo perseguitava i discepoli di Gesù.",
+     "Aveva chiesto al sommo sacerdote delle lettere per andare a Damasco, e riportare legati a Gerusalemme quelli che avesse trovato."
+    ],
+    [
+     "E mentre era in cammino, avvenne che, avvicinandosi a Damasco, di subito una luce dal cielo gli sfolgorò d'intorno.",
+     "Ed essendo caduto in terra, udì una voce che gli diceva: Saulo, Saulo, perché mi perseguiti?"
+    ],
+    [
+     "Ed egli disse: Chi sei, Signore? E il Signore: Io son Gesù che tu perseguiti"
+    ],
+    [
+     "Saulo si alzò da terra, ma aperti gli occhi non vedeva nulla.",
+     "Lo presero per mano e lo condussero a Damasco, dove per tre giorni non vide, non mangiò e non bevve."
+    ],
+    [
+     "In quella città viveva un discepolo di nome Anania.",
+     "Il Signore lo mandò da Saulo, e Anania esitò: sapeva quanto male quell'uomo avesse fatto."
+    ],
+    [
+     "Ma il Signore gli disse: Va, perché egli è uno strumento che ho eletto per portare il mio nome davanti ai Gentili,",
+     "ed ai re, ed ai figliuoli d'Israele"
+    ],
+    [
+     "Anania andò. Entrò in quella casa, gli impose le mani e lo chiamò fratello."
+    ],
+    [
+     "E Anania se ne andò, ed entrò in quella casa;",
+     "e avendogli imposte le mani, disse:",
+     "Fratello Saulo, il Signore, cioè Gesù, che ti è apparso sulla via per la quale tu venivi,",
+     "mi ha mandato perché tu ricuperi la vista e sii ripieno dello Spirito Santo.",
+     "E in quell'istante gli caddero dagli occhi come delle scaglie, e ricuperò la vista; poi, levatosi, fu battezzato."
+    ],
+    [
+     "E subito si mise a predicar nelle sinagoghe che Gesù è il Figliuol di Dio."
+    ],
+    [
+     "La storia di Saulo non cancella il male fatto.",
+     "Dice però che una persona può cambiare strada, e che serve qualcuno con il coraggio di chiamarla fratello."
+    ],
+    [
+     "Se il passato ti pesa, puoi ricominciare oggi: chiedere perdono, riparare quello che si può, lasciarti aiutare.",
+     "Non serve fare tutto in un giorno."
+    ],
+    [
+     "Signore, aprimi gli occhi su ciò che devo cambiare.",
+     "Dammi l'umiltà di lasciarmi guidare per mano, e il coraggio di essere, per qualcuno, come Anania. Amen."
+    ]
+   ]
   }
  ]
 }

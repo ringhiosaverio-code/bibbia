@@ -290,3 +290,71 @@
 == io-sono-con-voi
 4 gesu/calmo: Ogni potestà … età presente.
 8 dio/calmo: tu, non temere … della mia giustizia.
+
+== annuncio-a-maria
+2 angelo/calmo: Ti saluto, o favorita … è teco.
+4 angelo/calmo: Non temere, Maria … nome Gesù.
+6 angelo/calmo: Ed ecco, Elisabetta … rimarrà inefficace.
+7 mariamadre/calmo: Ecco, io son l'ancella … la tua parola.
+
+== magi
+2 mago/vivo: Dov'è il re … per adorarlo.
+4 erode/piano: Andate e domandate … ad adorarlo.
+
+== tentazioni
+2 gesu/calmo: Sta scritto … bocca di Dio.
+4 gesu/calmo: Egli è altresì scritto … Iddio tuo.
+6 gesu/vivo: Va, Satana … il culto.
+
+== nozze-di-cana
+2 mariamadre/piano: Non han più vino.
+4 mariamadre/calmo: Fate tutto quel … vi dirà.
+6 mercante/vivo: Ognuno serve prima … fino ad ora.
+
+== buon-samaritano
+2 fariseo/normale: E chi è il mio prossimo?
+7 buonsamaritano/calmo: prenditi cura di lui … te lo renderò.
+9 fariseo/piano: Colui che gli usò misericordia.
+9 gesu/calmo: Va, e fa … il simigliante.
+
+== donna-che-tocca-il-mantello
+2 emorroissa/piano: Se riesco a toccare … sarò salva.
+5 discepolo/normale: Tu vedi come la folla … Chi mi ha toccato?
+7 gesu/calmo: Figliuola, la tua fede … del tuo flagello.
+
+== seminatore
+2 gesu/calmo: Udite … lo mangiarono.
+4 gesu/calmo: Ed altre parti … qual cento.
+6 gesu/calmo: Quelli poi … qual cento.
+
+== ingresso-a-gerusalemme
+5 folla/vivo: Osanna al Figliuolo … luoghi altissimi!
+7 folla/normale: Chi è costui?
+7 folla/vivo: Questi è Gesù … di Galilea.
+
+== ultima-cena
+3 gesu/calmo: Ho grandemente desiderato … ch'io soffra
+4 gesu/calmo: Questo è il mio corpo … memoria di me.
+5 gesu/calmo: Questo calice … per voi.
+7 gesu/piano: ma io ho pregato per te … i tuoi fratelli.
+
+== crocifissione
+3 gesu/piano: Padre, perdona loro … quello che fanno.
+5 malfattore/piano: Gesù, ricordati di me … nel tuo regno!
+5 gesu/piano: Io ti dico in verità … in paradiso.
+7 gesu/piano: Donna, ecco il tuo figlio!
+7 gesu/piano: Ecco tua madre!
+9 gesu/vivo: Padre, nelle tue mani … spirito mio.
+10 centurione/piano: Veramente, quest'uomo era giusto.
+
+== pentecoste
+5 folla/normale: Che vuol esser questo?
+7 folla/vivo: Fratelli, che dobbiam fare?
+8 pietro/vivo: Ravvedetevi … Spirito Santo.
+
+== conversione-di-paolo
+2 gesu/calmo: Saulo, Saulo … perseguiti?
+3 paolo/piano: Chi sei, Signore?
+3 gesu/calmo: Io son Gesù che tu perseguiti
+6 gesu/calmo: Va, perché egli è uno strumento … d'Israele
+8 anania/calmo: Fratello Saulo … dello Spirito Santo.
