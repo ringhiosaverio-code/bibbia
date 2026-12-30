@@ -389,6 +389,78 @@
    "hash": "1cddef1407deeb",
    "bytes": 8081907,
    "duration": 138.8
+  },
+  "annuncio-a-maria": {
+   "v": "ac07f2d3",
+   "hash": "10f0040661e2c2",
+   "bytes": 6760150,
+   "duration": 104.5
+  },
+  "magi": {
+   "v": "63a1f84d",
+   "hash": "17f41d627ed338",
+   "bytes": 8050344,
+   "duration": 103.3
+  },
+  "tentazioni": {
+   "v": "9bc800f3",
+   "hash": "176f379e9731a6",
+   "bytes": 6714911,
+   "duration": 99.5
+  },
+  "nozze-di-cana": {
+   "v": "e8d9c973",
+   "hash": "d9e2f07e2e4e0",
+   "bytes": 6510847,
+   "duration": 98.5
+  },
+  "buon-samaritano": {
+   "v": "21f5d71f",
+   "hash": "1fa0bf291f8b3d",
+   "bytes": 9055702,
+   "duration": 99.4
+  },
+  "donna-che-tocca-il-mantello": {
+   "v": "ec649223",
+   "hash": "1d395aae2e61d0",
+   "bytes": 6716954,
+   "duration": 82.3
+  },
+  "seminatore": {
+   "v": "cbb4d1f9",
+   "hash": "107e60a9a47daa",
+   "bytes": 7549050,
+   "duration": 95.2
+  },
+  "ingresso-a-gerusalemme": {
+   "v": "b62d2221",
+   "hash": "16028957ad7fae",
+   "bytes": 7875163,
+   "duration": 87.6
+  },
+  "ultima-cena": {
+   "v": "31937230",
+   "hash": "11fe6448e5688",
+   "bytes": 6119854,
+   "duration": 91.4
+  },
+  "crocifissione": {
+   "v": "ae9312e0",
+   "hash": "1027d287f2e225",
+   "bytes": 7841753,
+   "duration": 126.1
+  },
+  "pentecoste": {
+   "v": "b8b22710",
+   "hash": "1bd9724c32954e",
+   "bytes": 7671851,
+   "duration": 110.8
+  },
+  "conversione-di-paolo": {
+   "v": "e9e84ecf",
+   "hash": "1d4eac1994ff6e",
+   "bytes": 8449121,
+   "duration": 122.5
   }
  },
  "status": {},
@@ -396,7 +468,6 @@
   "abramo-e-la-promessa": "97c2bca5",
   "annuncio-ai-pastori": "9977172f",
   "chiamata-di-abramo": "5d806286",
-  "donna-che-tocca-il-mantello": "462ede4b",
   "elia-sul-monte-oreb": "05f37047",
   "giuseppe-in-egitto": "f5dda21b",
   "giuseppe-interpreta-i-sogni": "bd1f5c5e",

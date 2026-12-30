@@ -11,6 +11,11 @@ Data: 17 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo p
   - Preghiere rifatte (457 brani, 30 dicembre): 1.170 frasi verificate, 3 brani dubbi registrati di nuovo.
   - Racconti, Salmi e versetti completati lo stesso giorno: tutti i 760 brani dell'elenco hanno la voce nuova (durata dei file e tempi delle frasi controllati).
 
+## 12 cartoni nuovi su Gesù e il Nuovo Testamento (30 dicembre 2026)
+
+- Annuncio a Maria, i magi, le tentazioni, le nozze di Cana, il buon samaritano, la donna che tocca il mantello, il seminatore, l'ingresso a Gerusalemme, l'ultima cena, la croce e la tomba vuota, la Pentecoste, la conversione di Paolo: **77 cartoni in tutto**, con voci dei personaggi, spiegazione e riferimenti.
+- I punti di taglio delle voci (`studio/materiali/tagli.json`) vanno calcolati con `studio/serie/tempi.py tagli` per ogni storia nuova, altrimenti il film esce senza dialoghi.
+
 ## Ciclo del 29-30 dicembre 2026: nuovi cartoni, voce più svelta, preghiere
 
 - **8 cartoni nuovi** del Nuovo Testamento (65 in tutto): Gli uccelli e i gigli, Venite a me, La pecora smarrita, I talenti, Il battesimo, Marta e Maria, La donna perdonata, Io sono con voi.

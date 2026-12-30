@@ -8,7 +8,7 @@ import type { CartoonInfo } from './cartoonInfo';
  * Finché i cartoni non sono pronti i video restano fuori dall'app (NT2_PRONTI = false):
  * li vede solo la fabbrica, con la variabile d'ambiente VITE_BOZZE=1.
  */
-export const NT2_PRONTI = false;
+export const NT2_PRONTI = true;
 
 const intro = (scene: SceneName, text: string): VideoScene => ({ kind: 'intro', scene, text });
 const story = (scene: SceneName, text: string): VideoScene => ({ kind: 'story', scene, text });
@@ -483,7 +483,7 @@ export const NT2_CAST: Record<string, Record<number, string>> = {
     4: 'crocifissi stand 200; folla stand 50 n4; fariseo point 120; soldato point 330 f +lancia',
     5: 'crocifissi stand 200; soldato stand 350 f +lancia',
     6: 'crocifissi stand 200; mariamadre stand 150; giovanni stand 100; donna stand 55',
-    7: 'crocifissi stand 200; mariamadre weep/stand@figlio 150; giovanni stand/hug@accolse 105',
+    7: 'crocifissi stand 200; mariamadre weep/stand@figlio 150; giovanni stand/hug@prese 105',
     8: 'crocifissi stand 200; folla stand 60 n3; folla stand 345 f n3',
     9: 'crocifissi stand 200; mariamadre kneel 120',
     10: 'crocifissi stand 200; centurione stand/kneel@giusto 135',

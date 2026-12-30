@@ -93,6 +93,14 @@ export const VIDEO_CAMERA: Record<string, Record<number, string>> = {
     // Rode e gli altri increduli, poi Pietro che entra
     8: 'two rode folla @.48, group',
   },
+  // storie nuove del Nuovo Testamento: campo largo dove entra o si muove qualcuno
+  'annuncio-a-maria': { 0: 'wide', 4: 'wide' },
+  tentazioni: { 7: 'wide' },
+  'nozze-di-cana': { 4: 'wide' },
+  'buon-samaritano': { 3: 'wide', 6: 'wide' },
+  'donna-che-tocca-il-mantello': { 2: 'wide' },
+  seminatore: { 0: 'wide' },
+  crocifissione: { 1: 'wide', 2: 'wide' },
 };
 
 /**

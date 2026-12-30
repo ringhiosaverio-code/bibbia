@@ -16,7 +16,6 @@ export const VIDEO_ALSO: Record<string, string> = {
   'roveto-ardente': 'mose',
   'elia-sul-monte-oreb': 'elia',
   'annuncio-ai-pastori': 'natale',
-  'donna-che-tocca-il-mantello': 'iairo',
   'pesca-dopo-la-risurrezione': 'pietro-rinnegamento',
 };
 /** il video di una storia dell'app (un video appartiene al massimo a una storia, lo controllano i test) */
