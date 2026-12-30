@@ -1,2 +1,2 @@
-giacobbe-lotta: 13 scene in 197 s
-giacobbe-lotta: 44 inquadrature, 173 s, dissolvenze 13, volti poco visibili [16, 17, 20, 35]
+giacobbe-lotta: 13 scene in 100 s
+giacobbe-lotta: 37 inquadrature, 146 s, dissolvenze 12, volti poco visibili [15, 18, 22]
