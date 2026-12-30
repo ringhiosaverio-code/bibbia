@@ -204,6 +204,7 @@ export const useAudiobook = create<State>((set, get) => {
         .then((r) => (r.ok ? r.blob() : null))
         .then((b) => b && URL.createObjectURL(b))
         .catch(() => null);
+    url ??= await cachedAudioUrl(src, true);
     if (!url) return;
     if (id !== loadId) {
       URL.revokeObjectURL(url);
@@ -253,7 +254,7 @@ export const useAudiobook = create<State>((set, get) => {
     if (!t || !a || get().status === 'idle' || !a.getAttribute('src')) return;
     const id = loadId;
     if (!a.src.startsWith('blob:')) {
-      const url = await cachedAudioUrl(t.src);
+      const url = await cachedAudioUrl(t.src, true);
       if (id !== loadId) return;
       if (url) {
         current = url;
@@ -266,7 +267,7 @@ export const useAudiobook = create<State>((set, get) => {
     const { queue, order, pos } = get();
     if (!navigator.onLine && queue && 'caches' in window) {
       for (let k = pos + 1; k < order.length; k++) {
-        const hit = await caches.match(new URL(queue.tracks[order[k]].src, window.location.href).href);
+        const hit = await caches.match(new URL(queue.tracks[order[k]].src, window.location.href).href, { ignoreSearch: true });
         if (id !== loadId) return;
         if (hit) {
           load(k);

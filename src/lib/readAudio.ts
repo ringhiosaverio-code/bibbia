@@ -13,6 +13,8 @@ interface Entry {
   d: number;
   /** inizio di ogni paragrafo in secondi */
   s: number[];
+  /** presente se il brano è stato registrato di nuovo: entra nell'indirizzo, così i telefoni non tengono la voce di prima */
+  v?: number;
 }
 
 const ITEMS = (manifest as unknown as { items: Record<string, Entry> }).items;
@@ -29,7 +31,7 @@ export function recordedReading(segments: ListenSegment[]): RecordedReading | nu
   const key = readingKey(segments);
   const e = ITEMS[key];
   if (!e || e.s.length !== segments.length) return null;
-  return { key, src: `${import.meta.env.BASE_URL}read-audio/${key}.mp3`, duration: e.d, starts: e.s };
+  return { key, src: `${import.meta.env.BASE_URL}read-audio/${key}.mp3${e.v ? `?v=${e.v}` : ''}`, duration: e.d, starts: e.s };
 }
 
 export const recordedReadingsCount = () => Object.keys(ITEMS).length;

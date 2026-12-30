@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { cachedAudioUrl } from '@/lib/audioCache';
 import { playOrder } from '@/lib/playOrder';
 
 /** generatore ripetibile, per avere sempre lo stesso «caso» nei test */
@@ -22,5 +23,19 @@ describe('ascolto continuo: ordine dei brani', () => {
   it('raccolte vuote o di un solo brano', () => {
     expect(playOrder(0, true)).toEqual([]);
     expect(playOrder(1, true)).toEqual([0]);
+  });
+});
+
+describe('ascolto continuo: brani scaricati e registrazioni rifatte', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('senza rete va bene la registrazione di prima; con la rete si prende la nuova', async () => {
+    const onPhone = 'https://esempio.test/bibbia/read-audio/abc.mp3';
+    vi.stubGlobal('window', { location: { href: 'https://esempio.test/bibbia/' } });
+    vi.stubGlobal('caches', {
+      match: async (url: string, o?: { ignoreSearch?: boolean }) => ((o?.ignoreSearch ? url.split('?')[0] : url) === onPhone ? new Response('mp3') : undefined),
+    });
+    expect(await cachedAudioUrl('/bibbia/read-audio/abc.mp3?v=2')).toBeNull();
+    expect(await cachedAudioUrl('/bibbia/read-audio/abc.mp3?v=2', true)).toMatch(/^blob:/);
   });
 });

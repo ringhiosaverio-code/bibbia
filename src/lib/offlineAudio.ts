@@ -32,14 +32,18 @@ export async function download(srcs: string[], onProgress: (done: number) => voi
   let failed = 0;
   let i = 0;
   onProgress(done);
+  const save = async (src: string) => {
+    // «x-scarica»: il service worker lascia passare, non serve una seconda copia nella sua cache
+    const r = await fetch(src, { headers: { 'x-scarica': '1' } });
+    if (!r.ok) throw new Error(String(r.status));
+    await c.put(full(src), r);
+  };
   const worker = async () => {
     while (i < todo.length) {
       const src = todo[i++];
       try {
-        // «x-scarica»: il service worker lascia passare, non serve una seconda copia nella sua cache
-        const r = await fetch(src, { headers: { 'x-scarica': '1' } });
-        if (!r.ok) throw new Error(String(r.status));
-        await c.put(full(src), r);
+        // un intoppo di rete capita: si riprova una volta
+        await save(src).catch(() => save(src));
         done++;
       } catch {
         failed++;

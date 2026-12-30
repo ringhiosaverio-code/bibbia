@@ -228,7 +228,7 @@ export const useTts = create<TtsState>((set, get) => {
       const from = get().index;
       // offline: se il file è già salvato sul telefono si legge dalla cache
       if (!a.src.startsWith('blob:')) {
-        const blob = await cachedAudioUrl(recorded.src);
+        const blob = await cachedAudioUrl(recorded.src, true);
         if (blob) {
           a.src = blob;
           a.addEventListener('loadedmetadata', () => (a.currentTime = recorded?.starts[from] ?? 0), { once: true });
