@@ -1,2 +1,2 @@
-mar-rosso: 13 scene in 143 s
-mar-rosso: 41 inquadrature, 170 s, dissolvenze 13, volti poco visibili [3, 9, 18]
+mar-rosso: 13 scene in 68 s
+mar-rosso: 36 inquadrature, 139 s, dissolvenze 12, volti poco visibili [9, 22]
