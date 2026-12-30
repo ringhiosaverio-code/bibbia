@@ -1,0 +1,23 @@
+{
+ "id": "venite-a-me",
+ "durata": 97.17,
+ "attesa": 97.17,
+ "inquadrature": 26,
+ "peso": 8.0,
+ "kb_video": 593,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 16.4,
+  "voce_su_ambiente": 15.2,
+  "durata": 97.17
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  136
+ ],
+ "volti": 0.92,
+ "errori": []
+}
