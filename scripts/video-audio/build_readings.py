@@ -19,8 +19,11 @@ import argparse, json, shutil, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from voice_kokoro import Voice, VOICE  # noqa: E402
-from voice_choir import Choir  # noqa: E402
+try:
+    from voice_kokoro import Voice, VOICE  # noqa: E402
+    from voice_choir import Choir  # noqa: E402
+except ImportError:  # in fabbrica è installata solo la voce della narratrice (--narratrice)
+    Voice = VOICE = Choir = None
 
 # con --narratrice il tono cambia secondo il contenuto, come nei video
 KINDS = {'storia': 'story', 'preghiera': 'prayer', 'percorso': 'prayer', 'salmo': 'word', 'versetto': 'word'}

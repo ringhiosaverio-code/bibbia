@@ -14,4 +14,4 @@ done
 ok=1
 for j in 1 2 3; do wait "${pid[$j]}" || ok=0; done
 grep -h -E "da riascoltare|->" letture-?.log || true
-[ $ok = 1 ] || { tail -30 letture-?.log; exit 1; }
+[ $ok = 1 ] || { for f in letture-?.log; do tail -n 30 "$f"; done; exit 1; }
