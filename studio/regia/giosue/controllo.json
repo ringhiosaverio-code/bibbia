@@ -1,16 +1,16 @@
 {
  "id": "giosue",
- "durata": 131.79,
- "attesa": 131.79,
- "inquadrature": 33,
- "peso": 12.7,
- "kb_video": 712,
+ "durata": 110.54,
+ "attesa": 110.54,
+ "inquadrature": 28,
+ "peso": 9.1,
+ "kb_video": 592,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.4,
-  "voce_su_ambiente": 17.4,
-  "durata": 131.78
+  "voce_su_musica": 16.7,
+  "voce_su_ambiente": 17.3,
+  "durata": 110.55
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
