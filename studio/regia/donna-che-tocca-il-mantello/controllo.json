@@ -1,0 +1,23 @@
+{
+ "id": "donna-che-tocca-il-mantello",
+ "durata": 82.33,
+ "attesa": 82.33,
+ "inquadrature": 21,
+ "peso": 6.4,
+ "kb_video": 573,
+ "suono": {
+  "volume": -16.1,
+  "picco": -1.5,
+  "voce_su_musica": 14.4,
+  "voce_su_ambiente": 23.7,
+  "durata": 82.35
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  42,
+  133
+ ],
+ "volti": 0.82,
+ "errori": []
+}
