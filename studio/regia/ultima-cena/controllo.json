@@ -1,0 +1,23 @@
+{
+ "id": "ultima-cena",
+ "durata": 91.38,
+ "attesa": 91.38,
+ "inquadrature": 23,
+ "peso": 5.8,
+ "kb_video": 459,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 14.6,
+  "voce_su_ambiente": 28.0,
+  "durata": 91.36
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  107
+ ],
+ "volti": 0.79,
+ "errori": []
+}
