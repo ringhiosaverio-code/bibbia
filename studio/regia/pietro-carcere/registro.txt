@@ -1,2 +1,2 @@
-pietro-carcere: 14 scene in 227 s
-pietro-carcere: 42 inquadrature, 166 s, dissolvenze 16, volti poco visibili [1, 3, 4, 12, 13, 14]
+pietro-carcere: 14 scene in 57 s
+pietro-carcere: 32 inquadrature, 135 s, dissolvenze 14, volti poco visibili [2, 9, 10]
