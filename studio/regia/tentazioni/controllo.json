@@ -1,0 +1,23 @@
+{
+ "id": "tentazioni",
+ "durata": 99.5,
+ "attesa": 99.5,
+ "inquadrature": 28,
+ "peso": 6.4,
+ "kb_video": 463,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.2,
+  "voce_su_ambiente": 16.7,
+  "durata": 99.49
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  140
+ ],
+ "volti": 0.94,
+ "errori": []
+}
