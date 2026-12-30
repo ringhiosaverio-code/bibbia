@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Play, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ListenCard } from '@/components/ListenCard';
 import { TopBar, Page, PageTitle } from '@/components/layout/TopBar';
 import { StoryCard, StoryTile } from '@/components/blocks';
 import { ContentIcon } from '@/components/ContentIcon';
@@ -55,6 +56,8 @@ export function StoriesList() {
       <TopBar title="Storie bibliche" back="/bibbia" />
       <Page>
         <PageTitle title="Storie bibliche" text={`${STORIES.length} racconti spiegati in parole semplici, ${WITH_CARTOON} anche in cartone animato.`} />
+
+        <ListenCard to="/ascolta?raccolta=racconti" title="Ascolta i racconti" text="Come un audiolibro, in ordine o a caso." className="mb-4" />
 
         <div className="flex gap-2">
           <div className="relative min-w-0 flex-1">

@@ -13,6 +13,7 @@ import { FeelingPills } from '@/components/home/FeelingPills';
 import { TodayHero } from '@/components/home/TodayHero';
 import { ForYouCard } from '@/components/ForYouCard';
 import { MassCard, MassDayLinks } from '@/components/mass/MassCard';
+import { ListenCard } from '@/components/ListenCard';
 import { Section, SeeAll, SourceBadge } from '@/components/ui/primitives';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { dailyFor, type Daily } from '@/lib/daily';
@@ -197,6 +198,10 @@ export function HomePage() {
 
         <Section title="Cartoni della Bibbia" action={<SeeAll to="/video" label="Tutti" />}>
           <CartoonRow />
+        </Section>
+
+        <Section title="Da ascoltare">
+          <ListenCard to="/ascolta" title="Ascolta come un audiolibro" text="Preghiere e racconti uno dopo l’altro, in ordine o a caso, anche senza rete." />
         </Section>
 
         <Section title="La preghiera di adesso" action={<SeeAll to="/preghiere" label="Tutte" />}>

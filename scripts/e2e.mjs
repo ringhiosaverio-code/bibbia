@@ -626,6 +626,45 @@ async function main() {
   await voiced.close();
   ok('Santa Messa: ascolto continuo da un passo al successivo');
 
+  // 10f. «Ascolta»: raccolte come un audiolibro, avanzamento da solo, casuale, scarico e ascolto senza rete
+  const lettore = await browser.newContext({ ...devices['iPhone 13'], locale: 'it-IT', serviceWorkers: 'block' });
+  const ap = await newPage(lettore);
+  await open(ap, '/ascolta');
+  await ap.getByRole('button', { name: 'Ascolta Tutte le preghiere' }).waitFor({ timeout: 20000 });
+  const raccolte = await ap.locator('main li.card').count();
+  if (raccolte < 25) fail(`Ascolta: solo ${raccolte} raccolte`);
+  const titolo = () => ap.locator('section[aria-label="Ora in ascolto"] h2').textContent();
+  const suona = () => ap.waitForFunction(() => { const a = document.querySelector('audio[data-ascolto]'); return a && !a.paused && a.currentTime > 0.4; }, null, { timeout: 15000 }).then(() => true, () => false);
+  const finisci = async (chi) => {
+    const prima = await titolo();
+    await ap.evaluate(() => { const a = document.querySelector('audio[data-ascolto]'); a.currentTime = a.duration - 0.6; });
+    const cambia = await ap.waitForFunction((p) => document.querySelector('section[aria-label="Ora in ascolto"] h2').textContent !== p, prima, { timeout: 15000 }).then(() => true, () => false);
+    if (!cambia || !(await suona())) fail(`Ascolta: ${chi}, non passa da solo al brano successivo`);
+  };
+  await ap.getByRole('button', { name: 'Ascolta Prima di dormire' }).click();
+  if (!(await suona())) fail('Ascolta: la raccolta non parte');
+  await finisci('in ordine');
+  await ap.getByRole('group', { name: 'Ordine di ascolto' }).getByRole('button', { name: 'Casuale' }).click();
+  if ((await ap.getByRole('button', { name: 'Casuale' }).first().getAttribute('aria-pressed')) !== 'true') fail('Ascolta: «Casuale» non si attiva');
+  await finisci('casuale');
+  await ap.getByRole('button', { name: /^Scarica Prima di dormire/ }).click();
+  if (!(await ap.getByRole('button', { name: 'Scaricata: togli Prima di dormire' }).waitFor({ timeout: 40000 }).then(() => true, () => false))) fail('Ascolta: lo scarico non finisce');
+  await ap.screenshot({ path: `${OUT}/15-ascolta.png` });
+  const noti = errors.length;
+  await lettore.setOffline(true);
+  await ap.getByRole('button', { name: 'Ascolta Prima di dormire' }).click();
+  if (!(await suona())) fail('Ascolta: senza rete la raccolta scaricata non parte');
+  await finisci('senza rete');
+  await lettore.setOffline(false);
+  // senza rete le richieste fallite sono previste
+  errors.splice(noti, errors.length, ...errors.slice(noti).filter((e) => !e.includes('ERR_INTERNET_DISCONNECTED')));
+  await ap.getByRole('button', { name: 'Interrompi ascolto' }).click();
+  await open(ap, '/');
+  await open(ap, '/ascolta');
+  if (!(await ap.getByText('Riprendi da dove eri').waitFor({ timeout: 10000 }).then(() => true, () => false))) fail('Ascolta: manca «Riprendi da dove eri»');
+  await lettore.close();
+  ok(`Ascolta: ${raccolte} raccolte, avanzamento automatico in ordine e casuale, scarico e ascolto senza rete, ripresa`);
+
   }
 
   if (errors.length) {

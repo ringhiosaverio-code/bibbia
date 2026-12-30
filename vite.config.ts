@@ -80,7 +80,7 @@ export default defineConfig({
             // Voce registrata (MP3) di video-racconti e letture: salvata al primo ascolto, poi disponibile offline.
             // Le richieste "a pezzi" (Range) del lettore audio vanno direttamente in rete: Safari su iPhone
             // non riproduce bene l'audio servito dal service worker. Offline l'app legge il file dalla cache.
-            urlPattern: ({ url, request }) => /\/(video|read)-audio\/[a-z0-9-]+\.mp3$/.test(url.pathname) && !request.headers.has('range'),
+            urlPattern: ({ url, request }) => /\/(video|read)-audio\/[a-z0-9-]+\.mp3$/.test(url.pathname) && !request.headers.has('range') && !request.headers.has('x-scarica'),
             handler: 'CacheFirst',
             options: {
               cacheName: 'voce-registrata-v1',

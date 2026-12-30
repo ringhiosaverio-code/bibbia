@@ -12,6 +12,7 @@ function page(loader: () => Promise<Record<string, ComponentType>>, name: string
 }
 
 const Home = page(() => import('@/pages/Home'), 'HomePage');
+const ListenPage = page(() => import('@/pages/listen/ListenPage'), 'ListenPage');
 const DayPage = page(() => import('@/pages/Home'), 'DayPage');
 const TodayPage = page(() => import('@/pages/Today'), 'TodayPage');
 const BibleHome = page(() => import('@/pages/bible/BibleHome'), 'BibleHome');
@@ -172,6 +173,7 @@ export function App() {
           <Route path="video/:id" element={<VideoPage />} />
           <Route path="parla" element={<Assistant />} />
           <Route path="cerca" element={<SearchPage />} />
+          <Route path="ascolta" element={<ListenPage />} />
           <Route path="profilo" element={<Profile />} />
           <Route path="profilo/preferiti" element={<Favorites />} />
           <Route path="profilo/cronologia" element={<History />} />

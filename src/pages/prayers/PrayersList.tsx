@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ChevronRight, Compass, HeartPulse, Moon, Search, Sunrise, Trophy, X } from 'lucide-react';
+import { ListenCard } from '@/components/ListenCard';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { ContentIcon } from '@/components/ContentIcon';
 import { PrayerRow } from '@/components/PrayerRow';
@@ -70,6 +71,8 @@ export function PrayersList() {
             </Link>
           </section>
         )}
+
+        {!group && !searching && <ListenCard to="/ascolta?raccolta=preghiere" title="Ascolta le preghiere" text="Una dopo l’altra, da sole, anche a schermo spento." className="mt-3" />}
 
         {!group && (
           <>
