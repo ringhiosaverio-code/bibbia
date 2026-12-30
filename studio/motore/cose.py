@@ -701,6 +701,13 @@ class Volo(Cosa):
                 self.dir = 60.0 if 'olivo' not in q.ogg else 235.0
             self.b.muovi(t, self.p, self.dir, bat, 6 if bat else 0)
             return
+        su = next((p for p in S.persone if p.nome == 'gesu' and abs(p.corpo(t)[1][0] - S.X(q.x1)) < 1.2), None)
+        if su is not None:                                        # lo Spirito scende su di lui e resta sopra il suo capo
+            arrivo = V(*su.occhi_a(t)) + V(0, 0, .27 + .02 * np.sin(t * 2.2))
+            u = 1.0 if q.y1 is None else ease(np.clip((t - S.t0 - .2) / max(1.5, .45 * (S.t1 - S.t0)), 0, 1), 'io')
+            self.p = arrivo + (1 - u) * V(-1.3, .9, 2.4) + V(.25 * np.sin(u * 7) * (1 - u), 0, 0)
+            self.b.muovi(t, self.p, -31, 1.0 if u < .98 else .55, 14 * (1 - u))
+            return
         u = np.clip((t - S.t0) / (S.t1 - S.t0), 0, 1)
         x = -7 + 9.0 * ease(u * 1.35, 'out')
         y = 6 - 5.5 * ease(u * 1.35, 'out')
