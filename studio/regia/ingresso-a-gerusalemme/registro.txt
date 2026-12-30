@@ -1,2 +1,2 @@
-ingresso-a-gerusalemme: 11 scene in 103 s
-ingresso-a-gerusalemme: 23 inquadrature, 86 s, dissolvenze 8, volti poco visibili [17]
+ingresso-a-gerusalemme: 11 scene in 70 s
+ingresso-a-gerusalemme: 25 inquadrature, 88 s, dissolvenze 8, volti poco visibili [17, 19]
