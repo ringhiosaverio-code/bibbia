@@ -1,23 +1,23 @@
 {
  "id": "manna",
- "durata": 168.5,
- "attesa": 168.5,
- "inquadrature": 40,
- "peso": 12.8,
- "kb_video": 540,
+ "durata": 138.08,
+ "attesa": 138.08,
+ "inquadrature": 35,
+ "peso": 11.3,
+ "kb_video": 590,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.2,
-  "voce_su_ambiente": 20.9,
-  "durata": 168.5
+  "voce_su_musica": 15.5,
+  "voce_su_ambiente": 20.5,
+  "durata": 138.07
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  40,
-  137
+  41,
+  138
  ],
- "volti": 0.82,
+ "volti": 0.83,
  "errori": []
 }
