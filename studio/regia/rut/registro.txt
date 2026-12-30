@@ -1,2 +1,2 @@
-rut: 14 scene in 140 s
-rut: 41 inquadrature, 164 s, dissolvenze 16, volti poco visibili [22]
+rut: 14 scene in 73 s
+rut: 33 inquadrature, 134 s, dissolvenze 14, volti poco visibili []
