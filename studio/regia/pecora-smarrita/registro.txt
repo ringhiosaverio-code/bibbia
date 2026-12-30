@@ -1,0 +1,6 @@
+pecora-smarrita SCENA ROTTA 1 (city, word): gesu sit/talk 130; pubblicano sit 212 f; folla sit 256 n2 f; fariseo stand 325 f; fariseo2 stand 368 f
+pecora-smarrita SCENA ROTTA 2 (flock, story): pastore stand/point.846 140 +bastone; pecora walk 220>238; pecora walk 300>282; pecora stand 335 f
+pecora-smarrita SCENA ROTTA 7 (dawn, message): pastore walk 105>280; gesu walk 45>222
+pecora-smarrita SCENA ROTTA 8 (dawn, message): pastore stand 178; gesu stand 236 f
+pecora-smarrita: 11 scene in 60 s
+pecora-smarrita: 4 scene da correggere
