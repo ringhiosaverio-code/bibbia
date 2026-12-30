@@ -8,6 +8,7 @@ Data: 17 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo p
 - Pagina `/ascolta`: raccolte di preghiere (per momento), racconti (per periodo), racconti dei cartoni, Salmi, versetti e «Tutto insieme»; in ordine o casuale, ripeti, velocità, ripresa dal punto, comandi sulla schermata di blocco (`src/lib/audiobook.ts`).
 - Ogni raccolta si può scaricare e ascoltare senza rete (`src/lib/offlineAudio.ts`).
 - Voce: la fabbrica registra preghiere, racconti, Salmi e versetti con la narratrice dei video (`studio/fabbrica.json` → `letture`); finché un brano non è pronto resta la registrazione precedente. Le Messe non cambiano.
+  - Preghiere rifatte (457 brani, 30 dicembre): 1.170 frasi verificate, 3 brani dubbi registrati di nuovo. Racconti, Salmi e versetti in arrivo.
 
 ## Ciclo del 29-30 dicembre 2026: nuovi cartoni, voce più svelta, preghiere
 
