@@ -1,2 +1,2 @@
-davide-e-golia: 13 scene in 147 s
-davide-e-golia: 45 inquadrature, 174 s, dissolvenze 15, volti poco visibili []
+davide-e-golia: 13 scene in 89 s
+davide-e-golia: 40 inquadrature, 148 s, dissolvenze 15, volti poco visibili [30]
