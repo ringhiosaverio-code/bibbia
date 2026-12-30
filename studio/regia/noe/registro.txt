@@ -1,2 +1,2 @@
-noe: 19 scene in 143 s
-noe: 46 inquadrature, 190 s, dissolvenze 19, volti poco visibili []
+noe: 19 scene in 53 s
+noe: 38 inquadrature, 154 s, dissolvenze 16, volti poco visibili [24]
