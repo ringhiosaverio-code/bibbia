@@ -214,6 +214,7 @@ jobs:
           key: girato-${{ matrix.storia }}-${{ github.run_id }}
           restore-keys: girato-${{ matrix.storia }}-
       - run: studio/remoto/prepara.sh "${{ matrix.storia }}"
+        timeout-minutes: 12                            # di solito un minuto: se si blocca, le inquadrature le gira il montaggio
       - run: studio/remoto/ripresa.sh "${{ matrix.storia }}" "${{ matrix.parte }}"
       - uses: actions/upload-artifact@v4
         with:
