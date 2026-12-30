@@ -1,0 +1,23 @@
+{
+ "id": "pentecoste",
+ "durata": 110.83,
+ "attesa": 110.83,
+ "inquadrature": 30,
+ "peso": 7.3,
+ "kb_video": 477,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.1,
+  "voce_su_ambiente": 21.7,
+  "durata": 110.83
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  119
+ ],
+ "volti": 0.82,
+ "errori": []
+}
