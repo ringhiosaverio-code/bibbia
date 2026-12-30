@@ -1,22 +1,22 @@
 {
  "id": "ester",
- "durata": 213.75,
- "attesa": 213.75,
- "inquadrature": 51,
+ "durata": 173.12,
+ "attesa": 173.12,
+ "inquadrature": 45,
  "peso": 12.8,
- "kb_video": 409,
+ "kb_video": 525,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.3,
+  "voce_su_musica": 14.6,
   "voce_su_ambiente": 28.8,
-  "durata": 213.76
+  "durata": 173.11
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  128
+  129
  ],
  "volti": 0.87,
  "errori": []
