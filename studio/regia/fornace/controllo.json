@@ -1,23 +1,23 @@
 {
  "id": "fornace",
- "durata": 170.42,
- "attesa": 170.42,
- "inquadrature": 42,
- "peso": 12.8,
- "kb_video": 534,
+ "durata": 143.71,
+ "attesa": 143.71,
+ "inquadrature": 38,
+ "peso": 11.8,
+ "kb_video": 593,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.4,
-  "voce_su_ambiente": 17.4,
-  "durata": 170.42
+  "voce_su_musica": 15.6,
+  "voce_su_ambiente": 17.3,
+  "durata": 143.69
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  38,
-  121
+  41,
+  122
  ],
- "volti": 0.82,
+ "volti": 0.8,
  "errori": []
 }
