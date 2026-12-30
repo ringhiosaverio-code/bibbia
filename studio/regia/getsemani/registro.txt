@@ -1,2 +1,2 @@
-getsemani: 13 scene in 163 s
-getsemani: 38 inquadrature, 150 s, dissolvenze 14, volti poco visibili [4, 11, 12]
+getsemani: 13 scene in 69 s
+getsemani: 31 inquadrature, 125 s, dissolvenze 14, volti poco visibili [10]
