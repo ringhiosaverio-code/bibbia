@@ -16,10 +16,8 @@
  "ferma_piu_lunga": 0.0,
  "luce": [
   40,
-  132
+  135
  ],
- "volti": 0.73,
- "errori": [
-  "volti poco visibili"
- ]
+ "volti": 0.77,
+ "errori": []
 }
