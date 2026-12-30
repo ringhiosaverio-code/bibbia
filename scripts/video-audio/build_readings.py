@@ -129,7 +129,9 @@ def main():
 
 def narratrice(a, all_items, items, parts):
     """Una parte delle letture (K/N, bilanciata per lunghezza) con la voce della narratrice, in --parts."""
-    from voice import Voice as Narratrice
+    import voice as motore
+    motore.ATTEMPTS = 6
+    Narratrice = motore.Voice
     wanted = GRUPPI[a.gruppo] if a.gruppo else tuple(KINDS)
     todo = [it for it in all_items if it['label'].split()[0] in wanted and items.get(it['key'], {}).get('v') != 2]
     k, n = map(int, a.worker.split('/'))

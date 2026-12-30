@@ -23,7 +23,7 @@ Tutto gira offline sul computer di chi genera i file; l'app riproduce solo gli M
 Pacchetti Python: onnxruntime tokenizers numpy soundfile scipy faster-whisper num2words onnx onnx_ir
 Programma: ffmpeg con il filtro rubberband.
 """
-import difflib, os, re, subprocess, unicodedata
+import collections, difflib, os, re, subprocess, unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -88,6 +88,47 @@ def words(text):
     t = unicodedata.normalize('NFKD', spell_numbers(text).lower())
     t = ''.join(c for c in t if not unicodedata.combining(c))
     return re.findall(r'[a-z]+', t)
+
+
+def romani(text):
+    """Whisper scrive «XII» per «dodici»: i numeri romani tornano cifre, che poi si leggono come parole."""
+    def numero(m):
+        tot, prima = 0, 0
+        for c in reversed(m.group()):
+            v = {'I': 1, 'V': 5, 'X': 10, 'L': 50}[c]
+            tot += v if v >= prima else -v
+            prima = max(prima, v)
+        return str(tot)
+    return re.sub(r'\b[IVXL]{2,7}\b', numero, text)
+
+
+def ripetizioni(ref, hyp):
+    """Terne di parole dette più volte di quanto sono scritte: la voce si è incartata."""
+    terne = lambda w: collections.Counter(tuple(w[i:i + 3]) for i in range(len(w) - 2))
+    r, h = terne(words(ref)), terne(words(hyp))
+    return sum(n - max(1, r[t]) for t, n in h.items() if n > max(1, r[t]))
+
+
+# oltre questa lunghezza la voce tende a ripetersi o a saltare parole
+MAXCAR = 180
+
+
+def spezza(text, limite=MAXCAR):
+    """Pezzi da dire in una volta: frasi intere; quelle troppo lunghe divise a punto e virgola, due punti, virgole."""
+    atomi = []
+    for frase in re.split(r'(?<=[.!?])\s+', text):
+        pezzi = [frase]
+        for sep in (r'(?<=[;:])\s+', r'(?<=,)\s+', r'\s+(?=e )'):
+            pezzi = [y for x in pezzi for y in (re.split(sep, x) if len(x) > limite else [x])]
+        atomi += pezzi
+    parts, cur = [], ''
+    for x in atomi:
+        if cur and len(cur) + len(x) + 1 > limite:
+            parts.append(cur)
+            cur = x
+        else:
+            cur = f'{cur} {x}'.strip()
+    return parts + ([cur] if cur else [])
 
 
 def cer(ref, hyp):
@@ -286,6 +327,7 @@ class Voice:
         segs, _ = self.asr.transcribe(audio, language='it', beam_size=5, word_timestamps=True, condition_on_previous_text=False, vad_filter=False)
         out = [x for s in segs for x in (s.words or [])]
         for x in out:
+            x.word = romani(x.word)
             x.start, x.end = max(0.0, x.start - 0.4), max(0.0, x.end - 0.4)
         return out
 
@@ -302,7 +344,7 @@ class Voice:
         # tiene solo la parte che corrisponde al testo (niente parole inventate prima o dopo)
         first, last, a_mode, b_mode, penalty = keep_span(words(text), [words(x) for x in hyp_words], lead)
         hyp = ' '.join(hyp_words[first:last + 1])
-        score = cer(text, hyp) + penalty
+        score = cer(text, hyp) + penalty + (0.1 if ripetizioni(text, hyp) else 0)
         dur = len(w) / SAMPLE_RATE
         a = 0.0
         if a_mode == 'word':
@@ -335,30 +377,30 @@ class Voice:
             if score <= 0.04:
                 break
         score, w, hyp = best
+        if score > 0.08 and len(text) > 90:
+            # ancora difettoso (di solito un elenco su cui la voce si incarta): si dice in due o tre tempi
+            meta = spezza(text, len(text) * 0.6)
+            if len(meta) > 1:
+                pausa = np.zeros(int(SAMPLE_RATE * 0.15), np.float32)
+                return np.concatenate([x for i, p in enumerate(meta) for x in ([pausa] if i else []) + [self.chunk(p, kind)]])
         if self.log:
             self.log(f'    [{score:.2f} {attempt + 1}x] {text}' + ('' if score <= 0.04 else f'  ->  {hyp}'))
         self.scores.append(score)
         return level(stretch(w, style['tempo']))
 
     def pcm(self, text, kind='story', sentence=0.45):
-        """PCM 16 bit mono a 24 kHz. I testi lunghi sono divisi in gruppi di frasi (max ~190 caratteri)."""
-        text = clean(text)
-        parts, cur = [], ''
-        for x in re.split(r'(?<=[.!?])\s+', text):
-            if cur and len(cur) + len(x) + 1 > 190:
-                parts.append(cur)
-                cur = x
-            else:
-                cur = f'{cur} {x}'.strip()
-        if cur:
-            parts.append(cur)
+        """PCM 16 bit mono a 24 kHz. I testi lunghi sono divisi in pezzi (vedi spezza)."""
+        parts = spezza(clean(text))
         out = []
         for i, p in enumerate(parts):
             if not re.search(r'\w', p):
                 continue
             out.append(self.chunk(p, kind))
             if i < len(parts) - 1:
-                out.append(np.zeros(int(SAMPLE_RATE * sentence), np.float32))
+                # pausa piena a fine frase, più breve dove la frase è stata divisa
+                fine = p.rstrip("'’")[-1:]
+                pausa = sentence if fine in '.!?' else 0.3 if fine in ';:' else 0.2
+                out.append(np.zeros(int(SAMPLE_RATE * pausa), np.float32))
         w = np.concatenate(out) if out else np.zeros(0, np.float32)
         return (np.clip(w, -1, 1) * 32767).astype('<i2').tobytes()
 
