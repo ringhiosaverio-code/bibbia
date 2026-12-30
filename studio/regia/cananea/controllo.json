@@ -1,23 +1,23 @@
 {
  "id": "cananea",
- "durata": 148.42,
- "attesa": 148.42,
- "inquadrature": 39,
- "peso": 12.8,
- "kb_video": 624,
+ "durata": 126.38,
+ "attesa": 126.38,
+ "inquadrature": 33,
+ "peso": 10.4,
+ "kb_video": 592,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.3,
-  "voce_su_ambiente": 26.5,
-  "durata": 148.4
+  "voce_su_musica": 15.9,
+  "voce_su_ambiente": 26.3,
+  "durata": 126.37
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   42,
-  131
+  132
  ],
- "volti": 0.85,
+ "volti": 0.82,
  "errori": []
 }
