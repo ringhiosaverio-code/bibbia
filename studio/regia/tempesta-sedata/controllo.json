@@ -1,16 +1,16 @@
 {
  "id": "tempesta-sedata",
- "durata": 135.62,
- "attesa": 135.62,
- "inquadrature": 33,
- "peso": 12.7,
- "kb_video": 687,
+ "durata": 108.17,
+ "attesa": 108.17,
+ "inquadrature": 28,
+ "peso": 8.8,
+ "kb_video": 590,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.4,
-  "voce_su_ambiente": 7.9,
-  "durata": 135.64
+  "voce_su_musica": 16.6,
+  "voce_su_ambiente": 7.8,
+  "durata": 108.16
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,8 +18,6 @@
   39,
   103
  ],
- "volti": 0.75,
- "errori": [
-  "volti poco visibili"
- ]
+ "volti": 0.76,
+ "errori": []
 }
