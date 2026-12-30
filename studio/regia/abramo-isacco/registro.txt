@@ -1,2 +1,2 @@
-abramo-isacco: 12 scene in 183 s
-abramo-isacco: 52 inquadrature, 194 s, dissolvenze 12, volti poco visibili [1, 14, 35]
+abramo-isacco: 12 scene in 107 s
+abramo-isacco: 46 inquadrature, 158 s, dissolvenze 12, volti poco visibili [13]
