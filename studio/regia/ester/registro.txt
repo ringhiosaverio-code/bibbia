@@ -1,2 +1,2 @@
-ester: 15 scene in 128 s
-ester: 51 inquadrature, 214 s, dissolvenze 18, volti poco visibili [31]
+ester: 15 scene in 69 s
+ester: 45 inquadrature, 173 s, dissolvenze 18, volti poco visibili []
