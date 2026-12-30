@@ -1,0 +1,23 @@
+{
+ "id": "magi",
+ "durata": 103.33,
+ "attesa": 103.33,
+ "inquadrature": 27,
+ "peso": 7.7,
+ "kb_video": 545,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 16.1,
+  "voce_su_ambiente": 24.4,
+  "durata": 103.32
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  119
+ ],
+ "volti": 0.86,
+ "errori": []
+}
