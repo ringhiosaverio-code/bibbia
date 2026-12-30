@@ -1,27 +1,27 @@
 {
  "episodes": {
   "samaritana": {
-   "v": "a75858e8",
+   "v": "5f1847ef",
    "hash": "1a343cab4cb441",
-   "bytes": 10873163,
+   "bytes": 9044879,
    "duration": 126.1
   },
   "davide-e-golia": {
-   "v": "89fa90b4",
+   "v": "9fce8538",
    "hash": "1fcf10bcac8b8c",
-   "bytes": 12730635,
+   "bytes": 9568858,
    "duration": 147.7
   },
   "elia": {
-   "v": "d4240223",
+   "v": "0562de37",
    "hash": "1c7db6333acc49",
-   "bytes": 12151184,
+   "bytes": 8715462,
    "duration": 140.8
   },
   "figliol-prodigo": {
-   "v": "44ff0f22",
+   "v": "9b35b627",
    "hash": "4dfee52262bce",
-   "bytes": 12169523,
+   "bytes": 10048748,
    "duration": 141.2
   },
   "pietro-acque": {
@@ -31,33 +31,33 @@
    "duration": 114.8
   },
   "zaccheo": {
-   "v": "973cce53",
+   "v": "e2e29877",
    "hash": "e529f34be9136",
-   "bytes": 10577286,
+   "bytes": 8101397,
    "duration": 123.0
   },
   "gedeone": {
-   "v": "8db55c70",
+   "v": "80a4907d",
    "hash": "1203e72da0fa78",
-   "bytes": 10851582,
+   "bytes": 8765168,
    "duration": 126.3
   },
   "bartimeo": {
-   "v": "816d5957",
+   "v": "cd44ce2a",
    "hash": "17766adf2901e6",
-   "bytes": 9820914,
+   "bytes": 7170491,
    "duration": 113.8
   },
   "getsemani": {
-   "v": "4b8b2ac9",
+   "v": "aeda5ea0",
    "hash": "16483cda3d6537",
-   "bytes": 10780571,
+   "bytes": 8006053,
    "duration": 125.2
   },
   "lebbroso": {
-   "v": "c00d8a36",
+   "v": "0da7d1f5",
    "hash": "166679d2606be5",
-   "bytes": 10863249,
+   "bytes": 8353022,
    "duration": 126.2
   },
   "emmaus": {
@@ -67,111 +67,111 @@
    "duration": 145.1
   },
   "maria-maddalena": {
-   "v": "4a6152e9",
+   "v": "98417f5b",
    "hash": "599375bcdb8f0",
-   "bytes": 12448939,
+   "bytes": 8886911,
    "duration": 145.0
   },
   "centurione": {
-   "v": "6ff0d1d4",
+   "v": "e490ecc9",
    "hash": "499c057d18f5a",
-   "bytes": 8993284,
+   "bytes": 7202437,
    "duration": 104.4
   },
   "giacobbe-lotta": {
-   "v": "358bad32",
+   "v": "dc5e1204",
    "hash": "ac6e6e7d39f4b",
-   "bytes": 12571665,
+   "bytes": 8728465,
    "duration": 146.2
   },
   "betesda": {
-   "v": "d552d570",
+   "v": "b58419be",
    "hash": "17819b97a30203",
-   "bytes": 9426349,
+   "bytes": 5989293,
    "duration": 109.2
   },
   "paralitico": {
-   "v": "68c3897b",
+   "v": "a089e15b",
    "hash": "1f46c4abab13ab",
-   "bytes": 10271988,
+   "bytes": 6651512,
    "duration": 119.2
   },
   "braccia-alzate": {
-   "v": "e1822839",
+   "v": "df676c70",
    "hash": "bdb3ee770a557",
-   "bytes": 10039214,
+   "bytes": 7269808,
    "duration": 116.5
   },
   "risurrezione": {
-   "v": "1deae092",
+   "v": "29a6569f",
    "hash": "12fcc106ad6200",
-   "bytes": 11874486,
+   "bytes": 9357723,
    "duration": 138.0
   },
   "paolo-e-sila": {
-   "v": "aa7a8059",
+   "v": "ada05b3f",
    "hash": "f77b5b8d8596",
-   "bytes": 12077164,
+   "bytes": 8031937,
    "duration": 140.5
   },
   "vedova-sarepta": {
-   "v": "855b9bb7",
+   "v": "58e1e766",
    "hash": "1990e1d50f7f38",
-   "bytes": 12696508,
+   "bytes": 7996320,
    "duration": 147.2
   },
   "tommaso": {
-   "v": "45f2dee5",
+   "v": "25e39d42",
    "hash": "1e3830478e174e",
-   "bytes": 11232383,
+   "bytes": 7894031,
    "duration": 130.2
   },
   "vedova-nain": {
-   "v": "fa688ce2",
+   "v": "e30ccb2c",
    "hash": "a71d840c6bcf6",
-   "bytes": 10936054,
+   "bytes": 7511796,
    "duration": 127.1
   },
   "cananea": {
-   "v": "3685f68d",
+   "v": "a0b97a8b",
    "hash": "a9404b917ec70",
-   "bytes": 10867405,
+   "bytes": 9481392,
    "duration": 126.4
   },
   "neemia": {
-   "v": "9e55efbd",
+   "v": "a827765c",
    "hash": "1991e46750333e",
-   "bytes": 13468563,
+   "bytes": 10874722,
    "duration": 183.4
   },
   "anna": {
-   "v": "6d7e5659",
+   "v": "14fdc753",
    "hash": "af82ef15a99ec",
-   "bytes": 11799384,
+   "bytes": 7316852,
    "duration": 137.1
   },
   "cinque-pani": {
-   "v": "ce399266",
+   "v": "38d5e013",
    "hash": "2ab8981cc5ebf",
-   "bytes": 10888405,
+   "bytes": 8379281,
    "duration": 126.6
   },
   "gerico": {
-   "v": "7496f02b",
+   "v": "a6d2f97e",
    "hash": "11bdeac031e6b4",
-   "bytes": 11670338,
+   "bytes": 10326827,
    "duration": 135.5
   },
   "giacobbe-betel": {
-   "v": "d5b3a46f",
+   "v": "a7aa47a3",
    "hash": "19b9f8fa49268b",
-   "bytes": 10977774,
+   "bytes": 7226470,
    "duration": 127.4
   },
   "fornace": {
-   "v": "e1947115",
+   "v": "81cb752a",
    "hash": "496f521a778a",
-   "bytes": 12375447,
+   "bytes": 9974724,
    "duration": 143.7
   },
   "naufragio": {
@@ -181,75 +181,75 @@
    "duration": 136.2
   },
   "agar": {
-   "v": "68346d2f",
+   "v": "dca20849",
    "hash": "14418d0c9fda5",
-   "bytes": 12304530,
+   "bytes": 8747623,
    "duration": 143.0
   },
   "manna": {
-   "v": "7de7434e",
+   "v": "e378ab10",
    "hash": "1e7e53b94fc3f",
-   "bytes": 11840495,
+   "bytes": 8185104,
    "duration": 138.1
   },
   "giona": {
-   "v": "0e91c2f4",
+   "v": "b99891f3",
    "hash": "182e8ff2913328",
-   "bytes": 13343006,
+   "bytes": 10628189,
    "duration": 156.5
   },
   "iairo": {
-   "v": "62b6b74c",
+   "v": "10531c65",
    "hash": "45e25b3b41587",
-   "bytes": 12325868,
+   "bytes": 9182160,
    "duration": 143.2
   },
   "lazzaro": {
-   "v": "11d816d2",
+   "v": "b34c7630",
    "hash": "83be2ca5ae34d",
-   "bytes": 12023863,
+   "bytes": 9093595,
    "duration": 139.8
   },
   "giosafat": {
-   "v": "29408325",
+   "v": "606f4c38",
    "hash": "1f26f2a3d7846a",
-   "bytes": 12224588,
+   "bytes": 9603245,
    "duration": 141.4
   },
   "pietro-carcere": {
-   "v": "73b3ff17",
+   "v": "b4263696",
    "hash": "7f4a06a7f8e34",
-   "bytes": 11602496,
+   "bytes": 8555926,
    "duration": 135.0
   },
   "giuseppe": {
-   "v": "0d22d4bc",
+   "v": "00a907d7",
    "hash": "139f3ce803bfdc",
-   "bytes": 11292712,
+   "bytes": 7404348,
    "duration": 131.4
   },
   "ossa-secche": {
-   "v": "40ca0af7",
+   "v": "7d65a834",
    "hash": "ea2cfc9d6846b",
-   "bytes": 11985928,
+   "bytes": 8074047,
    "duration": 138.8
   },
   "mefibosheth": {
-   "v": "5c8ed811",
+   "v": "e328497e",
    "hash": "867e66c3eeb82",
-   "bytes": 13370523,
+   "bytes": 8517080,
    "duration": 159.3
   },
   "noe": {
-   "v": "da09c091",
+   "v": "9f4547e4",
    "hash": "122b29de3144e0",
-   "bytes": 13188817,
+   "bytes": 10755701,
    "duration": 154.2
   },
   "samuele": {
-   "v": "67ac45ba",
+   "v": "561be94f",
    "hash": "d139a35f02a7",
-   "bytes": 10247332,
+   "bytes": 6247117,
    "duration": 118.8
   },
   "daniele": {
