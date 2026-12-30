@@ -1,23 +1,23 @@
 {
  "id": "tsiklag",
- "durata": 191.58,
- "attesa": 191.58,
- "inquadrature": 48,
+ "durata": 155.75,
+ "attesa": 155.75,
+ "inquadrature": 40,
  "peso": 12.8,
- "kb_video": 467,
+ "kb_video": 593,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.0,
-  "voce_su_ambiente": 19.5,
-  "durata": 191.58
+  "voce_su_musica": 15.3,
+  "voce_su_ambiente": 19.6,
+  "durata": 155.75
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   40,
-  124
+  126
  ],
- "volti": 0.81,
+ "volti": 0.83,
  "errori": []
 }
