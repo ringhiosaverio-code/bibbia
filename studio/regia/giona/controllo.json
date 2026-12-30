@@ -1,23 +1,23 @@
 {
  "id": "giona",
- "durata": 188.29,
- "attesa": 188.29,
- "inquadrature": 46,
+ "durata": 156.46,
+ "attesa": 156.46,
+ "inquadrature": 44,
  "peso": 12.7,
- "kb_video": 474,
+ "kb_video": 586,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 17.0,
-  "voce_su_ambiente": 12.1,
-  "durata": 188.29
+  "voce_su_musica": 17.3,
+  "voce_su_ambiente": 11.8,
+  "durata": 156.46
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  40,
-  111
+  41,
+  112
  ],
- "volti": 0.9,
+ "volti": 0.91,
  "errori": []
 }
