@@ -1,2 +1,2 @@
-pentecoste: 14 scene in 81 s
-pentecoste: 28 inquadrature, 109 s, dissolvenze 15, volti poco visibili []
+pentecoste: 14 scene in 72 s
+pentecoste: 30 inquadrature, 111 s, dissolvenze 15, volti poco visibili [14, 24]
