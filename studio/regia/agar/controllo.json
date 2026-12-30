@@ -1,16 +1,16 @@
 {
  "id": "agar",
- "durata": 172.12,
- "attesa": 172.12,
- "inquadrature": 42,
- "peso": 12.8,
- "kb_video": 528,
+ "durata": 142.96,
+ "attesa": 142.96,
+ "inquadrature": 37,
+ "peso": 11.7,
+ "kb_video": 592,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.4,
-  "voce_su_ambiente": 18.9,
-  "durata": 172.12
+  "voce_su_musica": 16.6,
+  "voce_su_ambiente": 19.1,
+  "durata": 142.95
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   42,
   136
  ],
- "volti": 0.86,
+ "volti": 0.87,
  "errori": []
 }
