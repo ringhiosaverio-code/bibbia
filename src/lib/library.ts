@@ -2,7 +2,7 @@
  * Le raccolte della pagina «Ascolta»: solo testi con la voce registrata. Si costruiscono una volta,
  * quando si apre la pagina (le storie e i copioni dei video si caricano solo allora).
  */
-import { MOMENTS, PRAYER_GROUPS, PRAYERS, PSALMS, STORY_BY_ID, THEMES, VERSES, VIDEOS } from '@/content';
+import { MOMENTS, PRAYER_GROUPS, PRAYERS, PSALMS, STORY_BY_ID, THEMES, VERSES, VIDEO_BY_STORY, VIDEOS } from '@/content';
 import { CATALOG } from '@/content/catalog';
 import { loadAllStories } from '@/content/loadStory';
 import { loadVideos } from '@/content/loadVideos';
@@ -11,6 +11,7 @@ import { getQuoted } from '@/lib/bible/quoted';
 import { formatRef, parseRef } from '@/lib/bible/reference';
 import { chapterSegments, prayerSegments, storySegments, verseSegments, type ListenSegment } from '@/lib/listen';
 import { recordedReading } from '@/lib/readAudio';
+import { cartoonOf, posterOf } from '@/lib/cartoons';
 import { videoAudio } from '@/lib/videoAudio';
 import type { Queue, Track } from '@/lib/audiobook';
 import type { IconName } from '@/types/content';
@@ -51,7 +52,10 @@ async function tales(): Promise<Collection[]> {
   const stories = new Map((await loadAllStories()).map((s) => [s.id, s]));
   const track = (id: string, title?: string): Track[] => {
     const s = stories.get(id);
-    return s ? reading(`storia-${id}`, title ?? s.title, 'Racconto', `/storie/${id}`, storySegments(s)) : [];
+    if (!s) return [];
+    const v = VIDEO_BY_STORY.get(id);
+    const cover = v && posterOf(v, id);
+    return reading(`storia-${id}`, title ?? s.title, 'Racconto', `/storie/${id}`, storySegments(s)).map((t) => (cover ? { ...t, cover } : t));
   };
   const categories = CATALOG.map((c) =>
     collection(
@@ -72,7 +76,7 @@ async function tales(): Promise<Collection[]> {
     VIDEOS.flatMap((v) => {
       const video = full.get(v.id);
       const a = video && videoAudio(video);
-      return a ? [{ id: `video-${v.id}`, title: v.title, kicker: 'Racconto del cartone', href: `/video/${v.id}`, src: a.src, duration: a.duration }] : [];
+      return a ? [{ id: `video-${v.id}`, title: v.title, kicker: 'Racconto del cartone', href: `/video/${v.id}`, src: a.src, duration: a.duration, cover: cartoonOf(v)?.poster }] : [];
     }),
   );
   return [all, cartoons, ...categories];

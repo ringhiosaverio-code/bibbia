@@ -835,3 +835,28 @@
   .cine-a { animation: none !important; }
   .cine-p, .cine-flash, .cine-rain { display: none; }
 }
+
+/* barra del tempo del lettore: la parte ascoltata è piena */
+.barra-audio {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: linear-gradient(to right, #fff var(--p, 0%), rgb(255 255 255 / 0.22) var(--p, 0%));
+}
+.barra-audio::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.4);
+}
+.barra-audio::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+}

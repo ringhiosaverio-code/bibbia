@@ -8,6 +8,7 @@ import { toast } from '@/components/ui/toast';
 import { cachedAudioUrl } from '@/lib/audioCache';
 import { playOrder } from '@/lib/playOrder';
 import { useTts } from '@/lib/tts';
+import type { IconName } from '@/types/content';
 
 export interface Track {
   id: string;
@@ -17,11 +18,16 @@ export interface Track {
   duration: number;
   /** pagina con il testo */
   href: string;
+  /** immagine del brano (fotogramma del cartone della storia), se c'è */
+  cover?: string;
 }
 
 export interface Queue {
   id: string;
   title: string;
+  /** aspetto della copertina quando il brano non ha un'immagine */
+  icon?: IconName;
+  section?: string;
   tracks: Track[];
 }
 
@@ -45,6 +51,11 @@ interface State {
   shuffle: boolean;
   repeat: boolean;
   rate: number;
+  /** timer per addormentarsi: minuti (fine a quell'ora) o fine del brano */
+  sleep: { until: number } | 'track' | null;
+  setSleep: (after: number | 'track' | null) => void;
+  /** salta al brano in quella posizione della coda */
+  jumpTo: (pos: number) => void;
   /** ultimo ascolto interrotto, per riprendere dal punto */
   saved: Saved | null;
   play: (queue: Queue, from?: number) => void;
@@ -97,10 +108,10 @@ function silenceOthers() {
 }
 
 export const useAudiobook = create<State>((set, get) => {
-  const prefs = typeof localStorage === 'undefined' ? null : read<{ shuffle: boolean; repeat: boolean; rate: number }>('ascolto-pref');
+  const prefs = typeof localStorage === 'undefined' ? null : read<{ shuffle: boolean; repeat: boolean; rate: number; v?: number }>('ascolto-pref');
   const savePrefs = () => {
     const { shuffle, repeat, rate } = get();
-    write('ascolto-pref', { shuffle, repeat, rate });
+    write('ascolto-pref', { shuffle, repeat, rate, v: 2 });
   };
   const track = () => {
     const { queue, order, pos } = get();
@@ -130,6 +141,16 @@ export const useAudiobook = create<State>((set, get) => {
       if (get().status === 'idle') return;
       set({ time: a.currentTime });
       if (Date.now() - lastSave > 4000) savePoint();
+      const { sleep } = get();
+      if (sleep && sleep !== 'track') {
+        // negli ultimi secondi la voce si abbassa piano (dove il telefono lo consente)
+        const left = sleep.until - Date.now();
+        a.volume = Math.max(0.05, Math.min(1, left / 12000));
+        if (left <= 0) {
+          get().setSleep(null);
+          get().pause();
+        }
+      }
     });
     a.addEventListener('loadedmetadata', () => {
       if (Number.isFinite(a.duration)) set({ duration: a.duration });
@@ -147,13 +168,20 @@ export const useAudiobook = create<State>((set, get) => {
         savePoint();
       }
     });
-    a.addEventListener('ended', () => advance(1));
+    a.addEventListener('ended', () => {
+      if (get().sleep !== 'track') return advance(1);
+      // fine del brano richiesta dal timer: il successivo resta pronto, in pausa
+      get().setSleep(null);
+      const { pos, order } = get();
+      if (pos + 1 < order.length) load(pos + 1, 0, false);
+      else finish();
+    });
     a.addEventListener('error', () => void recover());
     audio = a;
     return a;
   }
 
-  function load(pos: number, at = 0) {
+  function load(pos: number, at = 0, autoplay = true) {
     const { queue, order, rate } = get();
     const t = queue?.tracks[order[pos]];
     if (!queue || !t) return;
@@ -179,13 +207,14 @@ export const useAudiobook = create<State>((set, get) => {
         },
         { once: true },
       );
-    set({ pos, time: at, duration: t.duration, status: 'playing' });
-    a.play().catch((e: DOMException) => {
+    set({ pos, time: at, duration: t.duration, status: autoplay ? 'playing' : 'paused' });
+    if (autoplay) a.play().catch((e: DOMException) => {
       // gli altri errori arrivano anche come evento «error»
       if (id !== loadId || e?.name !== 'NotAllowedError') return;
       set({ status: 'paused' });
       toast('Tocca ▶ per avviare l’ascolto', 'info');
     });
+    switching = autoplay;
     mediaSession(t, queue.title);
     write('ascolto-punto', { pos, time: at });
     void prepare(pos);
@@ -242,6 +271,7 @@ export const useAudiobook = create<State>((set, get) => {
   function finish() {
     loadId++;
     audio?.pause();
+    get().setSleep(null);
     set({ status: 'idle', queue: null, saved: null });
     write('ascolto-punto', null);
     toast('Hai ascoltato tutta la raccolta');
@@ -292,7 +322,9 @@ export const useAudiobook = create<State>((set, get) => {
     duration: 0,
     shuffle: prefs?.shuffle ?? false,
     repeat: prefs?.repeat ?? false,
-    rate: prefs && RATES.includes(prefs.rate) ? prefs.rate : 1,
+    // si parte a 1×: le velocità scelte prima (quando la voce era accelerata) non valgono più
+    rate: prefs?.v === 2 && RATES.includes(prefs.rate) ? prefs.rate : 1,
+    sleep: null,
     saved: typeof localStorage === 'undefined' ? null : readSaved(),
     play: (queue, from) => {
       const n = queue.tracks.length;
@@ -314,6 +346,8 @@ export const useAudiobook = create<State>((set, get) => {
     },
     resume: () => {
       if (get().status !== 'paused' || !audio) return;
+      const { sleep } = get();
+      if (sleep && sleep !== 'track' && sleep.until <= Date.now()) get().setSleep(null);
       silenceOthers();
       set({ status: 'playing' });
       audio.play().catch(() => set({ status: 'paused' }));
@@ -334,6 +368,14 @@ export const useAudiobook = create<State>((set, get) => {
       audio?.removeAttribute('src');
       audio?.load();
       set({ status: 'idle', queue: null, saved: { queue, order, pos, time } });
+      get().setSleep(null);
+    },
+    jumpTo: (k) => {
+      if (get().queue && k >= 0 && k < get().order.length) load(k);
+    },
+    setSleep: (after) => {
+      if (audio) audio.volume = 1;
+      set({ sleep: typeof after === 'number' ? { until: Date.now() + after * 60000 } : after });
     },
     next: () => advance(1),
     prev: () => {
@@ -378,7 +420,8 @@ function mediaSession(t: Track, album: string) {
   try {
     const ms = navigator.mediaSession;
     const s = () => useAudiobook.getState();
-    ms.metadata = new MediaMetadata({ title: t.title, artist: 'La Parola', album, artwork: [{ src: `${import.meta.env.BASE_URL}icons/icon-512.png`, sizes: '512x512', type: 'image/png' }] });
+    const art = t.cover ? { src: t.cover, sizes: '1280x720', type: 'image/jpeg' } : { src: `${import.meta.env.BASE_URL}icons/icon-512.png`, sizes: '512x512', type: 'image/png' };
+    ms.metadata = new MediaMetadata({ title: t.title, artist: 'La Parola', album, artwork: [art] });
     ms.setActionHandler('play', () => s().resume());
     ms.setActionHandler('pause', () => s().pause());
     ms.setActionHandler('previoustrack', () => s().prev());

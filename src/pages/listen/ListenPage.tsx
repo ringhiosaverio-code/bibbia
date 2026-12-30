@@ -1,11 +1,11 @@
 import { Suspense, use, useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
-import { Check, ChevronDown, Download, FileText, Pause, Play, Repeat, RotateCcw, Shuffle, SkipBack, SkipForward, Trash2 } from 'lucide-react';
+import { useSearchParams } from 'react-router';
+import { Check, ChevronDown, Download, Play, RotateCcw, Shuffle, Trash2 } from 'lucide-react';
 import { Page, PageTitle, TopBar } from '@/components/layout/TopBar';
 import { ContentIcon } from '@/components/ContentIcon';
 import { toast } from '@/components/ui/toast';
 import { Section } from '@/components/ui/primitives';
-import { RATES, useAudiobook } from '@/lib/audiobook';
+import { useAudiobook } from '@/lib/audiobook';
 import { loadLibrary, type Collection, type Section as SectionId } from '@/lib/library';
 import { canDownload, download, downloaded, isDownloaded, removeDownloads } from '@/lib/offlineAudio';
 import { clock } from '@/lib/cartoons';
@@ -22,8 +22,7 @@ export function ListenPage() {
     <>
       <TopBar title="Ascolta" />
       <Page>
-        <PageTitle title="Ascolta" text="Come un audiolibro: un brano dopo l’altro, in ordine o a caso, anche a schermo spento. Puoi scaricare le raccolte e ascoltarle senza rete." />
-        <NowPlaying />
+        <PageTitle title="Ascolta" text="Come un audiolibro: un brano dopo l’altro, in ordine o a caso, anche a schermo spento. Tocca la barra in basso per aprire il lettore; le raccolte si possono scaricare e ascoltare senza rete." />
         <Resume />
         <Mode />
         <Suspense fallback={<p className="mt-8 text-center text-muted">Preparo le raccolte…</p>}>
@@ -31,55 +30,6 @@ export function ListenPage() {
         </Suspense>
       </Page>
     </>
-  );
-}
-
-function NowPlaying() {
-  const { queue, order, pos, status, time, duration, shuffle, repeat, rate, resume, pause, next, prev, seek, setShuffle, setRepeat, setRate } = useAudiobook();
-  if (!queue || status === 'idle') return null;
-  const t = queue.tracks[order[pos]];
-  const toggle = (on: boolean) => `grid size-11 place-items-center rounded-full ${on ? 'bg-gold-soft text-night' : 'text-white/80 hover:bg-white/10'}`;
-  return (
-    <section aria-label="Ora in ascolto" className="mb-5 animate-fade-up rounded-[var(--radius-card)] bg-night p-5 text-white shadow-lift">
-      <p className="text-[0.78rem] font-semibold text-gold-soft">
-        {[t.kicker === queue.title ? '' : t.kicker, `${pos + 1} di ${queue.tracks.length}`, queue.title].filter(Boolean).join(' · ')}
-      </p>
-      <h2 className="mt-1 font-display text-xl font-bold leading-snug">{t.title}</h2>
-      <input type="range" min={0} max={Math.max(1, Math.floor(duration))} value={Math.floor(time)} onChange={(e) => seek(Number(e.target.value))} aria-label="Posizione nel brano" className="mt-4 w-full accent-[var(--color-gold-soft)]" />
-      <div className="flex justify-between text-[0.72rem] tabular-nums text-white/60">
-        <span>{clock(time)}</span>
-        <span>{clock(duration)}</span>
-      </div>
-      <div className="mt-2 flex items-center justify-between">
-        <button onClick={() => setShuffle(!shuffle)} className={toggle(shuffle)} aria-pressed={shuffle} aria-label="Casuale">
-          <Shuffle className="size-5" />
-        </button>
-        <button onClick={prev} className="rounded-full p-3 hover:bg-white/10" aria-label="Brano precedente">
-          <SkipBack className="size-6" />
-        </button>
-        <button onClick={status === 'playing' ? pause : resume} className="grid size-16 place-items-center rounded-full bg-gold-soft text-night active:scale-95" aria-label={status === 'playing' ? 'Pausa' : 'Riprendi'}>
-          {status === 'playing' ? <Pause className="size-7" /> : <Play className="ml-0.5 size-7" />}
-        </button>
-        <button onClick={next} className="rounded-full p-3 hover:bg-white/10" aria-label="Brano successivo">
-          <SkipForward className="size-6" />
-        </button>
-        <button onClick={() => setRepeat(!repeat)} className={toggle(repeat)} aria-pressed={repeat} aria-label="Ripeti la raccolta">
-          <Repeat className="size-5" />
-        </button>
-      </div>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-1.5" role="group" aria-label="Velocità">
-          {RATES.map((r) => (
-            <button key={r} onClick={() => setRate(r)} aria-pressed={rate === r} className={`rounded-full px-2.5 py-1 text-[0.75rem] font-semibold tabular-nums ${rate === r ? 'bg-white text-night' : 'bg-white/10 text-white/80'}`}>
-              {String(r).replace('.', ',')}×
-            </button>
-          ))}
-        </div>
-        <Link to={t.href} className="inline-flex items-center gap-1.5 text-[0.82rem] font-semibold text-gold-soft">
-          <FileText className="size-4" /> Leggi il testo
-        </Link>
-      </div>
-    </section>
   );
 }
 

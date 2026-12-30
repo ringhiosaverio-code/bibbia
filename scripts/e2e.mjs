@@ -643,10 +643,22 @@ async function main() {
   };
   await ap.getByRole('button', { name: 'Ascolta Prima di dormire' }).click();
   if (!(await suona())) fail('Ascolta: la raccolta non parte');
+  // la barra in basso si apre nel lettore a tutto schermo, come in un'app di musica
+  const lettoreAperto = ap.getByRole('dialog', { name: 'Ora in ascolto' });
+  const apri = () => ap.getByRole('button', { name: /^Apri il lettore/ }).click();
+  await apri();
+  if (!(await lettoreAperto.waitFor({ timeout: 5000 }).then(() => true, () => false))) fail('Ascolta: il lettore non si apre');
   await finisci('in ordine');
-  await ap.getByRole('group', { name: 'Ordine di ascolto' }).getByRole('button', { name: 'Casuale' }).click();
-  if ((await ap.getByRole('button', { name: 'Casuale' }).first().getAttribute('aria-pressed')) !== 'true') fail('Ascolta: «Casuale» non si attiva');
+  await lettoreAperto.getByRole('button', { name: 'Casuale' }).click();
+  if ((await lettoreAperto.getByRole('button', { name: 'Casuale' }).getAttribute('aria-pressed')) !== 'true') fail('Ascolta: «Casuale» non si attiva');
   await finisci('casuale');
+  await lettoreAperto.getByRole('button', { name: 'Timer per addormentarsi' }).click();
+  await lettoreAperto.getByRole('button', { name: '10 min' }).click();
+  if (!(await lettoreAperto.getByRole('button', { name: 'Timer per addormentarsi' }).textContent()).includes('10 min')) fail('Ascolta: il timer non parte');
+  await ap.screenshot({ path: `${OUT}/16-lettore.png` });
+  await ap.goBack();
+  if (!(await lettoreAperto.waitFor({ state: 'detached', timeout: 5000 }).then(() => true, () => false))) fail('Ascolta: «indietro» non chiude il lettore');
+  if (!(await suona())) fail('Ascolta: chiudendo il lettore la voce si ferma');
   await ap.getByRole('button', { name: /^Scarica Prima di dormire/ }).click();
   if (!(await ap.getByRole('button', { name: 'Scaricata: togli Prima di dormire' }).waitFor({ timeout: 40000 }).then(() => true, () => false))) fail('Ascolta: lo scarico non finisce');
   await ap.screenshot({ path: `${OUT}/15-ascolta.png` });
@@ -654,7 +666,9 @@ async function main() {
   await lettore.setOffline(true);
   await ap.getByRole('button', { name: 'Ascolta Prima di dormire' }).click();
   if (!(await suona())) fail('Ascolta: senza rete la raccolta scaricata non parte');
+  await apri();
   await finisci('senza rete');
+  await lettoreAperto.getByRole('button', { name: 'Chiudi il lettore' }).click();
   await lettore.setOffline(false);
   // senza rete le richieste fallite sono previste
   errors.splice(noti, errors.length, ...errors.slice(noti).filter((e) => !e.includes('ERR_INTERNET_DISCONNECTED')));
