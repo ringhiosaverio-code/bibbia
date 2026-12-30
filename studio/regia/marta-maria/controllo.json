@@ -1,0 +1,23 @@
+{
+ "id": "marta-maria",
+ "durata": 93.21,
+ "attesa": 93.21,
+ "inquadrature": 25,
+ "peso": 7.7,
+ "kb_video": 594,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.2,
+  "voce_su_ambiente": 31.9,
+  "durata": 93.22
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  141
+ ],
+ "volti": 0.88,
+ "errori": []
+}
