@@ -1,16 +1,16 @@
 {
  "id": "iairo",
- "durata": 177.08,
- "attesa": 177.08,
- "inquadrature": 45,
- "peso": 12.8,
- "kb_video": 511,
+ "durata": 143.21,
+ "attesa": 143.21,
+ "inquadrature": 39,
+ "peso": 11.8,
+ "kb_video": 592,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.8,
-  "voce_su_ambiente": 22.6,
-  "durata": 177.09
+  "voce_su_musica": 15.6,
+  "voce_su_ambiente": 22.9,
+  "durata": 143.19
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,8 @@
   40,
   138
  ],
- "volti": 0.78,
- "errori": []
+ "volti": 0.74,
+ "errori": [
+  "volti poco visibili"
+ ]
 }
