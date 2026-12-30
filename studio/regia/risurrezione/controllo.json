@@ -1,16 +1,16 @@
 {
  "id": "risurrezione",
- "durata": 169.33,
- "attesa": 169.33,
- "inquadrature": 42,
- "peso": 12.7,
- "kb_video": 536,
+ "durata": 137.96,
+ "attesa": 137.96,
+ "inquadrature": 34,
+ "peso": 11.3,
+ "kb_video": 592,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.4,
+  "voce_su_musica": 14.8,
   "voce_su_ambiente": 23.8,
-  "durata": 169.34
+  "durata": 137.97
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   42,
   129
  ],
- "volti": 0.78,
+ "volti": 0.84,
  "errori": []
 }
