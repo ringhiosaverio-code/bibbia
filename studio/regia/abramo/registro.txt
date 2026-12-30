@@ -1,2 +1,2 @@
-abramo: 15 scene in 108 s
-abramo: 49 inquadrature, 198 s, dissolvenze 14, volti poco visibili [38]
+abramo: 15 scene in 69 s
+abramo: 43 inquadrature, 158 s, dissolvenze 14, volti poco visibili []
