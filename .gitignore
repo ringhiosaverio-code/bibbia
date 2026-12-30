@@ -22,3 +22,6 @@ public/video-files/.*.tmp.wav
 studio/assets
 studio/out
 studio/**/__pycache__
+
+# file temporanei della ricompressione dei cartoni (studio/serie/ricomprimi.py)
+public/cartoni/*.nuovo.mp4
