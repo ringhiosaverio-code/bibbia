@@ -1,0 +1,23 @@
+{
+ "id": "crocifissione",
+ "durata": 126.12,
+ "attesa": 126.12,
+ "inquadrature": 37,
+ "peso": 7.5,
+ "kb_video": 422,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.1,
+  "voce_su_ambiente": 19.1,
+  "durata": 126.11
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  42,
+  125
+ ],
+ "volti": 0.89,
+ "errori": []
+}
