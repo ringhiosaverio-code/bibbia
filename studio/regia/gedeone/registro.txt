@@ -1,2 +1,2 @@
-gedeone: 13 scene in 87 s
-gedeone: 38 inquadrature, 152 s, dissolvenze 11, volti poco visibili []
+gedeone: 13 scene in 66 s
+gedeone: 36 inquadrature, 126 s, dissolvenze 11, volti poco visibili [5, 24]
