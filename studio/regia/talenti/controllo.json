@@ -1,0 +1,23 @@
+{
+ "id": "talenti",
+ "durata": 127.71,
+ "attesa": 127.71,
+ "inquadrature": 31,
+ "peso": 10.5,
+ "kb_video": 592,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 14.9,
+  "voce_su_ambiente": 22.4,
+  "durata": 127.7
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  118
+ ],
+ "volti": 0.81,
+ "errori": []
+}
