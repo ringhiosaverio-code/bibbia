@@ -37,6 +37,7 @@ class AnimaleSemplice:
         self.L, self.s, self.at, self.yaw, self.k, self.seme, self.posa = L, self.SPECIE[specie], V(*at), yaw, scala, seme, posa
         s = self.s
         self.nome = specie
+        self.testa_at = self.at + V(0, 0, .8 * scala)
         c, cz, ct = lin(s['c']), lin(s['zampe']), lin(s['testa'])
         l, h, w = s['l'], s['h'], s['w']
         self.gamba = h - w * 1.05
@@ -825,9 +826,9 @@ def agnello():
     for x in (-1, 1):
         P.add('liscio', G.tubo([[.035 + x * .040, .262, .105], [.035 + x * .085, .250, .080]], [.017, .006], muso, 8))     # orecchie
         P.add('scuro', G.sfera(.0085, lin('#241a12'), 6, 8).move((.062 + x * .014, .310, .102)))                              # occhi
-    for y in (-.15, -.07, .07, .14):                                               # zampe piegate in avanti
-        P.add('liscio', G.tubo([[.05, y, -.03], [.13, y, -.07], [.17, y, -.17]], [.022, .017, .014], muso, 8))
-        P.add('scuro', G.sfera(.017, zoccolo, 6, 8).move((.17, y, -.175)))
+    for y in (-.19, -.12, .12, .19):                                               # zampe lanose, corte, ai lati sopra le spalle
+        P.add('panno', G.tubo([[.03, y, -.02], [.14, y * 1.08, -.04], [.165, y * 1.12, -.13]], [.036, .029, .022], lana, 10))
+        P.add('scuro', G.sfera(.021, zoccolo, 6, 8).move((.168, y * 1.12, -.148)))
     P.add('panno', G.sfera(.045, lana, 10, 12).move((-.01, -.21, .02)))
     return P
 

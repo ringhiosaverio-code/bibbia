@@ -198,6 +198,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}                  # i piani di ripresa arrivano con i provini, dopo il commit di partenza
           sparse-checkout: |
             studio
             scripts/video-audio

@@ -58,7 +58,8 @@ class Voce:
         self.pose = []
         for k, p in enumerate(w[1].split('/')):
             m = re.match(r'^([a-z]+)(?:\.(\d+))?$', p)
-            self.pose.append((m[1], None if not m[2] else S.tempo(float('0.' + m[2]))))
+            quando = m[2] or ('5' if k else None)              # posa/altra senza momento: cambia a metà scena, come nell'app
+            self.pose.append((m[1], None if not quando else S.tempo(float('0.' + quando))))
         a, _, b = w[2].partition('>')
         self.x, self.x1 = float(a), float(b) if b else float(a)
         for q in w[3:]:
@@ -728,7 +729,7 @@ class Presa:
                 q = (g + g2) / 2 + U * .05
                 self.m.muovi(q, M(-Lf, F, U), k)
             elif mo == 'collo':
-                self.m.muovi(ch + U * .24 - F * .07, M(F, Lf, U), k)
+                self.m.muovi(ch + U * .29 - F * .045, M(F, Lf, U), k * 1.12)
             else:
                 q = ch + U * .20 - Lf * .16 - F * .03
                 self.m.muovi(q, M(F, Lf, U), k)

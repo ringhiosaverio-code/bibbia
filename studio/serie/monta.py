@@ -312,9 +312,9 @@ def copertina(sid, P):
     d = OUT / sid
     Q = P['q']
     s, *r = SCELTE['cartoni'].get(sid) or (None, 0, 0, 1)
-    if s is not None:
-        q = next(q for q in Q if q['f0'] / FPS <= s < (q['f0'] + q['n']) / FPS)
-    else:
+    q = None if s is None else next((q for q in Q if q['f0'] / FPS <= s < (q['f0'] + q['n']) / FPS), None)
+    if q is None:                                             # nessuna scelta, o il film rifatto ora è più corto del momento scelto
+        s, r = None, (r if s is None else (0, 0, 1))
         p = {'gruppo': 1.0, 'spalla': .8, 'mezza': 1.05, 'primo': .7, 'carrellata': .9, 'totale': .35, 'evento': .6}
         q = max(Q, key=lambda q: p.get(q['tipo'], .2) + q['voto'][0] * .8 - 2 * q['voto'][3] + (.15 if q['film'] > 1 else 0) - (.5 if q.get('ricordo') else 0) - (1 if P['linea']['scene'][q['film']].get('vuota') else 0))
     ims = list(leggi(d / 'q' / f"{q['k']:03d}.mp4"))

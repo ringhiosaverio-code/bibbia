@@ -75,6 +75,7 @@ def piega(H, T, a, b, verso):
 class Animale:
     def __init__(self, L, specie, at=(0, 0, 0), yaw=0.0, scala=1.0, seme=0, posa='sta', guarda=None):
         self.L, self.nome, self.at, self.yaw, self.k, self.seme, self.posa = L, specie, V(*at), yaw, scala, seme, posa
+        self.testa_at = self.at + V(0, 0, .8 * scala)      # serve a chi lo guarda prima del primo movimento
         self.d, self.o = carica(specie), MODI[specie]
         self.J = {b: self.d['J'][i] for i, b in enumerate(self.d['ossa'])}
         r = np.random.default_rng(seme * 7 + 1)
