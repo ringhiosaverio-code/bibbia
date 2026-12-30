@@ -42,18 +42,18 @@ SILENCE_TOKEN = 4299
 TOKEN_SAMPLES = 960          # 25 token al secondo
 LEAD_TOKENS = 4
 
-# Tono per tipo di scena: enfasi (exaggeration), guida (cfg), temperatura, ritmo (tempo>1 = più svelto)
-# Versione 2: circa 1,25 volte più svelta della prima e più mossa; non si rallenta mai con Rubber Band,
-# perché allungare il suono è ciò che lo rendeva metallico.
+# Tono per tipo di scena: enfasi (exaggeration), guida (cfg), temperatura. Il ritmo è quello naturale del modello
+# (tempo=1): accelerare il suono con Rubber Band lo rendeva metallico.
 STYLE = {
-    'intro':   dict(exaggeration=0.55, cfg=0.45, temperature=0.70, tempo=1.15),
-    'story':   dict(exaggeration=0.55, cfg=0.45, temperature=0.70, tempo=1.15),
-    'word':    dict(exaggeration=0.42, cfg=0.45, temperature=0.65, tempo=1.12),
-    'message': dict(exaggeration=0.50, cfg=0.45, temperature=0.70, tempo=1.14),
-    'prayer':  dict(exaggeration=0.42, cfg=0.45, temperature=0.65, tempo=1.11),
+    'intro':   dict(exaggeration=0.55, cfg=0.45, temperature=0.70, tempo=1.0),
+    'story':   dict(exaggeration=0.55, cfg=0.45, temperature=0.70, tempo=1.0),
+    'word':    dict(exaggeration=0.42, cfg=0.45, temperature=0.65, tempo=1.0),
+    'message': dict(exaggeration=0.50, cfg=0.45, temperature=0.70, tempo=1.0),
+    'prayer':  dict(exaggeration=0.42, cfg=0.45, temperature=0.65, tempo=1.0),
 }
-# le letture dell'app (preghiere, storie) restano distese, al ritmo naturale del modello
-STYLE['reading'] = dict(exaggeration=0.50, cfg=0.45, temperature=0.65, tempo=1.0)
+# le letture dell'app sono da ascoltare per rilassarsi: meno enfasi e guida (voce più posata e regolare)
+STYLE['calma'] = dict(exaggeration=0.40, cfg=0.40, temperature=0.62, tempo=1.0)
+STYLE['calma-preghiera'] = dict(exaggeration=0.35, cfg=0.38, temperature=0.60, tempo=1.0)
 
 
 def punc_norm(text):

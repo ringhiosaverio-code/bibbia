@@ -2,7 +2,7 @@
 Registra le letture dell'app (storie, preghiere, salmi, versetti del giorno) con la voce neurale
 Kokoro «Sara» (voice_kokoro.py, offline e gratuita). Con --narratrice usa invece la voce dei
 video-racconti (Chatterbox, voice.py): più bella ma circa 7 minuti di calcolo per minuto di audio,
-perciò la registra la fabbrica (studio/remoto/letture.sh). Quelle letture hanno "v": 2 nel registro.
+perciò la registra la fabbrica (studio/remoto/letture.sh). Quelle letture hanno il numero di versione ("v") nel registro.
 
 Uso semplice (un solo processo):
   node scripts/video-audio/export-readings.mjs /tmp/readings.json
@@ -25,8 +25,12 @@ try:
 except ImportError:  # in fabbrica è installata solo la voce della narratrice (--narratrice)
     Voice = VOICE = Choir = None
 
-# con --narratrice il tono cambia secondo il contenuto, come nei video
-KINDS = {'storia': 'story', 'preghiera': 'prayer', 'percorso': 'prayer', 'salmo': 'word', 'versetto': 'word'}
+# con --narratrice: tono calmo, un poco più raccolto nelle preghiere
+KINDS = {'storia': 'calma', 'preghiera': 'calma-preghiera', 'percorso': 'calma-preghiera', 'salmo': 'calma', 'versetto': 'calma'}
+VERSIONE = 3                # cambiarla fa registrare di nuovo tutto e scarica l'audio nuovo sui telefoni (?v=)
+PAUSA_FRASE = 0.6           # secondi di respiro tra una frase e l'altra
+# un filo più calda e meno pungente sulle consonanti
+CALDA = 'highpass=f=60,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3400:t=q:w=1.2:g=-1.5,highshelf=f=7500:g=-2'
 GRUPPI = {'preghiere': ('preghiera', 'percorso'), 'resto': ('storia', 'salmo', 'versetto')}
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,7 +63,7 @@ def record(voice, it, mp3, kind=None):
             _choir = _choir or Choir(voice)
             pcm += _choir.pcm(seg['t'])
         elif kind:
-            pcm += voice.pcm(seg['t'], kind)
+            pcm += voice.pcm(seg['t'], kind, PAUSA_FRASE)
         else:
             pcm += voice.pcm(seg['t'])
         pcm += silence(seg.get('pause') or 0)
@@ -68,7 +72,7 @@ def record(voice, it, mp3, kind=None):
     tmp = mp3.with_suffix('.tmp.mp3')
     subprocess.run(
         ['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-',
-         '-codec:a', 'libmp3lame', '-b:a', '32k', '-ar', '24000', '-ac', '1', str(tmp)],
+         *(['-af', CALDA] if kind else []), '-codec:a', 'libmp3lame', '-q:a', '7', '-ar', '24000', '-ac', '1', str(tmp)],
         input=bytes(pcm), check=True)
     tmp.rename(mp3)
     print(f"{it['label']}: {duration:.1f} s, {mp3.stat().st_size // 1024} KB", flush=True)
@@ -133,7 +137,7 @@ def narratrice(a, all_items, items, parts):
     motore.ATTEMPTS = 6
     Narratrice = motore.Voice
     wanted = GRUPPI[a.gruppo] if a.gruppo else tuple(KINDS)
-    todo = [it for it in all_items if it['label'].split()[0] in wanted and items.get(it['key'], {}).get('v') != 2]
+    todo = [it for it in all_items if it['label'].split()[0] in wanted and items.get(it['key'], {}).get('v') != VERSIONE]
     k, n = map(int, a.worker.split('/'))
     size = lambda it: sum(len(s if isinstance(s, str) else s['t']) for s in it['segments'])
     bins = [[] for _ in range(n)]
@@ -148,7 +152,7 @@ def narratrice(a, all_items, items, parts):
         info = parts / f"{it['key']}.json"
         if not info.exists():
             res = record(voice, it, parts / f"{it['key']}.mp3", KINDS[it['label'].split()[0]])
-            info.write_text(json.dumps({**res, 'v': 2}))
+            info.write_text(json.dumps({**res, 'v': VERSIONE}))
         print(f'{a.worker}: {i}/{len(bins[k - 1])}', flush=True)
     bad = sum(s > 0.04 for s in voice.scores)
     print(f'{a.worker}: {len(voice.scores)} frasi, {bad} da riascoltare', flush=True)

@@ -4,7 +4,7 @@ voce narrante (vedi voice.py). È una voce sintetica, Kokoro «Sara» (if_sara, 
 nessuna voce di persona reale viene imitata.
 
 Uso: python make_reference.py <cartella-kokoro> [file-di-uscita]
-<cartella-kokoro> contiene kokoro-v1.0.int8.onnx e voices-v1.0.bin (da github.com/thewh1teagle/kokoro-onnx).
+<cartella-kokoro> contiene kokoro-v1.0.onnx (non la versione a 8 bit, che suona metallica) e voices-v1.0.bin (da github.com/thewh1teagle/kokoro-onnx).
 Pacchetti Python: kokoro-onnx numpy soundfile
 """
 import sys
@@ -23,7 +23,7 @@ PARTS = [
 def main():
     folder = Path(sys.argv[1])
     dest = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).with_name('voce-riferimento.wav')
-    k = Kokoro(str(folder / 'kokoro-v1.0.int8.onnx'), str(folder / 'voices-v1.0.bin'))
+    k = Kokoro(str(folder / 'kokoro-v1.0.onnx'), str(folder / 'voices-v1.0.bin'))
     out, sr = [], 24000
     for p in PARTS:
         s, sr = k.create(p, voice='if_sara', speed=0.9, lang='it')
