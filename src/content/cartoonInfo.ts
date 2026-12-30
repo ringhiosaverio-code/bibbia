@@ -47,6 +47,54 @@ export const CARTOON_ONLY_NAMES: Record<string, string> = {
 };
 
 export const CARTOON_INFO: Record<string, CartoonInfo> = {
+  'ansia-gigli': {
+    about: "Gesù, seduto sul monte, parla a chi è preoccupato per il domani: indica gli uccelli del cielo e i fiori del campo.",
+    teaching: "Porta un giorno alla volta: il domani è nelle mani del Padre.",
+    characters: ["gesu"],
+    categories: ["vita-di-gesu", "fede-coraggio"],
+  },
+  'venite-a-me': {
+    about: "Gesù vede la gente stanca e sfinita e la invita ad andare da lui con tutti i suoi pesi.",
+    teaching: "Non devi portare tutto da solo: c'è chi porta il peso con te.",
+    characters: ["gesu"],
+    categories: ["vita-di-gesu", "perdono-speranza"],
+  },
+  'pecora-smarrita': {
+    about: "Un pastore lascia le novantanove pecore per cercare l'unica che si è persa, e quando la trova la porta a casa sulle spalle.",
+    teaching: "Quando ti perdi, vali la strada che serve per ritrovarti.",
+    characters: ["gesu", "pastore-della-parabola"],
+    categories: ["parabole", "perdono-speranza"],
+  },
+  'talenti': {
+    about: "Tre servitori ricevono i beni del padrone. Due li mettono in gioco, uno ha paura e seppellisce il suo.",
+    teaching: "La paura di sbagliare non deve farti nascondere quello che hai.",
+    characters: ["gesu"],
+    categories: ["parabole", "fede-coraggio"],
+  },
+  'battesimo': {
+    about: "Gesù scende nel Giordano e, prima di ogni impresa, una voce dal cielo lo chiama Figlio amato.",
+    teaching: "Il tuo valore viene prima di qualsiasi risultato.",
+    characters: ["gesu", "giovanni-battista"],
+    categories: ["vita-di-gesu"],
+  },
+  'marta-maria': {
+    about: "Marta corre tra mille faccende, Maria si siede ad ascoltare. Gesù chiama Marta per nome e la invita a fermarsi.",
+    teaching: "Una cosa alla volta, e prima di tutto il tempo per ascoltare.",
+    characters: ["gesu", "marta", "maria-di-betania"],
+    categories: ["vita-di-gesu", "donne"],
+  },
+  'donna-perdonata': {
+    about: "Una donna giudicata da tutti piange ai piedi di Gesù. Lui non la riduce al suo passato e la manda in pace.",
+    teaching: "Tu non sei il tuo errore: si può ricominciare.",
+    characters: ["gesu", "simone-il-fariseo"],
+    categories: ["vita-di-gesu", "perdono-speranza", "donne"],
+  },
+  'io-sono-con-voi': {
+    about: "Sul monte in Galilea alcuni adorano e altri dubitano. Gesù si avvicina e promette di restare con loro tutti i giorni.",
+    teaching: "Si può partire anche con i dubbi: non si parte da soli.",
+    characters: ["gesu", "pietro", "tommaso"],
+    categories: ["vita-di-gesu", "apostoli", "fede-coraggio"],
+  },
   // ------------------------------------------------------------------ Antico Testamento
   noe: {
     about: "Noè costruisce l'arca e vi entra con la famiglia e gli animali. Poi vengono la pioggia, le acque che coprono la terra e una lunga attesa, fino alla colomba che torna con una foglia d'ulivo.",

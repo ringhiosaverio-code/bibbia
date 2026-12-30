@@ -1,3 +1,4 @@
+import { NT_VIDEOS } from './videosNt';
 import type { VideoStory } from '@/types/content';
 import { NEW_VIDEOS } from './videosNew';
 
@@ -2646,6 +2647,7 @@ export const VIDEOS: VideoStory[] = [
     ],
   },
   ...NEW_VIDEOS.insicurezza,
+  ...NT_VIDEOS,
 ];
 
 export const VIDEO_BY_ID = new Map(VIDEOS.map((v) => [v.id, v]));

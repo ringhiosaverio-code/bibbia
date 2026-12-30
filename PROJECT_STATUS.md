@@ -3,6 +3,15 @@
 Stato del progetto dopo l'ultimo ciclo di lavoro: **upgrade cinematografico dei video-racconti** (regia di camera, volti ed espressioni, gesti sincronizzati con la voce, musica e suoni d'ambiente, tre modalità di visione, nuovi MP4).
 Data: 17 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo principale del repository: ogni push esegue test e build con GitHub Actions e pubblica il sito (https://ringhiosaverio-code.github.io/bibbia/).
 
+## Ciclo del 29-30 dicembre 2026: nuovi cartoni, voce più svelta, preghiere
+
+- **8 cartoni nuovi** del Nuovo Testamento (65 in tutto): Gli uccelli e i gigli, Venite a me, La pecora smarrita, I talenti, Il battesimo, Marta e Maria, La donna perdonata, Io sono con voi.
+- **Voce narrante** rifatta in tutti i 65: circa 1,28 volte più svelta di prima (sui 57 già pubblicati da 156 a 122 minuti), senza il rallentamento artificiale che la rendeva meccanica.
+- **Cartoni girati di nuovo** sulla voce nuova con la fabbrica di GitHub Actions (`studio/fabbrica.json`); corretti la colomba del battesimo (ora scende su Gesù), l'agnello sulle spalle del pastore, un'inquadratura di Zaccheo finita contro un muro e una di Marta e Maria in cui Gesù sembrava tenere la testa di Maria.
+- Sotto ogni cartone **«La spiegazione»**; raccolte **«Prima di una partita»**, «Ansia e pensieri», «Solitudine», «Quando tutto pesa».
+- **35 preghiere su dubbi e pensieri**, con voce registrata; tolte le diciture «per te» e «su misura».
+- Corretto un errore degli esportatori, che avevano perso i versetti citati nei copioni.
+
 ## 1. Modifiche effettuate
 
 ### Regia di camera: dal «quadro con lo zoom» alla sequenza filmata

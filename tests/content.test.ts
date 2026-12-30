@@ -295,15 +295,15 @@ describe('Temi, percorsi, pensieri', () => {
 });
 
 describe('Video-racconti', () => {
-  it('57 storie in quattro temi, collegate a storie e momenti esistenti', () => {
-    expect(VIDEOS).toHaveLength(57);
+  it('65 storie in quattro temi, collegate a storie e momenti esistenti', () => {
+    expect(VIDEOS).toHaveLength(65);
     expect(VIDEO_THEMES.map((t) => t.id)).toEqual(['solitudine', 'motivazione', 'difficolta', 'insicurezza']);
     // l'ordine dei video segue quello dei temi (il pulsante «Prossimo» va al video successivo)
     expect([...new Set(VIDEOS.map((v) => v.theme))]).toEqual(VIDEO_THEMES.map((t) => t.id));
-    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana', 'zaccheo', 'bartimeo', 'figliol-prodigo', 'giobbe', 'agar', 'anna', 'giacobbe-betel', 'getsemani', 'lebbroso', 'vedova-nain', 'maria-maddalena', 'mefibosheth', 'natale', 'cananea']);
+    expect(VIDEOS.filter((v) => v.theme === 'solitudine').map((v) => v.id)).toEqual(['elia', 'rut', 'giuseppe', 'samaritana', 'zaccheo', 'bartimeo', 'figliol-prodigo', 'giobbe', 'agar', 'anna', 'giacobbe-betel', 'getsemani', 'lebbroso', 'vedova-nain', 'maria-maddalena', 'mefibosheth', 'natale', 'cananea', 'pecora-smarrita', 'io-sono-con-voi']);
     expect(VIDEOS.filter((v) => v.theme === 'motivazione').map((v) => v.id)).toEqual(['pesca-miracolosa', 'emmaus', 'neemia', 'ossa-secche', 'betesda', 'tsiklag', 'giona', 'noe', 'risurrezione', 'manna', 'braccia-alzate', 'gerico']);
-    expect(VIDEOS.filter((v) => v.theme === 'difficolta').map((v) => v.id)).toEqual(['daniele', 'fornace', 'naufragio', 'lazzaro', 'giosafat', 'paolo-e-sila', 'vedova-sarepta', 'iairo', 'mar-rosso', 'abramo-isacco', 'giacobbe-lotta', 'paralitico', 'pietro-carcere']);
-    expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia', 'abramo', 'ester', 'tempesta-sedata', 'pietro-rinnegamento', 'eliseo', 'pietro-acque', 'cinque-pani', 'samuele', 'centurione', 'tommaso']);
+    expect(VIDEOS.filter((v) => v.theme === 'difficolta').map((v) => v.id)).toEqual(['daniele', 'fornace', 'naufragio', 'lazzaro', 'giosafat', 'paolo-e-sila', 'vedova-sarepta', 'iairo', 'mar-rosso', 'abramo-isacco', 'giacobbe-lotta', 'paralitico', 'pietro-carcere', 'ansia-gigli', 'venite-a-me', 'marta-maria', 'donna-perdonata']);
+    expect(VIDEOS.filter((v) => v.theme === 'insicurezza').map((v) => v.id)).toEqual(['mose', 'gedeone', 'giosue', 'davide-e-golia', 'abramo', 'ester', 'tempesta-sedata', 'pietro-rinnegamento', 'eliseo', 'pietro-acque', 'cinque-pani', 'samuele', 'centurione', 'tommaso', 'talenti', 'battesimo']);
     unique(VIDEOS.map((v) => v.id), 'video');
     unique(VIDEOS.flatMap((v) => (v.storyId ? [v.storyId] : [])), 'storia collegata a un video');
     for (const [story, video] of Object.entries(VIDEO_ALSO)) {
