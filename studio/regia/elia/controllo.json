@@ -1,23 +1,23 @@
 {
  "id": "elia",
- "durata": 169.88,
- "attesa": 169.88,
- "inquadrature": 41,
- "peso": 12.8,
- "kb_video": 539,
+ "durata": 140.83,
+ "attesa": 140.83,
+ "inquadrature": 37,
+ "peso": 11.6,
+ "kb_video": 594,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.3,
-  "voce_su_ambiente": 16.6,
-  "durata": 169.87
+  "voce_su_musica": 16.2,
+  "voce_su_ambiente": 16.7,
+  "durata": 140.82
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  42,
-  121
+  40,
+  125
  ],
- "volti": 0.96,
+ "volti": 0.86,
  "errori": []
 }
