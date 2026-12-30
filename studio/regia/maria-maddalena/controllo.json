@@ -1,16 +1,16 @@
 {
  "id": "maria-maddalena",
- "durata": 175.62,
- "attesa": 175.62,
- "inquadrature": 43,
- "peso": 12.8,
- "kb_video": 515,
+ "durata": 144.96,
+ "attesa": 144.96,
+ "inquadrature": 39,
+ "peso": 11.9,
+ "kb_video": 591,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.8,
-  "voce_su_ambiente": 25.7,
-  "durata": 175.61
+  "voce_su_musica": 15.4,
+  "voce_su_ambiente": 26.1,
+  "durata": 144.96
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   42,
   127
  ],
- "volti": 0.81,
+ "volti": 0.78,
  "errori": []
 }
