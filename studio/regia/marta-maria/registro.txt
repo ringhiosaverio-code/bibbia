@@ -1,0 +1,5 @@
+marta-maria SCENA ROTTA 2 (house, story): maria sit 190; gesu talk 130; marta walk 330>260>330 +brocca
+marta-maria SCENA ROTTA 3 (house, word): maria sit 190; gesu sit 130; marta stand/talk 265 f +brocca
+marta-maria SCENA ROTTA 4 (house, story): maria sit 190; gesu stand/talk 130; marta stand 255 f
+marta-maria: 10 scene in 69 s
+marta-maria: 3 scene da correggere
