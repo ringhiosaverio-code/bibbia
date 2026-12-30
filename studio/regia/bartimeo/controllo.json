@@ -1,23 +1,23 @@
 {
  "id": "bartimeo",
- "durata": 135.17,
- "attesa": 135.17,
- "inquadrature": 37,
- "peso": 12.0,
- "kb_video": 646,
+ "durata": 113.83,
+ "attesa": 113.83,
+ "inquadrature": 34,
+ "peso": 9.4,
+ "kb_video": 594,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.1,
-  "voce_su_ambiente": 25.5,
-  "durata": 135.19
+  "voce_su_musica": 14.8,
+  "voce_su_ambiente": 25.4,
+  "durata": 113.82
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  42,
+  40,
   133
  ],
- "volti": 0.99,
+ "volti": 0.89,
  "errori": []
 }
