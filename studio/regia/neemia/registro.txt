@@ -1,2 +1,2 @@
-neemia: 15 scene in 91 s
+neemia: 15 scene in 73 s
 neemia: 48 inquadrature, 198 s, dissolvenze 18, volti poco visibili []
