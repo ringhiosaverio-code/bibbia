@@ -1,23 +1,23 @@
 {
  "id": "pietro-carcere",
- "durata": 135.04,
- "attesa": 135.04,
- "inquadrature": 32,
- "peso": 11.1,
- "kb_video": 591,
+ "durata": 151.62,
+ "attesa": 151.62,
+ "inquadrature": 38,
+ "peso": 10.5,
+ "kb_video": 471,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.0,
+  "voce_su_musica": 14.8,
   "voce_su_ambiente": 24.7,
-  "durata": 135.02
+  "durata": 151.63
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  41,
-  110
+  39,
+  111
  ],
- "volti": 0.86,
+ "volti": 0.88,
  "errori": []
 }
