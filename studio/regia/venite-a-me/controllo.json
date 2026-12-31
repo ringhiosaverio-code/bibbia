@@ -1,16 +1,16 @@
 {
  "id": "venite-a-me",
- "durata": 97.17,
- "attesa": 97.17,
- "inquadrature": 26,
- "peso": 8.0,
- "kb_video": 593,
+ "durata": 106.79,
+ "attesa": 106.79,
+ "inquadrature": 29,
+ "peso": 9.2,
+ "kb_video": 609,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.4,
+  "voce_su_musica": 15.5,
   "voce_su_ambiente": 15.2,
-  "durata": 97.17
+  "durata": 106.81
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   41,
   136
  ],
- "volti": 0.92,
+ "volti": 0.88,
  "errori": []
 }
