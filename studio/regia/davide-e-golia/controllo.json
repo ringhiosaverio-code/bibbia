@@ -1,16 +1,16 @@
 {
  "id": "davide-e-golia",
- "durata": 147.67,
- "attesa": 147.67,
- "inquadrature": 40,
- "peso": 12.1,
- "kb_video": 594,
+ "durata": 163.96,
+ "attesa": 163.96,
+ "inquadrature": 42,
+ "peso": 11.8,
+ "kb_video": 492,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.0,
-  "voce_su_ambiente": 18.7,
-  "durata": 147.66
+  "voce_su_musica": 14.8,
+  "voce_su_ambiente": 18.5,
+  "durata": 163.98
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   41,
   139
  ],
- "volti": 0.79,
+ "volti": 0.8,
  "errori": []
 }
