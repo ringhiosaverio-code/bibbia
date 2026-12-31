@@ -140,11 +140,12 @@ def riferimenti(folder, part=None):
 # battute venute male al primo ascolto: molti più tentativi e, dove serve, una grafia che la voce legge meglio
 CORREZIONI = {
     'mefibosheth-5-0': dict(say='Mefibòset!'),
-    # stesse parole, scritte come la voce le legge meglio (senza elisioni, con una pausa)
-    'ester-6-0': dict(say='Sio debbo perire, chio perisca!'),
-    'donna-perdonata-6-2': dict(say='La tua fede ta salvata; vattene in pace.'),
-    'ossa-secche-3-0': dict(say="Figliuol d'uomo, queste ossa potrebbero esse, rivivere?"),
-    **{i: {} for i in ('ingresso-a-gerusalemme-7-0-servo', 'talenti-6-0', 'iairo-5-0', 'tentazioni-4-0', 'abramo-isacco-5-2', 'natale-6-0', 'pietro-rinnegamento-8-0', 'pentecoste-7-0-servo', 'nozze-di-cana-2-0', 'bartimeo-3-0', 'neemia-2-0', 'davide-e-golia-2-0')},
+    'ester-6-0': dict(say="S'io debbo perire, ch'io perisca!"),
+    'ossa-secche-3-0': dict(say="Figliuòl d'uomo, queste ossa potrebbero esse rivivere?"),
+    'nozze-di-cana-2-0': dict(say='Non han; più vino.'),
+    **{i: {} for i in ('ingresso-a-gerusalemme-7-0-servo', 'talenti-6-0', 'abramo-isacco-5-2', 'natale-6-0', 'iairo-5-0',
+                       'pietro-rinnegamento-8-0', 'donna-perdonata-6-2', 'pentecoste-7-0-servo', 'tentazioni-4-0',
+                       'bartimeo-3-0', 'neemia-2-0', 'davide-e-golia-2-0')},
 }
 
 
