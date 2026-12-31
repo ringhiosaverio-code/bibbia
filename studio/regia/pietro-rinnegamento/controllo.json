@@ -1,23 +1,23 @@
 {
  "id": "pietro-rinnegamento",
- "durata": 170.42,
- "attesa": 170.42,
- "inquadrature": 49,
+ "durata": 187.62,
+ "attesa": 187.62,
+ "inquadrature": 51,
  "peso": 12.8,
- "kb_video": 534,
+ "kb_video": 463,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.4,
-  "voce_su_ambiente": 18.4,
-  "durata": 170.4
+  "voce_su_musica": 15.8,
+  "voce_su_ambiente": 18.3,
+  "durata": 187.62
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  40,
+  39,
   120
  ],
- "volti": 0.83,
+ "volti": 0.81,
  "errori": []
 }
