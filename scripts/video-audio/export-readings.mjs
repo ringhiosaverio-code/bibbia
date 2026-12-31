@@ -32,11 +32,13 @@ try {
   for (const p of C.PRAYERS) add(`preghiera ${p.id}`, L.prayerSegments(p.text));
   for (const m of C.MOMENTS) add(`preghiera momento ${m.id}`, L.prayerSegments(m.prayer));
   for (const t of C.THEMES) if (t.prayer) add(`preghiera tema ${t.id}`, L.prayerSegments(t.prayer));
-  for (const p of C.PSALMS) {
+  const { PSALMS } = await vite.ssrLoadModule('/src/content/psalms.ts'); // le schede complete
+  const { PSALM_91_STUDY } = await vite.ssrLoadModule('/src/content/salmo91.ts');
+  for (const p of PSALMS) {
     if (p.prayer) add(`preghiera salmo ${p.number}`, L.prayerSegments(p.prayer));
     add(`salmo ${p.number}`, L.chapterSegments(psa.chapters[p.number - 1].v));
   }
-  if (C.PSALM_91_STUDY.prayer) add('preghiera studio salmo 91', L.prayerSegments(C.PSALM_91_STUDY.prayer));
+  if (PSALM_91_STUDY.prayer) add('preghiera studio salmo 91', L.prayerSegments(PSALM_91_STUDY.prayer));
   for (const p of C.PATHS) p.days.forEach((d, i) => add(`percorso ${p.id} giorno ${i + 1}`, L.prayerSegments([d.prayer])));
   for (const v of C.VERSES) {
     const lines = getQuoted(v.ref);

@@ -1,8 +1,9 @@
 import { VERSES } from './verses';
 import { MOMENTS } from './moments';
-import type { StoryLight } from '@/types/content';
+import type { PsalmLight, StoryLight } from '@/types/content';
 import stories from '@/generated/stories.json';
-import { PSALMS, PSALM_TOPICS, PSALM_91_STUDY } from './psalms';
+import salmi from '@/generated/salmi.json';
+import { PSALM_TOPICS } from './psalmTopics';
 import { PRAYERS, PRAYER_GROUPS } from './prayers';
 import { THEMES } from './themes';
 import { PATHS } from './paths';
@@ -12,7 +13,10 @@ import { VIDEOS, VIDEO_BY_ID, VIDEO_ALSO, VIDEO_BY_STORY, VIDEO_THEMES } from '.
 /** Le storie per elenchi e filtri; il testo completo si carica con loadStory (./loadStory.ts). */
 export const STORIES = stories as unknown as StoryLight[];
 
-export { VERSES, MOMENTS, PSALMS, PSALM_TOPICS, PSALM_91_STUDY, PRAYERS, PRAYER_GROUPS, THEMES, PATHS, THOUGHTS, VIDEOS, VIDEO_BY_ID, VIDEO_ALSO, VIDEO_BY_STORY, VIDEO_THEMES };
+/** I 150 Salmi per elenchi e collegamenti; la scheda completa si carica con loadPsalms (./loadPsalm.ts). */
+export const PSALMS = salmi as unknown as PsalmLight[];
+
+export { VERSES, MOMENTS, PSALM_TOPICS, PRAYERS, PRAYER_GROUPS, THEMES, PATHS, THOUGHTS, VIDEOS, VIDEO_BY_ID, VIDEO_ALSO, VIDEO_BY_STORY, VIDEO_THEMES };
 
 export const VERSE_BY_REF = new Map(VERSES.map((v) => [v.ref, v]));
 export const MOMENT_BY_ID = new Map(MOMENTS.map((m) => [m.id, m]));

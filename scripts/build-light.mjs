@@ -2,7 +2,7 @@
 /**
  * Divide le storie in due: src/generated/stories.json (elenchi e filtri: si carica con l'app) e
  * src/generated/storie/<file>.json (storie complete con i loro versetti: si caricano quando si apre una storia).
- * Lo stesso per i video: src/generated/videos.json ha solo i dati delle schede, senza i copioni.
+ * Lo stesso per i video (src/generated/videos.json, solo i dati delle schede) e per i Salmi (src/generated/salmi.json).
  * I testi restano in src/content; qui si preparano soltanto. Va eseguito dopo build-quoted-verses.mjs.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -29,6 +29,8 @@ try {
     const stories = STORIES.filter((s) => STORY_FILES[s.id] === file);
     writeFileSync(`${dir}storie/${file}.json`, JSON.stringify({ stories, quotes: Object.fromEntries([...new Set(stories.flatMap(refsIn))].map((r) => [r, quotes[r]])) }));
   }
+  const { PSALMS } = await vite.ssrLoadModule('/src/content/psalms.ts');
+  writeFileSync(`${dir}salmi.json`, JSON.stringify(PSALMS.map(({ number, title, topics, summary, keyVerse, featured }) => ({ number, title, topics, summary, keyVerse, ...(featured ? { featured } : {}) }))));
   const { VIDEOS } = await vite.ssrLoadModule('/src/content/videos.ts');
   const { loadVideos } = await vite.ssrLoadModule('/src/content/loadVideos.ts');
   const { narrationHash, videoLength } = await vite.ssrLoadModule('/src/lib/videoAudio.ts');

@@ -274,7 +274,9 @@ export type PsalmTopic =
   | 'protezione'
   | 'fiducia'
   | 'coraggio'
+  | 'ansia'
   | 'paura'
+  | 'solitudine'
   | 'sofferenza'
   | 'pentimento'
   | 'gratitudine'
@@ -287,7 +289,7 @@ export type PsalmTopic =
 export interface Psalm {
   number: number;
   title: string;
-  /** argomenti (12) per la ricerca; il primo è il principale */
+  /** argomenti per la ricerca; il primo è il principale */
   topics: PsalmTopic[];
   /** spiegazione semplice, in una o due frasi */
   summary: string;
@@ -301,6 +303,9 @@ export interface Psalm {
   prayer: string[];
   featured?: boolean;
 }
+
+/** Quanto serve negli elenchi (vedi scripts/build-light.mjs). */
+export type PsalmLight = Pick<Psalm, 'number' | 'title' | 'topics' | 'summary' | 'keyVerse' | 'featured'>;
 
 export type PrayerCategory =
   | 'mattino'

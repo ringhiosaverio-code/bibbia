@@ -28,7 +28,7 @@ const characterIds = [...readFileSync('src/content/characters.ts', 'utf8').match
 const storyIds = readdirSync('src/content/stories')
   .filter((f) => /^[on]t\d+\.ts$/.test(f))
   .flatMap((f) => ids(`src/content/stories/${f}`, /^    id: '([a-z0-9-]+)'/gm));
-const psalmNums = ids('src/content/psalms.ts', /^    number: (\d+),/gm);
+const psalmNums = Array.from({ length: 150 }, (_, i) => i + 1); // tutti i Salmi hanno una scheda
 const prayerIds = ['prayers', 'prayersMattino', 'prayersSera', 'prayersAnsia', 'prayersPartita', 'prayersAltre'].flatMap((f) => ids(`src/content/${f}.ts`, /^    id: '([a-z0-9-]+)'/gm));
 const themeIds = ids('src/content/themes.ts', /^    id: '([a-z-]+)'/gm);
 const videoIds = [...ids('src/content/videos.ts', /^    id: '([a-z-]+)'/gm), ...ids('src/content/videosNew.ts', /^      id: '([a-z-]+)'/gm)];
@@ -335,6 +335,14 @@ async function main() {
   await go('/salmi/91');
   await page.waitForSelector('text=Chi dimora nel ritiro dell');
   ok('Salmo 91: testo integrale caricato');
+  // le schede complete si caricano a parte; l'elenco si filtra anche per ansia e solitudine
+  await go('/salmi/142');
+  await page.waitForSelector('text=Nessuno si cura di me');
+  await page.waitForSelector('text=Che cosa dice, letto con calma');
+  await go('/salmi?argomento=solitudine');
+  await page.waitForSelector('a[href="#/salmi/142"]');
+  if (await page.locator('a[href="#/salmi/1"]').count()) fail('filtro solitudine: compare anche il Salmo 1');
+  ok('Salmi: scheda completa e filtro per solitudine');
 
   // 10c. Ascolto con la voce registrata (storia): il mini-lettore avanza da solo di paragrafo in paragrafo
   await go('/storie/elia');

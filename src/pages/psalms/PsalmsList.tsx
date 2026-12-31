@@ -10,18 +10,18 @@ import { useTitle } from '@/lib/hooks';
 import { greekPsalmNumber, PSALM_NUMBERING_INTRO } from '@/lib/psalms';
 import { normalize } from '@/lib/text';
 import { useUser } from '@/store/userStore';
-import type { Psalm, PsalmTopic } from '@/types/content';
+import type { PsalmLight, PsalmTopic } from '@/types/content';
 
 const TOPIC_TITLE = new Map(PSALM_TOPICS.map((t) => [t.id, t.title]));
 const COUNT = new Map(PSALM_TOPICS.map((t) => [t.id, PSALMS.filter((p) => p.topics.includes(t.id)).length]));
 
-function haystack(p: Psalm): string {
+function haystack(p: PsalmLight): string {
   const g = greekPsalmNumber(p.number);
   return normalize([`salmo ${p.number}`, g ? `salmo ${g} greco latino` : '', p.title, p.summary, ...p.topics.map((t) => TOPIC_TITLE.get(t) ?? t)].join(' '));
 }
 const HAY = new Map(PSALMS.map((p) => [p.number, haystack(p)]));
 
-function PsalmRow({ p, seen }: { p: Psalm; seen: boolean }) {
+function PsalmRow({ p, seen }: { p: PsalmLight; seen: boolean }) {
   const g = greekPsalmNumber(p.number);
   return (
     <Link to={`/salmi/${p.number}`} className="tinta-salmi flex items-center gap-3.5 px-4 py-3 transition hover:bg-card-2 active:bg-card-2">

@@ -1,7 +1,8 @@
 import MiniSearch from 'minisearch';
 import { loadAllStories } from '@/content/loadStory';
 import { loadVideos } from '@/content/loadVideos';
-import { MOMENTS, PATHS, PRAYERS, PRAYER_GROUPS, PSALMS, THEMES, VERSES } from '@/content';
+import { MOMENTS, PATHS, PRAYERS, PRAYER_GROUPS, THEMES, VERSES } from '@/content';
+import { loadPsalms } from '@/content/loadPsalm';
 import { EMOTION_BY_ID } from '@/content/emotions';
 import { FEELING_LABEL } from '@/content/prayerTags';
 import { LISTED_CHARACTERS, charactersOf, storiesOfCharacter } from '@/lib/characters';
@@ -79,7 +80,7 @@ async function docs(): Promise<Doc[]> {
       tags: `video racconto ${v.theme} ${v.tagline}`,
       body: v.scenes.map(sceneText).join(' '),
     });
-  for (const p of PSALMS)
+  for (const p of await loadPsalms())
     out.push({ id: `psalm:${p.number}`, type: 'psalm', title: `Salmo ${p.number}: ${p.title}`, subtitle: p.summary, href: `/salmi/${p.number}`, tags: `salmo ${p.number} ${p.when.join(' ')}`, body: [p.summary, ...p.explanation, p.context].join(' ') });
   for (const p of PRAYERS)
     out.push({ id: `prayer:${p.id}`, type: 'prayer', title: p.title, subtitle: p.intro, href: `/preghiere/${p.id}`, tags: ['preghiera', ...(p.feelings ?? []).map((f) => FEELING_LABEL.get(f) ?? ''), GROUP_TITLE.get(p.group) ?? ''].join(' '), body: [p.intro, ...p.text].join(' ') });

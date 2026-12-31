@@ -5,7 +5,7 @@ import { Hero, Labeled, PrayerBlock } from '@/components/blocks';
 import { VerseCard } from '@/components/VerseCard';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { Bullets, Prose, Section } from '@/components/ui/primitives';
-import { PSALM_91_STUDY as S } from '@/content';
+import { PSALM_91_STUDY as S } from '@/content/salmo91';
 import { useTitle, useTrackView } from '@/lib/hooks';
 
 export function Psalm91Study() {

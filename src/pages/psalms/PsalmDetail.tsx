@@ -12,6 +12,8 @@ import { loadChapter, type ChapterData } from '@/lib/bible/loader';
 import { useTitle, useTrackView } from '@/lib/hooks';
 import { chapterSegments } from '@/lib/listen';
 import { psalmNumberingNote } from '@/lib/psalms';
+import { loadPsalms } from '@/content/loadPsalm';
+import type { Psalm } from '@/types/content';
 
 export function PsalmDetail() {
   const { number = '' } = useParams();
@@ -22,8 +24,18 @@ export function PsalmDetail() {
   useTrackView(psalm ? { key: `psalm:${n}`, type: 'psalm', title: `Salmo ${n}`, subtitle: psalm.title, href: `/salmi/${n}` } : null, 'read');
   const [text, setText] = useState<ChapterData | null>(null);
   const [error, setError] = useState(false);
+  const [card, setCard] = useState<Psalm | null>(null);
   const sourceId = `psalm:${n}`;
   const active = useActiveSegment(sourceId);
+
+  useEffect(() => {
+    let alive = true;
+    setCard(null);
+    loadPsalms().then((all) => alive && setCard(all.find((p) => p.number === n) ?? null)).catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [n]);
 
   useEffect(() => {
     if (!psalm) return;
@@ -122,49 +134,59 @@ export function PsalmDetail() {
           </div>
         </Section>
 
-        <Section title="Approfondimento">
-          <Labeled title="Che cosa dice, letto con calma">
-            <div className="mb-3">
-              <SourceBadge kind="interpretazione" />
-            </div>
-            <Prose paragraphs={psalm.explanation} />
-          </Labeled>
-        </Section>
-
-        {psalm.context && (
-          <Section title="Contesto">
-            <Labeled title="Da dove viene">
-              <p className="reading">{psalm.context}</p>
+        {card ? (
+          <>
+          <Section title="Approfondimento">
+            <Labeled title="Che cosa dice, letto con calma">
+              <div className="mb-3">
+                <SourceBadge kind="interpretazione" />
+              </div>
+              <Prose paragraphs={card.explanation} />
             </Labeled>
           </Section>
-        )}
 
-        {psalm.why && (
-          <Section title="Perché leggerlo">
-            <Labeled title="Il suo valore">
-              <p className="reading">{psalm.why}</p>
+          {card.context && (
+            <Section title="Contesto">
+              <Labeled title="Da dove viene">
+                <p className="reading">{card.context}</p>
+              </Labeled>
+            </Section>
+          )}
+
+          {card.why && (
+            <Section title="Perché leggerlo">
+              <Labeled title="Il suo valore">
+                <p className="reading">{card.why}</p>
+              </Labeled>
+            </Section>
+          )}
+
+          <Section title="Quando può essere significativo">
+            <Labeled title="Momenti della vita">
+              <Bullets items={card.when} />
             </Labeled>
           </Section>
-        )}
 
-        <Section title="Quando può essere significativo">
-          <Labeled title="Momenti della vita">
-            <Bullets items={psalm.when} />
-          </Labeled>
-        </Section>
+          {card.reflection && card.reflection.length > 0 && (
+            <Section title="Riflessione">
+              <div className="card flex gap-3 p-5">
+                <Lightbulb className="mt-1 size-5 shrink-0 text-accent" />
+                <Prose paragraphs={card.reflection} />
+              </div>
+            </Section>
+          )}
 
-        {psalm.reflection && psalm.reflection.length > 0 && (
-          <Section title="Riflessione">
-            <div className="card flex gap-3 p-5">
-              <Lightbulb className="mt-1 size-5 shrink-0 text-accent" />
-              <Prose paragraphs={psalm.reflection} />
-            </div>
+          <Section title="Preghiera ispirata dal salmo">
+            <PrayerBlock id={`psalm-${n}`} title={`Preghiera con il Salmo ${n}`} paragraphs={card.prayer} />
           </Section>
+          </>
+        ) : (
+          <div className="mt-6 space-y-2" aria-label="Sto caricando la spiegazione">
+            {Array.from({ length: 5 }).map((_, k) => (
+              <div key={k} className="h-4 animate-pulse rounded bg-card-2" />
+            ))}
+          </div>
         )}
-
-        <Section title="Preghiera ispirata dal salmo">
-          <PrayerBlock id={`psalm-${n}`} title={`Preghiera con il Salmo ${n}`} paragraphs={psalm.prayer} />
-        </Section>
 
         {others.length > 0 && (
           <Section title={`Altri salmi: ${topic.title.toLowerCase()}`}>

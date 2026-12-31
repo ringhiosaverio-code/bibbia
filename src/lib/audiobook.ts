@@ -39,7 +39,7 @@ interface Saved {
   time: number;
 }
 
-export const RATES = [0.9, 1, 1.15, 1.3];
+export const RATES = [1, 1.05, 1.1, 1.15];
 
 interface State {
   queue: Queue | null;

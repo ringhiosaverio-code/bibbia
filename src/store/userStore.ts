@@ -93,7 +93,7 @@ export const DEFAULT_VIDEO_PREFS: VideoPrefs = { mode: 'cinema', subs: true, voi
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
   fontScale: 1,
-  ttsRate: 0.95,
+  ttsRate: 1, // a 1× la voce registrata esce com'è: altri valori la deformano un poco
   showVerseNumbers: true,
   showHeadings: true,
   dailyVerse: { enabled: false, time: '08:00' },
@@ -288,7 +288,13 @@ export const useUser = create<UserData & Actions>()(
     }),
     {
       name: 'la-parola:user',
-      version: 1,
+      version: 2,
+      // la versione 1 partiva da 0,95×, che deformava la voce registrata: chi non l'aveva cambiata passa a 1×
+      migrate: (persisted, version) => {
+        const p = persisted as Partial<UserData>;
+        if (version < 2 && p?.settings?.ttsRate === 0.95) p.settings.ttsRate = 1;
+        return p as UserData;
+      },
       storage: createJSONStorage(() => localStorage),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<UserData>;

@@ -7,9 +7,8 @@ import {
   PATHS,
   PRAYERS,
   PRAYER_GROUPS,
-  PSALMS,
+  PSALMS as SALMI_ELENCO,
   PSALM_TOPICS,
-  PSALM_91_STUDY,
   THEMES,
   THOUGHTS,
   VERSES,
@@ -21,6 +20,9 @@ import {
   VIDEOS as VIDEOS_LIGHT,
   MOMENT_BY_ID,
 } from '@/content';
+import { PSALMS } from '@/content/psalms';
+import { PSALM_91_STUDY } from '@/content/salmo91';
+import { ALTRI_SALMI } from '@/content/salmi/tutti';
 import { STORIES } from '@/content/stories';
 import { VIDEOS, VIDEO_BY_ID } from '@/content/videos';
 import { loadVideos } from '@/content/loadVideos';
@@ -149,7 +151,7 @@ describe('Storie', () => {
 describe('Salmi', () => {
   it('ogni salmo ha argomenti validi, versetto chiave, spiegazione, approfondimento e preghiera', () => {
     unique(PSALMS.map((p) => p.number), 'salmo');
-    expect(PSALM_TOPICS.map((t) => t.id)).toEqual(['protezione', 'fiducia', 'coraggio', 'paura', 'sofferenza', 'pentimento', 'gratitudine', 'lode', 'speranza', 'pace', 'perdono', 'giustizia']);
+    expect(PSALM_TOPICS.map((t) => t.id)).toEqual(['protezione', 'fiducia', 'coraggio', 'ansia', 'paura', 'solitudine', 'sofferenza', 'pentimento', 'gratitudine', 'lode', 'speranza', 'pace', 'perdono', 'giustizia']);
     const valid = new Set<string>(PSALM_TOPICS.map((t) => t.id));
     for (const p of PSALMS) {
       expect(p.number >= 1 && p.number <= 150, `salmo ${p.number}`).toBe(true);
@@ -457,6 +459,20 @@ describe('Video-racconti', () => {
     for (const c of CARTOON_CATEGORIES) expect(cartoonsIn(c.id, VIDEOS).length, c.title).toBeGreaterThan(0);
   });
 
+  it('ci sono tutti i 150 Salmi, con l’elenco leggero uguale alle schede e citazioni prese dal salmo', () => {
+    const psa = JSON.parse(readFileSync(resolve(__dirname, '../public/bible/PSA.json'), 'utf8')) as { chapters: { v: string[] }[] };
+    const piano = (t: string) => t.replace(/\s+/g, ' ').replace(/’/g, "'").toLowerCase();
+    expect(PSALMS.map((p) => p.number)).toEqual(Array.from({ length: 150 }, (_, i) => i + 1));
+    const riga = (p: { number: number; title: string; keyVerse: string; topics: string[] }) => `${p.number}|${p.title}|${p.keyVerse}|${p.topics}`;
+    expect(SALMI_ELENCO.map(riga)).toEqual(PSALMS.map(riga));
+    const nomi = new Set(['perché', 'canti dei pellegrinaggi']); // parole tra virgolette che non sono citazioni
+    for (const p of ALTRI_SALMI) {
+      const testo = piano(psa.chapters[p.number - 1].v.join(' '));
+      for (const [, q] of [p.summary, ...p.explanation, p.context ?? '', p.why ?? '', ...(p.reflection ?? [])].join(' ').matchAll(/«([^»]+)»/g))
+        if (!nomi.has(q)) expect(testo, `Salmo ${p.number}: «${q}»`).toContain(piano(q).replace(/^[ .,;:]+|[ .,;:]+$/g, ''));
+    }
+  });
+
   it('storie, preghiere, salmi e versetti del giorno hanno la voce registrata, aggiornata al testo', () => {
     const psa = JSON.parse(readFileSync(resolve(__dirname, '../public/bible/PSA.json'), 'utf8')) as { chapters: { v: string[] }[] };
     const missing: string[] = [];
@@ -477,7 +493,10 @@ describe('Video-racconti', () => {
     for (const p of PRAYERS) check(`preghiera ${p.id}`, prayerSegments(p.text));
     for (const m of MOMENTS) check(`preghiera del momento ${m.id}`, prayerSegments(m.prayer));
     for (const t of THEMES) if (t.prayer) check(`preghiera del tema ${t.id}`, prayerSegments(t.prayer));
-    for (const p of PSALMS) {
+    // le schede nuove (salmi/tutti.ts) si registrano con la nuova voce, ancora da scegliere:
+    // fino ad allora si ascoltano con la voce del dispositivo. Quando ci sono gli MP3, togliere l'eccezione.
+    const senzaVoce = new Set(ALTRI_SALMI.map((p) => p.number));
+    for (const p of PSALMS.filter((x) => !senzaVoce.has(x.number))) {
       if (p.prayer) check(`preghiera del salmo ${p.number}`, prayerSegments(p.prayer));
       check(`salmo ${p.number}`, chapterSegments(psa.chapters[p.number - 1].v));
     }

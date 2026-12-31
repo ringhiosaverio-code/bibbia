@@ -1,7 +1,16 @@
 # PROJECT_STATUS – La Parola
 
-Stato del progetto dopo l'ultimo ciclo di lavoro: **«Il mio momento», apertura più rapida, cartoni senza rete e 4 cartoni nuovi**.
+Stato del progetto dopo l'ultimo ciclo di lavoro: **tutti i 150 Salmi con la loro scheda**.
 Data: 31 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo principale del repository: ogni push esegue test e build con GitHub Actions e pubblica il sito (https://ringhiosaverio-code.github.io/bibbia/).
+
+## Tutti i 150 Salmi (31 dicembre 2026)
+
+- Aggiunte 125 schede (`src/content/salmi/`): ora tutti i Salmi hanno spiegazione semplice, versetto chiave, momenti in cui leggerli e una preghiera originale (non presentata come testo biblico). Le citazioni tra «» sono controllate da un test sul testo della Riveduta.
+- Due argomenti nuovi per cercarli: **ansia** e **solitudine**.
+- Elenco leggero con l'app (`src/generated/salmi.json`), schede complete caricate solo quando servono (`src/content/loadPsalm.ts`): i dati della Home sono scesi da 139 a 132 kB (compressi).
+- **Voce**: le schede nuove non hanno ancora la voce registrata (si ascoltano con la voce del dispositivo). Si registrano con la nuova voce appena scelta; poi va tolta l'eccezione nel test «hanno la voce registrata».
+- **Velocità**: i tasti «Ascolta» partivano da 0,95×, che deforma un poco la voce registrata: ora 1× (chi non aveva cambiato l'impostazione passa a 1×). Nel lettore le velocità sono 1×, 1,05×, 1,1×, 1,15× (tolte 0,9× e 1,3×).
+- **Voce nuova**: preparati tre campioni (due femminili e uno maschile, Salmo 23:1-3 alle quattro velocità) da scegliere a orecchio; nessuna modifica alle registrazioni finché non è scelta.
 
 ## Il mio momento, apertura, cartoni senza rete, 4 cartoni nuovi (31 dicembre 2026)
 
