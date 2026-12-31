@@ -1,23 +1,23 @@
 {
  "id": "mar-rosso",
- "durata": 138.71,
- "attesa": 138.71,
- "inquadrature": 36,
- "peso": 11.4,
- "kb_video": 591,
+ "durata": 161.04,
+ "attesa": 161.04,
+ "inquadrature": 40,
+ "peso": 12.6,
+ "kb_video": 543,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.9,
-  "voce_su_ambiente": 10.7,
-  "durata": 138.71
+  "voce_su_musica": 14.8,
+  "voce_su_ambiente": 11.2,
+  "durata": 161.06
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  140
+  139
  ],
- "volti": 0.87,
+ "volti": 0.85,
  "errori": []
 }
