@@ -128,15 +128,24 @@ def lines(script, folder, out, part=None, only=None):
             v.e.set_voice(sf.read(str(ref), dtype='float32')[0])
         m = MANNER[l.get('manner') or ('narrazione' if l['kind'] == 'narrazione' else 'parola' if now == 'narratrice' else 'normale')]
         text = V.clean(l.get('say') or l['text'])
-        best = []
-        for k in range(l.get('tries', 4)):
-            v.seed += 1
-            sc, w, hyp = v.candidate(text, m, v.seed + 1000 * l.get('seed', 0), lead=k % 2 == 1 and len(text) < 40)
-            best.append((sc, k, w, hyp))
-            if sc <= .03 and k >= l.get('min_tries', 1) - 1:
-                break
-        best.sort(key=lambda b: b[0])
-        sc, k, w, hyp = best[0]
+        # le battute lunghe si dicono a frasi (tutte d'un fiato la voce impasta le parole); ogni frase si ripete finché
+        # ogni parola del testo è riconosciuta
+        frasi = V.spezza(text, 100) if len(text) > 110 else [text]
+        audio, voti, sentito = [], [], []
+        for n, frase in enumerate(frasi):
+            best = []
+            for k in range(l.get('tries', 6)):
+                v.seed += 1
+                lead = k % 2 == 1 and len(frase) < 40 and V.LEAD_WORD not in V.words(frase)
+                sc, w, hyp = v.candidate(frase, m, v.seed + 1000 * l.get('seed', 0), lead=lead)
+                best.append((sc, k, w, hyp))
+                if sc <= .012 and k >= l.get('min_tries', 1) - 1:
+                    break
+            sc, k, w, hyp = min(best, key=lambda b: b[0])
+            audio += ([np.zeros(int(SR * .22), np.float32)] if n else []) + [w]
+            voti.append(sc)
+            sentito.append(hyp.strip())
+        sc, w, hyp = max(voti), np.concatenate(audio), ' '.join(sentito)
         if m['tempo'] != 1:
             w = V.stretch(w, m['tempo'])
         if m.get('shout'):

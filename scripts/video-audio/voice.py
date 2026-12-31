@@ -132,6 +132,12 @@ def spezza(text, limite=MAXCAR):
     return parts + ([cur] if cur else [])
 
 
+def mancanti(ref, hyp):
+    """Parole (di almeno quattro lettere) del testo che il riconoscitore non ha ritrovato: di solito sono impastate."""
+    h = words(hyp)
+    return sum(1 for r in words(ref) if len(r) > 3 and not any(difflib.SequenceMatcher(None, r, x).ratio() >= .75 for x in h))
+
+
 def cer(ref, hyp):
     """Percentuale di lettere sbagliate (tollera le grafie diverse dei nomi propri)."""
     r, h = letters(ref), letters(hyp)
@@ -345,7 +351,7 @@ class Voice:
         # tiene solo la parte che corrisponde al testo (niente parole inventate prima o dopo)
         first, last, a_mode, b_mode, penalty = keep_span(words(text), [words(x) for x in hyp_words], lead)
         hyp = ' '.join(hyp_words[first:last + 1])
-        score = cer(text, hyp) + penalty + (0.1 if ripetizioni(text, hyp) else 0)
+        score = cer(text, hyp) + penalty + (0.1 if ripetizioni(text, hyp) else 0) + 0.04 * mancanti(text, hyp)
         dur = len(w) / SAMPLE_RATE
         a = 0.0
         if a_mode == 'word':
