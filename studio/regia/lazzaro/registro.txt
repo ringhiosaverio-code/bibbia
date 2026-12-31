@@ -1,2 +1,2 @@
-lazzaro: 13 scene in 91 s
-lazzaro: 38 inquadrature, 140 s, dissolvenze 13, volti poco visibili [16, 25, 26]
+lazzaro: 13 scene in 178 s
+lazzaro: 42 inquadrature, 156 s, dissolvenze 13, volti poco visibili [4, 7, 18, 29]
