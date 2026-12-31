@@ -1,2 +1,2 @@
-seminatore: 10 scene in 48 s
-seminatore: 26 inquadrature, 95 s, dissolvenze 9, volti poco visibili []
+seminatore: 10 scene in 70 s
+seminatore: 29 inquadrature, 104 s, dissolvenze 10, volti poco visibili [1]

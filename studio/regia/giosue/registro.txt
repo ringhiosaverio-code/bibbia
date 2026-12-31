@@ -1,2 +1,2 @@
-giosue: 12 scene in 62 s
-giosue: 28 inquadrature, 111 s, dissolvenze 11, volti poco visibili [4, 11]
+giosue: 12 scene in 73 s
+giosue: 30 inquadrature, 124 s, dissolvenze 12, volti poco visibili [5]
