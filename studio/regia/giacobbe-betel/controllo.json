@@ -1,22 +1,22 @@
 {
  "id": "giacobbe-betel",
- "durata": 127.42,
- "attesa": 127.42,
- "inquadrature": 30,
- "peso": 10.5,
- "kb_video": 593,
+ "durata": 140.25,
+ "attesa": 140.25,
+ "inquadrature": 35,
+ "peso": 8.8,
+ "kb_video": 420,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.4,
-  "voce_su_ambiente": 25.4,
-  "durata": 127.4
+  "voce_su_musica": 17.0,
+  "voce_su_ambiente": 25.3,
+  "durata": 140.24
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  108
+  110
  ],
  "volti": 0.88,
  "errori": []
