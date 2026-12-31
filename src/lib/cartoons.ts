@@ -42,6 +42,12 @@ export interface Cartoon {
 
 const cache = new Map<string, Cartoon | null>();
 
+/**
+ * Dove stanno i filmati. Di base accanto all'app; il sito pubblicato può pesare al massimo circa 1 GB, perciò
+ * VITE_CARTONI_URL (deploy.yml) li prende da un secondo sito sullo stesso indirizzo. Locandine e sottotitoli restano qui.
+ */
+const FILMATI: string = import.meta.env.VITE_CARTONI_URL || `${import.meta.env.BASE_URL}cartoni/`;
+
 /** Il cartone animato del video-racconto, se è pubblicato e corrisponde al copione attuale. */
 export function cartoonOf(video: { id: string }): Cartoon | null {
   const known = cache.get(video.id);
@@ -50,7 +56,7 @@ export function cartoonOf(video: { id: string }): Cartoon | null {
   const base = `${import.meta.env.BASE_URL}cartoni/${video.id}`;
   const c =
     e && e.hash === VIDEO_BY_ID.get(video.id)?.hash
-      ? { src: `${base}.mp4?v=${e.v}`, poster: `${base}.jpg?v=${e.v}`, subtitles: `${base}.vtt?v=${e.v}`, filename: `la-parola-${video.id}.mp4`, bytes: e.bytes, duration: e.duration }
+      ? { src: `${FILMATI}${video.id}.mp4?v=${e.v}`, poster: `${base}.jpg?v=${e.v}`, subtitles: `${base}.vtt?v=${e.v}`, filename: `la-parola-${video.id}.mp4`, bytes: e.bytes, duration: e.duration }
       : null;
   cache.set(video.id, c);
   return c;

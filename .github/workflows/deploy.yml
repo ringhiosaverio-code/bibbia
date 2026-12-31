@@ -16,6 +16,10 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  # dove stanno i filmati dei cartoni (secondo sito); vuoto = accanto all'app
+  VITE_CARTONI_URL: ''
+
 concurrency:
   group: pages
   cancel-in-progress: true
@@ -33,6 +37,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # nessun video fantasma: ogni cartone deve già esserci sul sito dei filmati, con lo stesso peso
+      - if: env.VITE_CARTONI_URL != ''
+        run: node scripts/controlla-filmati.mjs
+        env:
+          SITO: https://${{ github.repository_owner }}.github.io
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/

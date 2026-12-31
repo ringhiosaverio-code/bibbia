@@ -1,15 +1,31 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
 // BASE_PATH permette la pubblicazione in una sottocartella (es. GitHub Pages: /nome-repo/)
 const base = process.env.BASE_PATH ?? '/';
+
+/** con i filmati su un altro sito (VITE_CARTONI_URL) non si pubblicano anche accanto all'app */
+function senzaFilmati(): Plugin {
+  let dir = '';
+  return {
+    name: 'senza-filmati',
+    apply: 'build',
+    configResolved(c) {
+      dir = join(c.root, c.build.outDir, 'cartoni');
+    },
+    closeBundle() {
+      if (process.env.VITE_CARTONI_URL) for (const f of readdirSync(dir)) if (f.endsWith('.mp4')) rmSync(join(dir, f));
+    },
+  };
+}
 
 export default defineConfig({
   base,
@@ -20,6 +36,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    senzaFilmati(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: false,
