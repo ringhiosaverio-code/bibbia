@@ -112,9 +112,6 @@ def ripetizioni(ref, hyp):
 
 # oltre questa lunghezza la voce tende a ripetersi o a saltare parole
 MAXCAR = 180
-# Frasi che al riascolto di tutte le narrazioni risultavano impastate, benché la singola presa passasse il controllo:
-# si tiene la migliore di altre otto prove, con semi a parte e senza toccare semi e statistiche delle altre frasi.
-RIFARE = ('non finisce alla croce', 'si finisce per pensare')
 
 
 def spezza(text, limite=MAXCAR):
@@ -388,14 +385,6 @@ class Voice:
                 best = (score, w, hyp)
             if score <= 0.04:
                 break
-        if any(r in text for r in RIFARE):
-            stat = self.e.quiet.copy(), self.e.loud.copy()
-            def prova(k):
-                score, w, hyp = self.candidate(text, style, 900000 + k, lead=can_lead and k % 2 == 1)
-                sentito = ' '.join(x.word for x in self.check(w.astype(np.float32)))      # si riascolta anche il pezzo tagliato
-                return score + cer(text, sentito) + 0.04 * mancanti(text, sentito), w, sentito
-            best = min((prova(k) for k in range(8)), key=lambda c: c[0])
-            self.e.quiet[:], self.e.loud[:] = stat
         score, w, hyp = best
         if score > 0.08 and len(text) > 90:
             # ancora difettoso (di solito un elenco su cui la voce si incarta): si dice in due o tre tempi
