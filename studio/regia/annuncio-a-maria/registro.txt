@@ -1,2 +1,2 @@
-annuncio-a-maria: 11 scene in 49 s
-annuncio-a-maria: 26 inquadrature, 104 s, dissolvenze 12, volti poco visibili [18, 22]
+annuncio-a-maria: 11 scene in 86 s
+annuncio-a-maria: 30 inquadrature, 115 s, dissolvenze 12, volti poco visibili [21, 25]
