@@ -1,23 +1,23 @@
 {
  "id": "giuseppe",
- "durata": 131.38,
- "attesa": 131.38,
- "inquadrature": 33,
- "peso": 10.8,
- "kb_video": 592,
+ "durata": 145.96,
+ "attesa": 145.96,
+ "inquadrature": 37,
+ "peso": 9.2,
+ "kb_video": 421,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.0,
-  "voce_su_ambiente": 24.0,
-  "durata": 131.37
+  "voce_su_musica": 15.4,
+  "voce_su_ambiente": 24.2,
+  "durata": 145.95
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  129
+  131
  ],
- "volti": 0.78,
+ "volti": 0.76,
  "errori": []
 }
