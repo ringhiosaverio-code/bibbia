@@ -1,2 +1,2 @@
-ansia-gigli: 11 scene in 127 s
-ansia-gigli: 34 inquadrature, 139 s, dissolvenze 12, volti poco visibili []
+ansia-gigli: 11 scene in 120 s
+ansia-gigli: 35 inquadrature, 147 s, dissolvenze 12, volti poco visibili []

@@ -1,2 +1,2 @@
-tentazioni: 11 scene in 82 s
-tentazioni: 28 inquadrature, 100 s, dissolvenze 9, volti poco visibili []
+tentazioni: 11 scene in 106 s
+tentazioni: 29 inquadrature, 110 s, dissolvenze 9, volti poco visibili []
