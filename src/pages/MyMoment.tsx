@@ -52,7 +52,7 @@ function Choice({ onPick }: { onPick: (id: string) => void }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block font-semibold">{MATCH.label}</span>
-          <span className="block text-[0.82rem] leading-snug text-muted">Per scendere in campo più leggeri.</span>
+          <span className="block text-[0.82rem] leading-snug text-muted">Per scendere in campo con più leggerezza.</span>
         </span>
         <ChevronRight className="size-5 shrink-0 text-muted" />
       </button>
