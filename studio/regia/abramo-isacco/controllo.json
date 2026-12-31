@@ -1,23 +1,23 @@
 {
  "id": "abramo-isacco",
- "durata": 158.5,
- "attesa": 158.5,
- "inquadrature": 46,
+ "durata": 174.75,
+ "attesa": 174.75,
+ "inquadrature": 47,
  "peso": 12.8,
- "kb_video": 580,
+ "kb_video": 503,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.2,
-  "voce_su_ambiente": 25.1,
-  "durata": 158.51
+  "voce_su_musica": 13.6,
+  "voce_su_ambiente": 24.6,
+  "durata": 174.76
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  132
+  131
  ],
- "volti": 0.86,
+ "volti": 0.88,
  "errori": []
 }
