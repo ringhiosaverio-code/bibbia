@@ -10,9 +10,10 @@ Data: 17 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo p
 - Ogni raccolta si può scaricare e ascoltare senza rete (`src/lib/offlineAudio.ts`).
 - Voce (31 dicembre): tutti i 760 brani di preghiere, racconti, Salmi e versetti registrati di nuovo a velocità naturale (senza accelerazione), con tono più calmo, pause più lunghe e MP3 di qualità migliore (`readAudio.json`, `"v": 3`). Le Messe non cambiano.
   - Controllo automatico con Whisper su circa 5.000 frasi: rifatta quella risultata sbagliata («Boaz allora sposa Rut»); le altre segnalazioni viste a campione sono per lo più nomi biblici e numeri trascritti diversamente. Non tutte le registrazioni sono state ascoltate da una persona.
-- **Voce dei cartoni** (31 dicembre): in corso il rifacimento a velocità naturale, più dolce e senza effetti di velocità o altezza (narratrice e battute dei personaggi); poi si rigirano i 77 video. Fino ad allora i cartoni pubblicati hanno la voce di prima.
+- **Voce dei cartoni** (31 dicembre): rifatta e pubblicata in tutti i 77 video, a velocità naturale, più dolce e senza effetti di velocità o altezza (narratrice e personaggi); i video durano in tutto 183 minuti. Controllo automatico di narrazioni e battute; quattro battute sono state scelte con il modello Whisper «medium», perché «small» segnalava errori che non c'erano. Nessuna persona ha ascoltato tutte le registrazioni: se una parola suona strana, va segnalata con il titolo del video.
+- Corretto un errore delle riprese in parallelo (due processi sulla stessa inquadratura, che aveva rovinato due video): la presa ora è atomica e un'inquadratura rovinata viene rigirata da sola (`studio/serie/gira.py`).
 - **Spazio** (31 dicembre): 17 MB recuperati riorganizzando i blocchi degli MP3 senza perdite (`scripts/video-audio/mp3pack.py`, audio decodificato identico su tutti i 1147 file; il registratore lo fa da sé).
-- **Secondo sito per i filmati** (31 dicembre): i 77 MP4 dei cartoni sono pubblicati dal repository `bibbia-video` (https://ringhiosaverio-code.github.io/bibbia-video/) e il sito dell'app pesa circa 280 MB invece di 909. I file restano in `public/cartoni` di questo repository: il workflow «Pubblica i filmati» di `bibbia-video` li copia quando si lancia a mano, a ogni sua modifica o una volta al giorno se sono cambiati (GitHub sospende l'orario dopo 60 giorni senza modifiche). La pubblicazione dell'app si ferma se un cartone manca sul secondo sito o pesa diversamente (`scripts/controlla-filmati.mjs`). L'indirizzo è `VITE_CARTONI_URL` in `deploy.yml`.
+- **Secondo sito per i filmati** (31 dicembre): i 77 MP4 dei cartoni sono pubblicati dal repository `bibbia-video` (https://ringhiosaverio-code.github.io/bibbia-video/) e il sito dell'app pesa circa 280 MB invece di 909. I file restano in `public/cartoni` di questo repository: il workflow «Pubblica i filmati» di `bibbia-video` li copia quando si lancia a mano, a ogni sua modifica o una volta al giorno se sono cambiati (GitHub sospende l'orario dopo 60 giorni senza modifiche). La pubblicazione dell'app si ferma se un cartone manca sul secondo sito o pesa diversamente (`scripts/controlla-filmati.mjs`). L'indirizzo è `VITE_CARTONI_URL` in `deploy.yml`. Oggi i filmati pesano 828 MB sul limite di 1 GB di quel sito: c’è posto per una quindicina di cartoni nuovi.
 
 ## 12 cartoni nuovi su Gesù e il Nuovo Testamento (30 dicembre 2026)
 
@@ -113,7 +114,7 @@ Modificati:
 - **Gesti a tempo**: il momento di un gesto è calcolato dalla posizione della parola nella frase, non misurato sull'audio: lo scarto misurato resta sotto il mezzo secondo, ma in una frase lunga può arrivare a qualche decimo in più.
 - **iPhone**: il volume della voce si regola con i tasti del telefono (Safari non permette di cambiarlo dalla pagina; musica e suoni invece si regolano). Con lo schermo bloccato iOS può sospendere la musica generata dall'app mentre la voce continua. Le prove sono state fatte con iPhone e Android emulati e su desktop, non su un telefono vero.
 - **Stile**: illustrato, non fotorealistico (vedi sopra).
-- **Dimensione del repository**: circa 3,4 GB con la storia; ogni volta che si rigirano tutti i cartoni si aggiungono circa 750 MB (GitHub consiglia di restare sotto i 5 GB). Un ritocco solo grafico agli MP4 illustrati non viene rilevato dai test: va aumentato `VIDEO_ENGINE` (in `src/lib/videoFiles.ts` e in `render-mp4.mjs`).
+- **Dimensione del repository**: circa 4,6 GB con la storia (GitHub consiglia di restare sotto i 5 GB). Rigirare tutti i cartoni aggiunge circa 830 MB: prima del prossimo rifacimento completo va ripulita la storia (vedi Prossimi passi). Un ritocco solo grafico agli MP4 illustrati non viene rilevato dai test: va aumentato `VIDEO_ENGINE` (in `src/lib/videoFiles.ts` e in `render-mp4.mjs`).
 - **Condivisione del file video**: richiede iOS 15 o Android con Chrome recente; altrimenti resta «Scarica il video» o il link. WhatsApp può ricomprimere il video.
 - **Revisione pastorale**: storie, messaggi e preghiere sono scritti con attenzione alla fedeltà biblica, ma una rilettura da parte di una guida spirituale resta consigliata.
 
@@ -123,6 +124,7 @@ Modificati:
 3. Estendere la regia scritta a mano alle scene chiave degli altri 41 video (oggi usano la regia automatica).
 4. Se il repository diventa troppo pesante: togliere dalla storia le vecchie versioni dei video (riscrive la storia: solo con il permesso del proprietario).
 5. Alleggerire il primo caricamento: copioni, regia e tempi dei video potrebbero essere caricati solo quando si apre un video.
+6. Usare Whisper «medium» anche sui computer di GitHub per scegliere le prove della voce (più preciso, ma più lento).
 
 ---
 
