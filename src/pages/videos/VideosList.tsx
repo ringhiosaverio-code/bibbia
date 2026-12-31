@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router';
 import { Info, Play } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { Section } from '@/components/ui/primitives';
 import { Cover, VideoCard } from '@/components/VideoCard';
-import { VIDEOS, VIDEO_THEMES } from '@/content';
+import { VIDEOS, VIDEO_BY_ID, VIDEO_THEMES } from '@/content';
+import { savedIds } from '@/lib/offlineCartoons';
 import { CARTOON_CATEGORIES, CARTOON_STATUS_LABEL, PUBLISHED_CARTOONS, cartoonInfo, cartoonOf, cartoonStatus, cartoonsIn, clock } from '@/lib/cartoons';
 import { useTitle } from '@/lib/hooks';
 import type { VideoLight } from '@/types/content';
@@ -31,15 +32,32 @@ export function VideosPage() {
   const newest = [...PUBLISHED_CARTOONS].reverse();
   const coming = VIDEOS.filter((v) => !cartoonOf(v));
 
+  const [saved, setSaved] = useState<VideoLight[]>([]);
+  useEffect(() => {
+    void savedIds().then((ids) => setSaved(ids.flatMap((id) => VIDEO_BY_ID.get(id) ?? [])));
+  }, []);
+
   // dalla Home si arriva direttamente a un gruppo («Quando ti senti solo»…)
   useEffect(() => {
     if (hash.startsWith('#tema-')) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
 
+  // senza rete, quelli salvati stanno in cima
+  const salvati = (className: string) => saved.length > 0 && (
+    <Section id="salvati" title="Salvati, anche senza rete" className={className}>
+      <div className="grid gap-2.5">
+        {saved.map((v) => (
+          <VideoCard key={v.id} video={v} compact />
+        ))}
+      </div>
+    </Section>
+  );
+
   return (
     <>
       <TopBar title="Cartoni" back={false} />
       <Page>
+        {!navigator.onLine && !category && !raccolta && salvati('mb-5')}
         {newest.length > 0 && <Featured video={newest[0]} />}
 
         <nav aria-label="Per come ti senti" className="mt-5 grid grid-cols-2 gap-2">
@@ -72,6 +90,7 @@ export function VideosPage() {
           </Section>
         ) : (
           <>
+            {navigator.onLine && salvati('mt-7')}
             {newest.length > 1 && (
               <Section id="cartoni" title="Ultimi episodi" className="mt-7">
                 <div className="fila pb-1">

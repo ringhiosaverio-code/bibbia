@@ -15,6 +15,7 @@ import { storySegments } from '@/lib/listen';
 import { dayKey } from '@/lib/date';
 import { MOODS } from '@/lib/moods';
 import { useTts } from '@/lib/tts';
+import { savedIds } from '@/lib/offlineCartoons';
 import { CHOICES, FIRST_CHOICES, MATCH, planFor, type MomentPlan } from '@/lib/myMoment';
 import { useUser } from '@/store/userStore';
 
@@ -185,7 +186,13 @@ function Breathing({ onDone }: { onDone: () => void }) {
 
 function CartoonStep({ plan, onNext }: { plan: MomentPlan; onNext: () => void }) {
   const [i, setI] = useState(0);
-  const video = plan.videos[i % plan.videos.length];
+  const [videos, setVideos] = useState(plan.videos);
+  // senza rete si propongono per primi i cartoni salvati sul telefono
+  useEffect(() => {
+    if (navigator.onLine) return;
+    void savedIds().then((ids) => setVideos([...plan.videos].sort((a, b) => Number(ids.includes(b.id)) - Number(ids.includes(a.id)))));
+  }, [plan.videos]);
+  const video = videos[i % videos.length];
   const cartoon = video && cartoonOf(video);
   const storyId = video?.storyId && STORY_BY_ID.has(video.storyId) ? video.storyId : undefined;
   if (!video || !cartoon) return <Next onClick={onNext} label="Avanti" />;
@@ -195,7 +202,7 @@ function CartoonStep({ plan, onNext }: { plan: MomentPlan; onNext: () => void })
       <p className="mb-3 text-[0.9rem] text-muted">{video.tagline}</p>
       <CartoonPlayer key={video.id} video={video} cartoon={cartoon} />
       <div className="mt-3 flex flex-wrap gap-2">
-        {plan.videos.length > 1 && (
+        {videos.length > 1 && (
           <button onClick={() => setI(i + 1)} className="chip">
             <RefreshCw className="size-4" />
             Un altro cartone

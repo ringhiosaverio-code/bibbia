@@ -308,6 +308,18 @@ async function main() {
   await shot('il-mio-momento');
   ok('Il mio momento: cinque passi e riga salvata nel diario');
 
+  // 8c. Cartone salvato: si guarda la copia sul telefono anche se il file non si scarica più
+  await go('/video/samaritana');
+  await page.getByRole('button', { name: /Salva per dopo/ }).click();
+  await page.waitForSelector('text=Salvato: si vede senza rete', { timeout: 60000 });
+  await page.route('**/*.mp4*', (r) => r.abort());
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector('video source')?.src.startsWith('blob:'), null, { timeout: 20000 });
+  await go('/video');
+  if (!(await page.locator('#salvati a[href="#/video/samaritana"]').count())) fail('Cartoni: il salvato non è in elenco');
+  await page.unroute('**/*.mp4*');
+  ok('Cartoni: salvato, riletto dalla memoria e in elenco tra i salvati');
+
   // 9. Preferiti, note, calendario
   await go('/profilo/preferiti');
   await page.waitForSelector('text=Giovanni 3:16');

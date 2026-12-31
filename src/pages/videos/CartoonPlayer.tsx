@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import { Captions, CaptionsOff, Maximize, Play, RotateCcw, SkipForward } from 'lucide-react';
 import { clock, type Cartoon } from '@/lib/cartoons';
 import { useTts } from '@/lib/tts';
+import { releaseCartoon, savedCartoon } from '@/lib/offlineCartoons';
+import { CartoonSave } from './CartoonSave';
 import { DEFAULT_VIDEO_PREFS, useUser } from '@/store/userStore';
 import type { VideoLight } from '@/types/content';
 
@@ -32,6 +34,24 @@ export function CartoonPlayer({ video, cartoon, next, onEnded }: { video: VideoL
   const [resume, setResume] = useState(() => resumeAt(video.id, cartoon.duration));
   const subs = prefs.subs;
 
+  // se il cartone è salvato sul telefono si guarda quella copia (anche senza rete)
+  const [source, setSource] = useState(cartoon);
+  useEffect(() => {
+    let alive = true;
+    let local: Cartoon | null = null;
+    void savedCartoon(cartoon).then((c) => {
+      if (!c) return;
+      // non si cambia sorgente sotto i piedi a chi sta già guardando
+      if (!alive || (ref.current && !ref.current.paused)) return releaseCartoon(c);
+      local = c;
+      setSource(c);
+    });
+    return () => {
+      alive = false;
+      if (local) releaseCartoon(local);
+    };
+  }, [cartoon]);
+
   // i sottotitoli seguono la preferenza, anche quando il video è già partito
   useEffect(() => {
     const el = ref.current;
@@ -46,7 +66,7 @@ export function CartoonPlayer({ video, cartoon, next, onEnded }: { video: VideoL
       el.textTracks.removeEventListener?.('addtrack', apply);
       el.removeEventListener('loadedmetadata', apply);
     };
-  }, [subs]);
+  }, [subs, source]);
 
   function play(from: number) {
     const el = ref.current;
@@ -72,9 +92,10 @@ export function CartoonPlayer({ video, cartoon, next, onEnded }: { video: VideoL
     <div>
       <div className="relative aspect-video overflow-hidden rounded-2xl bg-night shadow-soft" data-cartoon={stage}>
         <video
+          key={source.src}
           ref={ref}
           className="absolute inset-0 h-full w-full"
-          poster={cartoon.poster}
+          poster={source.poster}
           preload="none"
           playsInline
           controls={stage === 'on'}
@@ -99,8 +120,8 @@ export function CartoonPlayer({ video, cartoon, next, onEnded }: { video: VideoL
           onError={() => stage === 'on' && setStage('error')}
           aria-label={`Cartone animato: ${video.title}`}
         >
-          <source src={cartoon.src} type="video/mp4" />
-          <track kind="subtitles" src={cartoon.subtitles} srcLang="it" label="Italiano" default={subs} />
+          <source src={source.src} type="video/mp4" />
+          <track kind="subtitles" src={source.subtitles} srcLang="it" label="Italiano" default={subs} />
         </video>
 
         {stage === 'poster' && (
@@ -159,6 +180,7 @@ export function CartoonPlayer({ video, cartoon, next, onEnded }: { video: VideoL
           {subs ? <Captions className="size-4" /> : <CaptionsOff className="size-4" />}
           Sottotitoli: {subs ? 'sì' : 'no'}
         </button>
+        <CartoonSave cartoon={cartoon} />
         {stage === 'on' && (
           <button onClick={fullscreen} className="chip">
             <Maximize className="size-4" />

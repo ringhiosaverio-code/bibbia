@@ -9,7 +9,7 @@ import type { VideoLight } from '@/types/content';
 export function Cover({ video, story, className = '', eager = false, sizes = '(min-width: 640px) 36rem, 94vw' }: { video: VideoLight; story?: string; className?: string; eager?: boolean; sizes?: string }) {
   const poster = posterOf(video, story);
   return poster ? (
-    <img src={poster} srcSet={posterSet(poster)} sizes={sizes} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width={960} height={540} className={`absolute inset-0 h-full w-full bg-night object-cover ${className}`} />
+    <img src={poster} srcSet={posterSet(poster)} sizes={sizes} alt="" onError={(e) => (e.currentTarget.style.visibility = 'hidden')} loading={eager ? 'eager' : 'lazy'} decoding="async" width={960} height={540} className={`absolute inset-0 h-full w-full bg-night object-cover ${className}`} />
   ) : (
     <SceneImage scene={video.cover} eager={eager} className={`absolute inset-0 h-full w-full ${className}`} />
   );
