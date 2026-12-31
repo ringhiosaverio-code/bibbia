@@ -1,16 +1,16 @@
 {
  "id": "vedova-sarepta",
- "durata": 147.25,
- "attesa": 147.25,
- "inquadrature": 34,
- "peso": 12.1,
- "kb_video": 594,
+ "durata": 161.0,
+ "attesa": 161.0,
+ "inquadrature": 39,
+ "peso": 9.7,
+ "kb_video": 395,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.4,
-  "voce_su_ambiente": 22.5,
-  "durata": 147.26
+  "voce_su_musica": 16.0,
+  "voce_su_ambiente": 22.2,
+  "durata": 161.0
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   41,
   136
  ],
- "volti": 0.88,
+ "volti": 0.89,
  "errori": []
 }
