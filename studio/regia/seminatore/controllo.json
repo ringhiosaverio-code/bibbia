@@ -1,23 +1,23 @@
 {
  "id": "seminatore",
- "durata": 95.21,
- "attesa": 95.21,
- "inquadrature": 26,
- "peso": 7.2,
- "kb_video": 555,
+ "durata": 104.21,
+ "attesa": 104.21,
+ "inquadrature": 29,
+ "peso": 8.8,
+ "kb_video": 595,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.2,
-  "voce_su_ambiente": 18.8,
-  "durata": 95.22
+  "voce_su_musica": 15.5,
+  "voce_su_ambiente": 18.7,
+  "durata": 104.22
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  144
+  143
  ],
- "volti": 0.95,
+ "volti": 0.9,
  "errori": []
 }
