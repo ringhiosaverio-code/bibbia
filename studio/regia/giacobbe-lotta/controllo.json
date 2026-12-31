@@ -1,23 +1,23 @@
 {
  "id": "giacobbe-lotta",
- "durata": 146.21,
- "attesa": 146.21,
- "inquadrature": 37,
- "peso": 12.0,
- "kb_video": 592,
+ "durata": 155.17,
+ "attesa": 155.17,
+ "inquadrature": 40,
+ "peso": 10.4,
+ "kb_video": 451,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.9,
-  "voce_su_ambiente": 21.0,
-  "durata": 146.19
+  "voce_su_musica": 15.9,
+  "voce_su_ambiente": 21.2,
+  "durata": 155.17
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  41,
+  40,
   105
  ],
- "volti": 0.81,
+ "volti": 0.83,
  "errori": []
 }
