@@ -1,10 +1,10 @@
 {
  "id": "braccia-alzate",
- "durata": 132.67,
+ "durata": 135.71,
  "attesa": 135.71,
  "inquadrature": 34,
- "peso": 9.2,
- "kb_video": 472,
+ "peso": 9.4,
+ "kb_video": 470,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
@@ -12,15 +12,12 @@
   "voce_su_ambiente": 19.0,
   "durata": 135.73
  },
- "fotogrammi_neri": 3,
+ "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   40,
-  139
+  140
  ],
  "volti": 0.78,
- "errori": [
-  "durata",
-  "fotogrammi neri"
- ]
+ "errori": []
 }
