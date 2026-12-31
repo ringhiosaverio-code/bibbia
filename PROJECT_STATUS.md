@@ -1,7 +1,16 @@
 # PROJECT_STATUS – La Parola
 
-Stato del progetto dopo l'ultimo ciclo di lavoro: **upgrade cinematografico dei video-racconti** (regia di camera, volti ed espressioni, gesti sincronizzati con la voce, musica e suoni d'ambiente, tre modalità di visione, nuovi MP4).
-Data: 17 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo principale del repository: ogni push esegue test e build con GitHub Actions e pubblica il sito (https://ringhiosaverio-code.github.io/bibbia/).
+Stato del progetto dopo l'ultimo ciclo di lavoro: **«Il mio momento», apertura più rapida, cartoni senza rete e 4 cartoni nuovi**.
+Data: 31 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo principale del repository: ogni push esegue test e build con GitHub Actions e pubblica il sito (https://ringhiosaverio-code.github.io/bibbia/).
+
+## Il mio momento, apertura, cartoni senza rete, 4 cartoni nuovi (31 dicembre 2026)
+
+- **«Il mio momento»** (`/il-mio-momento`, anche dalla Home): si sceglie come ci si sente o «Prima di una partita» e parte un percorso di circa 5 minuti: respiro, versetto, cartone o audio, preghiera, riga nel diario. Usa solo contenuti già presenti.
+- **Apertura**: codice diviso in parti. Il primo blocco da scaricare passa da 353 a 96 kB (compressi) e la cornice della Home compare subito; per la Home completa i dati sono quasi gli stessi di prima (da 396 a 383 kB).
+- **Cartoni senza rete**: «Salva per dopo» su ogni cartone; i salvati compaiono in elenco, in cima quando manca la rete (`src/lib/offlineCartoons.ts`).
+- **4 cartoni nuovi** (81 in tutto, 193 minuti): «La casa sulla roccia» (Matteo 7:24-27), «Senza confronti», il fariseo e il pubblicano (Luca 18:9-14), «Un cuore intelligente», Salomone (1 Re 3), «Qualcuno che resta», Davide e Gionata (1 Samuele 18–23). Guardati a campione sui fotogrammi, non ascoltati per intero da una persona.
+- Corretto un errore nell'elenco delle storie: toccando in fretta due filtri il primo si perdeva.
+- **Da provare su un telefono vero** (finora solo telefoni simulati): «Ascolta» a schermo bloccato e un cartone salvato riaperto senza rete.
 
 ## Ascolto continuo («Ascolta», 30-31 dicembre 2026)
 
@@ -13,7 +22,7 @@ Data: 17 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo p
 - **Voce dei cartoni** (31 dicembre): rifatta e pubblicata in tutti i 77 video, a velocità naturale, più dolce e senza effetti di velocità o altezza (narratrice e personaggi); i video durano in tutto 183 minuti. Controllo automatico di narrazioni e battute; quattro battute sono state scelte con il modello Whisper «medium», perché «small» segnalava errori che non c'erano. Nessuna persona ha ascoltato tutte le registrazioni: se una parola suona strana, va segnalata con il titolo del video.
 - Corretto un errore delle riprese in parallelo (due processi sulla stessa inquadratura, che aveva rovinato due video): la presa ora è atomica e un'inquadratura rovinata viene rigirata da sola (`studio/serie/gira.py`).
 - **Spazio** (31 dicembre): 17 MB recuperati riorganizzando i blocchi degli MP3 senza perdite (`scripts/video-audio/mp3pack.py`, audio decodificato identico su tutti i 1147 file; il registratore lo fa da sé).
-- **Secondo sito per i filmati** (31 dicembre): i 77 MP4 dei cartoni sono pubblicati dal repository `bibbia-video` (https://ringhiosaverio-code.github.io/bibbia-video/) e il sito dell'app pesa circa 280 MB invece di 909. I file restano in `public/cartoni` di questo repository: il workflow «Pubblica i filmati» di `bibbia-video` li copia quando si lancia a mano, a ogni sua modifica o una volta al giorno se sono cambiati (GitHub sospende l'orario dopo 60 giorni senza modifiche). La pubblicazione dell'app si ferma se un cartone manca sul secondo sito o pesa diversamente (`scripts/controlla-filmati.mjs`). L'indirizzo è `VITE_CARTONI_URL` in `deploy.yml`. Oggi i filmati pesano 828 MB sul limite di 1 GB di quel sito: c’è posto per una quindicina di cartoni nuovi.
+- **Secondo sito per i filmati** (31 dicembre): i 77 MP4 dei cartoni sono pubblicati dal repository `bibbia-video` (https://ringhiosaverio-code.github.io/bibbia-video/) e il sito dell'app pesa circa 280 MB invece di 909. I file restano in `public/cartoni` di questo repository: il workflow «Pubblica i filmati» di `bibbia-video` li copia quando si lancia a mano, a ogni sua modifica o una volta al giorno se sono cambiati (GitHub sospende l'orario dopo 60 giorni senza modifiche). La pubblicazione dell'app si ferma se un cartone manca sul secondo sito o pesa diversamente (`scripts/controlla-filmati.mjs`). L'indirizzo è `VITE_CARTONI_URL` in `deploy.yml`. Con i 4 del 31 dicembre i filmati sono 81 e pesano 867 MB sul limite di 1 GB di quel sito: c’è posto per una dozzina di cartoni nuovi.
 
 ## 12 cartoni nuovi su Gesù e il Nuovo Testamento (30 dicembre 2026)
 

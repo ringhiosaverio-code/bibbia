@@ -1,7 +1,7 @@
 import type { CartoonInfo } from './cartoonInfo';
 
 /** Le schede dei cartoni di videosExtra.ts, in un file a parte: all'avvio dell'app servono queste, non i copioni. */
-export const EXTRA_PRONTI = false;
+export const EXTRA_PRONTI = true;
 
 export const EXTRA_INFO: Record<string, CartoonInfo> = {
   'casa-sulla-roccia': {

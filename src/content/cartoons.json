@@ -461,6 +461,30 @@
    "hash": "1d4eac1994ff6e",
    "bytes": 9654840,
    "duration": 131.7
+  },
+  "casa-sulla-roccia": {
+   "v": "3e91f0de",
+   "hash": "11558042575a4f",
+   "bytes": 8926975,
+   "duration": 126.8
+  },
+  "fariseo-e-pubblicano": {
+   "v": "5b94fb58",
+   "hash": "8ed41ce560841",
+   "bytes": 8298264,
+   "duration": 119.0
+  },
+  "salomone": {
+   "v": "c03fe31c",
+   "hash": "15718de425fea4",
+   "bytes": 8145842,
+   "duration": 145.5
+  },
+  "davide-e-gionata": {
+   "v": "31ec2dc0",
+   "hash": "1a7dd366c564ab",
+   "bytes": 13435678,
+   "duration": 191.7
   }
  },
  "status": {},

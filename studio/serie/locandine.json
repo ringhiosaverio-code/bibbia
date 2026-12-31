@@ -1,5 +1,9 @@
 {
  "cartoni": {
+  "casa-sulla-roccia": [80.7, 0, 0, 0.88],
+  "fariseo-e-pubblicano": [37.5, 0.1, 0, 0.87],
+  "salomone": [30.0, 0, 0, 1],
+  "davide-e-gionata": [37.0, 0.08, 0, 0.88],
   "abramo-isacco": [67.4, 0, 0, 1],
   "betesda": [57.6, 0.12, 0.1, 0.86],
   "braccia-alzate": [45.0, 0.1, 0.03, 0.86],
