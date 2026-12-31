@@ -390,7 +390,11 @@ class Voice:
                 break
         if any(r in text for r in RIFARE):
             stat = self.e.quiet.copy(), self.e.loud.copy()
-            best = min((self.candidate(text, style, 900000 + k, lead=can_lead and k % 2 == 1) for k in range(8)), key=lambda c: c[0])
+            def prova(k):
+                score, w, hyp = self.candidate(text, style, 900000 + k, lead=can_lead and k % 2 == 1)
+                sentito = ' '.join(x.word for x in self.check(w.astype(np.float32)))      # si riascolta anche il pezzo tagliato
+                return score + cer(text, sentito) + 0.04 * mancanti(text, sentito), w, sentito
+            best = min((prova(k) for k in range(8)), key=lambda c: c[0])
             self.e.quiet[:], self.e.loud[:] = stat
         score, w, hyp = best
         if score > 0.08 and len(text) > 90:
