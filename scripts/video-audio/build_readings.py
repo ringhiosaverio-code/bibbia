@@ -19,6 +19,7 @@ import argparse, json, shutil, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mp3pack import ripacca  # noqa: E402
 try:
     from voice_kokoro import Voice, VOICE  # noqa: E402
     from voice_choir import Choir  # noqa: E402
@@ -74,6 +75,9 @@ def record(voice, it, mp3, kind=None):
         ['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-',
          *(['-af', CALDA] if kind else []), '-codec:a', 'libmp3lame', '-q:a', '7', '-ar', '24000', '-ac', '1', str(tmp)],
         input=bytes(pcm), check=True)
+    compatto = ripacca(tmp.read_bytes())                # stesso audio, meno byte (mp3pack.py)
+    if compatto:
+        tmp.write_bytes(compatto)
     tmp.rename(mp3)
     print(f"{it['label']}: {duration:.1f} s, {mp3.stat().st_size // 1024} KB", flush=True)
     return {'d': duration, 's': starts}

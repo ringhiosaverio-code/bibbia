@@ -11,7 +11,7 @@ Data: 17 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo p
 - Voce (31 dicembre): tutti i 760 brani di preghiere, racconti, Salmi e versetti registrati di nuovo a velocità naturale (senza accelerazione), con tono più calmo, pause più lunghe e MP3 di qualità migliore (`readAudio.json`, `"v": 3`). Le Messe non cambiano.
   - Controllo automatico con Whisper su circa 5.000 frasi: rifatta quella risultata sbagliata («Boaz allora sposa Rut»); le altre segnalazioni viste a campione sono per lo più nomi biblici e numeri trascritti diversamente. Non tutte le registrazioni sono state ascoltate da una persona.
 - **Ancora con la voce di prima** (accelerata): i 77 cartoni e i video-racconti.
-- **Spazio**: il sito pesa circa 926 MB e il limite di GitHub Pages è circa 1 GB (953 MB): ci stanno ancora circa 3 cartoni. Rifare la voce dei cartoni a 1× li allungherebbe di circa il 13% e, senza recuperare spazio, non ci starebbe.
+- **Spazio** (31 dicembre): 17 MB recuperati riorganizzando i blocchi degli MP3 senza perdite (`scripts/video-audio/mp3pack.py`, audio decodificato identico su tutti i 1147 file; il registratore lo fa da sé). Il sito pesa 909 MB, il 95% del limite di GitHub Pages (circa 1 GB). Il resto è quasi tutto nei cartoni (637 MB, H.264 già molto compresso): per liberare molto senza toccarli serve spostarli in un secondo sito.
 
 ## 12 cartoni nuovi su Gesù e il Nuovo Testamento (30 dicembre 2026)
 
