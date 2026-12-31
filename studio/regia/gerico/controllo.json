@@ -1,16 +1,16 @@
 {
  "id": "gerico",
- "durata": 135.54,
- "attesa": 135.54,
- "inquadrature": 32,
- "peso": 11.1,
- "kb_video": 593,
+ "durata": 153.12,
+ "attesa": 153.12,
+ "inquadrature": 37,
+ "peso": 12.8,
+ "kb_video": 589,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.2,
-  "voce_su_ambiente": 18.8,
-  "durata": 135.56
+  "voce_su_musica": 15.7,
+  "voce_su_ambiente": 19.7,
+  "durata": 153.11
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
