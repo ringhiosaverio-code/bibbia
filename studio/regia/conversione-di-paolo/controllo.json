@@ -1,23 +1,23 @@
 {
  "id": "conversione-di-paolo",
- "durata": 122.54,
- "attesa": 122.54,
- "inquadrature": 34,
- "peso": 8.1,
- "kb_video": 475,
+ "durata": 131.67,
+ "attesa": 131.67,
+ "inquadrature": 35,
+ "peso": 9.2,
+ "kb_video": 477,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.5,
-  "voce_su_ambiente": 26.9,
-  "durata": 122.54
+  "voce_su_musica": 16.4,
+  "voce_su_ambiente": 26.4,
+  "durata": 131.66
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  141
+  142
  ],
- "volti": 0.84,
+ "volti": 0.86,
  "errori": []
 }
