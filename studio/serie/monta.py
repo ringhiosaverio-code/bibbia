@@ -288,11 +288,11 @@ def monta(sid, solo_audio=False):
     (d / 'brani.txt').write_text(''.join(f"file '{f.name}'\n" for f in pezzi_))
     base = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(d / 'brani.txt'), '-i', str(d / 'suono.wav'), '-map', '0:v', '-map', '1:a',
             '-c:v', 'libx264', '-tune', 'animation', '-profile:v', 'high', '-level', '4.0', *COL]
-    fine_ = ['-c:a', 'aac', '-b:a', '64k', '-ar', '48000', '-movflags', '+faststart', '-metadata', f"title={L['titolo']}", '-metadata', 'artist=LA PAROLA – Ogni giorno con Dio', str(d / f'{sid}.mp4')]
+    fine_ = ['-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-movflags', '+faststart', '-metadata', f"title={L['titolo']}", '-metadata', 'artist=LA PAROLA – Ogni giorno con Dio', str(d / f'{sid}.mp4')]
     # qualità costante (il sito ha 1 GB); se il cartone è lungo e supera il peso massimo, due passate alla misura
     subprocess.run([*base, '-preset', 'slower', '-g', '144', '-crf', '30', '-maxrate', '900k', '-bufsize', '3600k', *fine_], check=True)
     if (d / f'{sid}.mp4').stat().st_size / 1048576 > MB:
-        kb = min(MB * 8192 / dur - 68, KB_MAX)
+        kb = min(MB * 8192 / dur - 100, KB_MAX)
         due = [*base, '-preset', 'slow', '-g', '120', '-b:v', f'{kb:.0f}k', '-passlogfile', str(d / 'passata')]
         subprocess.run([*due, '-an', '-pass', '1', '-f', 'null', '-'], check=True)
         subprocess.run([*due, '-maxrate', f'{kb * 2.6:.0f}k', '-bufsize', f'{kb * 6:.0f}k', '-pass', '2', *fine_], check=True)
@@ -301,7 +301,7 @@ def monta(sid, solo_audio=False):
     peso = (d / f'{sid}.mp4').stat().st_size / 1048576
     (d / f'{sid}.vtt').write_text(sottotitoli(L))
     copertina(sid, P)
-    r = dict(id=sid, durata=round(dur, 2), attesa=round(fine / FPS, 2), inquadrature=len(Q), peso=round(peso, 1), kb_video=round(peso * 8192 / dur - 64), suono=au, fotogrammi_neri=int(neri), ferma_piu_lunga=round(fermi / FPS, 2), luce=[round(min(lum[20:-24])), round(float(np.mean(lum)))],
+    r = dict(id=sid, durata=round(dur, 2), attesa=round(fine / FPS, 2), inquadrature=len(Q), peso=round(peso, 1), kb_video=round(peso * 8192 / dur - 96), suono=au, fotogrammi_neri=int(neri), ferma_piu_lunga=round(fermi / FPS, 2), luce=[round(min(lum[20:-24])), round(float(np.mean(lum)))],
              volti=round(float(np.mean([q['voto'][4] if len(q['voto']) > 4 else q['voto'][0] for q in Q if q['tipo'] not in ('totale', 'vista', 'evento', 'dietro', 'dettaglio')] or [1])), 2))
     r['errori'] = [m for ok, m in ((abs(dur - fine / FPS) < .1, 'durata'), (neri == 0, 'fotogrammi neri'), (fermi / FPS < 1.2, 'immagine ferma'), (r['volti'] > .75, 'volti poco visibili'), (abs(au['volume'] + 16) < 1, 'volume'), (au['voce_su_musica'] > 9, 'musica troppo forte'), (peso <= MB + .3, 'peso')) if not ok]
     (d / 'controllo.json').write_text(json.dumps(r, ensure_ascii=False, indent=1))

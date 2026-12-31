@@ -10,7 +10,7 @@ e di ogni sottotitolo. Rigenera solo i video il cui testo è cambiato (o quelli 
 Con --worker K/N più processi si dividono i video (ognuno con VOICE_THREADS core): il manifest è
 aggiornato sotto lock, un video alla volta, così il lavoro può essere interrotto e ripreso.
 Ogni frase registrata resta nella cache della <cartella-voce>: si rigenera solo ciò che manca.
-AUDIO_BITRATE cambia la qualità dell'MP3 (predefinita 48k). Il registro di ogni processo è
+AUDIO_BITRATE cambia la qualità dell'MP3 (predefinita 64k). Il registro di ogni processo è
 scripts/video-audio/.build-K.log (K del --worker, oppure BUILD_LOG=nome se si lanciano processi
 con elenchi di video diversi).
 """
@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from voice import Voice, VOICE  # noqa: E402
+from mp3pack import ripacca  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / 'public' / 'video-audio'
@@ -89,9 +90,12 @@ def main():
         mp3 = OUT_DIR / f"{v['id']}.mp3"
         subprocess.run(
             ['ffmpeg', '-y', '-loglevel', 'error', '-f', 's16le', '-ar', str(sr), '-ac', '1', '-i', '-',
-             '-af', 'highpass=f=60,alimiter=limit=0.9:level=disabled',
-             '-codec:a', 'libmp3lame', '-b:a', os.environ.get('AUDIO_BITRATE', '48k'), '-ar', '24000', '-ac', '1', str(mp3)],
+             '-af', 'highpass=f=60,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3400:t=q:w=1.2:g=-1.5,highshelf=f=7500:g=-2,alimiter=limit=0.9:level=disabled',
+             '-codec:a', 'libmp3lame', '-b:a', os.environ.get('AUDIO_BITRATE', '64k'), '-ar', '24000', '-ac', '1', str(mp3)],
             input=bytes(pcm), check=True)
+        compatto = ripacca(mp3.read_bytes())            # stesso audio, meno byte (mp3pack.py)
+        if compatto:
+            mp3.write_bytes(compatto)
         save(v['id'], {'hash': v['hash'], 'voice': VOICE, 'duration': duration, 'starts': starts, 'cues': cues})
         bad = sum(1 for s in voice.scores if s > 0.04)
         msg = f"{v['id']}: {duration:.1f} s, {mp3.stat().st_size // 1024} KB, {len(voice.scores)} frasi, {bad} da riascoltare, {time.time() - t0:.0f} s"

@@ -120,17 +120,18 @@ def riferimenti(folder, part=None):
         todo = todo[k - 1::n]
     if not todo:
         return
-    k = Kokoro(str(Path(folder) / 'kokoro-v1.0.int8.onnx'), str(Path(folder) / 'voices-v1.0.bin'))
+    k = Kokoro(pilota.modello(folder), str(Path(folder) / 'voices-v1.0.bin'))
     for w in todo:
         _, c = ruolo(w)
         st = sum(x * k.get_voice_style(v) for v, x in c['mix'].items()) / sum(c['mix'].values())
         kind = 'ragazzo' if w in ('isaccogiovane', 'samuelegiovane') else 'donna' if max(c['mix'], key=c['mix'].get).split('_')[0][1] == 'f' and w != 'angelo' or 'if_sara' in c['mix'] and w != 'angelo' else 'uomo'
         parts = []
+        alt, ritmo = pilota.naturale(c['pitch'], c['speed'], w in ('isaccogiovane', 'samuelegiovane') or w.startswith('giovane'))
         for s in FRASI[kind]:
-            x, _ = k.create(s, voice=st, speed=c['speed'], lang='it')
+            x, _ = k.create(s, voice=st, speed=ritmo, lang='it')
             i = np.where(np.abs(x) > .008)[0]
             x = x[max(0, i[0] - 960): i[-1] + 960]
-            parts += [pilota.pitch(x, c['pitch'], 'shifted'), np.zeros(int(SR * .35), np.float32)]
+            parts += [pilota.pitch(x, alt, 'shifted'), np.zeros(int(SR * .35), np.float32)]
         x = np.concatenate(parts[:-1])
         sf.write(str(RIF / f'{w}.wav'), x / np.abs(x).max() * .8, SR)
         print(f'{w}: {len(x) / SR:.1f} s', flush=True)
@@ -157,7 +158,7 @@ def battute(folder, part=None, only=None):
         L = sorted((l for l in L if l['id'] not in fatte), key=lambda l: (ordine.index(l['storia']), l['id']))[k - 1::n]
     fn = OUT / f"lavoro-{(part or '1/1').replace('/', '-')}.json"
     fn.write_text(json.dumps(dict(ordine=ordine, scenes=[dict(lines=L)]), ensure_ascii=False))
-    pilota.MANNER['stanco'] = dict(exaggeration=.45, cfg=.42, temperature=.62, tempo=.90)
+    pilota.MANNER['stanco'] = dict(exaggeration=.42, cfg=.40, temperature=.62, tempo=1.0)
     pilota.lines(fn, folder, OUT / 'voci')
 
 

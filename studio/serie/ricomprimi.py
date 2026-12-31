@@ -43,7 +43,7 @@ def comprimi(sid):
     vecchio, nuovo = DEST / f'{sid}.mp4', DEST / f'{sid}.nuovo.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(vecchio), '-map', '0', '-map_metadata', '0', '-c:v', 'libx264', '-preset', 'veryslow', '-tune', 'animation',
                     '-profile:v', 'high', '-level', '4.0', '-g', '144', '-crf', str(CRF), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-                    '-color_range', 'tv', '-threads', '2', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', str(nuovo)], check=True)
+                    '-color_range', 'tv', '-threads', '2', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', str(nuovo)], check=True)
     out = subprocess.run(['ffmpeg', '-v', 'info', '-i', str(nuovo), '-i', str(vecchio), '-lavfi', '[0:v][1:v]ssim', '-f', 'null', '-'], capture_output=True, text=True).stderr
     ssim = float(re.findall(r'All:([0-9.]+)', out)[-1])
     prima, dopo = vecchio.stat().st_size, nuovo.stat().st_size

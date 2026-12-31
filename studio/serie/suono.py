@@ -37,7 +37,7 @@ def db(x):
 @lru_cache(None)
 def eco(tipo):
     """risposta all'impulso di un luogo: (durata, quanto è scuro)"""
-    rt, dark, pre = {'stanza': (.42, 4200, .006), 'sala': (1.5, 4800, .018), 'grotta': (1.9, 3000, .022), 'cielo': (3.0, 5200, .040), 'aperto': (.30, 5200, .012), 'acqua': (1.4, 900, .01)}[tipo]
+    rt, dark, pre = {'stanza': (.36, 3600, .006), 'sala': (1.2, 3800, .018), 'grotta': (1.9, 3000, .022), 'cielo': (2.2, 3600, .040), 'aperto': (.30, 5200, .012), 'acqua': (1.4, 900, .01)}[tipo]
     r = np.random.default_rng(zlib.crc32(tipo.encode()))
     n = int(rt * 1.2 * SR)
     t = np.arange(n) / SR
@@ -47,7 +47,7 @@ def eco(tipo):
     return (y / np.sqrt((y ** 2).sum(0))).astype(np.float32)
 
 
-ECHI = {'sala': ('sala', .20), 'sala ': ('sala', .16), 'grotta': ('grotta', .20), 'casa': ('stanza', .16), 'brusio': ('stanza', .16), 'legno': ('stanza', .18), 'sotto acqua': ('grotta', .30), 'stalla': ('stanza', .14)}
+ECHI = {'sala': ('sala', .12), 'sala ': ('sala', .10), 'grotta': ('grotta', .14), 'casa': ('stanza', .10), 'brusio': ('stanza', .10), 'legno': ('stanza', .11), 'sotto acqua': ('grotta', .22), 'stalla': ('stanza', .09)}
 
 
 def luogo_eco(s):
@@ -117,7 +117,7 @@ def voci(L, suoni):
                     w = w if w.ndim == 1 else w.mean(1)
                     w = w / forza(w) * .100 * g * {'grido': 1.12, 'piano': .86}.get(e['modo'], 1.0)
                     if chi == 'dio':
-                        metti(w, e['t0'], 0.0, 'cielo', .42)
+                        metti(w, e['t0'], 0.0, 'cielo', .24)
                     else:
                         metti(w, e['t0'] + k * .05, p, lu, qu)
     for l, z in sala.items():
