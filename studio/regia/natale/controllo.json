@@ -1,23 +1,23 @@
 {
  "id": "natale",
- "durata": 152.21,
- "attesa": 152.21,
- "inquadrature": 35,
- "peso": 12.5,
- "kb_video": 591,
+ "durata": 170.08,
+ "attesa": 170.08,
+ "inquadrature": 41,
+ "peso": 12.8,
+ "kb_video": 520,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.8,
-  "voce_su_ambiente": 25.3,
-  "durata": 152.21
+  "voce_su_musica": 15.1,
+  "voce_su_ambiente": 25.4,
+  "durata": 170.07
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  41,
+  42,
   113
  ],
- "volti": 0.89,
+ "volti": 0.84,
  "errori": []
 }
