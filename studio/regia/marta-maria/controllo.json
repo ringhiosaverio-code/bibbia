@@ -1,23 +1,23 @@
 {
  "id": "marta-maria",
- "durata": 93.21,
- "attesa": 93.21,
- "inquadrature": 25,
- "peso": 7.7,
- "kb_video": 594,
+ "durata": 101.29,
+ "attesa": 101.29,
+ "inquadrature": 26,
+ "peso": 6.4,
+ "kb_video": 419,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.2,
-  "voce_su_ambiente": 31.9,
-  "durata": 93.22
+  "voce_su_musica": 15.3,
+  "voce_su_ambiente": 32.1,
+  "durata": 101.3
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  141
+  145
  ],
- "volti": 0.86,
+ "volti": 0.88,
  "errori": []
 }
