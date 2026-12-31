@@ -1,2 +1,2 @@
-venite-a-me: 10 scene in 82 s
-venite-a-me: 26 inquadrature, 97 s, dissolvenze 10, volti poco visibili [10]
+venite-a-me: 10 scene in 139 s
+venite-a-me: 29 inquadrature, 107 s, dissolvenze 11, volti poco visibili [10, 13, 14, 16]
