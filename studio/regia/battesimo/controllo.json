@@ -1,16 +1,16 @@
 {
  "id": "battesimo",
- "durata": 104.42,
- "attesa": 104.42,
- "inquadrature": 27,
- "peso": 8.5,
- "kb_video": 590,
+ "durata": 115.0,
+ "attesa": 115.0,
+ "inquadrature": 28,
+ "peso": 9.1,
+ "kb_video": 550,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.2,
+  "voce_su_musica": 15.9,
   "voce_su_ambiente": 20.1,
-  "durata": 104.43
+  "durata": 115.0
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   41,
   131
  ],
- "volti": 0.82,
+ "volti": 0.85,
  "errori": []
 }
