@@ -1,23 +1,23 @@
 {
  "id": "paralitico",
- "durata": 119.21,
- "attesa": 119.21,
- "inquadrature": 31,
- "peso": 9.8,
- "kb_video": 593,
+ "durata": 132.25,
+ "attesa": 132.25,
+ "inquadrature": 34,
+ "peso": 8.9,
+ "kb_video": 458,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.8,
+  "voce_su_musica": 15.7,
   "voce_su_ambiente": 25.0,
-  "durata": 119.2
+  "durata": 132.27
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  140
+  134
  ],
- "volti": 0.81,
+ "volti": 0.79,
  "errori": []
 }
