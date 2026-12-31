@@ -1,23 +1,23 @@
 {
  "id": "naufragio",
- "durata": 136.17,
- "attesa": 136.17,
- "inquadrature": 36,
- "peso": 11.2,
- "kb_video": 591,
+ "durata": 153.08,
+ "attesa": 153.08,
+ "inquadrature": 40,
+ "peso": 12.7,
+ "kb_video": 585,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.8,
+  "voce_su_musica": 15.2,
   "voce_su_ambiente": 7.8,
-  "durata": 136.16
+  "durata": 153.08
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  40,
+  41,
   104
  ],
- "volti": 0.83,
+ "volti": 0.88,
  "errori": []
 }
