@@ -1,2 +1,2 @@
-samaritana: 13 scene in 86 s
-samaritana: 33 inquadrature, 126 s, dissolvenze 11, volti poco visibili []
+samaritana: 13 scene in 84 s
+samaritana: 35 inquadrature, 140 s, dissolvenze 11, volti poco visibili [6]
