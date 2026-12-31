@@ -1,22 +1,22 @@
 {
  "id": "neemia",
- "durata": 183.42,
- "attesa": 183.42,
- "inquadrature": 45,
+ "durata": 197.54,
+ "attesa": 197.54,
+ "inquadrature": 48,
  "peso": 12.8,
- "kb_video": 494,
+ "kb_video": 436,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.0,
-  "voce_su_ambiente": 20.8,
-  "durata": 183.41
+  "voce_su_musica": 14.9,
+  "voce_su_ambiente": 21.1,
+  "durata": 197.52
  },
  "fotogrammi_neri": 0,
- "ferma_piu_lunga": 0.0,
+ "ferma_piu_lunga": 0.42,
  "luce": [
   41,
-  137
+  136
  ],
  "volti": 0.83,
  "errori": []
