@@ -1,0 +1,23 @@
+{
+ "id": "salomone",
+ "durata": 145.46,
+ "attesa": 145.46,
+ "inquadrature": 36,
+ "peso": 7.8,
+ "kb_video": 342,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.6,
+  "voce_su_ambiente": 26.8,
+  "durata": 145.47
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  120
+ ],
+ "volti": 0.85,
+ "errori": []
+}
