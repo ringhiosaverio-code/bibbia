@@ -1,23 +1,23 @@
 {
  "id": "noe",
- "durata": 154.21,
- "attesa": 154.21,
- "inquadrature": 38,
- "peso": 12.6,
- "kb_video": 588,
+ "durata": 170.33,
+ "attesa": 170.33,
+ "inquadrature": 40,
+ "peso": 12.7,
+ "kb_video": 516,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 17.2,
-  "voce_su_ambiente": 11.5,
-  "durata": 154.22
+  "voce_su_musica": 16.1,
+  "voce_su_ambiente": 11.4,
+  "durata": 170.33
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  111
+  112
  ],
- "volti": 0.81,
+ "volti": 0.83,
  "errori": []
 }
