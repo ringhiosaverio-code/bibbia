@@ -1,23 +1,23 @@
 {
  "id": "io-sono-con-voi",
- "durata": 102.54,
- "attesa": 102.54,
- "inquadrature": 25,
+ "durata": 109.96,
+ "attesa": 109.96,
+ "inquadrature": 26,
  "peso": 8.4,
- "kb_video": 590,
+ "kb_video": 530,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.0,
-  "voce_su_ambiente": 12.8,
-  "durata": 102.53
+  "voce_su_musica": 16.2,
+  "voce_su_ambiente": 12.1,
+  "durata": 109.95
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  40,
-  132
+  41,
+  133
  ],
- "volti": 0.84,
+ "volti": 0.81,
  "errori": []
 }
