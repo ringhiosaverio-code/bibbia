@@ -1,23 +1,23 @@
 {
  "id": "tommaso",
- "durata": 130.21,
- "attesa": 130.21,
- "inquadrature": 39,
- "peso": 10.7,
- "kb_video": 594,
+ "durata": 137.58,
+ "attesa": 137.58,
+ "inquadrature": 40,
+ "peso": 9.3,
+ "kb_video": 457,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.6,
+  "voce_su_musica": 16.5,
   "voce_su_ambiente": 28.5,
-  "durata": 130.23
+  "durata": 137.58
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  41,
-  109
+  38,
+  110
  ],
- "volti": 0.87,
+ "volti": 0.88,
  "errori": []
 }
