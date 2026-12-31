@@ -1,23 +1,23 @@
 {
  "id": "samuele",
- "durata": 118.79,
- "attesa": 118.79,
- "inquadrature": 31,
- "peso": 9.8,
- "kb_video": 594,
+ "durata": 131.83,
+ "attesa": 131.83,
+ "inquadrature": 32,
+ "peso": 7.5,
+ "kb_video": 372,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.2,
-  "voce_su_ambiente": 29.8,
-  "durata": 118.8
+  "voce_su_musica": 15.3,
+  "voce_su_ambiente": 29.6,
+  "durata": 131.85
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  42,
-  125
+  41,
+  127
  ],
- "volti": 0.81,
+ "volti": 0.82,
  "errori": []
 }
