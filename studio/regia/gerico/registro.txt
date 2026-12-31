@@ -1,2 +1,2 @@
-gerico: 11 scene in 87 s
-gerico: 32 inquadrature, 136 s, dissolvenze 7, volti poco visibili [1, 3, 12, 13, 14, 26]
+gerico: 11 scene in 96 s
+gerico: 37 inquadrature, 153 s, dissolvenze 7, volti poco visibili [2, 13, 31]

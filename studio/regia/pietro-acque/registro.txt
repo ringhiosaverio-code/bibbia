@@ -1,2 +1,2 @@
-pietro-acque: 13 scene in 87 s
-pietro-acque: 29 inquadrature, 115 s, dissolvenze 13, volti poco visibili [11, 14, 15, 16, 23]
+pietro-acque: 13 scene in 104 s
+pietro-acque: 30 inquadrature, 123 s, dissolvenze 13, volti poco visibili [6, 9, 13, 14, 15, 16, 18]
