@@ -1,16 +1,16 @@
 {
  "id": "nozze-di-cana",
- "durata": 108.46,
- "attesa": 108.46,
+ "durata": 108.71,
+ "attesa": 108.71,
  "inquadrature": 30,
  "peso": 7.2,
- "kb_video": 449,
+ "kb_video": 448,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
   "voce_su_musica": 15.6,
   "voce_su_ambiente": 27.4,
-  "durata": 108.47
+  "durata": 108.73
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
