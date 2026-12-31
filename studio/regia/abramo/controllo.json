@@ -1,22 +1,22 @@
 {
  "id": "abramo",
- "durata": 157.79,
- "attesa": 157.79,
- "inquadrature": 43,
- "peso": 12.8,
- "kb_video": 584,
+ "durata": 172.17,
+ "attesa": 172.17,
+ "inquadrature": 45,
+ "peso": 12.2,
+ "kb_video": 483,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.8,
-  "voce_su_ambiente": 23.7,
-  "durata": 157.77
+  "voce_su_musica": 16.4,
+  "voce_su_ambiente": 23.1,
+  "durata": 172.15
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  110
+  108
  ],
  "volti": 0.89,
  "errori": []
