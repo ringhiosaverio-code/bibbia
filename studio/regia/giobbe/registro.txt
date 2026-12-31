@@ -1,2 +1,2 @@
-giobbe: 20 scene in 105 s
-giobbe: 45 inquadrature, 180 s, dissolvenze 19, volti poco visibili [11]
+giobbe: 20 scene in 82 s
+giobbe: 48 inquadrature, 198 s, dissolvenze 19, volti poco visibili []
