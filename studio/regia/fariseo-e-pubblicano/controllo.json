@@ -1,0 +1,23 @@
+{
+ "id": "fariseo-e-pubblicano",
+ "durata": 118.96,
+ "attesa": 118.96,
+ "inquadrature": 30,
+ "peso": 7.9,
+ "kb_video": 449,
+ "suono": {
+  "volume": -16.0,
+  "picco": -1.5,
+  "voce_su_musica": 15.0,
+  "voce_su_ambiente": 26.0,
+  "durata": 118.94
+ },
+ "fotogrammi_neri": 0,
+ "ferma_piu_lunga": 0.0,
+ "luce": [
+  41,
+  138
+ ],
+ "volti": 0.88,
+ "errori": []
+}
