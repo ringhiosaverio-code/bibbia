@@ -1,23 +1,23 @@
 {
  "id": "betesda",
- "durata": 109.17,
- "attesa": 109.17,
- "inquadrature": 28,
- "peso": 9.0,
- "kb_video": 595,
+ "durata": 120.25,
+ "attesa": 120.25,
+ "inquadrature": 32,
+ "peso": 7.8,
+ "kb_video": 433,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.4,
-  "voce_su_ambiente": 19.4,
-  "durata": 109.18
+  "voce_su_musica": 16.3,
+  "voce_su_ambiente": 19.3,
+  "durata": 120.24
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  41,
-  150
+  40,
+  148
  ],
- "volti": 0.81,
+ "volti": 0.83,
  "errori": []
 }
