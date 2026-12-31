@@ -1,22 +1,22 @@
 {
  "id": "getsemani",
- "durata": 125.21,
- "attesa": 125.21,
- "inquadrature": 31,
- "peso": 10.3,
- "kb_video": 593,
+ "durata": 135.83,
+ "attesa": 135.83,
+ "inquadrature": 33,
+ "peso": 10.2,
+ "kb_video": 519,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.2,
-  "voce_su_ambiente": 20.0,
-  "durata": 125.21
+  "voce_su_musica": 14.6,
+  "voce_su_ambiente": 19.7,
+  "durata": 135.84
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  41,
-  96
+  39,
+  98
  ],
  "volti": 0.82,
  "errori": []
