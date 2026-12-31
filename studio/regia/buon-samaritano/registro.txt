@@ -1,2 +1,2 @@
-buon-samaritano: 13 scene in 66 s
-buon-samaritano: 27 inquadrature, 99 s, dissolvenze 12, volti poco visibili [1, 8, 10, 21]
+buon-samaritano: 13 scene in 162 s
+buon-samaritano: 31 inquadrature, 111 s, dissolvenze 12, volti poco visibili [1, 2, 9, 14, 24]
