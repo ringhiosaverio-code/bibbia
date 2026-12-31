@@ -128,10 +128,10 @@ export const EXTRA_CAST: Record<string, Record<number, string>> = {
   'casa-sulla-roccia': {
     0: 'persona stand/fear 150; operaio stand 220 f',
     1: 'gesu talk 200; folla sit 90 n5',
-    2: 'operaio build 150; mattone stand 200',
+    2: 'operaio build 160 +mattone',
     3: 'operaio work 165',
     4: 'operaio stand 160; vento stand 200 y150',
-    5: 'giovane build 240; mattone stand 290',
+    5: 'giovane build 240 +mattone',
     6: 'operaio stand 110; giovane stand 290 f',
     7: 'giovane fear/run@caduta 220; vento stand 200 y150',
     8: 'operaio stand 130; giovane sad 270',
