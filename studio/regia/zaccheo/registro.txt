@@ -1,2 +1,2 @@
-zaccheo: 11 scene in 80 s
-zaccheo: 32 inquadrature, 123 s, dissolvenze 11, volti poco visibili [1, 6, 10]
+zaccheo: 11 scene in 139 s
+zaccheo: 35 inquadrature, 136 s, dissolvenze 11, volti poco visibili [1, 11]
