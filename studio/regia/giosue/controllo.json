@@ -1,23 +1,23 @@
 {
  "id": "giosue",
- "durata": 110.54,
- "attesa": 110.54,
- "inquadrature": 28,
- "peso": 9.1,
- "kb_video": 592,
+ "durata": 124.08,
+ "attesa": 124.08,
+ "inquadrature": 30,
+ "peso": 9.3,
+ "kb_video": 520,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.7,
-  "voce_su_ambiente": 17.3,
-  "durata": 110.55
+  "voce_su_musica": 16.3,
+  "voce_su_ambiente": 16.9,
+  "durata": 124.07
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  50,
-  135
+  49,
+  136
  ],
- "volti": 0.88,
+ "volti": 0.84,
  "errori": []
 }
