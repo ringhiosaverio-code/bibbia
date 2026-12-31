@@ -1,25 +1,23 @@
 {
  "id": "ingresso-a-gerusalemme",
- "durata": 87.58,
- "attesa": 87.58,
- "inquadrature": 25,
- "peso": 7.5,
- "kb_video": 638,
+ "durata": 98.75,
+ "attesa": 98.75,
+ "inquadrature": 28,
+ "peso": 8.9,
+ "kb_video": 646,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.6,
-  "voce_su_ambiente": 26.0,
-  "durata": 87.58
+  "voce_su_musica": 16.4,
+  "voce_su_ambiente": 26.1,
+  "durata": 98.77
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  137
+  138
  ],
- "volti": 0.75,
- "errori": [
-  "volti poco visibili"
- ]
+ "volti": 0.79,
+ "errori": []
 }
