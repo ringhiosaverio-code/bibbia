@@ -1,2 +1,2 @@
-bartimeo: 10 scene in 64 s
-bartimeo: 34 inquadrature, 114 s, dissolvenze 11, volti poco visibili [6]
+bartimeo: 10 scene in 126 s
+bartimeo: 36 inquadrature, 123 s, dissolvenze 11, volti poco visibili [6]
