@@ -1,7 +1,7 @@
 {
  "id": "donna-perdonata",
- "durata": 129.12,
- "attesa": 129.12,
+ "durata": 129.0,
+ "attesa": 129.0,
  "inquadrature": 35,
  "peso": 7.8,
  "kb_video": 397,
@@ -10,7 +10,7 @@
   "picco": -1.5,
   "voce_su_musica": 14.9,
   "voce_su_ambiente": 28.8,
-  "durata": 129.11
+  "durata": 128.99
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
