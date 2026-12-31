@@ -1,23 +1,23 @@
 {
  "id": "donna-perdonata",
- "durata": 120.5,
- "attesa": 120.5,
- "inquadrature": 34,
- "peso": 9.9,
- "kb_video": 592,
+ "durata": 129.12,
+ "attesa": 129.12,
+ "inquadrature": 35,
+ "peso": 7.8,
+ "kb_video": 397,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.3,
-  "voce_su_ambiente": 29.2,
-  "durata": 120.51
+  "voce_su_musica": 14.9,
+  "voce_su_ambiente": 28.8,
+  "durata": 129.11
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   42,
-  113
+  114
  ],
- "volti": 0.87,
+ "volti": 0.86,
  "errori": []
 }
