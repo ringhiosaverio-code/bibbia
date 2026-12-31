@@ -1,2 +1,2 @@
-betesda: 10 scene in 52 s
-betesda: 28 inquadrature, 109 s, dissolvenze 7, volti poco visibili []
+betesda: 10 scene in 74 s
+betesda: 32 inquadrature, 120 s, dissolvenze 8, volti poco visibili []

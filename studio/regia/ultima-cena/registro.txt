@@ -1,2 +1,2 @@
-ultima-cena: 11 scene in 98 s
-ultima-cena: 23 inquadrature, 91 s, dissolvenze 7, volti poco visibili [6, 8, 10, 17]
+ultima-cena: 11 scene in 86 s
+ultima-cena: 24 inquadrature, 97 s, dissolvenze 7, volti poco visibili [4, 6, 8, 10]
