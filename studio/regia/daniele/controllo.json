@@ -1,23 +1,23 @@
 {
  "id": "daniele",
- "durata": 158.33,
- "attesa": 158.33,
- "inquadrature": 37,
- "peso": 12.8,
- "kb_video": 581,
+ "durata": 178.92,
+ "attesa": 178.92,
+ "inquadrature": 43,
+ "peso": 10.8,
+ "kb_video": 398,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.8,
+  "voce_su_musica": 15.6,
   "voce_su_ambiente": 28.1,
-  "durata": 158.35
+  "durata": 178.93
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  38,
-  117
+  41,
+  121
  ],
- "volti": 0.81,
+ "volti": 0.84,
  "errori": []
 }
