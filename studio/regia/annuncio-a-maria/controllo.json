@@ -1,23 +1,23 @@
 {
  "id": "annuncio-a-maria",
- "durata": 104.46,
- "attesa": 104.46,
- "inquadrature": 26,
- "peso": 6.4,
- "kb_video": 442,
+ "durata": 114.96,
+ "attesa": 114.96,
+ "inquadrature": 30,
+ "peso": 7.6,
+ "kb_video": 446,
  "suono": {
-  "volume": -16.1,
+  "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.4,
-  "voce_su_ambiente": 29.2,
-  "durata": 104.45
+  "voce_su_musica": 16.9,
+  "voce_su_ambiente": 28.8,
+  "durata": 114.95
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  149
+  147
  ],
- "volti": 0.93,
+ "volti": 0.92,
  "errori": []
 }
