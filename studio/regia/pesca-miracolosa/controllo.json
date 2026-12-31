@@ -1,23 +1,23 @@
 {
  "id": "pesca-miracolosa",
- "durata": 119.5,
- "attesa": 119.5,
- "inquadrature": 29,
- "peso": 9.7,
- "kb_video": 588,
+ "durata": 134.08,
+ "attesa": 134.08,
+ "inquadrature": 32,
+ "peso": 11.2,
+ "kb_video": 589,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.9,
-  "voce_su_ambiente": 16.4,
-  "durata": 119.5
+  "voce_su_musica": 14.9,
+  "voce_su_ambiente": 16.0,
+  "durata": 134.09
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  119
+  120
  ],
- "volti": 0.82,
+ "volti": 0.81,
  "errori": []
 }
