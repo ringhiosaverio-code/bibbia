@@ -17,8 +17,8 @@ permissions:
   id-token: write
 
 env:
-  # dove stanno i filmati dei cartoni (secondo sito); vuoto = accanto all'app
-  VITE_CARTONI_URL: ''
+  # dove stanno i filmati dei cartoni: il secondo sito (repository bibbia-video); vuoto = accanto all'app
+  VITE_CARTONI_URL: /bibbia-video/cartoni/
 
 concurrency:
   group: pages
