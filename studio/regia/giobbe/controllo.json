@@ -1,16 +1,16 @@
 {
  "id": "giobbe",
- "durata": 180.42,
- "attesa": 180.42,
- "inquadrature": 45,
- "peso": 12.8,
- "kb_video": 500,
+ "durata": 197.79,
+ "attesa": 197.79,
+ "inquadrature": 48,
+ "peso": 12.0,
+ "kb_video": 402,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.9,
-  "voce_su_ambiente": 20.5,
-  "durata": 180.44
+  "voce_su_musica": 15.0,
+  "voce_su_ambiente": 20.3,
+  "durata": 197.78
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   41,
   120
  ],
- "volti": 0.9,
+ "volti": 0.91,
  "errori": []
 }
