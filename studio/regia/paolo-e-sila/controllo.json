@@ -1,23 +1,23 @@
 {
  "id": "paolo-e-sila",
- "durata": 140.54,
- "attesa": 140.54,
- "inquadrature": 37,
- "peso": 11.5,
- "kb_video": 591,
+ "durata": 156.25,
+ "attesa": 156.25,
+ "inquadrature": 41,
+ "peso": 10.5,
+ "kb_video": 454,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 13.8,
-  "voce_su_ambiente": 23.5,
-  "durata": 140.53
+  "voce_su_musica": 14.0,
+  "voce_su_ambiente": 23.4,
+  "durata": 156.24
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   40,
-  119
+  121
  ],
- "volti": 0.88,
+ "volti": 0.87,
  "errori": []
 }
