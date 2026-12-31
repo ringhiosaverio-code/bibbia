@@ -821,6 +821,9 @@ def in_mano(nome):
     if nome == 'veste':
         P += tunica_piegata()
         return P, 'braccia'
+    if nome == 'mantello':                                  # il mantello di un principe: blu, col bordo d'oro
+        P += tunica_piegata(('#2f4a86', '#33508e', '#2f4a86', '#c9a24a', '#2b447c'))
+        return P, 'braccia'
     if nome == 'rete':
         P += rete()
         return P, 'rete'
@@ -860,9 +863,9 @@ def agnello():
     return P
 
 
-def tunica_piegata():
+def tunica_piegata(colori=('#c4473a', '#e0a33a', '#3d78a8', '#6b9a4a', '#ead9b4')):
     P = P_()
-    col = [lin(c) for c in ('#c4473a', '#e0a33a', '#3d78a8', '#6b9a4a', '#ead9b4')]
+    col = [lin(c) for c in colori]
     n, m = 16, 26
     v, u = np.meshgrid(np.linspace(0, 1, n), np.linspace(-1, 1, m), indexing='ij')
     f = G.telo(np.stack([u * .30, -.10 - .10 * np.sin(v * np.pi * .5) + .015 * np.sin(u * 17), .08 - .48 * v + .03 * np.sin(u * 11)], -1))

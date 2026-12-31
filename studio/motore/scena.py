@@ -40,7 +40,7 @@ AREE = {'city': (-2.3, 2.3, -4, 11, 1), 'jar': (-2.1, 2.1, -4, 9, 1), 'courtyard
 APERTO = (-8.5, 8.5, -3.2, 5, 0)
 MARE = {'sea', 'storm', 'waves'}
 STILE = {**{k: 'babilonia' for k in ('daniele', 'fornace', 'giona')}, **{k: 'persia' for k in ('ester', 'neemia')}, **{k: 'egitto' for k in ('giuseppe', 'mose', 'mar-rosso')}}
-RACCOLTE = {'batte', 'pray', 'kneel', 'weep', 'kneelweep', 'sad', 'sitweep', 'sitpray', 'bow', 'prostrate', 'sleep', 'lie', 'fallen', 'full'}      # la testa la decide la posa
+RACCOLTE = {'batte', 'chino', 'pray', 'kneel', 'weep', 'kneelweep', 'sad', 'sitweep', 'sitpray', 'bow', 'prostrate', 'sleep', 'lie', 'fallen', 'full'}      # la testa la decide la posa
 PORTA = {'giu': (None, 'porta'), 'asta': (None, 'bastone'), 'fiaccola': (None, 'bastone'), 'lama': (None, 'porta'), 'scettro': (None, 'bastone'), 'tromba': (None, 'porta'), 'fionda': (None, 'giu2'), 'pugno': (None, 'giu2'), 'palmo': ('vita', 'regge'),
          'braccia': ('regge', 'regge'), 'leggere': ('regge', 'regge'), 'spalla': (None, 'pugno'), 'sulla spalla': (None, 'pugno'), 'collo': ('regge', 'regge'), 'cullare': ('regge', 'regge'), 'coppa': (None, 'regge'), 'olio': (None, 'porta')}
 LIBERE = {'stand', 'idle', 'walk', 'talk', 'sit', 'sittalk', 'march', 'hold', 'holdwalk', 'guard', 'call', 'fear', 'run', 'throne', 'thronetalk', 'carry', 'carrywalk'}   # pose in cui le mani possono tenere altro

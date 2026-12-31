@@ -990,6 +990,7 @@ def _torrente(L):
         L.vento = 1.3
         L.suoni = ['pioggia', 'vento forte', 'tuoni', 'ruscello']
     else:
+        L.acqua(-.66, (-60, 60, 6.6, 13.0), .10, (1, .1), '#4c6a66', '#93aaa2', .35, n=80, lung=(.5, 3))      # il torrente tranquillo
         L.vento = .35
         L.suoni = ['uccelli', 'ruscello']
 

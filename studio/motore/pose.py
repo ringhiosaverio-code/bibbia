@@ -317,6 +317,8 @@ def posa(nome, b, t, seme=0, **o):
         return v
     if nome == 'pray':
         return mani(metti(dritto(), head=(0, -17, 0), lean=(4, 0, 0), segue=.15), 'preghiera', 'preghiera')
+    if nome == 'chino':                                       # in piedi, a capo chino, senza osare alzare gli occhi
+        return singhiozzo(mani(metti(dritto(giu=.02), head=(0, -22, 0), lean=(10, 0, 0), segue=.15), 'ventre', 'ventre'), t, seme, .10)
     if nome == 'batte':                                       # si batte il petto, a capo chino
         v = mani(metti(dritto(giu=.02), head=(0, -20, 0), lean=(8, 0, 0), segue=.2), 'giu', 'cuore')
         k = max(0.0, float(np.sin(2 * np.pi * .75 * t))) ** 3
@@ -710,7 +712,7 @@ UMORE = {
     'talk': 'calmo', 'sittalk': 'calmo', 'thronetalk': 'autorevole', 'tabletalk': 'sorriso', 'call': 'sorriso', 'shout': 'ira', 'point': 'serio', 'thronepoint': 'autorevole', 'stretch': 'autorevole', 'reach': 'tenerezza', 'touch': 'tenerezza',
     'give': 'tenerezza', 'bless': 'tenerezza', 'raise': 'supplica', 'praise': 'gioia', 'dance': 'gioia', 'pray': 'raccolto', 'weep': 'pianto', 'fear': 'paura', 'hug': 'commosso', 'sling': 'sforzo', 'throw': 'sforzo', 'fight': 'sforzo', 'guard': 'serio',
     'march': 'serio', 'work': 'serio', 'build': 'serio', 'thresh': 'sforzo', 'swim': 'sofferenza', 'sink': 'paura', 'kneel': 'raccolto', 'beg': 'smarrito', 'kneelraise': 'supplica', 'kneelweep': 'pianto', 'bow': 'raccolto', 'prostrate': 'raccolto',
-    'sad': 'triste', 'batte': 'triste', 'sitweep': 'pianto', 'sitraise': 'supplica', 'sitpray': 'raccolto', 'sitbeg': 'smarrito', 'sleep': 'sonno', 'lie': 'stanco', 'fallen': 'sonno', 'run': 'sforzo', 'limp': 'sofferenza', 'siteat': 'calmo', 'tableeat': 'sorriso', 'carry': 'tenerezza',
+    'sad': 'triste', 'batte': 'triste', 'chino': 'triste', 'sitweep': 'pianto', 'sitraise': 'supplica', 'sitpray': 'raccolto', 'sitbeg': 'smarrito', 'sleep': 'sonno', 'lie': 'stanco', 'fallen': 'sonno', 'run': 'sforzo', 'limp': 'sofferenza', 'siteat': 'calmo', 'tableeat': 'sorriso', 'carry': 'tenerezza',
     'throne': 'serio', 'walk': 'calmo', 'glean': 'calmo', 'row': 'sforzo', 'cala': 'serio',
 }
 FACE['supplica'] = {'browInnerUp': .75, **both('eyeWide', .12), **both('mouthSmile', .12), 'jawOpen': .06}

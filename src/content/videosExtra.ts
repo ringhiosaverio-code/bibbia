@@ -19,7 +19,6 @@ const prayer = (text: string): VideoScene => ({ kind: 'prayer', scene: 'lamp', t
 export const EXTRA_VIDEOS: VideoStory[] = [
   {
     id: 'casa-sulla-roccia',
-    storyId: 'discorso-della-montagna',
     title: 'La casa sulla roccia',
     tagline: 'Quando arriva la tempesta',
     theme: 'difficolta',
@@ -168,7 +167,7 @@ export const EXTRA_CAST: Record<string, Record<number, string>> = {
     4: 'saul shout 260 f; davide stand 100; gionata stand 180 f',
     5: 'gionata talk/point@nasconditi 230 f; davide stand 130',
     6: 'gionata talk 160; saul sittalk 280 f',
-    7: 'davide sad/talk@disse 130; gionata stand 230 f',
+    7: 'davide sad/talk@giurando 130; gionata stand 230 f',
     8: 'davide stand 80; gionata stretch 210; ragazzo stand 290 f',
     9: 'gionata shout 130; ragazzo run 250>340',
     10: 'davide walk 40>160; gionata hug 190 f',

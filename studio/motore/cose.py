@@ -983,21 +983,28 @@ class CasaRoccia(Cosa):
 
 
 class CasaRena(Cosa):
-    """la casa sulla sabbia: mattoni su un letto di rena. Al suo momento la piena toglie la base e la casa crolla"""
+    """la casa sulla sabbia: finché sta in piedi è uguale a quella sulla roccia; al suo momento la piena toglie la base e crolla a pezzi"""
 
     def fai(self):
         x, y, z = self.at
         y = y + 2.4
         z = float(np.asarray(self.L.suolo(np.array(x), np.array(y))))
         self.base = V(x, y, z)
-        bw, bh, bd = .40, .22, .22
-        W, D, righe = 2.4, 1.8, 8
+        W, D, A = 2.25, 1.85, 1.75                        # le stesse misure e lo stesso seme: stesse mura, stesso tetto
+        self.L.gl.sm_still = False
+        n0 = len(self.L.maglie)
+        self.L.metti(K.casa(W, D, A, seme=4, porte=1, finestre=2, dettagli=True).move((x, y, z)), gruppo='mobile')
+        self.intera = self.L.maglie[n0:]
+        bw, bh, bd = .375, A / 8, .22
+        porta = np.linspace(-W / 2 + .85, W / 2 - .85, 3)
+        K.rng(4).shuffle(porta)
+        porta = float(porta[0])
         lungo, corto, tetto = [], [], []
-        for k in range(righe):
+        for k in range(9):                                  # l'ultima fila è il parapetto del tetto
             sfalsa = .5 * (k % 2) * bw
-            for i in range(int(W / bw)):
-                px = -W / 2 + (i + .5) * bw + (sfalsa if i < int(W / bw) - 1 else 0)
-                if not (k < 6 and abs(px) < .34):
+            for i in range(int(round(W / bw))):
+                px = -W / 2 + (i + .5) * bw + (sfalsa if i < int(round(W / bw)) - 1 else 0)
+                if not (k < 8 and abs(px - porta) < .42):
                     lungo.append((px, -D / 2, k * bh))
                 lungo.append((px, D / 2, k * bh))
             for j in range(int(D / bw)):
@@ -1005,16 +1012,18 @@ class CasaRena(Cosa):
                 corto.append((-W / 2, py, k * bh))
                 corto.append((W / 2, py, k * bh))
         for i in range(6):
-            tetto.append((0, -D / 2 + (i + .5) * D / 6, righe * bh))
-        self.L.gl.sm_still = False
+            tetto.append((0, -D / 2 + (i + .5) * D / 6, A))
         self.gruppi = []
         r = np.random.default_rng(9)
-        for forma, pos, mat in ((G.scatola(bw * .98, bd, bh * .96, lin('#d9bd8a'), .03), lungo, 'conci'), (G.scatola(bd, bw * .98, bh * .96, lin('#d2b684'), .03), corto, 'conci'), (G.scatola(W + .34, D / 6 * .96, .12, lin('#8a6a44'), .02), tetto, 'legno')):
+        c = lin(K.PIETRE[4 % len(K.PIETRE)])
+        pezzi = ((G.scatola(bw * .99, bd, bh * .99, c, .025), lungo, 'intonaco'), (G.scatola(bd, bw * .99, bh * .99, c * .97, .025), corto, 'intonaco'),
+                 (G.scatola(W - .1, D / 6 * .96, .12, lin('#8a6a44'), .02), tetto, 'legno'), (G.scatola(.95, .08, 1.75, lin('#6b4530'), .02), [(porta, -D / 2 - .03, 0)], 'legno'))
+        for forma, pos, mat in pezzi:
             p0 = np.array(pos, float) + self.base
             n = len(p0)
             M0 = N.matrici(p0, 1.0, 0.0, 0, 3)
             # cade prima la parte verso il torrente e in basso, poi il resto che resta senza appoggio
-            ritardo = .10 + .55 * (p0[:, 2] - z) / (righe * bh) + .45 * (p0[:, 0] - x + W / 2) / W * .6 + r.uniform(0, .35, n)
+            ritardo = .10 + .55 * (p0[:, 2] - z) / A + .45 * (p0[:, 0] - x + W / 2) / W * .6 + r.uniform(0, .35, n)
             v = np.stack([r.normal(.35, .45, n), r.normal(-.35, .40, n), r.uniform(-.1, .5, n)], 1)
             w = r.normal(0, 110, (n, 2))
             m = self.L.forma(forma, mat, gruppo='mobile', inst=M0, cull=False)
@@ -1023,6 +1032,11 @@ class CasaRena(Cosa):
     def muovi(self, t, dt):
         ev = self.q.t if self.q.t is not None else self.S.t1 + 9
         _, _, z = self.base
+        a_pezzi = t >= ev - .35                             # fino a un attimo prima è la casa intera
+        for m in self.intera:
+            m.visible = not a_pezzi
+        for m, *_ in self.gruppi:
+            m.visible = a_pezzi
         for m, p0, M0, rit, vel, giri in self.gruppi:
             M = M0.copy()
             u = np.clip(t - ev - rit, 0, None)
