@@ -1,16 +1,16 @@
 {
  "id": "centurione",
- "durata": 104.38,
- "attesa": 104.38,
- "inquadrature": 27,
- "peso": 8.6,
- "kb_video": 593,
+ "durata": 113.25,
+ "attesa": 113.25,
+ "inquadrature": 29,
+ "peso": 8.8,
+ "kb_video": 540,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 16.4,
+  "voce_su_musica": 15.9,
   "voce_su_ambiente": 25.4,
-  "durata": 104.38
+  "durata": 113.24
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   41,
   132
  ],
- "volti": 0.83,
+ "volti": 0.85,
  "errori": []
 }
