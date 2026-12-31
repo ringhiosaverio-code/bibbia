@@ -1,23 +1,23 @@
 {
  "id": "ansia-gigli",
- "durata": 138.83,
- "attesa": 138.83,
- "inquadrature": 34,
- "peso": 11.4,
- "kb_video": 592,
+ "durata": 147.12,
+ "attesa": 147.12,
+ "inquadrature": 35,
+ "peso": 9.3,
+ "kb_video": 421,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.6,
-  "voce_su_ambiente": 18.3,
-  "durata": 138.82
+  "voce_su_musica": 14.9,
+  "voce_su_ambiente": 17.2,
+  "durata": 147.12
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  142
+  141
  ],
- "volti": 0.93,
+ "volti": 0.92,
  "errori": []
 }
