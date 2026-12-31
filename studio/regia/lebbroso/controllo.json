@@ -1,16 +1,16 @@
 {
  "id": "lebbroso",
- "durata": 126.21,
- "attesa": 126.21,
- "inquadrature": 35,
- "peso": 10.4,
- "kb_video": 592,
+ "durata": 141.92,
+ "attesa": 141.92,
+ "inquadrature": 38,
+ "peso": 11.3,
+ "kb_video": 557,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.9,
-  "voce_su_ambiente": 22.0,
-  "durata": 126.19
+  "voce_su_musica": 15.8,
+  "voce_su_ambiente": 22.7,
+  "durata": 141.94
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
@@ -18,6 +18,6 @@
   41,
   139
  ],
- "volti": 0.89,
+ "volti": 0.87,
  "errori": []
 }
