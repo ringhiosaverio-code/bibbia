@@ -301,6 +301,12 @@ def firma(P, q):
     return hashlib.sha1(json.dumps(x, sort_keys=True, ensure_ascii=False, default=float).encode()).hexdigest()[:16]
 
 
+def integro(f, n):
+    """un'inquadratura del girato si decodifica tutta, senza errori, e ha i suoi n fotogrammi (un file scritto a metà no)"""
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-map', '0:v', '-f', 'framecrc', '-'], capture_output=True, text=True)
+    return p.returncode == 0 and not p.stderr.strip() and sum(not r.startswith('#') for r in p.stdout.splitlines()) == n
+
+
 def pronte(sid):
     """mette al loro posto le inquadrature già girate con la stessa firma, toglie quelle superate; restituisce le mancanti"""
     d = cartella(sid)
@@ -311,6 +317,9 @@ def pronte(sid):
     for q in P['q']:
         g, f = d / 'girato' / f'{firma(P, q)}.mp4', d / 'q' / f"{q['k']:03d}.mp4"
         vive.add(g.name)
+        if g.exists() and not integro(g, q['n'] + q['coda']):
+            print(f"{sid}: inquadratura {q['k']:03d} rovinata, si rigira", file=sys.stderr, flush=True)
+            g.unlink()
         if f.exists() and not (g.exists() and f.samefile(g)):
             f.unlink()
         if not g.exists():
@@ -372,14 +381,19 @@ def prossima(d, Q, scena):
     for q in libere:
         peso[q['scena']] = peso.get(q['scena'], 0) + q['n']
     libere.sort(key=lambda q: (q['scena'] != scena, prese.get(q['scena'], 0), -peso[q['scena']], q['k']))
-    for q in libere:
-        try:
-            with open(d / 'q' / f"{q['k']:03d}.presa", 'x') as f:
-                f.write(str(os.getpid()))
-            return q
-        except FileExistsError:
-            continue
-    return None
+    mio = d / 'q' / f'.{os.getpid()}.mio'
+    mio.write_text(str(os.getpid()))
+    try:
+        for q in libere:
+            try:
+                # il segnaposto compare già col numero dentro: un altro processo non può trovarlo vuoto e crederlo libero
+                os.link(mio, d / 'q' / f"{q['k']:03d}.presa")
+                return q
+            except FileExistsError:
+                continue
+        return None
+    finally:
+        mio.unlink()
 
 
 def punti(S, VP):
@@ -460,10 +474,14 @@ def gira(sid, quale='1/1'):
         g = d / 'girato' / f'{firma(P, q)}.mp4'
         q = dict(q, chi=[S.persone[i] for i in q['ci']])
         f = d / 'q' / f"{q['k']:03d}.mp4"
-        n, veri = disegna(gl, S, O, q, f.with_suffix('.tmp.mp4'))
-        os.replace(f.with_suffix('.tmp.mp4'), g)
+        tmp = f.with_suffix(f'.{os.getpid()}.tmp.mp4')          # uno per processo: due non scrivono mai lo stesso file
+        n, veri = disegna(gl, S, O, q, tmp)
+        os.replace(tmp, g)
         f.unlink(missing_ok=True)
-        os.link(g, f)
+        try:
+            os.link(g, f)
+        except FileExistsError:
+            pass
         f.with_suffix('.presa').unlink(missing_ok=True)
         tot += n
         print(f"{q['k']:03d} scena {q['scena']} {q['tipo']}: {n} fotogrammi ({veri} disegnati), {(time.time() - t1) / n:.2f} s l'uno", flush=True)
