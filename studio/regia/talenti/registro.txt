@@ -1,2 +1,2 @@
-talenti: 12 scene in 75 s
-talenti: 31 inquadrature, 128 s, dissolvenze 12, volti poco visibili [23]
+talenti: 12 scene in 153 s
+talenti: 33 inquadrature, 139 s, dissolvenze 12, volti poco visibili []

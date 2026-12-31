@@ -1,2 +1,2 @@
-giuseppe: 17 scene in 76 s
-giuseppe: 33 inquadrature, 131 s, dissolvenze 18, volti poco visibili [15, 18]
+giuseppe: 17 scene in 157 s
+giuseppe: 37 inquadrature, 146 s, dissolvenze 18, volti poco visibili [12, 17, 20]
