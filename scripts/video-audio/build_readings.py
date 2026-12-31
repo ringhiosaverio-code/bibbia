@@ -2,7 +2,8 @@
 Registra le letture dell'app (storie, preghiere, salmi, versetti del giorno) con la voce neurale
 Kokoro «Sara» (voice_kokoro.py, offline e gratuita). Con --narratrice usa invece la voce dei
 video-racconti (Chatterbox, voice.py): più bella ma circa 7 minuti di calcolo per minuto di audio,
-perciò la registra la fabbrica (studio/remoto/letture.sh). Quelle letture hanno il numero di versione ("v") nel registro.
+perciò la registra la fabbrica (studio/remoto/letture.sh). Il timbro viene da voce-letture.wav (i video-racconti usano
+voce-riferimento.wav). Quelle letture hanno il numero di versione ("v") nel registro.
 
 Uso semplice (un solo processo):
   node scripts/video-audio/export-readings.mjs /tmp/readings.json
@@ -15,7 +16,7 @@ In parallelo (N processi, ciascuno scrive in una cartella di lavoro; alla fine s
 Scrive public/read-audio/<chiave>.mp3 e src/content/readAudio.json (durata e inizio di ogni paragrafo).
 Registra solo le letture nuove; elimina i file delle letture che non esistono più.
 """
-import argparse, json, shutil, subprocess, sys
+import argparse, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -27,12 +28,13 @@ except ImportError:  # in fabbrica è installata solo la voce della narratrice (
     Voice = VOICE = Choir = None
 
 # con --narratrice: tono calmo, un poco più raccolto nelle preghiere
-KINDS = {'storia': 'calma', 'preghiera': 'calma-preghiera', 'percorso': 'calma-preghiera', 'salmo': 'calma', 'versetto': 'calma'}
-VERSIONE = 3                # cambiarla fa registrare di nuovo tutto e scarica l'audio nuovo sui telefoni (?v=)
+KINDS = {'storia': 'calma', 'preghiera': 'calma-preghiera', 'percorso': 'calma-preghiera', 'salmo': 'calma', 'versetto': 'calma', 'messa': 'calma'}
+VERSIONE = 4                # cambiarla fa registrare di nuovo tutto e scarica l'audio nuovo sui telefoni (?v=)
 PAUSA_FRASE = 0.6           # secondi di respiro tra una frase e l'altra
 # un filo più calda e meno pungente sulle consonanti
 CALDA = 'highpass=f=60,equalizer=f=220:t=q:w=1:g=1.5,equalizer=f=3400:t=q:w=1.2:g=-1.5,highshelf=f=7500:g=-2'
-GRUPPI = {'preghiere': ('preghiera', 'percorso'), 'resto': ('storia', 'salmo', 'versetto')}
+GRUPPI = {'preghiere': ('preghiera', 'percorso'), 'resto': ('storia', 'salmo', 'versetto', 'messa')}
+REFERENZA = Path(__file__).with_name('voce-letture.wav')   # voce sintetica Kokoro «Heart» (make_reference.py)
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / 'public' / 'read-audio'
@@ -44,6 +46,18 @@ TAIL = 0.8       # silenzio finale
 
 
 _choir = None
+CORO_DIR = os.environ.get('CORO_DIR')   # risposte dell'assemblea già registrate (coro.py)
+
+
+def coro_file(cartella, testo):
+    return Path(cartella) / f'{hashlib.sha1(testo.encode()).hexdigest()[:16]}.wav'
+
+
+def coro_pronto(testo, sr):
+    import soundfile as sf
+    w, rate = sf.read(str(coro_file(CORO_DIR, testo)), dtype='int16')
+    assert rate == sr, rate
+    return w.tobytes()
 
 
 def record(voice, it, mp3, kind=None):
@@ -60,7 +74,9 @@ def record(voice, it, mp3, kind=None):
     for i, seg in enumerate(it['segments']):
         seg = seg if isinstance(seg, dict) else {'t': seg}
         starts.append(round(max(0.0, len(pcm) / 2 / sr - 0.1), 3) if i else 0.0)
-        if seg.get('all'):
+        if seg.get('all') and CORO_DIR:
+            pcm += coro_pronto(seg['t'], sr)
+        elif seg.get('all'):
             _choir = _choir or Choir(voice)
             pcm += _choir.pcm(seg['t'])
         elif kind:
@@ -139,6 +155,7 @@ def narratrice(a, all_items, items, parts):
     """Una parte delle letture (K/N, bilanciata per lunghezza) con la voce della narratrice, in --parts."""
     import voice as motore
     motore.ATTEMPTS = 6
+    motore.REFERENCE = REFERENZA
     Narratrice = motore.Voice
     wanted = GRUPPI[a.gruppo] if a.gruppo else tuple(KINDS)
     todo = [it for it in all_items if it['label'].split()[0] in wanted and items.get(it['key'], {}).get('v') != VERSIONE]

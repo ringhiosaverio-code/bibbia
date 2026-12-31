@@ -25,12 +25,12 @@ _SPLIT = re.compile(r'(?<=[.!?…;:])\s+')
 
 
 class Voice:
-    def __init__(self, folder, threads=0):
+    def __init__(self, folder, threads=0, model='kokoro-v1.0.int8.onnx'):
         """threads=0: tutti i processori; con più processi in parallelo conviene 1."""
         d = Path(folder)
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = threads
-        session = ort.InferenceSession(str(d / 'kokoro-v1.0.int8.onnx'), opts, providers=['CPUExecutionProvider'])
+        session = ort.InferenceSession(str(d / model), opts, providers=['CPUExecutionProvider'])
         self.k = Kokoro.from_session(session, str(d / 'voices-v1.0.bin'))
         self.sr = SAMPLE_RATE
 

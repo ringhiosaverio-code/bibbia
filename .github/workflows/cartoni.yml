@@ -278,9 +278,32 @@ jobs:
           key: girato-${{ matrix.storia }}-${{ github.run_id }}
 
   # Letture dell'app (preghiere, racconti, salmi) con la voce della narratrice: molte ore di calcolo, divise in parti.
+  coro:
+    needs: ordine
+    if: needs.ordine.outputs.letture != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            studio
+            scripts/video-audio
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: studio/remoto/coro.sh                   # le risposte dell'assemblea per la Messa, una volta sola
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coro
+          path: studio/out/coro
+          compression-level: 0
+          retention-days: 3
+
   letture:
-    needs: [ordine, modelli]
-    if: ${{ !cancelled() && needs.ordine.result == 'success' && needs.ordine.outputs.letture != '[]' }}
+    needs: [ordine, modelli, coro]
+    if: ${{ !cancelled() && needs.ordine.result == 'success' && needs.coro.result == 'success' && needs.ordine.outputs.letture != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
@@ -303,7 +326,13 @@ jobs:
         with:
           path: ~/modelli
           key: modelli-voce-2
+      - uses: actions/download-artifact@v4
+        with:
+          name: coro
+          path: studio/out/coro
       - run: studio/remoto/letture.sh "${{ needs.ordine.outputs.gruppo }}" "${{ matrix.parte }}"
+        env:
+          CORO_DIR: studio/out/coro
       - uses: actions/upload-artifact@v4
         if: always()                                 # anche se una parte si ferma, ciò che è pronto si tiene
         with:
