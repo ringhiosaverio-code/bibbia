@@ -1,23 +1,23 @@
 {
  "id": "anna",
- "durata": 137.12,
- "attesa": 137.12,
- "inquadrature": 36,
- "peso": 11.3,
- "kb_video": 592,
+ "durata": 150.04,
+ "attesa": 150.04,
+ "inquadrature": 38,
+ "peso": 8.9,
+ "kb_video": 389,
  "suono": {
-  "volume": -16.1,
+  "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 14.7,
-  "voce_su_ambiente": 29.2,
-  "durata": 137.14
+  "voce_su_musica": 14.5,
+  "voce_su_ambiente": 29.3,
+  "durata": 150.04
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   42,
-  139
+  140
  ],
- "volti": 0.87,
+ "volti": 0.85,
  "errori": []
 }
