@@ -191,6 +191,7 @@ export const LOOKS: Record<string, Look> = {
   filisteo: soldier('#7a3f2f', { headc: '#b08a3a' }),
   persona: man('#8a7a5a'),
   giovane: youth('#b08a5a', { head: 'hair' }),
+  stolto: man('#b08a5a', { head: 'hair', hair: '#4a3020', beardc: '#4a3020', s: 0.94 }),
   giovane2: youth('#5a8a7a', { head: 'hair' }),
   giovane3: youth('#8a5a7a', { head: 'hair' }),
   coppiere: man('#efe4c8', { head: 'turban', headc: '#c44a3a', skin: SK.d, beard: undefined }),
@@ -211,7 +212,7 @@ export const LOOKS: Record<string, Look> = {
   rahab: woman('#b0563a', { headc: '#f0d8b0' }),
   sansone: man('#8a6a3f', { head: 'long', hair: '#3b2a1e', beard: 'short', s: 1.12 }),
   dalila: woman('#8a3f5a', { head: 'long', hair: '#2a1e16' }),
-  gionata: youth('#5a6a8a', { head: 'hair', s: 0.96 }),
+  gionata: youth('#5a6a8a', { head: 'hair', s: 0.96, beard: 'short', beardc: '#4a3020' }),
   salomone: king('#6a3f8a', { mantle: '#c9a24a', beard: undefined, hair: '#2a1e16' }),
   reginasceba: woman('#c9783a', { head: 'tiara', headc: '#e0b94a', mantle: '#d9a84a' }),
   hiram: king('#2f6a8a', { beard: 'long', beardc: '#2a1e16' }),
@@ -240,7 +241,7 @@ export const LOOKS: Record<string, Look> = {
   centurione2: soldier('#2f5a8a', { head: 'helmet', headc: '#c0a050' }),
   malfattore: man('#7a6a5a', { head: 'hair', hair: '#2a1e16', skin: SK.b }),
   fariseo2: man('#2f3f4f', { head: 'turban', headc: '#f2ead8', mantle: '#7a5a3a', beardc: '#2a1e16' }),
-  pubblicano: man('#6a5a4a', { head: 'cloth', headc: '#b0a080', beard: undefined, s: 0.96 }),
+  pubblicano: man('#6a5a4a', { head: 'cloth', headc: '#b0a080', beardc: '#3b2a1e', s: 0.96 }),
 };
 
 /** passanti per le folle */

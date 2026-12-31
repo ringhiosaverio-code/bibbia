@@ -30,7 +30,7 @@ from .personaggi import FOLLA, app, scheda  # noqa: E402
 
 V = lambda *a: np.array(a, float)
 PX = .0215                                      # metri per punto del vecchio disegno
-PROPRIO = re.compile(r'^(sasso_volo|fuococielo|luce|altare|porta|acque|mura|catene|pietratomba|carrifuoco|pescione|casarena|freccia_volo)$')
+PROPRIO = re.compile(r'^(sasso_volo|fuococielo|luce|altare|porta|acque|mura|catene|pietratomba|carrifuoco|pescione|casaroccia|casarena|freccia_volo)$')
 VEL = {'walk': 1.02, 'run': 2.75, 'limp': .50, 'march': .95, 'carrywalk': .82, 'holdwalk': .95}
 # dove si può camminare: x0, x1, y0, y1, strada che va verso il fondo
 AREE = {'city': (-2.3, 2.3, -4, 11, 1), 'jar': (-2.1, 2.1, -4, 9, 1), 'courtyard': (-2.7, 2.7, -3, 7, 1), 'house': (-3.0, 3.0, -2.4, 1.9, 0), 'lamp': (-2.9, 2.9, -2.4, 1.9, 0), 'upperroom': (-3.0, 3.0, -2.4, 1.9, 0),
