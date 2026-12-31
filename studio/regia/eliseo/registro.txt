@@ -1,2 +1,2 @@
-eliseo: 14 scene in 59 s
-eliseo: 31 inquadrature, 125 s, dissolvenze 13, volti poco visibili [3]
+eliseo: 14 scene in 54 s
+eliseo: 36 inquadrature, 141 s, dissolvenze 14, volti poco visibili []
