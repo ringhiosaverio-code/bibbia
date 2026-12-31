@@ -1,23 +1,23 @@
 {
  "id": "nozze-di-cana",
- "durata": 98.5,
- "attesa": 98.5,
- "inquadrature": 29,
- "peso": 6.2,
- "kb_video": 452,
+ "durata": 108.46,
+ "attesa": 108.46,
+ "inquadrature": 30,
+ "peso": 7.2,
+ "kb_video": 449,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.2,
-  "voce_su_ambiente": 27.5,
-  "durata": 98.49
+  "voce_su_musica": 15.6,
+  "voce_su_ambiente": 27.4,
+  "durata": 108.47
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   42,
-  109
+  110
  ],
- "volti": 0.88,
+ "volti": 0.87,
  "errori": []
 }
