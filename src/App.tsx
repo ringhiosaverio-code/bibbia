@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useRef, type ComponentType } from 'react';
 import { HashRouter, Outlet, Route, Routes, useLocation, useNavigationType } from 'react-router';
 import { BottomNav } from '@/components/layout/BottomNav';
-import { MiniPlayer } from '@/components/layout/MiniPlayer';
 import { Toaster } from '@/components/ui/toast';
+import { greeting } from '@/lib/date';
+import { usePlayerShown } from '@/lib/playerShown';
 import { useApplyTheme } from '@/lib/theme';
-import { startReminderScheduler } from '@/services/reminders';
 import { useUser } from '@/store/userStore';
 
 function page(loader: () => Promise<Record<string, ComponentType>>, name: string) {
@@ -12,6 +12,8 @@ function page(loader: () => Promise<Record<string, ComponentType>>, name: string
 }
 
 const Home = page(() => import('@/pages/Home'), 'HomePage');
+// la barra dell'ascolto (col lettore a tutto schermo) si scarica solo quando serve
+const MiniPlayer = page(() => import('@/components/layout/MiniPlayer'), 'MiniPlayer');
 const ListenPage = page(() => import('@/pages/listen/ListenPage'), 'ListenPage');
 const DayPage = page(() => import('@/pages/Home'), 'DayPage');
 const TodayPage = page(() => import('@/pages/Today'), 'TodayPage');
@@ -110,19 +112,51 @@ function Loading() {
   );
 }
 
+/** La Home arriva un attimo dopo la cornice dell'app: intanto se ne vede la forma. */
+function HomeSkeleton() {
+  return (
+    <div role="status" aria-label="Caricamento">
+      <div className="rounded-b-[2.25rem] bg-night text-white">
+        <div className="safe-top mx-auto max-w-2xl px-5 pb-8">
+          <p className="pt-3 text-[0.8rem] font-medium text-white/70">La Parola</p>
+          <p className="font-display text-[1.6rem] leading-tight font-bold">{greeting()}</p>
+          <div className="mt-10 h-28 animate-pulse rounded-2xl bg-white/10" aria-hidden="true" />
+          <div className="mt-20 h-16 animate-pulse rounded-full bg-white/10" aria-hidden="true" />
+        </div>
+      </div>
+      <div className="mx-auto max-w-2xl space-y-4 px-5 pt-5" aria-hidden="true">
+        <div className="skeleton h-40 rounded-[var(--radius-card)]" />
+      </div>
+    </div>
+  );
+}
+
+function PlayerHost() {
+  const shown = usePlayerShown((s) => s.shown);
+  // dopo un ricaricamento la cronologia può ricordare il lettore aperto: la barra lo richiude
+  const wanted = !!(useLocation().state as { player?: boolean } | null)?.player;
+  if (!shown && !wanted) return null;
+  return (
+    <Suspense fallback={null}>
+      <MiniPlayer />
+    </Suspense>
+  );
+}
+
 function Shell() {
   useApplyTheme();
+  const { pathname } = useLocation();
   const remindersOn = useUser((s) => s.settings.dailyVerse.enabled || s.settings.prayerReminder.enabled);
   useEffect(() => {
-    if (remindersOn) startReminderScheduler();
+    if (remindersOn) void import('@/services/reminders').then((m) => m.startReminderScheduler());
   }, [remindersOn]);
   return (
     <div className="min-h-dvh bg-bg text-ink">
       <ScrollManager />
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={pathname === '/' ? <HomeSkeleton /> : <Loading />}>
         <Outlet />
       </Suspense>
-      <MiniPlayer />
+      <PlayerHost />
       <BottomNav />
       <Toaster />
     </div>

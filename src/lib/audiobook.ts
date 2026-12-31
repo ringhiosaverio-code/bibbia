@@ -7,6 +7,7 @@ import { create } from 'zustand';
 import { toast } from '@/components/ui/toast';
 import { cachedAudioUrl } from '@/lib/audioCache';
 import { playOrder } from '@/lib/playOrder';
+import { showPlayer } from '@/lib/playerShown';
 import { useTts } from '@/lib/tts';
 import type { IconName } from '@/types/content';
 
@@ -442,3 +443,5 @@ if (typeof document !== 'undefined') {
     if (s.status === 'playing' && before.status !== 'playing') useAudiobook.getState().pause();
   });
 }
+
+useAudiobook.subscribe((s) => showPlayer(s.status));

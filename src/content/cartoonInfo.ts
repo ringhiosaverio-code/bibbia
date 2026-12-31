@@ -1,5 +1,5 @@
-import { NT2_INFO, NT2_PRONTI } from './videosNt2';
-import { EXTRA_INFO, EXTRA_PRONTI } from './videosExtra';
+import { NT2_INFO, NT2_PRONTI } from './videosNt2Info';
+import { EXTRA_INFO, EXTRA_PRONTI } from './videosExtraInfo';
 
 /**
  * Schede dei cartoni animati (una per ogni video-racconto): di che cosa parla, chi c'è, che cosa insegna.

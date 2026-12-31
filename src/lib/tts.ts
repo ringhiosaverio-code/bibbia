@@ -4,6 +4,7 @@ import { toast } from '@/components/ui/toast';
 import { spokenText, type ListenSegment } from '@/lib/listen';
 import { recordedReading, type RecordedReading } from '@/lib/readAudio';
 import { cachedAudioUrl } from '@/lib/audioCache';
+import { showPlayer } from '@/lib/playerShown';
 
 /**
  * Ascolto dei testi, con due voci:
@@ -418,3 +419,5 @@ function mediaSession(title: string) {
 
 /** C'è un modo per ascoltare questi testi (voce registrata o voce del dispositivo)? */
 export const ttsSupported = (segments?: TtsSegment[]) => (segments && recordedReading(segments) ? true : speechAvailable());
+
+useTts.subscribe((s) => showPlayer(s.status));
