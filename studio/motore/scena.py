@@ -30,7 +30,7 @@ from .personaggi import FOLLA, app, scheda  # noqa: E402
 
 V = lambda *a: np.array(a, float)
 PX = .0215                                      # metri per punto del vecchio disegno
-PROPRIO = re.compile(r'^(sasso_volo|fuococielo|luce|altare|porta|acque|mura|catene|pietratomba|carrifuoco|pescione)$')
+PROPRIO = re.compile(r'^(sasso_volo|fuococielo|luce|altare|porta|acque|mura|catene|pietratomba|carrifuoco|pescione|casarena|freccia_volo)$')
 VEL = {'walk': 1.02, 'run': 2.75, 'limp': .50, 'march': .95, 'carrywalk': .82, 'holdwalk': .95}
 # dove si può camminare: x0, x1, y0, y1, strada che va verso il fondo
 AREE = {'city': (-2.3, 2.3, -4, 11, 1), 'jar': (-2.1, 2.1, -4, 9, 1), 'courtyard': (-2.7, 2.7, -3, 7, 1), 'house': (-3.0, 3.0, -2.4, 1.9, 0), 'lamp': (-2.9, 2.9, -2.4, 1.9, 0), 'upperroom': (-3.0, 3.0, -2.4, 1.9, 0),
@@ -40,7 +40,7 @@ AREE = {'city': (-2.3, 2.3, -4, 11, 1), 'jar': (-2.1, 2.1, -4, 9, 1), 'courtyard
 APERTO = (-8.5, 8.5, -3.2, 5, 0)
 MARE = {'sea', 'storm', 'waves'}
 STILE = {**{k: 'babilonia' for k in ('daniele', 'fornace', 'giona')}, **{k: 'persia' for k in ('ester', 'neemia')}, **{k: 'egitto' for k in ('giuseppe', 'mose', 'mar-rosso')}}
-RACCOLTE = {'pray', 'kneel', 'weep', 'kneelweep', 'sad', 'sitweep', 'sitpray', 'bow', 'prostrate', 'sleep', 'lie', 'fallen', 'full'}      # la testa la decide la posa
+RACCOLTE = {'batte', 'pray', 'kneel', 'weep', 'kneelweep', 'sad', 'sitweep', 'sitpray', 'bow', 'prostrate', 'sleep', 'lie', 'fallen', 'full'}      # la testa la decide la posa
 PORTA = {'giu': (None, 'porta'), 'asta': (None, 'bastone'), 'fiaccola': (None, 'bastone'), 'lama': (None, 'porta'), 'scettro': (None, 'bastone'), 'tromba': (None, 'porta'), 'fionda': (None, 'giu2'), 'pugno': (None, 'giu2'), 'palmo': ('vita', 'regge'),
          'braccia': ('regge', 'regge'), 'leggere': ('regge', 'regge'), 'spalla': (None, 'pugno'), 'sulla spalla': (None, 'pugno'), 'collo': ('regge', 'regge'), 'cullare': ('regge', 'regge'), 'coppa': (None, 'regge'), 'olio': (None, 'porta')}
 LIBERE = {'stand', 'idle', 'walk', 'talk', 'sit', 'sittalk', 'march', 'hold', 'holdwalk', 'guard', 'call', 'fear', 'run', 'throne', 'thronetalk', 'carry', 'carrywalk'}   # pose in cui le mani possono tenere altro

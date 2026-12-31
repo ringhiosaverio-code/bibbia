@@ -1,4 +1,5 @@
 import { NT2_INFO, NT2_PRONTI } from './videosNt2';
+import { EXTRA_INFO, EXTRA_PRONTI } from './videosExtra';
 
 /**
  * Schede dei cartoni animati (una per ogni video-racconto): di che cosa parla, chi c'è, che cosa insegna.
@@ -50,6 +51,7 @@ export const CARTOON_ONLY_NAMES: Record<string, string> = {
 
 export const CARTOON_INFO: Record<string, CartoonInfo> = {
   ...(NT2_PRONTI || import.meta.env.VITE_BOZZE ? NT2_INFO : {}),
+  ...(EXTRA_PRONTI || import.meta.env.VITE_BOZZE ? EXTRA_INFO : {}),
   'ansia-gigli': {
     about: "Gesù, seduto sul monte, parla a chi è preoccupato per il domani: indica gli uccelli del cielo e i fiori del campo.",
     teaching: "Porta un giorno alla volta: il domani è nelle mani del Padre.",

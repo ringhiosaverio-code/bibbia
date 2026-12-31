@@ -925,6 +925,141 @@ class SassoVolo(Cosa):
         return getattr(self, 'p', V(self.S.X(self.q.x1), 0, 2.0))
 
 
+class Freccia(Cosa):
+    """la freccia di Gionata: parte dall'arco, fa la sua curva in cielo e si pianta a terra oltre il ragazzo"""
+
+    def fai(self):
+        P = K.Pezzi().add('legno', G.tubo([[-.40, 0, 0], [.34, 0, 0]], .011, lin('#8a6a42'), 6))
+        P.add('ferro', G.tubo([[.32, 0, 0], [.38, 0, 0], [.46, 0, 0]], [.014, .034, .002], lin('#8a867e'), 6))
+        for k in (0, 120, 240):
+            a = np.radians(k)
+            P.add('panno', G.scatola(.15, .004, .05, '#d8cdb4').move((-.34, .022 * np.cos(a), .022 * np.sin(a) - .025), G.giro(k, 'x')))
+        self.m = O.Rigido(self.L, P)
+
+    def muovi(self, t, dt):
+        S, q = self.S, self.q
+        ta = q.t if q.t is not None else S.t0 + 1.0
+        b = S.X(q.x1)
+        dur = 1.25
+        u = float(np.clip((t - ta) / dur, 0, 1))
+        A = S.trova(['gionata'])
+        p0 = V(S.X(q.x), 0, 1.45) if A is None or A.pose is None else A.pose.P['hand_l'] * A.scala
+        if u <= 0 or not hasattr(self, 'p0'):
+            self.p0 = p0.copy()
+        fine = V(b, 2.2, float(np.asarray(self.L.suolo(np.array(b), np.array(2.2)))) + .28)
+        alto = 1.5
+        p = self.p0 * (1 - u) + fine * u + V(0, 0, alto * 4 * u * (1 - u))
+        d = (fine - self.p0) + V(0, 0, alto * 4 * (1 - 2 * min(u, .93)))
+        x = norm(d)
+        y = norm(np.cross(V(0, 0, 1), x))
+        self.p = p
+        self.m.muovi(p, np.stack([x, y, np.cross(x, y)], 1))
+
+    def visto(self, t):
+        q = self.q
+        return q.t is not None and t >= q.t - .05
+
+    def testa(self):
+        return getattr(self, 'p', V(self.S.X(self.q.x1), 2.2, 1.4))
+
+
+class CasaRoccia(Cosa):
+    """la casa sulla roccia: uno sperone di pietra, e sopra la casa che resta in piedi"""
+
+    def fai(self):
+        x, y, z = self.at
+        y = y + 2.6
+        z = float(np.asarray(self.L.suolo(np.array(x), np.array(y))))
+        c = '#9b8b74'
+        P = K.Pezzi()
+        P.add('roccia', G.roccia(1.0, c, 11, 3, .16, (2.05, 1.75, .72)).move((0, 0, .18)))
+        P.add('roccia', G.roccia(1.0, c, 23, 3, .22, (.95, .85, .62)).move((-1.55, -.55, .10)), G.roccia(1.0, c, 31, 3, .22, (.80, .75, .48)).move((1.60, -.35, .06)))
+        P.add('conci', G.scatola(2.75, 2.25, .30, '#b09c7e', .06).move((0, 0, .66)))
+        P += K.casa(2.25, 1.85, 1.75, seme=4, porte=1, finestre=2, dettagli=True).move((0, 0, .96))
+        self.L.metti(P.move((x, y, z), G.giro(-4), self.q.s), gruppo='mobile')
+
+    def testa(self):
+        return self.at + V(0, 2.6, 2.1)
+
+
+class CasaRena(Cosa):
+    """la casa sulla sabbia: mattoni su un letto di rena. Al suo momento la piena toglie la base e la casa crolla"""
+
+    def fai(self):
+        x, y, z = self.at
+        y = y + 2.4
+        z = float(np.asarray(self.L.suolo(np.array(x), np.array(y))))
+        self.base = V(x, y, z)
+        bw, bh, bd = .40, .22, .22
+        W, D, righe = 2.4, 1.8, 8
+        lungo, corto, tetto = [], [], []
+        for k in range(righe):
+            sfalsa = .5 * (k % 2) * bw
+            for i in range(int(W / bw)):
+                px = -W / 2 + (i + .5) * bw + (sfalsa if i < int(W / bw) - 1 else 0)
+                if not (k < 6 and abs(px) < .34):
+                    lungo.append((px, -D / 2, k * bh))
+                lungo.append((px, D / 2, k * bh))
+            for j in range(int(D / bw)):
+                py = -D / 2 + (j + .5) * bw + (sfalsa * .5 if j < int(D / bw) - 1 else 0)
+                corto.append((-W / 2, py, k * bh))
+                corto.append((W / 2, py, k * bh))
+        for i in range(6):
+            tetto.append((0, -D / 2 + (i + .5) * D / 6, righe * bh))
+        self.L.gl.sm_still = False
+        self.gruppi = []
+        r = np.random.default_rng(9)
+        for forma, pos, mat in ((G.scatola(bw * .98, bd, bh * .96, lin('#d9bd8a'), .03), lungo, 'conci'), (G.scatola(bd, bw * .98, bh * .96, lin('#d2b684'), .03), corto, 'conci'), (G.scatola(W + .34, D / 6 * .96, .12, lin('#8a6a44'), .02), tetto, 'legno')):
+            p0 = np.array(pos, float) + self.base
+            n = len(p0)
+            M0 = N.matrici(p0, 1.0, 0.0, 0, 3)
+            # cade prima la parte verso il torrente e in basso, poi il resto che resta senza appoggio
+            ritardo = .10 + .55 * (p0[:, 2] - z) / (righe * bh) + .45 * (p0[:, 0] - x + W / 2) / W * .6 + r.uniform(0, .35, n)
+            v = np.stack([r.normal(.35, .45, n), r.normal(-.35, .40, n), r.uniform(-.1, .5, n)], 1)
+            w = r.normal(0, 110, (n, 2))
+            m = self.L.forma(forma, mat, gruppo='mobile', inst=M0, cull=False)
+            self.gruppi.append((m, p0, M0, ritardo, v, w))
+
+    def muovi(self, t, dt):
+        ev = self.q.t if self.q.t is not None else self.S.t1 + 9
+        _, _, z = self.base
+        for m, p0, M0, rit, vel, giri in self.gruppi:
+            M = M0.copy()
+            u = np.clip(t - ev - rit, 0, None)
+            trema = np.clip((t - ev + 1.6) / 1.3, 0, 1) * (u < .01)
+            cade = u > 0
+            fl = z + .06 + .08 * (np.arange(len(u)) % 3)
+            p = p0 + vel * u[:, None] - np.stack([0 * u, 0 * u, 4.9 * u ** 2], 1)
+            ferma = p[:, 2] < fl
+            p[:, 2] = np.where(cade & ferma, fl, p[:, 2])
+            ta = np.where(ferma, np.sqrt(np.maximum(2 * np.maximum(p0[:, 2] - fl, .01) / 9.8, 0)), u)
+            p[:, :2] = p0[:, :2] + vel[:, :2] * np.minimum(u, ta + .25)[:, None]
+            p[:, 0] += .020 * np.sin(t * 43 + np.arange(len(u))) * trema
+            a, b = np.radians(giri[:, 0] * np.minimum(u, ta)), np.radians(giri[:, 1] * np.minimum(u, ta))
+            ca, sa, cb, sb = np.cos(a), np.sin(a), np.cos(b), np.sin(b)
+            M[:, 0], M[:, 1], M[:, 2] = cb, sb * sa, sb * ca
+            M[:, 4], M[:, 5], M[:, 6] = 0, ca, -sa
+            M[:, 8], M[:, 9], M[:, 10] = -sb, cb * sa, cb * ca
+            M[:, 3], M[:, 7], M[:, 11] = p.T
+            m.sposta(M)
+        self.L.gl.sm_still = False
+
+    def part(self, t):
+        ev = self.q.t
+        if ev is None or t < ev - .1:
+            return None
+        n = 30
+        r = np.random.default_rng(2)
+        q = r.uniform(0, 1, (n, 4))
+        a = np.clip((t - ev - q[:, 0] * 1.4) / 4.0, 0, 1)
+        x, y, z = self.base
+        p = np.stack([x + (q[:, 1] - .5) * 3.2, y - .9 - q[:, 2] * 1.2, z + .2 + a * 2.2 * q[:, 3]], 1)
+        return np.c_[p, np.full(n, 2.0)], np.c_[.5 + 1.8 * a, .4 + 1.5 * a, q[:, 1] * 6, q[:, 2]], np.c_[np.tile([.80, .70, .52], (n, 1)), .55 * np.sin(np.pi * np.clip(a * 1.05, 0, 1)) ** .7]
+
+    def testa(self):
+        return self.base + V(0, 0, 1.3)
+
+
 class InSella:
     """un cavallo con chi lo monta: il cavaliere segue il dorso"""
 
@@ -1207,5 +1342,6 @@ COSE = {
     'statua': fissa(lambda s: O.statua(), 0), 'cisterna': fissa(lambda s: O.cisterna(), 0), 'covone': fissa(lambda s: O.covone()), 'brocca': fissa(lambda s: K.vaso(.46, 0)), 'stele': fissa(lambda s: O.stele(), 0),
     'vaso': fissa(_vaso), 'orcio': fissa(_orcio), 'tavola': fissa(lambda s: Q.tavolata(s.L, K.Pezzi()) or K.Pezzi(), 0), 'muro': fissa(lambda s: O.pannelli_muro(max(1, s.q.n)), 0),
     'roveto': Roveto, 'cespuglio': fissa(_cespuglio),
+    'casaroccia': CasaRoccia, 'casarena': CasaRena, 'freccia_volo': Freccia,
 }
 IGNORA = {'zzz'}

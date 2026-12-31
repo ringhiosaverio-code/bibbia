@@ -358,3 +358,30 @@
 3 gesu/calmo: Io son Gesù che tu perseguiti
 6 gesu/calmo: Va, perché egli è uno strumento … d'Israele
 8 anania/calmo: Fratello Saulo … dello Spirito Santo.
+
+== casa-sulla-roccia
+2 gesu/calmo: Perciò chiunque … sopra la roccia.
+4 gesu/calmo: E la pioggia è caduta … sulla roccia.
+5 gesu/calmo: E chiunque ode … sulla rena.
+7 gesu/calmo: E la pioggia è caduta … stata grande.
+
+== fariseo-e-pubblicano
+3 fariseo/normale: O Dio, ti ringrazio … quel pubblicano.
+4 fariseo/normale: Io digiuno … che posseggo.
+6 pubblicano/piano: O Dio, sii placato … me peccatore!
+8 gesu/calmo: Io vi dico … sarà innalzato.
+
+== salomone
+2 dio/calmo: Chiedi quello … ti dia
+4 salomone/piano: Da dunque … così numeroso?
+6 dio/calmo: ecco, io faccio … in appresso.
+9 madre/grido: Deh! Signor mio … l'uccidete, no!
+9 donna/normale: Non sia né mio … si divida!
+10 salomone/comando: Date a quella … è lei!
+
+== davide-e-gionata
+5 gionata/normale: Saul, mio padre … nasconditi.
+7 davide/piano: Tuo padre sa … un passo.
+9 gionata/grido: La freccia non è … di là da te?
+11 gionata/calmo: Va in pace … in perpetuo.
+13 gionata/calmo: Non temere … mio padre.

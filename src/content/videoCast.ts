@@ -1,4 +1,5 @@
 import { NT2_CAST, NT2_PRONTI } from './videosNt2';
+import { EXTRA_CAST, EXTRA_PRONTI } from './videosExtra';
 
 /**
  * Regia dei video-racconti: chi compare in ogni scena e che cosa fa, secondo il racconto.
@@ -11,6 +12,7 @@ import { NT2_CAST, NT2_PRONTI } from './videosNt2';
  */
 export const VIDEO_CAST: Record<string, Record<number, string>> = {
   ...(NT2_PRONTI || import.meta.env.VITE_BOZZE ? NT2_CAST : {}),
+  ...(EXTRA_PRONTI || import.meta.env.VITE_BOZZE ? EXTRA_CAST : {}),
   elia: {
     0: 'elia sad 200',
     1: 'altare fire 200 t@scendere; fuococielo stand 200 t@fuoco; elia raise 110; folla stand/bow@riconosciuto 310 n4 f',

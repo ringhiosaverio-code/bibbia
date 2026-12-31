@@ -959,6 +959,41 @@ def _river(L):
     L.suoni = ['ruscello', 'uccelli']
 
 
+@luogo('torrente')
+def _torrente(L):
+    """la piana di un torrente, con lo sfondo di colline: con la tempesta piove, lampeggia e l'acqua sale nel letto"""
+    s, st = L.seme, L.vuole == 'tempesta'
+    L.tinta_luce(L.vuole or 'giorno')
+    h0 = N.rilievo((10, 6), 7, s, .045, .22, 0)
+    letto = lambda x: 9.6 + 1.0 * np.sin(x * .2)
+    h = lambda x, y: h0(x, y) * np.clip(np.hypot(x, y - 1) / 15, 0, 1) - .75 * np.exp(-(np.abs(y - letto(x)) / 2.3) ** 4)
+    L.terra(h, '#b09866', '#97825a', '#dcc598', pth=(0, 0, 1.6, 0))
+    L.sassi(170, (-18, 18, 7.4, 11.8), '#b0a28a', (.05, .28), s)
+    L.sassi(40, (-15, 15, -4, 5), '#bba687', (.04, .17), s + 1, [(0, -1, 5.2, 3.2)])
+    L.erba(260, (-22, 22, 13, 32), '#8c9250', .26, s)
+    L.erba(120, (-14, 14, -5, 6), '#97955a', .16, s + 1, [(0, -.5, 4.8, 2.8)])
+    L.alberi(lambda q: [N.ulivo(s + k, int(1900 * q)) for k in range(2)], N.sparsi(14, (-42, 42, 17, 62), s, None, h, 3.5), seed=s)
+    L.forma(N.monti(420, 70, s + 5, '#8a93b0'), 'liscio', uni=dict(rough=.97, grain=.25, relief=.0, scale=.05), ombra=False)
+    if st:
+        q = L.acqua(-.55, (-60, 60, 6.6, 13.0), .28, (1, .1), '#43503f', '#748468', .9, n=110, lung=(.6, 5))
+        b0 = q.dyn[:, :3].copy()
+
+        def sale(t, dt):
+            b = b0.copy()
+            b[:, 2] = b0[:, 2] + .72 * float(np.clip(t / 5.0, 0, 1))
+            q.update(b, np.tile(np.array([0, 0, 1], np.float32), (len(b), 1)))
+            q.sphere = None
+        L.moto.append(sale)
+        pioggia(L, 420)
+        L.bagnato = .55
+        L.lampi = [1.6, 5.2, 9.4, 14.0, 19.5]
+        L.vento = 1.3
+        L.suoni = ['pioggia', 'vento forte', 'tuoni', 'ruscello']
+    else:
+        L.vento = .35
+        L.suoni = ['uccelli', 'ruscello']
+
+
 # ------------------------------------------------------------------------------------------------------- case e città
 STILI = {
     'israele': dict(muri=None, tende=[('#b5533c', '#ead9b4'), ('#3f6f8a', '#ead9b4'), ('#c08a2e', '#efe2c0')], terra=('#cdb184', '#b89a6c', '#dcc598')),

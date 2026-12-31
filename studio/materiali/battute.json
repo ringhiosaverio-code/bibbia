@@ -2508,5 +2508,184 @@
    "b": 248,
    "text": "Fratello Saulo, il Signore, cioè Gesù, che ti è apparso sulla via per la quale tu venivi, mi ha mandato perché tu ricuperi la vista e sii ripieno dello Spirito Santo."
   }
+ ],
+ "casa-sulla-roccia": [
+  {
+   "id": "casa-sulla-roccia-2-0",
+   "scene": 2,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 141,
+   "text": "Perciò chiunque ode queste mie parole e le mette in pratica sarà paragonato ad un uomo avveduto che ha edificata la sua casa sopra la roccia."
+  },
+  {
+   "id": "casa-sulla-roccia-4-0",
+   "scene": 4,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 158,
+   "text": "E la pioggia è caduta, e son venuti i torrenti, e i venti hanno soffiato e hanno investito quella casa; ma ella non è caduta, perché era fondata sulla roccia."
+  },
+  {
+   "id": "casa-sulla-roccia-5-0",
+   "scene": 5,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 133,
+   "text": "E chiunque ode queste mie parole e non le mette in pratica sarà paragonato ad un uomo stolto che ha edificata la sua casa sulla rena."
+  },
+  {
+   "id": "casa-sulla-roccia-7-0",
+   "scene": 7,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 163,
+   "text": "E la pioggia è caduta, e son venuti i torrenti, e i venti hanno soffiato ed hanno fatto impeto contro quella casa; ed ella è caduta, e la sua ruina è stata grande."
+  }
+ ],
+ "fariseo-e-pubblicano": [
+  {
+   "id": "fariseo-e-pubblicano-3-0",
+   "scene": 3,
+   "who": "fariseo",
+   "manner": "normale",
+   "a": 54,
+   "b": 169,
+   "text": "O Dio, ti ringrazio ch'io non sono come gli altri uomini, rapaci, ingiusti, adulteri; né pure come quel pubblicano."
+  },
+  {
+   "id": "fariseo-e-pubblicano-4-0",
+   "scene": 4,
+   "who": "fariseo",
+   "manner": "normale",
+   "a": 0,
+   "b": 77,
+   "text": "Io digiuno due volte la settimana; pago la decima su tutto quel che posseggo."
+  },
+  {
+   "id": "fariseo-e-pubblicano-6-0",
+   "scene": 6,
+   "who": "pubblicano",
+   "manner": "piano",
+   "a": 113,
+   "b": 151,
+   "text": "O Dio, sii placato verso me peccatore!"
+  },
+  {
+   "id": "fariseo-e-pubblicano-8-0",
+   "scene": 8,
+   "who": "gesu",
+   "manner": "calmo",
+   "a": 0,
+   "b": 155,
+   "text": "Io vi dico che questi scese a casa sua giustificato, piuttosto che quell'altro; perché chiunque s'innalza sarà abbassato; ma chi si abbassa sarà innalzato."
+  }
+ ],
+ "salomone": [
+  {
+   "id": "salomone-2-0",
+   "scene": 2,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 76,
+   "b": 111,
+   "text": "Chiedi quello che vuoi ch'io ti dia"
+  },
+  {
+   "id": "salomone-4-0",
+   "scene": 4,
+   "who": "salomone",
+   "manner": "piano",
+   "a": 0,
+   "b": 225,
+   "text": "Da dunque al tuo servo un cuore intelligente ond'egli possa amministrar la giustizia per il tuo popolo e discernere il bene dal male; poiché chi mai potrebbe amministrar la giustizia per questo tuo popolo che è così numeroso?"
+  },
+  {
+   "id": "salomone-6-0",
+   "scene": 6,
+   "who": "dio",
+   "manner": "calmo",
+   "a": 0,
+   "b": 176,
+   "text": "Ecco, io faccio secondo la tua parola; e ti do un cuor savio e intelligente, in guisa che nessuno è stato simile a te per lo innanzi, e nessuno sorgerà simile a te in appresso."
+  },
+  {
+   "id": "salomone-9-0",
+   "scene": 9,
+   "who": "madre",
+   "manner": "grido",
+   "a": 118,
+   "b": 184,
+   "text": "Deh! Signor mio, date a lei il bambino vivo, e non l'uccidete, no!"
+  },
+  {
+   "id": "salomone-9-1",
+   "scene": 9,
+   "who": "donna",
+   "manner": "normale",
+   "a": 204,
+   "b": 237,
+   "text": "Non sia né mio né tuo; si divida!"
+  },
+  {
+   "id": "salomone-10-0",
+   "scene": 10,
+   "who": "salomone",
+   "manner": "comando",
+   "a": 34,
+   "b": 108,
+   "text": "Date a quella il bambino vivo, e non l'uccidete; la madre del bimbo è lei!"
+  }
+ ],
+ "davide-e-gionata": [
+  {
+   "id": "davide-e-gionata-5-0",
+   "scene": 5,
+   "who": "gionata",
+   "manner": "normale",
+   "a": 187,
+   "b": 311,
+   "text": "Saul, mio padre, cerca di farti morire; or dunque, ti prego, sta in guardia domattina, tienti in luogo segreto e nasconditi."
+  },
+  {
+   "id": "davide-e-gionata-7-0",
+   "scene": 7,
+   "who": "davide",
+   "manner": "piano",
+   "a": 29,
+   "b": 273,
+   "text": "Tuo padre sa molto bene che io ho trovato grazia agli occhi tuoi; perciò avrà detto: Gionathan non sappia questo, affinché non ne abbia dispiacere; ma com'è vero che l'Eterno vive e che vive l'anima tua, fra me e la morte non v'ha che un passo."
+  },
+  {
+   "id": "davide-e-gionata-9-0",
+   "scene": 9,
+   "who": "gionata",
+   "manner": "grido",
+   "a": 113,
+   "b": 147,
+   "text": "La freccia non è essa di là da te?"
+  },
+  {
+   "id": "davide-e-gionata-11-0",
+   "scene": 11,
+   "who": "gionata",
+   "manner": "calmo",
+   "a": 28,
+   "b": 198,
+   "text": "Va in pace, ora che abbiam fatto ambedue questo giuramento nel nome dell'Eterno: L'Eterno sia testimonio fra me e te e fra la mia progenie e la progenie tua, in perpetuo."
+  },
+  {
+   "id": "davide-e-gionata-13-0",
+   "scene": 13,
+   "who": "gionata",
+   "manner": "calmo",
+   "a": 132,
+   "b": 302,
+   "text": "Non temere, poiché Saul, mio padre, non riuscirà a metterti le mani addosso: tu regnerai sopra Israele, e io sarò il secondo dopo di te; e ben lo sa anche Saul mio padre."
+  }
  ]
 }

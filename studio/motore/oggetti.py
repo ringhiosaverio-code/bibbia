@@ -721,6 +721,16 @@ def in_mano(nome):
         P.add('legno', G.tubo([[0, 0, -1.10], [0, 0, 1.05]], .015, lin('#7a5638'), 8))
         P.add('ferro', G.tornito([(0, 0), (.020, 0), (.036, .07), (.022, .16), (0, .27)], '#a8a49c', 10).move((0, 0, 1.03), None, (1, .35, 1)))
         return P, 'asta'
+    if nome == 'arco':                                        # l'arco di Gionata: legno curvo e corda tesa, l'impugnatura davanti
+        z = np.linspace(-.62, .62, 17)
+        curva = .17 * (1 - (z / .62) ** 2) - .17
+        P.add('legno', G.tubo(np.stack([curva, 0 * z, z], 1), .019 - .010 * (z / .62) ** 2, lin('#6a4a2c'), 8))
+        P.add('cuoio', G.cilindro(.024, .12, '#4a2f20', 9).move((0, 0, -.06)))
+        P.add('paglia', G.tubo([[-.17, 0, -.62], [-.17, 0, .62]], .0035, lin('#e8dcc0'), 5))
+        return P, 'asta'
+    if nome == 'mattone':                                     # un mattone di terra, tenuto a due mani
+        P.add('conci', G.scatola(.30, .15, .12, '#c9a46c', .02).move((0, 0, -.02)))
+        return P, 'palmo'
     if nome == 'fiaccola':
         P.add('legno', G.tubo([[0, 0, -.28], [0, 0, .34]], [.018, .028], lin('#5a3d28'), 8))
         P.add('panno', G.sfera(1, '#3a2418', 8, 11).move((0, 0, .38), None, (.045, .045, .070)))

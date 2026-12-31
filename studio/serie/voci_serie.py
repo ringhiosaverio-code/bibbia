@@ -59,6 +59,11 @@ A_MANO = {
     'ester': dict(mix={'if_sara': .50, 'af_kore': .50}, pitch=.3, speed=.96),
     'cananea': dict(mix={'if_sara': .45, 'pf_dora': .55}, pitch=-1.4, speed=1.0),
     'vedova': dict(mix={'if_sara': .50, 'bf_alice': .50}, pitch=-1.8, speed=.88),
+    'madre': dict(mix={'if_sara': .55, 'af_sarah': .45}, pitch=-.2, speed=1.0),
+    'donna': dict(mix={'if_sara': .45, 'bf_emma': .55}, pitch=-1.1, speed=.96),
+    'salomone': dict(mix={'im_nicola': .55, 'bm_fable': .45}, pitch=.4, speed=.95),
+    'gionata': dict(mix={'im_nicola': .55, 'am_liam': .45}, pitch=.9, speed=1.0),
+    'pubblicano': dict(mix={'im_nicola': .50, 'am_echo': .25, 'bm_george': .25}, pitch=-.3, speed=.92),
 }
 FRASI = {
     'uomo': ['Venite, mettiamoci in cammino, la strada è ancora lunga.', 'Ho visto molte cose nella mia vita, ma questa non la dimenticherò mai.'],

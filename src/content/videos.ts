@@ -1,5 +1,6 @@
 import { NT_VIDEOS } from './videosNt';
 import { NT2_PRONTI, NT2_VIDEOS } from './videosNt2';
+import { EXTRA_PRONTI, EXTRA_VIDEOS } from './videosExtra';
 import type { VideoStory } from '@/types/content';
 import { NEW_VIDEOS } from './videosNew';
 
@@ -2650,6 +2651,7 @@ export const VIDEOS: VideoStory[] = [
   ...NEW_VIDEOS.insicurezza,
   ...NT_VIDEOS,
   ...(NT2_PRONTI || import.meta.env.VITE_BOZZE ? NT2_VIDEOS : []),
+  ...(EXTRA_PRONTI || import.meta.env.VITE_BOZZE ? EXTRA_VIDEOS : []),
 ];
 
 export const VIDEO_BY_ID = new Map(VIDEOS.map((v) => [v.id, v]));
