@@ -1,23 +1,23 @@
 {
  "id": "ossa-secche",
- "durata": 149.12,
- "attesa": 149.12,
+ "durata": 149.42,
+ "attesa": 149.42,
  "inquadrature": 37,
- "peso": 9.6,
- "kb_video": 433,
+ "peso": 9.7,
+ "kb_video": 435,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
   "voce_su_musica": 14.8,
-  "voce_su_ambiente": 19.4,
-  "durata": 149.14
+  "voce_su_ambiente": 19.3,
+  "durata": 149.43
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  40,
+  41,
   127
  ],
- "volti": 0.87,
+ "volti": 0.86,
  "errori": []
 }
