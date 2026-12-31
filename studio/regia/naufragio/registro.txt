@@ -1,2 +1,2 @@
-naufragio: 14 scene in 126 s
-naufragio: 36 inquadrature, 136 s, dissolvenze 12, volti poco visibili [1, 2, 8, 9, 10, 21, 27]
+naufragio: 14 scene in 112 s
+naufragio: 40 inquadrature, 153 s, dissolvenze 12, volti poco visibili [1, 12, 13, 24, 33]
