@@ -1,2 +1,2 @@
-ossa-secche: 12 scene in 63 s
-ossa-secche: 37 inquadrature, 149 s, dissolvenze 11, volti poco visibili [15, 25, 27]
+ossa-secche: 12 scene in 97 s
+ossa-secche: 37 inquadrature, 149 s, dissolvenze 11, volti poco visibili [15, 24, 25]

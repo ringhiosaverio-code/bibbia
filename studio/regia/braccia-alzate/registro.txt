@@ -1,2 +1,2 @@
-braccia-alzate: 11 scene in 107 s
+braccia-alzate: 11 scene in 101 s
 braccia-alzate: 34 inquadrature, 136 s, dissolvenze 12, volti poco visibili [13, 16, 17]
