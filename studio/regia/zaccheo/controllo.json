@@ -1,23 +1,23 @@
 {
  "id": "zaccheo",
- "durata": 123.0,
- "attesa": 123.0,
- "inquadrature": 32,
- "peso": 10.1,
- "kb_video": 592,
+ "durata": 135.92,
+ "attesa": 135.92,
+ "inquadrature": 35,
+ "peso": 9.9,
+ "kb_video": 498,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.3,
-  "voce_su_ambiente": 25.6,
-  "durata": 123.01
+  "voce_su_musica": 15.1,
+  "voce_su_ambiente": 25.3,
+  "durata": 135.92
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
-  40,
-  135
+  39,
+  133
  ],
- "volti": 0.77,
+ "volti": 0.78,
  "errori": []
 }
