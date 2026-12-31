@@ -3,13 +3,15 @@
 Stato del progetto dopo l'ultimo ciclo di lavoro: **upgrade cinematografico dei video-racconti** (regia di camera, volti ed espressioni, gesti sincronizzati con la voce, musica e suoni d'ambiente, tre modalità di visione, nuovi MP4).
 Data: 17 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo principale del repository: ogni push esegue test e build con GitHub Actions e pubblica il sito (https://ringhiosaverio-code.github.io/bibbia/).
 
-## Ascolto continuo («Ascolta», 30 dicembre 2026)
+## Ascolto continuo («Ascolta», 30-31 dicembre 2026)
 
 - Pagina `/ascolta`: raccolte di preghiere (per momento), racconti (per periodo), racconti dei cartoni, Salmi, versetti e «Tutto insieme»; in ordine o casuale, ripeti, velocità, ripresa dal punto, comandi sulla schermata di blocco (`src/lib/audiobook.ts`).
+- Lettore a tutto schermo come nelle app di musica (`src/components/listen/`): si apre toccando la barra in basso; copertina, avanzamento, casuale e ripeti, velocità (di base 1×), timer per addormentarsi, coda dei brani.
 - Ogni raccolta si può scaricare e ascoltare senza rete (`src/lib/offlineAudio.ts`).
-- Voce: la fabbrica registra preghiere, racconti, Salmi e versetti con la narratrice dei video (`studio/fabbrica.json` → `letture`); finché un brano non è pronto resta la registrazione precedente. Le Messe non cambiano.
-  - Preghiere rifatte (457 brani, 30 dicembre): 1.170 frasi verificate, 3 brani dubbi registrati di nuovo.
-  - Racconti, Salmi e versetti completati lo stesso giorno: tutti i 760 brani dell'elenco hanno la voce nuova (durata dei file e tempi delle frasi controllati).
+- Voce (31 dicembre): tutti i 760 brani di preghiere, racconti, Salmi e versetti registrati di nuovo a velocità naturale (senza accelerazione), con tono più calmo, pause più lunghe e MP3 di qualità migliore (`readAudio.json`, `"v": 3`). Le Messe non cambiano.
+  - Controllo automatico con Whisper su circa 5.000 frasi: rifatta quella risultata sbagliata («Boaz allora sposa Rut»); le altre segnalazioni viste a campione sono per lo più nomi biblici e numeri trascritti diversamente. Non tutte le registrazioni sono state ascoltate da una persona.
+- **Ancora con la voce di prima** (accelerata): i 77 cartoni e i video-racconti.
+- **Spazio**: il sito pesa circa 926 MB e il limite di GitHub Pages è circa 1 GB (953 MB): ci stanno ancora circa 3 cartoni. Rifare la voce dei cartoni a 1× li allungherebbe di circa il 13% e, senza recuperare spazio, non ci starebbe.
 
 ## 12 cartoni nuovi su Gesù e il Nuovo Testamento (30 dicembre 2026)
 
