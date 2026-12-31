@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { ChevronRight, HeartHandshake, MessageCircleHeart } from 'lucide-react';
+import { ChevronRight, HeartHandshake, MessageCircleHeart, Wind } from 'lucide-react';
 import { TopBar, Page } from '@/components/layout/TopBar';
 import { Hero, Labeled, NotFoundBlock, PrayerBlock, StoryCard } from '@/components/blocks';
 import { ExplainedVerse } from '@/components/VerseCard';
@@ -41,6 +41,10 @@ export function MomentDetail() {
             <a href={`#/momenti/${m.id}#preghiera`} onClick={(e) => (e.preventDefault(), document.getElementById('preghiera')?.scrollIntoView({ behavior: 'smooth' }))} className="btn-soft">
               Vai alla preghiera
             </a>
+            <Link to={`/il-mio-momento?come=${m.id}`} className="btn-ghost">
+              <Wind className="size-4" />
+              5 minuti guidati
+            </Link>
             <Link to={`/parla?momento=${m.id}`} className="btn-ghost">
               <MessageCircleHeart className="size-4" />
               Parlane

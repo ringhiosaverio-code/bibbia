@@ -24,7 +24,7 @@ function resumeAt(id: string, duration: number): number {
  * Lettore dei cartoni animati: il video vero e proprio (MP4) con i comandi del telefono, locandina,
  * sottotitoli e, alla fine, l'episodio successivo.
  */
-export function CartoonPlayer({ video, cartoon, next }: { video: VideoLight; cartoon: Cartoon; next?: VideoLight }) {
+export function CartoonPlayer({ video, cartoon, next, onEnded }: { video: VideoLight; cartoon: Cartoon; next?: VideoLight; onEnded?: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [stage, setStage] = useState<Stage>('poster');
   const prefs = useUser((s) => s.settings.video) ?? DEFAULT_VIDEO_PREFS;
@@ -94,6 +94,7 @@ export function CartoonPlayer({ video, cartoon, next }: { video: VideoLight; car
             setResume(0);
             if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
             setStage('ended');
+            onEnded?.();
           }}
           onError={() => stage === 'on' && setStage('error')}
           aria-label={`Cartone animato: ${video.title}`}

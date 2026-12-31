@@ -41,15 +41,18 @@ export function StoriesList() {
   const list = useMemo(() => (browsing ? STORIES : filterStories(f, seen)), [browsing, f, seen]);
   const emotion = f.emozione ? EMOTION_BY_ID.get(f.emozione as Emotion) : undefined;
 
+  // l'indirizzo è già aggiornato anche quando la pagina non si è ancora ridisegnata: si parte da lì,
+  // così due scelte in rapida successione non si cancellano a vicenda
+  const current = () => new URLSearchParams(window.location.hash.split('?')[1] ?? '');
   const set = (patch: Partial<Record<FilterKey | 'q', string | null>>) => {
-    const next = new URLSearchParams(params);
+    const next = current();
     for (const [k, v] of Object.entries(patch)) {
       if (v) next.set(k, v);
       else next.delete(k);
     }
     setParams(next, { replace: true });
   };
-  const toggle = (k: FilterKey, v: string) => set({ [k]: f[k] === v ? null : v });
+  const toggle = (k: FilterKey, v: string) => set({ [k]: current().get(k) === v ? null : v });
 
   return (
     <>

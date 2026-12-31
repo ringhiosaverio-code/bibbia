@@ -13,6 +13,7 @@ function page(loader: () => Promise<Record<string, ComponentType>>, name: string
 
 const Home = page(() => import('@/pages/Home'), 'HomePage');
 // la barra dell'ascolto (col lettore a tutto schermo) si scarica solo quando serve
+const MyMomentPage = page(() => import('@/pages/MyMoment'), 'MyMomentPage');
 const MiniPlayer = page(() => import('@/components/layout/MiniPlayer'), 'MiniPlayer');
 const ListenPage = page(() => import('@/pages/listen/ListenPage'), 'ListenPage');
 const DayPage = page(() => import('@/pages/Home'), 'DayPage');
@@ -189,6 +190,7 @@ export function App() {
           <Route path="salmi" element={<PsalmsList />} />
           <Route path="salmi/91/approfondimento" element={<Psalm91Study />} />
           <Route path="salmi/:number" element={<PsalmDetail />} />
+          <Route path="il-mio-momento" element={<MyMomentPage />} />
           <Route path="momenti" element={<MomentsList />} />
           <Route path="momenti/:id" element={<MomentDetail />} />
           <Route path="motivazione" element={<ThemesList />} />

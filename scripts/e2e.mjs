@@ -97,7 +97,7 @@ async function main() {
   const routes = [
     '/', '/oggi', '/oggi?passo=preghiera', '/oggi?passo=fine', '/video?categoria=parabole', '/preghiere?categoria=mattino', '/giorno/2026-12-25', '/bibbia', '/bibbia/GEN', '/bibbia/PSA/23', '/storie', '/salmi', '/salmi/91/approfondimento', '/momenti', '/motivazione', '/preghiere',
     '/percorsi', '/parla', '/cerca', '/profilo', '/profilo/preferiti', '/profilo/cronologia', '/profilo/diario', '/profilo/diario/nuovo', '/profilo/note',
-    '/profilo/calendario', '/profilo/impostazioni', '/info', '/pagina-inesistente', '/video', '/preghiere/per-te', '/preghiere/per-te?momento=partita',
+    '/profilo/calendario', '/profilo/impostazioni', '/il-mio-momento', '/il-mio-momento?come=partita', '/info', '/pagina-inesistente', '/video', '/preghiere/per-te', '/preghiere/per-te?momento=partita',
     '/messa', '/messa/anno', '/messa/anno/2028', '/messa/2026-12-25', '/messa/2027-01-03', '/messa/2027-02-10', '/messa/2027-03-21', '/messa/2027-03-25', '/messa/2027-03-26', '/messa/2027-03-27', '/messa/2027-03-28', '/messa/2027-05-16',
     ...videoIds.map((id) => `/video/${id}`),
     ...momentIds.map((id) => `/momenti/${id}`),
@@ -294,6 +294,19 @@ async function main() {
   await page.getByRole('button', { name: 'Salva', exact: true }).click();
   await page.waitForSelector('text=Prima pagina');
   ok('Diario: pagina salvata con versetto collegato');
+
+  // 8b. Il mio momento: respiro, versetto, cartone, preghiera, diario
+  await go('/il-mio-momento');
+  await page.getByRole('button', { name: 'Ansia' }).click();
+  await page.getByRole('button', { name: 'Salta il respiro' }).click();
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.getByRole('button', { name: 'Vai alla preghiera' }).click();
+  await page.getByRole('button', { name: 'Avanti' }).click();
+  await page.fill('#riga', 'Oggi respiro con calma.');
+  await page.getByRole('button', { name: 'Salva e concludi' }).click();
+  await page.waitForSelector('text=La tua riga è nel diario.');
+  await shot('il-mio-momento');
+  ok('Il mio momento: cinque passi e riga salvata nel diario');
 
   // 9. Preferiti, note, calendario
   await go('/profilo/preferiti');

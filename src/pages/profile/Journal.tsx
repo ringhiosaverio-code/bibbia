@@ -9,8 +9,7 @@ import { formatFullDate, formatShortDate } from '@/lib/date';
 import { formatRef, parseUserReference, readerHref } from '@/lib/bible/reference';
 import { hashString } from '@/lib/text';
 import { useUser } from '@/store/userStore';
-
-const MOODS = ['Grato', 'Sereno', 'Speranzoso', 'Pensieroso', 'Stanco', 'Triste', 'Preoccupato', 'In cerca'];
+import { MOODS } from '@/lib/moods';
 
 const PROMPTS = [
   'Per che cosa voglio ringraziare Dio oggi?',

@@ -1,6 +1,6 @@
 import { Suspense, use } from 'react';
 import { Link, useParams } from 'react-router';
-import { BookMarked, BookOpen, ChevronLeft, ChevronRight, Compass, Lightbulb } from 'lucide-react';
+import { BookMarked, BookOpen, ChevronLeft, ChevronRight, Compass, Lightbulb, Wind } from 'lucide-react';
 import { ExplainedVerse } from '@/components/VerseCard';
 import { PrayerBlock, NotFoundBlock } from '@/components/blocks';
 import { SceneImage } from '@/components/SceneImage';
@@ -188,6 +188,16 @@ export function HomePage() {
     <>
       <TodayHero daily={daily} now={now} />
       <Page className="pt-5!">
+        <Link to="/il-mio-momento" className="mb-4 flex items-center gap-3 rounded-[var(--radius-card)] bg-night p-4 text-white shadow-soft transition active:scale-[0.99] dark:bg-card-2">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-soft text-night">
+            <Wind className="size-5" strokeWidth={2} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-bold tracking-tight">Il mio momento</span>
+            <span className="block text-[0.82rem] leading-snug text-white/75">Come ti senti? Cinque minuti guidati, anche prima di una partita.</span>
+          </span>
+          <ChevronRight className="size-5 shrink-0 text-white/70" />
+        </Link>
         <DailyJourney daily={daily} />
 
         <Section title="Come ti senti oggi?" action={<SeeAll to="/momenti" label="Tutti" />}>
