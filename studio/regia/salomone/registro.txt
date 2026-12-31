@@ -1,2 +1,2 @@
-salomone: 14 scene in 89 s
+salomone: 14 scene in 81 s
 salomone: 36 inquadrature, 145 s, dissolvenze 10, volti poco visibili []
