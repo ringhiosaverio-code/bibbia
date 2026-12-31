@@ -1,23 +1,23 @@
 {
  "id": "eliseo",
- "durata": 125.0,
- "attesa": 125.0,
- "inquadrature": 31,
- "peso": 10.3,
- "kb_video": 592,
+ "durata": 140.67,
+ "attesa": 140.67,
+ "inquadrature": 36,
+ "peso": 10.9,
+ "kb_video": 537,
  "suono": {
   "volume": -16.0,
   "picco": -1.5,
-  "voce_su_musica": 15.6,
-  "voce_su_ambiente": 20.7,
-  "durata": 124.98
+  "voce_su_musica": 17.1,
+  "voce_su_ambiente": 20.8,
+  "durata": 140.66
  },
  "fotogrammi_neri": 0,
  "ferma_piu_lunga": 0.0,
  "luce": [
   41,
-  119
+  121
  ],
- "volti": 0.85,
+ "volti": 0.84,
  "errori": []
 }
