@@ -1,2 +1,2 @@
-magi: 12 scene in 68 s
-magi: 27 inquadrature, 103 s, dissolvenze 12, volti poco visibili []
+magi: 12 scene in 105 s
+magi: 28 inquadrature, 113 s, dissolvenze 12, volti poco visibili [20]
