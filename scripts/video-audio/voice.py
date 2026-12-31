@@ -369,9 +369,11 @@ class Voice:
         """Una o due frasi: genera fino a ATTEMPTS versioni e tiene quella che corrisponde meglio al testo."""
         style = STYLE.get(kind, STYLE['story'])
         best = None
+        # con «allora» già nel testo la parola d'attacco confonde la voce (e il taglio): se ne fa a meno
+        can_lead = LEAD_WORD not in words(text)
         for attempt in range(ATTEMPTS):
             self.seed += 1
-            score, w, hyp = self.candidate(text, style, self.seed, lead=attempt >= 2 or (attempt >= 1 and len(text) < 40))
+            score, w, hyp = self.candidate(text, style, self.seed, lead=can_lead and (attempt >= 2 or (attempt >= 1 and len(text) < 40)))
             if best is None or score < best[0]:
                 best = (score, w, hyp)
             if score <= 0.04:
