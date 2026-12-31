@@ -137,6 +137,16 @@ def riferimenti(folder, part=None):
         print(f'{w}: {len(x) / SR:.1f} s', flush=True)
 
 
+# battute venute male al primo ascolto: molti più tentativi e, dove serve, una grafia che la voce legge meglio
+CORREZIONI = {
+    'mefibosheth-5-0': dict(say='Mefibòset!'),
+    'ester-6-0': dict(say="S'io debbo perire, ch'io perisca!"),
+    **{i: {} for i in ('ingresso-a-gerusalemme-7-0-servo', 'talenti-6-0', 'abramo-isacco-5-2', 'natale-6-0', 'iairo-5-0',
+                       'pietro-rinnegamento-8-0', 'donna-perdonata-6-2', 'pentecoste-7-0-servo', 'tentazioni-4-0',
+                       'nozze-di-cana-2-0', 'bartimeo-3-0', 'neemia-2-0', 'ossa-secche-3-0', 'davide-e-golia-2-0')},
+}
+
+
 def battute(folder, part=None, only=None):
     """una battuta alla volta, nell'ordine delle storie; la folla è detta da più voci insieme. part = nome del processo (1/3, 2/3…)"""
     import voci as pilota
@@ -147,10 +157,10 @@ def battute(folder, part=None, only=None):
             continue
         for l in ls:
             if l['who'] == 'folla':
-                for w in ('persona', 'servo', 'operaio'):
-                    L.append(dict(l, id=l['id'] + '-' + w, who=w, kind='battuta', tries=2, storia=v))
+                nuove = [dict(l, id=l['id'] + '-' + w, who=w, kind='battuta', tries=2, storia=v) for w in ('persona', 'servo', 'operaio')]
             else:
-                L.append(dict(l, who=ruolo(l['who'])[0], kind='battuta', storia=v))
+                nuove = [dict(l, who=ruolo(l['who'])[0], kind='battuta', storia=v)]
+            L += [{**x, 'tries': 12, 'seed': 5, **CORREZIONI[x['id']]} if x['id'] in CORREZIONI else x for x in nuove]
     ordine = (HERE / 'ordine.txt').read_text().split()
     if os.environ.get('QUOTA'):                             # su più computer: a ognuno una parte delle battute che mancano
         k, n = map(int, os.environ['QUOTA'].split('/'))
