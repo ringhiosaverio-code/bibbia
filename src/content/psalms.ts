@@ -57,7 +57,7 @@ const SCELTI: Psalm[] = [
   {
     number: 46,
     title: 'Dio è il nostro rifugio',
-    topics: ['protezione', 'pace', 'fiducia'],
+    topics: ['protezione', 'pace', 'fiducia', 'ansia'],
     summary: 'Anche se la terra trema e i mari si agitano, Dio è rifugio e forza. Un invito a fermarsi e a riconoscere che Lui è Dio.',
     keyVerse: 'PSA 46:1',
     explanation: [
@@ -197,7 +197,7 @@ const SCELTI: Psalm[] = [
   {
     number: 34,
     title: 'Gustate e vedete quanto è buono il Signore',
-    topics: ['sofferenza', 'gratitudine', 'paura'],
+    topics: ['sofferenza', 'gratitudine', 'paura', 'ansia'],
     summary: 'Un canto di gratitudine nato da un momento di pericolo: Dio risponde, libera dalle paure ed è vicino a chi ha il cuore spezzato.',
     keyVerse: 'PSA 34:18',
     explanation: [
@@ -220,7 +220,7 @@ const SCELTI: Psalm[] = [
   {
     number: 62,
     title: 'In Dio solo riposa l\'anima mia',
-    topics: ['fiducia', 'pace', 'speranza'],
+    topics: ['fiducia', 'pace', 'speranza', 'ansia'],
     summary: 'Un salmo di quiete interiore: in mezzo alle pressioni, l\'anima trova riposo solo in Dio, roccia e salvezza.',
     keyVerse: 'PSA 62:1',
     explanation: [
@@ -290,7 +290,7 @@ const SCELTI: Psalm[] = [
   {
     number: 37,
     title: 'Affida al Signore la tua via',
-    topics: ['fiducia', 'giustizia', 'pace'],
+    topics: ['fiducia', 'giustizia', 'pace', 'ansia'],
     summary: 'Un salmo di saggezza per chi si agita vedendo il successo dei malvagi: fidati, fa\' il bene, aspetta con pazienza.',
     keyVerse: 'PSA 37:5',
     explanation: [
@@ -313,7 +313,7 @@ const SCELTI: Psalm[] = [
   {
     number: 42,
     title: 'Come la cerva anela ai corsi d\'acqua',
-    topics: ['speranza', 'sofferenza', 'fiducia'],
+    topics: ['speranza', 'sofferenza', 'fiducia', 'ansia', 'solitudine'],
     summary: 'Il salmo della sete di Dio e della nostalgia: tra lacrime e ricordi, il salmista dialoga con la propria anima e la invita a sperare.',
     keyVerse: 'PSA 42:1',
     explanation: [
@@ -336,7 +336,7 @@ const SCELTI: Psalm[] = [
   {
     number: 56,
     title: 'Quando ho paura, confido in te',
-    topics: ['paura', 'fiducia', 'coraggio'],
+    topics: ['paura', 'fiducia', 'coraggio', 'ansia'],
     summary: 'Una preghiera nata in un momento di pericolo reale: la paura c\'è, ma diventa occasione di fiducia. Dio raccoglie ogni lacrima.',
     keyVerse: 'PSA 56:3',
     explanation: [
@@ -359,7 +359,7 @@ const SCELTI: Psalm[] = [
   {
     number: 63,
     title: 'Ti cerco dall\'alba',
-    topics: ['fiducia', 'lode', 'speranza'],
+    topics: ['fiducia', 'lode', 'speranza', 'solitudine'],
     summary: 'Nel deserto, assetato, il salmista cerca Dio fin dal mattino e scopre che il suo amore vale più della vita.',
     keyVerse: 'PSA 63:1',
     explanation: [
@@ -406,7 +406,7 @@ const SCELTI: Psalm[] = [
   {
     number: 13,
     title: 'Fino a quando, Signore?',
-    topics: ['sofferenza', 'speranza', 'fiducia'],
+    topics: ['sofferenza', 'speranza', 'fiducia', 'solitudine'],
     summary: 'Un salmo breve che contiene un viaggio intero: dal grido "fino a quando?" alla fiducia e al canto.',
     keyVerse: 'PSA 13:5',
     explanation: [
@@ -429,7 +429,7 @@ const SCELTI: Psalm[] = [
   {
     number: 22,
     title: 'Dio mio, perché mi hai abbandonato?',
-    topics: ['sofferenza', 'speranza', 'lode'],
+    topics: ['sofferenza', 'speranza', 'lode', 'solitudine'],
     summary: 'Il salmo del grido più profondo, pregato da Gesù sulla croce. Inizia nell\'abbandono e termina nella lode che raggiunge tutti i popoli.',
     keyVerse: 'PSA 22:24',
     explanation: [
