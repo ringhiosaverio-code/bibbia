@@ -1,2 +1,2 @@
-fornace: 10 scene in 63 s
-fornace: 38 inquadrature, 144 s, dissolvenze 11, volti poco visibili [13]
+fornace: 10 scene in 101 s
+fornace: 40 inquadrature, 158 s, dissolvenze 11, volti poco visibili []
