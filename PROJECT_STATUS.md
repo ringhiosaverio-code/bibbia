@@ -1,6 +1,6 @@
 # PROJECT_STATUS – La Parola
 
-Stato del progetto dopo l'ultimo ciclo di lavoro: **tutti i 150 Salmi con la loro scheda**.
+Stato del progetto dopo l'ultimo ciclo di lavoro: **tutti i 150 Salmi con la loro scheda e nuova voce per le letture**.
 Data: 31 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo principale del repository: ogni push esegue test e build con GitHub Actions e pubblica il sito (https://ringhiosaverio-code.github.io/bibbia/).
 
 ## Tutti i 150 Salmi (31 dicembre 2026)
@@ -8,9 +8,10 @@ Data: 31 dicembre 2026. Ramo: `claude/charming-ritchie-ycd8a0`, che è il ramo p
 - Aggiunte 125 schede (`src/content/salmi/`): ora tutti i Salmi hanno spiegazione semplice, versetto chiave, momenti in cui leggerli e una preghiera originale (non presentata come testo biblico). Le citazioni tra «» sono controllate da un test sul testo della Riveduta.
 - Due argomenti nuovi per cercarli: **ansia** e **solitudine**.
 - Elenco leggero con l'app (`src/generated/salmi.json`), schede complete caricate solo quando servono (`src/content/loadPsalm.ts`): i dati della Home sono scesi da 139 a 132 kB (compressi).
-- **Voce**: le schede nuove non hanno ancora la voce registrata (si ascoltano con la voce del dispositivo). Si registrano con la nuova voce appena scelta; poi va tolta l'eccezione nel test «hanno la voce registrata».
+- **Voce delle letture** (scelta il 31 dicembre): timbro sintetico Kokoro «Heart» (`scripts/video-audio/voce-letture.wav`), per Salmi, preghiere, racconti, versetti e Messe (le risposte dell'assemblea: `scripts/video-audio/coro.py`). I cartoni restano con «Sara».
+- **Controllo delle registrazioni**: ogni frase è confrontata con quello che il riconoscimento vocale Whisper capisce; i passaggi dubbi sono stati riascoltati in automatico e quelli pronunciati male rigenerati o sostituiti con la stessa formula venuta bene. Nessuna persona ha ascoltato tutte le registrazioni (17 ore): se una parola suona strana, va segnalata con il titolo della lettura.
 - **Velocità**: i tasti «Ascolta» partivano da 0,95×, che deforma un poco la voce registrata: ora 1× (chi non aveva cambiato l'impostazione passa a 1×). Nel lettore le velocità sono 1×, 1,05×, 1,1×, 1,15× (tolte 0,9× e 1,3×).
-- **Voce nuova**: preparati tre campioni (due femminili e uno maschile, Salmo 23:1-3 alle quattro velocità) da scegliere a orecchio; nessuna modifica alle registrazioni finché non è scelta.
+- Le raccolte scaricate per l'ascolto senza rete vanno scaricate di nuovo per avere la voce nuova.
 
 ## Il mio momento, apertura, cartoni senza rete, 4 cartoni nuovi (31 dicembre 2026)
 

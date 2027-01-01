@@ -493,10 +493,7 @@ describe('Video-racconti', () => {
     for (const p of PRAYERS) check(`preghiera ${p.id}`, prayerSegments(p.text));
     for (const m of MOMENTS) check(`preghiera del momento ${m.id}`, prayerSegments(m.prayer));
     for (const t of THEMES) if (t.prayer) check(`preghiera del tema ${t.id}`, prayerSegments(t.prayer));
-    // le schede nuove (salmi/tutti.ts) si registrano con la nuova voce, ancora da scegliere:
-    // fino ad allora si ascoltano con la voce del dispositivo. Quando ci sono gli MP3, togliere l'eccezione.
-    const senzaVoce = new Set(ALTRI_SALMI.map((p) => p.number));
-    for (const p of PSALMS.filter((x) => !senzaVoce.has(x.number))) {
+    for (const p of PSALMS) {
       if (p.prayer) check(`preghiera del salmo ${p.number}`, prayerSegments(p.prayer));
       check(`salmo ${p.number}`, chapterSegments(psa.chapters[p.number - 1].v));
     }
