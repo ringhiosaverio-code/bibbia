@@ -507,7 +507,7 @@ describe('Video-racconti', () => {
       check(`versetto ${v.ref}`, verseSegments(v.ref, text));
     }
     // Messe registrate finora (il periodo si allunga con scripts/video-audio/export-readings.mjs)
-    for (const c of upcomingCelebrations(new Date(2026, 11, 24), 32)) {
+    for (const c of upcomingCelebrations(new Date(2026, 11, 24), 59)) {
       const steps = buildMass(c);
       const verses = Object.fromEntries(massRefs(steps).map((ref) => [ref, bibleLines(ref)]));
       for (const st of steps) {
