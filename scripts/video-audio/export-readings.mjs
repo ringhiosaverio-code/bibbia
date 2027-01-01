@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
 const MASS_FROM = '2026-12-24';
-const MASS_TO = '2027-05-30';
+const MASS_TO = '2027-11-27';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const out = process.argv[2];

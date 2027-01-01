@@ -53,9 +53,14 @@ def coro_file(cartella, testo):
     return Path(cartella) / f'{hashlib.sha1(testo.encode()).hexdigest()[:16]}.wav'
 
 
-def coro_pronto(testo, sr):
+def formula_file(testo):
+    """La presa già pronta di una formula della Messa che si ripete (formule.py)."""
+    return ROOT / 'studio' / 'materiali' / 'formule' / f'{hashlib.sha1(testo.encode()).hexdigest()[:16]}.flac'
+
+
+def audio_pronto(file, sr):
     import soundfile as sf
-    w, rate = sf.read(str(coro_file(CORO_DIR, testo)), dtype='int16')
+    w, rate = sf.read(str(file), dtype='int16')
     assert rate == sr, rate
     return w.tobytes()
 
@@ -75,10 +80,12 @@ def record(voice, it, mp3, kind=None):
         seg = seg if isinstance(seg, dict) else {'t': seg}
         starts.append(round(max(0.0, len(pcm) / 2 / sr - 0.1), 3) if i else 0.0)
         if seg.get('all') and CORO_DIR:
-            pcm += coro_pronto(seg['t'], sr)
+            pcm += audio_pronto(coro_file(CORO_DIR, seg['t']), sr)
         elif seg.get('all'):
             _choir = _choir or Choir(voice)
             pcm += _choir.pcm(seg['t'])
+        elif kind and formula_file(seg['t']).exists():
+            pcm += audio_pronto(formula_file(seg['t']), sr)
         elif kind:
             pcm += voice.pcm(seg['t'], kind, PAUSA_FRASE)
         else:
